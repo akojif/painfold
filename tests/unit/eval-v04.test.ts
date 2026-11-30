@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { batchMessage, buildSlots, CFPB_RULES, cfpbDays, cfpbMasked, cfpbRecords, CHANNELS, checkText, dropReport, FEATURES, LENGTHS, selectCfpb, SYSTEM_MESSAGE, TOPICS, VARIETIES, type CfpbRecord, type Slot } from '../../scripts/eval-v04'
+import { ARCHIVE_FILES, archiveRecord, batchMessage, buildSlots, CFPB_RULES, cfpbDays, cfpbMasked, CHANNELS, checkText, dropReport, FEATURES, LENGTHS, perDay, selectCfpb, SYSTEM_MESSAGE, TOPICS, VARIETIES, type CfpbRecord, type Slot } from '../../scripts/eval-v04'
 
 // The v0.4 test set's selection and generation logic (pre-registered in
 // data/eval/analysis/runs-log.md). Every record and text here is invented.
@@ -76,7 +76,7 @@ describe('English selection from the CFPB', () => {
   const text = (n: number) => `Invented complaint ${n}: the bank charged a fee twice and nobody answered my messages for three weeks, although I called the hotline every day and wrote twice.`
   const record = (n: number, company: string, product: string, date = '2025-05-01'): CfpbRecord => ({ id: String(1000 + n), text: text(n), company, product, date })
 
-  it('queries the same 120 days of the year on every run', () => {
+  it('samples the same 120 days of the year on every run', () => {
     const days = cfpbDays()
     expect(days).toHaveLength(CFPB_RULES.days)
     expect(new Set(days).size).toBe(days.length)
@@ -101,11 +101,27 @@ describe('English selection from the CFPB', () => {
     expect(selectCfpb(records, 7, 15, 5)).toEqual({ test, reserve })
   })
 
-  it('reads the API answer in either shape, and names an unknown shape without any text', () => {
-    const source = { complaint_id: 1, complaint_what_happened: 'Invented narrative.', product: 'Mortgage', company: 'Bank', date_received: '2025-02-03T12:00:00' }
-    expect(cfpbRecords({ hits: { hits: [{ _source: source }] } })).toEqual([{ id: '1', text: 'Invented narrative.', product: 'Mortgage', company: 'Bank', date: '2025-02-03' }])
-    expect(cfpbRecords([source])).toHaveLength(1)
-    expect(() => cfpbRecords({ error: 'x' })).toThrow('Unexpected CFPB answer: keys error')
+  it('reads an archive row by its export column names, and skips rows without a narrative', () => {
+    const row = { 'Date received': '2025-02-03', 'Product': 'Mortgage', 'Company': 'Bank', 'Consumer complaint narrative': 'Invented narrative.', 'Complaint ID': '1' }
+    expect(archiveRecord(row)).toEqual({ id: '1', text: 'Invented narrative.', product: 'Mortgage', company: 'Bank', date: '2025-02-03' })
+    expect(archiveRecord({ ...row, 'Consumer complaint narrative': '' })).toBeUndefined()
+    expect(archiveRecord({ ...row, 'Complaint ID': '' })).toBeUndefined()
+  })
+
+  it('keeps per sampled day the newest 100 narratives (highest complaint IDs), the same on every run', () => {
+    const day = '2025-04-09'
+    const records = Array.from({ length: 130 }, (_, n) => record(n, `Bank ${n}`, 'Mortgage', n < 120 ? day : '2025-04-10'))
+    const kept = perDay(records, [day])
+    expect(kept).toHaveLength(CFPB_RULES.perDay)
+    expect(kept.every(item => item.date === day)).toBe(true)
+    expect(Math.min(...kept.map(item => Number(item.id)))).toBe(1000 + 20)
+    expect(perDay(records, [day])).toEqual(kept)
+  })
+
+  it('names the six 2025 export files of the FOIA archive', () => {
+    expect(ARCHIVE_FILES).toHaveLength(6)
+    expect(ARCHIVE_FILES.map(file => file.name)).toEqual(expect.arrayContaining([expect.stringContaining('January_2025'), expect.stringContaining('December_2025')]))
+    expect(ARCHIVE_FILES.every(file => file.url.startsWith('https://files.consumerfinance.gov/f/documents/') && file.url.endsWith('.zip'))).toBe(true)
   })
 
   it("treats the CFPB's own masks as already removed", () => {
