@@ -6,6 +6,7 @@
 // memory and sends nothing. It also shows the demo (#130), a stored run on the
 // sample file, with a note saying so.
 import { barLength, intensityLevel, reportOf } from '~~/core/ai/results'
+import { dateColumn, segmentColumns } from '~~/core/ai/segments'
 import type { Kind } from '~~/core/ai/merge'
 import { LOW_CONFIDENCE_BELOW } from '~~/core/ai/themes'
 import type { Theme } from '~~/core/ai/themes'
@@ -32,6 +33,10 @@ async function leaveDemo() {
 }
 
 const report = computed(() => (tagging.themes.value ? reportOf(tagging.themes.value) : undefined))
+// Segments and trends (#187): the texts with their rows' kept-as-is values, for the sidebar's entries and the sections.
+const contexts = useReportContexts()
+const hasSegments = computed(() => segmentColumns(contexts.value).length > 0)
+const hasTrends = computed(() => dateColumn(contexts.value) !== undefined)
 const analyzed = computed(() => tagging.result.value?.tagged.size ?? 0)
 const model = computed(() => {
   const id = tagging.sent.value?.model ?? ''
@@ -84,6 +89,18 @@ function close() {
               class="focus-ring flex items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-tint"
             >{{ $t(`results.kinds.${section.kind}.title`) }}
               <span class="font-mono text-xs text-fg-muted tabular-nums">{{ number(total(section)) }}</span></a>
+          </li>
+          <li v-if="hasSegments">
+            <a
+              href="#segments"
+              class="focus-ring flex items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-tint"
+            >{{ $t('results.segments.title') }}</a>
+          </li>
+          <li v-if="hasTrends">
+            <a
+              href="#trends"
+              class="focus-ring flex items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-tint"
+            >{{ $t('results.trends.title') }}</a>
           </li>
         </ul>
       </nav>
@@ -327,6 +344,11 @@ function close() {
             </ul>
           </div>
         </section>
+
+        <WorkspaceReportSegments
+          :themes="tagging.themes.value!"
+          :contexts="contexts"
+        />
       </div>
 
       <WorkspaceDrawer
