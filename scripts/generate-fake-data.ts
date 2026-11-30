@@ -16,14 +16,20 @@ import { seededRandom, type Random } from './fake-data/random.ts'
 import { TEMPLATES } from './fake-data/templates.ts'
 import * as values from './fake-data/values.ts'
 import type { Lang, Person } from './fake-data/values.ts'
+import { SAMPLE_ROWS, LARGE_SAMPLE_ROWS } from '../core/demo-sample.ts'
 
 export const SAMPLE_SEED = 20261109
 export const EVAL_SEED = 41
-export const SAMPLE_ROWS = 200
+export { SAMPLE_ROWS, LARGE_SAMPLE_ROWS }
 export const EVAL_ITEMS = 1200
 
 export const SAMPLE_PATH = 'data/sample/support-tickets.csv'
 export const SAMPLE_XLSX_PATH = 'data/sample/support-tickets.xlsx'
+// The larger sample for the demo report (v0.4, #205): the same rules, more
+// rows, so segments and trends have enough texts. Never used to tune or
+// evaluate anything; a unit test fails if an evaluation script names it.
+export const LARGE_SAMPLE_SEED = 20261130
+export const LARGE_SAMPLE_PATH = 'data/sample/support-tickets-large.csv'
 export const EVAL_GENERATED_PATH = 'data/eval/generated.jsonl'
 export const EVAL_HARD_CASES_PATH = 'data/eval/hard-cases.jsonl'
 export const EVAL_NAMES_PATH = 'data/eval/names.jsonl'
@@ -169,6 +175,7 @@ async function main() {
   }
   await write(SAMPLE_PATH, buildSample(SAMPLE_SEED, SAMPLE_ROWS))
   await write(SAMPLE_XLSX_PATH, buildSampleXlsx(SAMPLE_SEED, SAMPLE_ROWS))
+  await write(LARGE_SAMPLE_PATH, buildSample(LARGE_SAMPLE_SEED, LARGE_SAMPLE_ROWS))
   await write(EVAL_GENERATED_PATH, buildEvalGenerated(EVAL_SEED, EVAL_ITEMS))
   await write(EVAL_HARD_CASES_PATH, buildEvalHardCases())
   await write(EVAL_NAMES_PATH, buildEvalNames())

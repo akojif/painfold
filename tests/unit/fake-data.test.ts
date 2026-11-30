@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PII_TYPES } from '../../core/pii-types'
 import { parseMarkup } from '../../scripts/fake-data/markup'
@@ -7,7 +7,7 @@ import { seededRandom } from '../../scripts/fake-data/random'
 import { isValidIban, isValidLuhn, isValidSvnr, isValidVatId } from '../../scripts/fake-data/values'
 import {
   buildEvalGenerated, buildEvalHardCases, buildEvalNames, buildSample, buildSampleXlsx,
-  EVAL_GENERATED_PATH, EVAL_HARD_CASES_PATH, EVAL_LONG_TEXTS_PATH, EVAL_NAMES_PATH, EVAL_ITEMS, EVAL_SEED, SAMPLE_PATH, SAMPLE_ROWS, SAMPLE_SEED, SAMPLE_XLSX_PATH,
+  EVAL_GENERATED_PATH, EVAL_HARD_CASES_PATH, EVAL_LONG_TEXTS_PATH, EVAL_NAMES_PATH, EVAL_ITEMS, EVAL_SEED, LARGE_SAMPLE_PATH, LARGE_SAMPLE_ROWS, LARGE_SAMPLE_SEED, SAMPLE_PATH, SAMPLE_ROWS, SAMPLE_SEED, SAMPLE_XLSX_PATH,
 } from '../../scripts/generate-fake-data'
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')
@@ -54,11 +54,29 @@ function parseCsv(text: string): string[][] {
 describe('committed fake data', () => {
   it('is exactly what the generator produces (run `node scripts/generate-fake-data.ts`)', () => {
     expect(read(SAMPLE_PATH)).toBe(buildSample(SAMPLE_SEED, SAMPLE_ROWS))
+    expect(read(LARGE_SAMPLE_PATH)).toBe(buildSample(LARGE_SAMPLE_SEED, LARGE_SAMPLE_ROWS))
     expect(read(EVAL_GENERATED_PATH)).toBe(buildEvalGenerated(EVAL_SEED, EVAL_ITEMS))
     expect(read(EVAL_HARD_CASES_PATH)).toBe(buildEvalHardCases())
     expect(read(EVAL_NAMES_PATH)).toBe(buildEvalNames())
     const committedXlsx = readFileSync(new URL(`../../${SAMPLE_XLSX_PATH}`, import.meta.url))
     expect(Buffer.compare(committedXlsx, Buffer.from(buildSampleXlsx(SAMPLE_SEED, SAMPLE_ROWS)))).toBe(0)
+  })
+
+  it('has the larger demo sample with its row count, months and segments, and no evaluation script or file names it', () => {
+    const rows = parseCsv(read(LARGE_SAMPLE_PATH))
+    expect(rows).toHaveLength(LARGE_SAMPLE_ROWS + 1)
+    const column = (name: string) => rows.slice(1).map(row => row[rows[0]!.indexOf(name)]!)
+    expect(new Set(column('created_at').map(date => date.slice(0, 7))).size).toBeGreaterThanOrEqual(6)
+    for (const name of ['channel', 'plan', 'country']) expect(new Set(column(name)).size).toBeGreaterThanOrEqual(3)
+    // The README and the start page name the row count: it is this constant, not a number typed by hand.
+    expect(read('README.md')).toContain(`${LARGE_SAMPLE_ROWS.toLocaleString('en-US')} tickets`)
+    // Demo data only: never used to tune or evaluate anything.
+    const evaluation = [...readdirSync(new URL('../../scripts', import.meta.url)).filter(file => /^(eval|analysis|runs-log|convert-labels|labels)/.test(file)).map(file => `scripts/${file}`), 'scripts/labelling/make_sheets.py', 'data/eval/analysis/runs-log.md', 'data/README.md']
+    for (const file of evaluation) {
+      const text = read(file)
+      const mentions = file === 'data/README.md' ? text.split('\n').filter(line => line.includes('support-tickets-large') && !line.includes('never used')) : text.match(/support-tickets-large|LARGE_SAMPLE/g) ?? []
+      expect(mentions, file).toHaveLength(0)
+    }
   })
 
   it('contains no email address outside the reserved example domains', () => {
