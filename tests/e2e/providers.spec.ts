@@ -64,6 +64,9 @@ test('OpenAI: the key lists the models, the test sends only "Hello" with a beare
   const to = page.getByRole('region', { name: 'Check and send' })
   await expect(to).toContainText('OpenAI, model-a, straight from this browser to api.openai.com')
   await expect(to).toContainText('OpenAI says data sent to its API is not used to train its models')
+  // No stored price for a listed model: the cost line says so, and never calls it free.
+  await expect(to).toContainText(/About [\d,]+ tokens\. Painfold has no stored price for this model, so check OpenAI's pricing/)
+  await expect(to).not.toContainText('at no cost')
 })
 
 test('OpenAI: the whole run goes through chat completions with strict JSON schema answers, and the report appears', async ({ page }) => {
