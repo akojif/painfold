@@ -19,7 +19,7 @@ test('the roadmap page is prerendered and shows what is released, what is being 
   await page.locator('footer').getByRole('link', { name: 'Roadmap' }).click()
   await expect(page).toHaveURL(/\/roadmap\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
-  await expect(page.getByText('Current version: v0.3.1. 1 in progress, 6 planned, and 2 ideas.')).toBeVisible()
+  await expect(page.getByText('Current version: v0.3.2. 1 in progress, 6 planned, and 2 ideas.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Released/, /^Now/, /^Next/, /^Later/, /^Ideas/])
 
   // The releases, newest first: three shown, the fourth on request.
@@ -59,7 +59,7 @@ test('the roadmap page is prerendered and shows what is released, what is being 
 
 test('the German roadmap reads in German', async ({ page }) => {
   await page.goto('/de/roadmap/')
-  await expect(page.getByText('Aktuelle Version: v0.3.1. 1 in Arbeit, 6 geplant und 2 Ideen.')).toBeVisible()
+  await expect(page.getByText('Aktuelle Version: v0.3.2. 1 in Arbeit, 6 geplant und 2 Ideen.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Veröffentlicht/, /^Jetzt/, /^Als Nächstes/, /^Später/, /^Ideen/])
   await expect(page.getByRole('button', { name: '1 weitere zeigen' })).toBeVisible()
 })
