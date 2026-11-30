@@ -109,9 +109,13 @@
         "name": "Workspace redesign",
         "summary": "Import, Review, Analyze and Report in one workspace: the four steps at the top, context and filters at the side, tables you can sort."
       },
+      "segments": {
+        "name": "Segments, trends and export",
+        "summary": "Where the themes come from (a channel, a plan, a country), how they change over time, and the report as CSV and Markdown."
+      },
       "report": {
         "name": "Report",
-        "summary": "A report your team can act on in one meeting: the main findings first, segments and trends, and questions for your team."
+        "summary": "A report your team can act on in one meeting: the main findings first, confidence markers, and the strongest pains and gains as questions for your team."
       },
       "landing": {
         "name": "New start page",

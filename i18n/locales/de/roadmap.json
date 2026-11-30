@@ -109,9 +109,13 @@
         "name": "Neuer Arbeitsbereich",
         "summary": "Importieren, Prüfen, Analysieren und Bericht in einem Arbeitsbereich: die vier Schritte oben, Kontext und Filter an der Seite, sortierbare Tabellen."
       },
+      "segments": {
+        "name": "Segmente, Zeitverlauf und Export",
+        "summary": "Woher die Themen kommen (ein Kanal, ein Tarif, ein Land), wie sie sich über die Zeit verändern, und der Bericht als CSV und Markdown."
+      },
       "report": {
         "name": "Bericht",
-        "summary": "Ein Bericht, mit dem Ihr Team in einer Besprechung arbeiten kann: die wichtigsten Erkenntnisse zuerst, Segmente und Trends und Fragen für Ihr Team."
+        "summary": "Ein Bericht, mit dem Ihr Team in einem Meeting arbeiten kann: die wichtigsten Befunde zuerst, Hinweise auf wenige Texte, und die stärksten Probleme und Wünsche als Fragen für Ihr Team."
       },
       "landing": {
         "name": "Neue Startseite",
