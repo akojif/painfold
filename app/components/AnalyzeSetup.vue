@@ -28,7 +28,8 @@ const showKey = ref(false)
 const modelName = computed(() => settings.activeModelName.value)
 const current = computed(() => providerOf(provider.value))
 const providerName = computed(() => current.value.name)
-const host = computed(() => new URL(settings.activeProvider.value?.endpoint ?? current.value.endpoint).host)
+// The host the key goes to; Azure's is the person's resource, shown as a pattern until a valid name is typed.
+const host = computed(() => (provider.value === 'azure' && !settings.activeProvider.value ? '<name>.openai.azure.com' : new URL(settings.activeProvider.value?.endpoint ?? current.value.endpoint).host))
 const azureResourceOk = computed(() => AZURE_RESOURCE.test(azure.resource.trim().toLowerCase()))
 
 type Test = { state: 'idle' | 'testing' } | { state: 'ok', model: string } | { state: 'failed', problem: AiProblem | 'needKey' | 'needModel' | 'needResource' }
@@ -431,7 +432,7 @@ async function copy(text: string) {
             id="key-note"
             class="mt-1 text-sm text-fg-muted"
           >
-            {{ $t('aiPrivacy.keyNote') }}
+            {{ $t('aiPrivacy.keyNote', { provider: providerName }) }}
             <a
               :href="KEY_URLS[provider]"
               target="_blank"

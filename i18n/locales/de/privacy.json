@@ -189,7 +189,7 @@
     "unsupported-format": "Dieser Dateityp wird nicht unterstützt. Painfold liest CSV-, TSV- und Excel-Dateien (.xlsx)."
   },
   "aiPrivacy": {
-    "keyNote": "Ihr Schlüssel geht nur an Anthropic, direkt aus diesem Browser. Painfold hat keinen Server und sieht ihn nie.",
+    "keyNote": "Ihr Schlüssel geht nur an {provider}, direkt aus diesem Browser. Painfold hat keinen Server und sieht ihn nie.",
     "rememberNote": "Nur in diesem Browser gespeichert, bis Sie das Häkchen entfernen. Sonst wird er vergessen, wenn Sie den Tab schließen oder neu beginnen.",
     "localNote": "Nichts verlässt diesen Computer: Ollama führt das Modell hier aus.",
     "testNote": "Der Test sendet nur das Wort „Hello“, nie Ihr Feedback."
