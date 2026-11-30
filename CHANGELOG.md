@@ -2,6 +2,30 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 0.4.1: More AI providers (2026-11-30)
+
+The analysis can now run with OpenAI, xAI, Mistral or your own Azure OpenAI resource, with your own key, straight from the browser. Anthropic and Ollama stay as they were, and the cleaning step is unchanged: nothing new leaves the browser before you choose where the cleaned text goes.
+
+### Added
+
+- **Providers:** OpenAI, xAI and Mistral through their OpenAI-compatible APIs, and Azure OpenAI through a resource you name (only `<resource>.openai.azure.com`, nothing else). The models are listed from the provider with your key; Azure takes the deployment name and the model it runs. One request shape for all of them, with strict JSON answers.
+- **Where the text goes, stated before sending:** the consent step names the provider, the model and the host, the provider's published terms on training and retention with the date they were checked, and for Mistral asks you to confirm that the account's training setting is off. Browser access is undocumented for OpenAI, xAI and Mistral, and the page says so; a request that is blocked reads differently from a wrong key.
+- **Keys per provider**, in memory unless you choose to remember them on this device. The content security policy allows exactly these hosts and no other ([deploy/headers.ts](deploy/headers.ts)).
+- **The exported report** names the provider and host the cleaned text went to, in the same words as the consent step.
+- docs/privacy.md has a section "Where the cleaned text can go", and llms.txt carries it.
+
+### Fixed
+
+- For a model Painfold has no stored price for, the consent step said the analysis was free; it now says there is no stored price and to check the provider's pricing. Only Ollama is free.
+- The provider terms links on the Analyze step are named in the interface language; the German page showed them in English.
+
+### Known limits
+
+- Painfold's published accuracy belongs to Claude Haiku 5.5 with prompt version 1; the other models are not evaluated, and the Accuracy page and the Analyze step say so.
+- No stored prices for the OpenAI, xAI, Mistral and Azure models yet, so no cost estimate for them ([#210](https://github.com/akojif/painfold/issues/210)).
+- Custom endpoints are not offered on painfold.com; they come with the self-hosted image ([#75](https://github.com/akojif/painfold/issues/75)).
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
 ## 0.4.0: Segments, trends and export (2026-11-30)
 
 The report now shows where its themes come from and how they change over time, exports what it found, and its demo runs on a larger file. Every number is still counted in code, and nothing new leaves the browser.

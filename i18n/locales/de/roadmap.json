@@ -127,7 +127,7 @@
       },
       "providers": {
         "name": "Weitere KI-Anbieter",
-        "summary": "Mit OpenAI, xAI, Azure OpenAI oder einem anderen OpenAI-kompatiblen Dienst analysieren, direkt aus Ihrem Browser mit Ihrem eigenen Schlüssel."
+        "summary": "Mit OpenAI, xAI, Mistral oder Ihrer eigenen Azure-OpenAI-Ressource analysieren, direkt aus Ihrem Browser mit Ihrem eigenen Schlüssel."
       },
       "transcripts": {
         "name": "Interview-Transkripte",
