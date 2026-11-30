@@ -139,7 +139,7 @@
     },
     "azure": {
       "resource": "Resource name",
-      "resourceNote": "The first part of <name>.openai.azure.com, your own resource. Nothing else is called.",
+      "resourceNote": "The first part of {'<name>'}.openai.azure.com, your own resource. Nothing else is called.",
       "resourceInvalid": "A resource name has only letters, digits and dashes.",
       "deployment": "Deployment name",
       "deploymentNote": "The deployment in that resource that Painfold calls; sent as the model.",
