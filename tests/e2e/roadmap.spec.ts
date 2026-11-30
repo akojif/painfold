@@ -13,7 +13,7 @@ test('the footer credits the author in a new tab, announced as one, without a he
 
 test('the roadmap page is prerendered and shows what is released, what is being built and what comes after', async ({ page, request }) => {
   const html = await (await request.get('/roadmap/')).text()
-  expect(html).toContain('Here is what is released, what is being built and what comes after.')
+  expect(html).toContain('What is released, what is being built, and what comes after.')
 
   await page.goto('/')
   await page.locator('footer').getByRole('link', { name: 'Roadmap' }).click()
