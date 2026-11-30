@@ -139,7 +139,7 @@
     },
     "azure": {
       "resource": "Ressourcenname",
-      "resourceNote": "Der erste Teil von {'<name>'}.openai.azure.com, Ihre eigene Ressource. Nichts anderes wird aufgerufen.",
+      "resourceNote": "Der erste Teil von {host}, Ihre eigene Ressource. Nichts anderes wird aufgerufen.",
       "resourceInvalid": "Ein Ressourcenname enthält nur Buchstaben, Ziffern und Bindestriche.",
       "deployment": "Name des Deployments",
       "deploymentNote": "Das Deployment in dieser Ressource, das Painfold aufruft; wird als Modell gesendet.",

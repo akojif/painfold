@@ -29,7 +29,9 @@ const modelName = computed(() => settings.activeModelName.value)
 const current = computed(() => providerOf(provider.value))
 const providerName = computed(() => current.value.name)
 // The host the key goes to; Azure's is the person's resource, shown as a pattern until a valid name is typed.
-const host = computed(() => (provider.value === 'azure' && !settings.activeProvider.value ? '<name>.openai.azure.com' : new URL(settings.activeProvider.value?.endpoint ?? current.value.endpoint).host))
+/** The shape of an Azure OpenAI host, shown until a resource name is typed. */
+const AZURE_HOST_PATTERN = '<name>.openai.azure.com'
+const host = computed(() => (provider.value === 'azure' && !settings.activeProvider.value ? AZURE_HOST_PATTERN : new URL(settings.activeProvider.value?.endpoint ?? current.value.endpoint).host))
 const azureResourceOk = computed(() => AZURE_RESOURCE.test(azure.resource.trim().toLowerCase()))
 
 type Test = { state: 'idle' | 'testing' } | { state: 'ok', model: string } | { state: 'failed', problem: AiProblem | 'needKey' | 'needModel' | 'needResource' }
@@ -317,7 +319,7 @@ async function copy(text: string) {
               class="mt-1 text-sm"
               :class="azure.resource.trim() && !azureResourceOk ? 'text-danger' : 'text-fg-muted'"
             >
-              {{ azure.resource.trim() && !azureResourceOk ? $t('analyze.azure.resourceInvalid') : $t('analyze.azure.resourceNote') }}
+              {{ azure.resource.trim() && !azureResourceOk ? $t('analyze.azure.resourceInvalid') : $t('analyze.azure.resourceNote', { host: AZURE_HOST_PATTERN }) }}
             </p>
           </div>
         </div>
