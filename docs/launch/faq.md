@@ -1,0 +1,27 @@
+# Answers to the questions that will come
+
+To paste from, in replies. Each answer says where its proof is. Numbers are those of 2026-11-30; check the Accuracy page before quoting them.
+
+**Does my file leave my browser?** No. There is no server that receives it. The site's content security policy allows requests to no host but the site itself and the AI endpoint you choose. An end-to-end test cleans a file from import to download and fails on any request that is not for the site's own files. Proof: docs/privacy.md, "How we prove it".
+
+**What is sent to the AI?** Only the cleaned text you have reviewed, under short ids, after you pressed Send. Not your file, not the removed values, not the column names, not short values such as a channel or a plan. The consent step shows the exact payload before sending, and the "What leaves your browser" panel lists every request. Proof: tests/e2e/consent.spec.ts, tests/unit/payload.test.ts (a mutation check switches redaction off and must then find the leak).
+
+**Which AI providers?** Anthropic, OpenAI, xAI, Mistral, or an Azure OpenAI resource you own, each with your own key straight from the browser; or Ollama on your computer, where nothing leaves. The consent step names the provider's published terms on training and retention with the date they were checked. Browser access is undocumented for OpenAI, xAI and Mistral, and the page says so.
+
+**How accurate is it?** Measured on a labelled set of invented feedback and published per type with confusion tables and known gaps at painfold.com/accuracy. On 2026-11-30: 97 of 100 names removed over 13 name-origin groups, 96 of 100 values in the hard cases, 77 of 100 pains found by the analysis (Claude Haiku 5.5, prompt version 1). The evaluation texts were written by a Claude model during development, which likely makes the scores optimistic; a test set labelled by other people is in progress and pre-registered in the repository.
+
+**What does it miss?** The Accuracy page lists the known gaps: nicknames after a greeting that are not on the first-name list, names at the start of a sentence, some multi-part names, small towns next to a name, spelled-out emails, English addresses starting with a flat number. Anything missed can be marked in the review with one key.
+
+**German and Austrian data?** Yes: German and English text, mixed is normal. Austrian social security numbers (with their checksum), VAT IDs, German and Austrian phone formats, postcodes and street addresses, dates of birth, and names from 13 name-origin groups in the test set.
+
+**Is it GDPR compliant?** It removes the personal data a reviewer approves, in the browser, and never stores or transmits the file. Whether a use is compliant depends on the use; the tool cannot promise that. What it promises is listed with its tests in docs/privacy.md.
+
+**Is it free?** Cleaning is free, open source (MIT), and needs no account. The analysis uses your own API key, billed by your provider, or Ollama at no cost. Painfold has no pricing and no telemetry.
+
+**Can we self-host it?** It is a static site that runs anywhere that serves files; the CSP and security headers are documented in docs/development.md. A Docker image for self-hosting with a local model is on the roadmap.
+
+**Why placeholders like [NAME_1] and not just deletion?** Consistent placeholders keep the text readable and keep the same person as the same placeholder within a row, so the analysis and the quotes still make sense.
+
+**Which model finds the names?** Davlan/distilbert-base-multilingual-cased-ner-hrl (AFL-3.0), served from the site, run in the browser, pinned by hash and checked at build time. Its training data includes CoNLL-2003, whose licensing is a gray area for models trained on it; the Accuracy page says so.
+
+**Who made it?** Francis Akoji, on his own, as an open-source portfolio project. The German interface text has not yet been reviewed by a native speaker (issue #110 in the repository).
