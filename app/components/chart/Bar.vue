@@ -8,11 +8,14 @@
 // for contrast in light and dark (tests/unit/design-tokens.test.ts):
 // - neutral: a magnitude, such as a theme's share in the report;
 // - accent: a measured rate, such as accuracy; below its target it turns to
-//   danger, and the page says "below target" in words, never by colour alone.
-const props = withDefaults(defineProps<{ value: number, target?: number, tone?: 'neutral' | 'accent' }>(), { tone: 'neutral' })
+//   danger, and the page says "below target" in words, never by colour alone;
+// - jobs, pains, gains: the category colours (docs/design.md), always next to
+//   the category's name.
+const props = withDefaults(defineProps<{ value: number, target?: number, tone?: 'neutral' | 'accent' | 'jobs' | 'pains' | 'gains' }>(), { tone: 'neutral' })
 const below = computed(() => props.target !== undefined && props.value < props.target)
 const width = computed(() => Math.max(0, Math.min(1, props.value)) * 100)
-const fill = computed(() => (below.value ? 'fill-danger' : props.tone === 'accent' ? 'fill-accent' : 'fill-chart-bar'))
+const TONES = { neutral: 'fill-chart-bar', accent: 'fill-accent', jobs: 'fill-jobs', pains: 'fill-pains', gains: 'fill-gains' } as const
+const fill = computed(() => (below.value ? 'fill-danger' : TONES[props.tone]))
 </script>
 
 <template>

@@ -10,6 +10,11 @@
       "targetMet": "Stage 2 target, at least {target} of names removed in every group: met.",
       "targetMissed": "Stage 2 target, at least {target} of names removed in every group: not met yet."
     },
+    "figures": {
+      "names": "of names removed, at least {min} in every one of {groups} name-origin groups",
+      "hard": "of the values in the hard cases removed",
+      "pains": "of the pains customers mention found"
+    },
     "language": "Language",
     "languages": {
       "both": "Both languages",
@@ -21,7 +26,8 @@
       "sets": "Painfold is measured on made-up feedback with known personal data, in German and English: hard cases and names typical of 13 communities living in Austria, both written for the tests, long texts, and generated messages.",
       "source": "The hard cases, the names, the long texts and the warnings were written by a Claude model (Claude Opus 5.5) during development, in the same working session that wrote and tuned the detection rules. The generated messages come from templates in the same code.",
       "browser": "The name model is measured in a browser, the way it runs for you. Its rules were tuned on a separate set of sentences; the test sentences were checked only once, after tuning. A test set written by someone else is planned.",
-      "terms": "Removed: the value is gone from the cleaned file, whatever kind of data it was taken for. Removed as a name: removed and recognized as a name."
+      "terms": "Removed: the value is gone from the cleaned file, whatever kind of data it was taken for. Removed as a name: removed and recognized as a name.",
+      "more": "What is measured, and how"
     },
     "names": {
       "heading": "Names",
@@ -87,7 +93,8 @@
         "A few document numbers that look like an Austrian social security number are removed although they are not one.",
         "The test texts are synthetic: a Claude model wrote them in the same working session that wrote and tuned the detection rules, so the scores are likely optimistic. The name model itself was trained elsewhere, but its rules and post-processing were tuned in that session. A test set written by someone else is planned (#82)."
       ],
-      "mark": "Anything missed can be marked in the review with M."
+      "mark": "Anything missed can be marked in the review with M.",
+      "more": "Show {n} more"
     },
     "speed": {
       "heading": "Speed",
@@ -146,7 +153,8 @@
           "The German texts were labeled by a German-speaking classmate with the English labels available, so the two languages are not independent checks. Labeled themes with the same meaning were merged after labeling: suggested by Claude from the theme names, reviewed by Francis, and for German skimmed by a German-speaking classmate.",
           "The texts are synthetic and were written by a model from the same family as the one that analyzes them, and the working session that wrote prompt version 1 also wrote the test texts. Both likely make the scores optimistic. Version 0.4 is measured on a separately sourced test set."
         ],
-        "next": "The targets for version 0.4 are set from these results."
+        "next": "The targets for version 0.4 are set from these results.",
+        "more": "Show {n} more"
       }
     }
   }

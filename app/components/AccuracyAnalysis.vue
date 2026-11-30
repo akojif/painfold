@@ -80,6 +80,7 @@ const missing = computed(() => (props.language === 'both' ? '' : t(`accuracy.lan
         labels="accuracy.analysis.kinds"
         head="accuracy.analysis.kind"
         count="accuracy.analysis.mentions"
+        kinds
         :rows="tagRows"
         :precision="tablePrecision"
         :share="tableShare"
@@ -95,6 +96,7 @@ const missing = computed(() => (props.language === 'both' ? '' : t(`accuracy.lan
         labels="accuracy.analysis.kinds"
         head="accuracy.analysis.kind"
         count="accuracy.analysis.texts"
+        kinds
         :rows="presenceRows"
         :precision="tablePrecision"
         :share="tableShare"
@@ -126,14 +128,34 @@ const missing = computed(() => (props.language === 'both' ? '' : t(`accuracy.lan
         <h3 class="mt-8 text-sm font-medium">
           {{ $t('accuracy.analysis.weaknesses.heading') }}
         </h3>
+        <!-- The first weakness and the last (the synthetic texts, #190) stay in view; the rest open on request. -->
         <ul class="mt-2 max-w-measure list-disc space-y-1 pl-4 text-fg-muted marker:text-line-strong">
-          <li
-            v-for="index in weaknesses"
-            :key="index"
-          >
-            {{ $t(`accuracy.analysis.weaknesses.items[${index - 1}]`) }}
+          <li>{{ $t('accuracy.analysis.weaknesses.items[0]') }}</li>
+          <li v-if="weaknesses > 1">
+            {{ $t(`accuracy.analysis.weaknesses.items[${weaknesses - 1}]`) }}
           </li>
         </ul>
+        <details
+          v-if="weaknesses > 2"
+          class="group mt-2 max-w-measure"
+        >
+          <summary class="focus-ring flex cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-medium [&::-webkit-details-marker]:hidden">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              class="size-3.5 fill-none stroke-current stroke-[1.6] transition-transform duration-150 ease-out group-open:rotate-90 motion-reduce:transition-none"
+            ><path d="m6 3.5 4.5 4.5L6 12.5" /></svg>
+            {{ $t('accuracy.analysis.weaknesses.more', { n: number(weaknesses - 2) }) }}
+          </summary>
+          <ul class="mt-2 list-disc space-y-1 pl-4 text-fg-muted marker:text-line-strong">
+            <li
+              v-for="index in weaknesses - 2"
+              :key="index"
+            >
+              {{ $t(`accuracy.analysis.weaknesses.items[${index}]`) }}
+            </li>
+          </ul>
+        </details>
       </template>
       <p class="mt-6 max-w-measure text-sm text-fg-muted">
         {{ $t('accuracy.analysis.weaknesses.next') }}
