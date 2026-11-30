@@ -22,12 +22,21 @@ test('is prerendered and opens with one plain sentence', async ({ page, request 
   await expect(page).toHaveTitle('Accuracy, Painfold')
 })
 
-test('shows the findings and the Stage 2 status from the eval output', async ({ page }) => {
+test('shows the figures and the Stage 2 status from the eval output', async ({ page }) => {
   await page.goto('/accuracy/')
   const findings = page.getByRole('region', { name: 'In short' })
-  await expect(findings).toContainText(`Names: ${percent(overall)} are removed in German and English feedback, and at least ${percent(weakest)} in every one of 13 name-origin groups.`)
-  await expect(findings).toContainText(`${percent(both(data.sets['hard-cases'].any))} of the values in the hard cases written for the tests are removed.`)
+  const names = findings.getByRole('definition').filter({ hasText: percent(overall) })
+  await expect(names).toHaveCount(1)
+  await expect(findings).toContainText(`of names removed, at least ${percent(weakest)} in every one of 13 name-origin groups`)
+  await expect(findings.getByRole('definition').filter({ hasText: percent(both(data.sets['hard-cases'].any)) })).toHaveCount(1)
+  await expect(findings).toContainText('of the values in the hard cases removed')
   await expect(findings).toContainText(weakest >= data.target ? ': met.' : ': not met yet.')
+  // The explanation of the measurement is one click away; who wrote the texts stays in view.
+  const measured = page.getByRole('region', { name: "How it's measured" })
+  await expect(measured.getByText(/were written by a Claude model/)).toBeVisible()
+  await expect(measured.getByText(/Painfold is measured on made-up feedback/)).toBeHidden()
+  await measured.getByRole('group').locator('summary').click()
+  await expect(measured.getByText(/Painfold is measured on made-up feedback/)).toBeVisible()
 })
 
 test('lists every name-origin group with its removal recall, and marks none below the target that is not', async ({ page }) => {
@@ -74,7 +83,7 @@ test('the target is marked only across both languages, where it applies', async 
 
 test('the generated set is collapsed, after the hard cases', async ({ page }) => {
   await page.goto('/accuracy/')
-  const details = page.locator('details')
+  const details = page.getByRole('region', { name: 'Other personal data' }).locator('details')
   await expect(details).not.toHaveAttribute('open')
   await details.locator('summary').click()
   await expect(details.getByRole('table')).toBeVisible()
@@ -145,7 +154,7 @@ for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 800 })
     for (const path of ['/accuracy/', '/de/accuracy/']) {
       await page.goto(path)
-      await page.locator('details summary').click()
+      for (const summary of await page.locator('details summary').all()) await summary.click()
       expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(width)
     }
   })
