@@ -10,6 +10,11 @@
       "targetMet": "Ziel für Stufe 2, mindestens {target} der Namen in jeder Gruppe entfernt: erreicht.",
       "targetMissed": "Ziel für Stufe 2, mindestens {target} der Namen in jeder Gruppe entfernt: noch nicht erreicht."
     },
+    "figures": {
+      "names": "der Namen entfernt, mindestens {min} in jeder der {groups} Herkunftsgruppen",
+      "hard": "der Werte in den schweren Fällen entfernt",
+      "pains": "der Probleme gefunden, die Kundinnen und Kunden nennen"
+    },
     "language": "Sprache",
     "languages": {
       "both": "Beide Sprachen",
@@ -21,7 +26,8 @@
       "sets": "Painfold wird an erfundenem Feedback mit bekannten personenbezogenen Daten gemessen, auf Deutsch und Englisch: schwierige Fälle und Namen aus 13 in Österreich lebenden Gemeinschaften, beide für die Tests geschrieben, lange Texte und generierte Nachrichten.",
       "source": "Die schwierigen Fälle, die Namen, die langen Texte und die Hinweise hat ein Claude-Modell (Claude Opus 5.5) während der Entwicklung geschrieben, in derselben Arbeitssitzung, in der auch die Erkennungsregeln entstanden und abgestimmt wurden. Die generierten Nachrichten stammen aus Vorlagen im selben Code.",
       "browser": "Das Namensmodell wird im Browser gemessen, so wie es bei Ihnen läuft. Seine Regeln wurden an eigenen Sätzen abgestimmt; die Testsätze wurden nur einmal geprüft, nach der Abstimmung. Ein Testdatensatz, den jemand anderes schreibt, ist geplant.",
-      "terms": "Entfernt: Der Wert ist aus der bereinigten Datei verschwunden, egal, für welche Art von Daten er gehalten wurde. Als Name entfernt: entfernt und als Name erkannt."
+      "terms": "Entfernt: Der Wert ist aus der bereinigten Datei verschwunden, egal, für welche Art von Daten er gehalten wurde. Als Name entfernt: entfernt und als Name erkannt.",
+      "more": "Was gemessen wird, und wie"
     },
     "names": {
       "heading": "Namen",
@@ -87,7 +93,8 @@
         "Einige Dokumentnummern, die wie eine österreichische Sozialversicherungsnummer aussehen, werden entfernt, obwohl sie keine sind.",
         "Die Testtexte sind synthetisch: Ein Claude-Modell hat sie in derselben Arbeitssitzung geschrieben, in der die Erkennungsregeln entstanden und abgestimmt wurden; die Werte sind daher wahrscheinlich zu günstig. Das Namensmodell selbst wurde anderswo trainiert, seine Regeln und Nachbearbeitung aber in dieser Sitzung abgestimmt. Ein Testdatensatz, den jemand anderes schreibt, ist geplant (#82)."
       ],
-      "mark": "Was übersehen wurde, können Sie in der Prüfung mit M markieren."
+      "mark": "Was übersehen wurde, können Sie in der Prüfung mit M markieren.",
+      "more": "{n} weitere zeigen"
     },
     "speed": {
       "heading": "Geschwindigkeit",
@@ -146,7 +153,8 @@
           "Die deutschen Texte hat ein deutschsprachiger Studienkollege gelabelt, mit Zugang zu den englischen Labels; die beiden Sprachen sind also keine unabhängigen Prüfungen. Gelabelte Themen mit derselben Bedeutung wurden danach zusammengeführt: vorgeschlagen von Claude anhand der Themennamen, geprüft von Francis und für Deutsch von einem deutschsprachigen Studienkollegen überflogen.",
           "Die Texte sind synthetisch und stammen von einem Modell aus derselben Familie wie das, das sie analysiert, und die Arbeitssitzung, die Prompt-Version 1 schrieb, schrieb auch die Testtexte. Beides macht die Werte wahrscheinlich zu günstig. Version 0.4 wird an einem getrennt beschafften Testsatz gemessen."
         ],
-        "next": "Die Ziele für Version 0.4 werden aus diesen Ergebnissen festgelegt."
+        "next": "Die Ziele für Version 0.4 werden aus diesen Ergebnissen festgelegt.",
+        "more": "{n} weitere zeigen"
       }
     }
   }

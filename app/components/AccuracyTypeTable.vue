@@ -10,7 +10,10 @@ withDefaults(defineProps<{
   labels?: string
   head?: string
   count?: string
-}>(), { labels: 'typeMany', head: 'accuracy.rules.type', count: 'accuracy.rules.values' })
+  /** Rows are jobs, pains and gains: each gets its category colour as a dot beside its name (docs/design.md). */
+  kinds?: boolean
+}>(), { labels: 'typeMany', head: 'accuracy.rules.type', count: 'accuracy.rules.values', kinds: false })
+const DOT = { jobs: 'bg-jobs', pains: 'bg-pains', gains: 'bg-gains' } as const
 const { number, percent } = useFormat()
 </script>
 
@@ -54,7 +57,12 @@ const { number, percent } = useFormat()
           scope="row"
           class="py-1.5 pr-2 font-normal hyphens-auto [overflow-wrap:anywhere] sm:pr-3"
         >
-          {{ $t(`${labels}.${row.type}`) }}
+          <span
+            v-if="kinds && row.type in DOT"
+            aria-hidden="true"
+            class="mr-2 inline-block size-1.5 rounded-full align-middle"
+            :class="DOT[row.type as keyof typeof DOT]"
+          />{{ $t(`${labels}.${row.type}`) }}
         </th>
         <td class="py-1.5 pr-2 text-right font-mono whitespace-nowrap tabular-nums sm:pr-3">
           {{ percent(share(row.score)) }}

@@ -9,7 +9,7 @@ import type { AnalysisResults } from '~~/scripts/analysis-results'
 import type { AccuracyData } from '~~/scripts/eval'
 
 const data = accuracy as AccuracyData
-const { t } = useI18n()
+const { t, tm } = useI18n()
 const { number, percent } = useFormat()
 useHead({ title: () => `${t('accuracy.title')}, ${t('app.name')}` })
 
@@ -35,6 +35,15 @@ const removedOverall = share(sum(names.groups.map(group => both(names.removal[gr
 const weakest = Math.min(...names.groups.map(group => share(both(names.removal[group]!))))
 const targetMet = weakest >= data.target
 const hardCases = share(both(data.sets['hard-cases'].any))
+// The analysis evaluation (#129): only fully scored test runs are published.
+const analysis = publishedAnalysis(analysisResults as AnalysisResults)
+const painsRate = addRates(ANALYSIS_LANGS.flatMap(lang => (analysis.runs[lang] ? [analysis.runs[lang]!.scores.tags.pains.recall] : [])))
+/** The three figures at the top, both languages added up; pains only once a test run is published. */
+const figures = [
+  { key: 'names', share: removedOverall, tone: 'text-fg', params: { min: percent(weakest), groups: number(names.groups.length) } },
+  { key: 'hard', share: hardCases, tone: 'text-fg', params: {} },
+  ...(painsRate.of > 0 ? [{ key: 'pains', share: painsRate.hits / painsRate.of, tone: 'text-pains', params: {} }] : []),
+]
 
 const namesTotal = computed(() => ({
   removal: sum(names.groups.map(group => pick(names.removal[group]!))),
@@ -64,51 +73,87 @@ const warningRows = computed(() => Object.entries(data.indirect).map(([type, byL
 const warningCount = computed(() => warningRows.value.reduce((total, row) => total + row.score.labelled, 0))
 const precision = (score: Score) => (score.detected === 0 ? undefined : score.correct / score.detected)
 
-// The analysis evaluation (#129): only fully scored test runs are published.
-const analysis = publishedAnalysis(analysisResults as AnalysisResults)
+const gapCount = computed(() => (tm('accuracy.gaps.items') as unknown[]).length)
 
 const GITHUB = 'https://github.com/akojif/painfold/blob/main'
 </script>
 
 <template>
   <article class="max-w-3xl">
-    <h1 class="text-xl font-semibold text-balance sm:text-2xl">
-      {{ $t('accuracy.heading') }}
-    </h1>
-    <p class="mt-4 max-w-measure text-md">
-      {{ $t('accuracy.lead', { n: number(Math.round(removedOverall * 100)) }) }}
-    </p>
+    <div id="accuracy-top">
+      <h1 class="text-xl font-semibold text-balance sm:text-2xl">
+        {{ $t('accuracy.heading') }}
+      </h1>
+      <p class="mt-4 max-w-measure text-md">
+        {{ $t('accuracy.lead', { n: number(Math.round(removedOverall * 100)) }) }}
+      </p>
 
-    <section
-      class="mt-8 border-t border-line pt-6"
-      :aria-label="$t('accuracy.findingsLabel')"
-    >
-      <ul class="max-w-measure space-y-3">
-        <li>{{ $t('accuracy.findings.names', { removal: percent(removedOverall), min: percent(weakest), groups: number(names.groups.length) }) }}</li>
-        <li>{{ $t('accuracy.findings.rules', { removal: percent(hardCases) }) }}</li>
-        <li :class="targetMet ? 'text-fg' : 'text-danger'">
-          {{ $t(targetMet ? 'accuracy.findings.targetMet' : 'accuracy.findings.targetMissed', { target: percent(data.target) }) }}
-        </li>
-      </ul>
-    </section>
-
-    <section
-      class="mt-10"
-      aria-labelledby="measured"
-    >
-      <h2
-        id="measured"
-        class="text-md font-semibold"
+      <!-- The figures first (docs/design.md): the numbers people come for, as large type with their bars; the sentences live in the sections below. -->
+      <section
+        class="mt-8 border-t border-line pt-6"
+        :aria-label="$t('accuracy.findingsLabel')"
       >
-        {{ $t('accuracy.measured.heading') }}
-      </h2>
-      <div class="mt-2 max-w-measure space-y-2 text-fg-muted">
-        <p>{{ $t('accuracy.measured.sets') }}</p>
-        <p>{{ $t('accuracy.measured.source') }}</p>
-        <p>{{ $t('accuracy.measured.browser') }}</p>
-        <p>{{ $t('accuracy.measured.terms') }}</p>
-      </div>
-    </section>
+        <dl class="grid gap-6 sm:grid-cols-3">
+          <div
+            v-for="figure in figures"
+            :key="figure.key"
+            class="min-w-0"
+          >
+            <dd
+              class="font-display text-3xl font-semibold tabular-nums"
+              :class="figure.tone"
+            >
+              {{ percent(figure.share) }}
+            </dd>
+            <dt class="mt-1 max-w-[28ch] text-sm text-fg-muted">
+              {{ $t(`accuracy.figures.${figure.key}`, figure.params) }}
+            </dt>
+            <ChartBar
+              class="mt-2"
+              :tone="figure.key === 'pains' ? 'pains' : 'accent'"
+              :value="figure.share"
+              :target="figure.key === 'names' ? data.target : undefined"
+            />
+          </div>
+        </dl>
+        <p
+          class="mt-5 text-sm"
+          :class="targetMet ? 'text-fg-muted' : 'text-danger'"
+        >
+          {{ $t(targetMet ? 'accuracy.findings.targetMet' : 'accuracy.findings.targetMissed', { target: percent(data.target) }) }}
+        </p>
+      </section>
+
+      <section
+        class="mt-10"
+        aria-labelledby="measured"
+      >
+        <h2
+          id="measured"
+          class="text-md font-semibold"
+        >
+          {{ $t('accuracy.measured.heading') }}
+        </h2>
+        <p class="mt-2 max-w-measure text-fg-muted">
+          {{ $t('accuracy.measured.source') }}
+        </p>
+        <details class="group mt-3 max-w-measure">
+          <summary class="focus-ring flex cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-medium [&::-webkit-details-marker]:hidden">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              class="size-3.5 fill-none stroke-current stroke-[1.6] transition-transform duration-150 ease-out group-open:rotate-90 motion-reduce:transition-none"
+            ><path d="m6 3.5 4.5 4.5L6 12.5" /></svg>
+            {{ $t('accuracy.measured.more') }}
+          </summary>
+          <div class="mt-2 space-y-2 text-sm text-fg-muted">
+            <p>{{ $t('accuracy.measured.sets') }}</p>
+            <p>{{ $t('accuracy.measured.browser') }}</p>
+            <p>{{ $t('accuracy.measured.terms') }}</p>
+          </div>
+        </details>
+      </section>
+    </div>
 
     <div class="sticky top-14 z-10 mt-10 -mx-4 border-b border-line bg-canvas px-4 py-3 sm:mx-0 sm:px-0">
       <fieldset class="inline-flex rounded-md border border-line bg-surface p-0.5">
@@ -330,14 +375,34 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
       >
         {{ $t('accuracy.gaps.heading') }}
       </h2>
+      <!-- The first gap and the last (who wrote the texts, #190) stay in view; the rest open on request. -->
       <ul class="mt-2 max-w-measure list-disc space-y-1 pl-4 text-fg-muted marker:text-line-strong">
-        <li
-          v-for="(_, index) in ($tm('accuracy.gaps.items') as unknown[])"
-          :key="index"
-        >
-          {{ $t(`accuracy.gaps.items[${index}]`) }}
+        <li>{{ $t('accuracy.gaps.items[0]') }}</li>
+        <li v-if="gapCount > 1">
+          {{ $t(`accuracy.gaps.items[${gapCount - 1}]`) }}
         </li>
       </ul>
+      <details
+        v-if="gapCount > 2"
+        class="group mt-2 max-w-measure"
+      >
+        <summary class="focus-ring flex cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-medium [&::-webkit-details-marker]:hidden">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            class="size-3.5 fill-none stroke-current stroke-[1.6] transition-transform duration-150 ease-out group-open:rotate-90 motion-reduce:transition-none"
+          ><path d="m6 3.5 4.5 4.5L6 12.5" /></svg>
+          {{ $t('accuracy.gaps.more', { n: number(gapCount - 2) }) }}
+        </summary>
+        <ul class="mt-2 list-disc space-y-1 pl-4 text-fg-muted marker:text-line-strong">
+          <li
+            v-for="index in gapCount - 2"
+            :key="index"
+          >
+            {{ $t(`accuracy.gaps.items[${index}]`) }}
+          </li>
+        </ul>
+      </details>
       <p class="mt-2 text-sm text-fg-muted">
         {{ $t('accuracy.gaps.mark') }}
       </p>
