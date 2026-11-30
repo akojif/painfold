@@ -88,6 +88,22 @@
       "change": "{before} to {after} texts",
       "new": "new",
       "noForecast": "A change between two periods, never a forecast."
+    },
+    "sentiments": {
+      "label": "Sentiment",
+      "positive": "positive",
+      "negative": "negative",
+      "mixed": "mixed",
+      "neutral": "neutral"
+    },
+    "types": {
+      "label": "Type of feedback",
+      "bug": "bug",
+      "featureRequest": "feature request",
+      "question": "question",
+      "praise": "praise",
+      "complaint": "complaint",
+      "other": "other"
     }
   }
 }

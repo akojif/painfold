@@ -88,6 +88,22 @@
       "change": "{before} auf {after} Texte",
       "new": "neu",
       "noForecast": "Eine Veränderung zwischen zwei Zeiträumen, nie eine Vorhersage."
+    },
+    "sentiments": {
+      "label": "Stimmung",
+      "positive": "positiv",
+      "negative": "negativ",
+      "mixed": "gemischt",
+      "neutral": "neutral"
+    },
+    "types": {
+      "label": "Art der Rückmeldung",
+      "bug": "Fehler",
+      "featureRequest": "Funktionswunsch",
+      "question": "Frage",
+      "praise": "Lob",
+      "complaint": "Beschwerde",
+      "other": "Sonstiges"
     }
   }
 }

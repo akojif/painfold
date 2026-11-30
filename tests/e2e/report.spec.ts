@@ -95,7 +95,8 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   const drawer = page.getByRole('region', { name: 'Slow exports' })
   await expect(drawer.getByRole('heading', { level: 2 })).toBeFocused()
   await expect(drawer).toContainText('Pains')
-  await expect(drawer.getByRole('definition')).toHaveText([`${pains}`, `${Math.round(pains / total * 100)}%`, /^Strong 3\.0/])
+  // The numbers, then the counts of sentiment and type as text: every stand-in answer is negative and a complaint.
+  await expect(drawer.getByRole('definition')).toHaveText([`${pains}`, `${Math.round(pains / total * 100)}%`, /^Strong 3\.0/, `negative ${pains}`, `complaint ${pains}`])
   // Three quotes, from the first texts with the pain, each word for word in its text.
   await expect(drawer.locator('q')).toHaveCount(3)
   const first = texts.find(({ id }) => number(id) % 3 === 0)!
