@@ -96,7 +96,7 @@ describe('design tokens', () => {
 // The category colours tell jobs, pains and gains apart for every reader
 // (docs/design/redesign-brief.md, #235): at least 15 OKLab units (times 100)
 // apart with normal vision and 6 under protanopia and deuteranopia, among
-// themselves and from the cleaned mark (the accent) and the found mark (the
+// themselves and from the cleaned mark (the token chip) and the found mark (the
 // pending line); every category colour carries a label, which is why 6 is the
 // floor. Tritanopia is reported, not required. The danger red never shares a
 // chart with them and comes with an icon or words, so it only has to be
@@ -106,7 +106,7 @@ describe('category colours', () => {
   const describeApart = (apart: ReturnType<typeof separation>) => `normal ${apart.normal.toFixed(1)}, protan ${apart.protan.toFixed(1)}, deutan ${apart.deutan.toFixed(1)}, tritan ${apart.tritan.toFixed(1)}`
   for (const [name, theme] of Object.entries(themes)) {
     it(`stay apart from each other and from the cleaned and found marks for colour-blind readers in ${name}`, () => {
-      const marks = [...categories, 'accent', 'pending-line'] as const
+      const marks = [...categories, 'token', 'pending-line'] as const
       for (let i = 0; i < categories.length; i++) {
         for (let j = i + 1; j < marks.length; j++) {
           const apart = separation(theme[marks[i]!]!, theme[marks[j]!]!)
