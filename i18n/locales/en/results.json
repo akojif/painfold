@@ -55,6 +55,39 @@
       "noFile": "No file is open here: rows refer to the larger sample file, {n} tickets.",
       "standIn": "Stand-in: invented answers, not a real model run.",
       "leave": "Analyze a file yourself"
+    },
+    "segments": {
+      "title": "Segments",
+      "lead": "The strongest themes by one column of your file at a time, counted in this browser from {n} texts. A group with fewer than {group} texts is merged into Other, and a theme's count within a group is shown from {cell} texts.",
+      "summary": "Segments by {column}: {groups} groups and {themes} themes, with counts and shares in the table below.",
+      "by": "By",
+      "caption": "Themes by {column}: one row per theme, one column per group, with the count and the share of the group's texts.",
+      "overall": "All texts",
+      "other": "Other ({n} value) | Other ({n} values)",
+      "fewer": "fewer than {n}",
+      "withoutValue": "{n} text has no value in this column and is in no group. | {n} texts have no value in this column and are in no group.",
+      "hidden": "{n} text is in a group with fewer than {group} texts and is not shown. | {n} texts are in groups with fewer than {group} texts and are not shown.",
+      "disclosure": "Counts in hidden groups and in \"fewer than {cell}\" cells can sometimes be worked out by subtraction, but never which texts they are, what they say or which rows they come from. Quotes are never shown for them.",
+      "accuracy": "Differences between groups that are smaller than the analysis' own error are not findings: see {link}.",
+      "accuracyLink": "how accurate the analysis is"
+    },
+    "trends": {
+      "title": "Over time",
+      "leadMonth": "By month, from the {column} column. A month with fewer than {group} texts is merged with the one before it.",
+      "leadWeek": "By week, from the {column} column. A week with fewer than {group} texts is merged with the one before it.",
+      "withoutDate": "{n} text has no date and is not counted here. | {n} texts have no date and are not counted here.",
+      "summary": "{periods} periods and {themes} themes, with counts and shares in the table below.",
+      "caption": "Themes over time: one row per period, with the texts in it and each theme's count and share.",
+      "periodColumn": "Period",
+      "period": "{start} to {end}",
+      "tooFew": "fewer than {n} texts: not shown on its own",
+      "growingTitle": "More often than in {period}",
+      "growingTitleNone": "New or growing",
+      "growingNone": "No theme is more frequent in the last period than in the one before it, among those with at least {cell} texts in it.",
+      "growingNeeds": "Two periods with at least {group} texts each are needed to compare.",
+      "change": "{before} to {after} texts",
+      "new": "new",
+      "noForecast": "A change between two periods, never a forecast."
     }
   }
 }
