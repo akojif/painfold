@@ -22,6 +22,55 @@
         }
       }
     },
+    "how": {
+      "heading": "How it works",
+      "lead": "Three steps. The first two need nothing but a browser; the third needs your AI key or Ollama.",
+      "example": "An invented example.",
+      "steps": {
+        "clean": {
+          "title": "Clean",
+          "body": "Open a CSV or Excel export. Painfold finds names, emails, phone numbers, IBANs and more in this browser and replaces each value with a placeholder. You review every finding before anything else happens."
+        },
+        "find": {
+          "title": "Find",
+          "body": "The cleaned text goes to the AI you chose, which tags each text with the customer's jobs, pains and gains. Every count is made in code, and every quote is checked word for word against the cleaned text."
+        },
+        "read": {
+          "title": "Read",
+          "body": "The report ranks the themes with their quotes, shows where they come from (a channel, a plan, a country) and how they change over time, and exports as CSV and Markdown."
+        }
+      },
+      "clean": {
+        "ticket": "Hi, this is {name}. Please call me on {phone} or write to {email}.",
+        "found": "3 values found, 3 placeholders"
+      },
+      "find": {
+        "quotes": {
+          "a": "Exporting 2,000 rows takes forever.",
+          "b": "Please add a dark theme, I work at night.",
+          "c": "The new filters saved me an hour today."
+        },
+        "groups": {
+          "jobs": "Export the monthly numbers",
+          "pains": "Slow exports",
+          "gains": "A dark theme"
+        },
+        "texts": "{n} texts"
+      },
+      "read": {
+        "theme": "Theme",
+        "columns": {
+          "email": "Email",
+          "chat": "Chat",
+          "phone": "Phone"
+        },
+        "rows": {
+          "a": "Slow exports",
+          "b": "Login keeps failing",
+          "c": "A dark theme"
+        }
+      }
+    },
     "before": {
       "heading": "Before Painfold",
       "items": {

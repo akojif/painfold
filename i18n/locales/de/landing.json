@@ -22,6 +22,55 @@
         }
       }
     },
+    "how": {
+      "heading": "So funktioniert es",
+      "lead": "Drei Schritte. Die ersten beiden brauchen nur einen Browser; der dritte Ihren KI-Schlüssel oder Ollama.",
+      "example": "Ein erfundenes Beispiel.",
+      "steps": {
+        "clean": {
+          "title": "Bereinigen",
+          "body": "Öffnen Sie einen CSV- oder Excel-Export. Painfold findet Namen, E-Mail-Adressen, Telefonnummern, IBANs und mehr in diesem Browser und ersetzt jeden Wert durch einen Platzhalter. Sie prüfen jeden Fund, bevor sonst etwas passiert."
+        },
+        "find": {
+          "title": "Finden",
+          "body": "Der bereinigte Text geht an die KI, die Sie gewählt haben. Sie markiert in jedem Text die Aufgaben, Probleme und Wünsche der Kundschaft. Jede Zahl wird im Code gezählt, und jedes Zitat wird wörtlich gegen den bereinigten Text geprüft."
+        },
+        "read": {
+          "title": "Lesen",
+          "body": "Der Bericht ordnet die Themen mit ihren Zitaten, zeigt, woher sie kommen (ein Kanal, ein Tarif, ein Land) und wie sie sich über die Zeit verändern, und exportiert als CSV und Markdown."
+        }
+      },
+      "clean": {
+        "ticket": "Hallo, hier ist {name}. Bitte rufen Sie mich unter {phone} an oder schreiben Sie an {email}.",
+        "found": "3 Werte gefunden, 3 Platzhalter"
+      },
+      "find": {
+        "quotes": {
+          "a": "Der Export von 2.000 Zeilen dauert ewig.",
+          "b": "Bitte ein dunkles Design, ich arbeite nachts.",
+          "c": "Die neuen Filter haben mir heute eine Stunde gespart."
+        },
+        "groups": {
+          "jobs": "Die Monatszahlen exportieren",
+          "pains": "Langsame Exporte",
+          "gains": "Ein dunkles Design"
+        },
+        "texts": "{n} Texte"
+      },
+      "read": {
+        "theme": "Thema",
+        "columns": {
+          "email": "E-Mail",
+          "chat": "Chat",
+          "phone": "Telefon"
+        },
+        "rows": {
+          "a": "Langsame Exporte",
+          "b": "Anmeldung schlägt fehl",
+          "c": "Ein dunkles Design"
+        }
+      }
+    },
     "before": {
       "heading": "Vor Painfold",
       "items": {
