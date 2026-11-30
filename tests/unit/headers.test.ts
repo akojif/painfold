@@ -17,8 +17,10 @@ describe('documentPolicy', () => {
   })
 
   it('lets a page talk to its own origin and to exactly the AI endpoints, nothing else', () => {
-    expect(directive(policy, 'connect-src')).toEqual(["'self'", 'https://api.anthropic.com', 'http://localhost:11434', 'http://127.0.0.1:11434'])
-    expect(AI_ENDPOINTS).toEqual(['https://api.anthropic.com', 'http://localhost:11434', 'http://127.0.0.1:11434'])
+    // The preset providers and Ollama on this computer (#181): no custom endpoint on painfold.com.
+    const presets = ['https://api.anthropic.com', 'http://localhost:11434', 'http://127.0.0.1:11434', 'https://api.openai.com', 'https://api.x.ai', 'https://api.mistral.ai', 'https://*.openai.azure.com']
+    expect(directive(policy, 'connect-src')).toEqual(["'self'", ...presets])
+    expect(AI_ENDPOINTS).toEqual(presets)
   })
 
   it('names no other host: apart from the AI endpoints in connect-src, every source is a keyword, a hash or data:', () => {

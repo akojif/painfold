@@ -40,9 +40,9 @@ test('Analyze is step 3 of the flow and may be indexed; without a reviewed file 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find what hurts your customers. Without exposing who they are.')
 })
 
-test('the page may call Anthropic and Ollama on this computer, and nothing else', async ({ request }) => {
+test('the page may call the preset providers and Ollama on this computer, and nothing else', async ({ request }) => {
   const html = await (await request.get('/analyze/')).text()
-  expect(html).toContain("connect-src 'self' https://api.anthropic.com http://localhost:11434 http://127.0.0.1:11434;")
+  expect(html).toContain("connect-src 'self' https://api.anthropic.com http://localhost:11434 http://127.0.0.1:11434 https://api.openai.com https://api.x.ai https://api.mistral.ai https://*.openai.azure.com;")
 })
 
 test('Test connection sends only "Hello" to Anthropic, with the key and the browser header, and says it worked', async ({ page }) => {

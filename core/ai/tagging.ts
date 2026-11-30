@@ -3,7 +3,7 @@
 // built and the answers checked here; the app only passes them through
 // sendAiRequest. What is sent is exactly the consent step's payload.
 import { BATCH_SIZE, type AnalysisPayload, type PayloadText } from './payload.ts'
-import { ANTHROPIC, OLLAMA, type AiRequest } from './providers.ts'
+import { ANTHROPIC, OLLAMA, apiOf, authHeaders, openAiBase, type AiRequest, type Provider } from './providers.ts'
 
 export const SENTIMENTS = ['positive', 'negative', 'mixed', 'neutral'] as const
 export const TYPES = ['bug', 'feature request', 'question', 'praise', 'complaint', 'other'] as const
@@ -107,6 +107,27 @@ export function ollamaJsonRequest(model: string, system: string, content: string
   }
 }
 
+/**
+ * One request to an OpenAI-compatible provider (OpenAI, xAI, Mistral, Azure
+ * OpenAI): the instructions as the system message, the texts as the user
+ * message, the answer held to the schema in strict mode. Both schemas already
+ * list every property as required with no additional ones, as strict mode
+ * needs. The model is the deployment name on Azure.
+ */
+export function openAiJsonRequest(provider: Provider, key: string, model: string, system: string, content: string, schema: object, name: string): AiRequest {
+  return {
+    url: `${openAiBase(provider)}/chat/completions`,
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...authHeaders(provider, key) },
+    body: JSON.stringify({
+      model,
+      max_tokens: MAX_TOKENS,
+      messages: [{ role: 'system', content: system }, { role: 'user', content }],
+      response_format: { type: 'json_schema', json_schema: { name, strict: true, schema } },
+    }),
+  }
+}
+
 /** One batch for Anthropic: the instructions as the system prompt, the texts as the message, the answer held to the schema. */
 export const anthropicTaggingRequest = (key: string, payload: AnalysisPayload, batch: readonly PayloadText[]) =>
   anthropicJsonRequest(key, payload.model, payload.instructions, batchContent(batch), ANSWER_SCHEMA)
@@ -114,6 +135,10 @@ export const anthropicTaggingRequest = (key: string, payload: AnalysisPayload, b
 /** One batch for Ollama, with its answer held to the same schema. */
 export const ollamaTaggingRequest = (payload: AnalysisPayload, batch: readonly PayloadText[]) =>
   ollamaJsonRequest(payload.model, payload.instructions, batchContent(batch), ANSWER_SCHEMA)
+
+/** One batch for an OpenAI-compatible provider. */
+export const openAiTaggingRequest = (provider: Provider, key: string, payload: AnalysisPayload, batch: readonly PayloadText[]) =>
+  openAiJsonRequest(provider, key, payload.model, payload.instructions, batchContent(batch), ANSWER_SCHEMA, 'tagging')
 
 /** Why an answer could not be used: cut off (too long for one answer), refused, or not the agreed shape. */
 export type AnswerProblem = 'cutOff' | 'refused' | 'invalid'
@@ -127,12 +152,20 @@ export function answerText(provider: AnalysisPayload['provider'], body: string):
   catch {
     return 'invalid'
   }
-  if (provider === 'anthropic') {
+  const api = apiOf(provider)
+  if (api === 'anthropic') {
     const message = answer as { stop_reason?: string, content?: Array<{ type?: string, text?: string }> }
     if (message.stop_reason === 'max_tokens') return 'cutOff'
     if (message.stop_reason === 'refusal') return 'refused'
     const text = (message.content ?? []).filter(block => block.type === 'text').map(block => block.text ?? '').join('')
     return text || 'invalid'
+  }
+  if (api === 'openai') {
+    const choice = (answer as { choices?: Array<{ finish_reason?: string, message?: { content?: string | null, refusal?: string | null } }> }).choices?.[0]
+    if (!choice) return 'invalid'
+    if (choice.finish_reason === 'length') return 'cutOff'
+    if (choice.finish_reason === 'content_filter' || choice.message?.refusal) return 'refused'
+    return choice.message?.content || 'invalid'
   }
   const chat = answer as { done_reason?: string, message?: { content?: string } }
   if (chat.done_reason === 'length') return 'cutOff'
@@ -143,7 +176,9 @@ export function answerText(provider: AnalysisPayload['provider'], body: string):
 export function usageOf(provider: AnalysisPayload['provider'], body: string): { input: number, output: number } | undefined {
   try {
     const answer = JSON.parse(body)
-    if (provider === 'anthropic') return { input: answer.usage?.input_tokens ?? 0, output: answer.usage?.output_tokens ?? 0 }
+    const api = apiOf(provider)
+    if (api === 'anthropic') return { input: answer.usage?.input_tokens ?? 0, output: answer.usage?.output_tokens ?? 0 }
+    if (api === 'openai') return { input: answer.usage?.prompt_tokens ?? 0, output: answer.usage?.completion_tokens ?? 0 }
     return { input: answer.prompt_eval_count ?? 0, output: answer.eval_count ?? 0 }
   }
   catch {

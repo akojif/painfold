@@ -17,12 +17,22 @@ import { ORT_PREFIX } from './model.ts'
 type Directives = Record<string, string[]>
 
 /**
- * The AI endpoints a page may call (Stage 3), and nothing else: Anthropic, and
- * Ollama on its default port on this computer (docs/ai-providers.md). Only
- * pages get them; app files and workers stay limited to this site. A provider
- * is added here when it ships, and the tests check this exact list.
+ * The AI endpoints a page may call (Stage 3, #181), and nothing else: the
+ * preset providers (Anthropic, OpenAI, xAI, Mistral, Azure OpenAI's resource
+ * hosts) and Ollama on its default port on this computer (docs/ai-providers.md).
+ * Only pages get them; app files and workers stay limited to this site. No
+ * custom endpoint on painfold.com: that comes only with the self-hosted image
+ * (#75). The tests check this exact list.
  */
-export const AI_ENDPOINTS: readonly string[] = ['https://api.anthropic.com', 'http://localhost:11434', 'http://127.0.0.1:11434']
+export const AI_ENDPOINTS: readonly string[] = [
+  'https://api.anthropic.com',
+  'http://localhost:11434',
+  'http://127.0.0.1:11434',
+  'https://api.openai.com',
+  'https://api.x.ai',
+  'https://api.mistral.ai',
+  'https://*.openai.azure.com',
+]
 
 // The app's own files, and, for pages, the AI endpoints above.
 const directives: Directives = {
