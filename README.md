@@ -16,7 +16,7 @@ More in [docs/how-it-works.md](docs/how-it-works.md).
 
 ## Quick start
 
-1. **Try the sample.** On [painfold.com](https://painfold.com), choose **Try an example**. Either clean the sample file (200 invented support tickets in German and English) step by step, or open a finished analysis of it. Neither needs a key, and the finished analysis sends nothing.
+1. **Try the sample.** On [painfold.com](https://painfold.com), choose **Try an example**. Either clean the sample file (200 invented support tickets in German and English) step by step, or open a finished analysis of a larger version of it (1,000 tickets). Neither needs a key, and the finished analysis sends nothing.
 2. **Clean your own file.** Open a CSV or Excel file. Choose which columns are checked, kept as they are or left out. Review every finding, then download the cleaned file and its cleaning report. Nothing is uploaded. Optional: download the name model (152 MB, once) to find names and places too.
 3. **Analyze.** On Analyze, choose where it runs:
    - **Anthropic:** paste your API key and test the connection. You'll see every cleaned text before you press Send.

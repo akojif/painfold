@@ -4,6 +4,8 @@
 //
 //   npm run generate && ANTHROPIC_API_KEY=... npm run demo:generate
 //   npm run demo:generate -- --stand-in      invented answers, no key, no cost (for building only)
+//   npm run demo:generate -- --file data/sample/support-tickets-large.csv --out data/demo/analysis-large.json
+//                                            the larger sample for the start page's demo (v0.4, #205)
 //
 // 1. The payload is made the way a careful person makes it: in the built app,
 //    in Chromium, with the name model. The sample is opened, names are checked,
@@ -34,12 +36,14 @@ import { placeOf } from '../core/items/types.ts'
 import { post } from './ai-post.ts'
 import { workerPath } from './eval-browser.ts'
 
-const OUT = 'data/demo/analysis.json'
+const DEFAULT_FILE = 'data/sample/support-tickets.csv'
 const PORT = 4185
 const BASE = `http://localhost:${PORT}`
 const LANGUAGES: ThemeLanguage[] = ['en', 'de']
 
-const { values } = parseArgs({ options: { 'stand-in': { type: 'boolean', default: false }, 'model': { type: 'string', default: 'claude-haiku-5-5' } } })
+const { values } = parseArgs({ options: { 'stand-in': { type: 'boolean', default: false }, 'model': { type: 'string', default: 'claude-haiku-5-5' }, 'file': { type: 'string', default: DEFAULT_FILE }, 'out': { type: 'string', default: 'data/demo/analysis.json' } } })
+const FILE = values.file
+const OUT = values.out
 const standIn = values['stand-in']
 const model = values.model
 const key = process.env.ANTHROPIC_API_KEY?.trim() ?? ''
@@ -58,8 +62,14 @@ async function payloadFromApp(): Promise<AnalysisPayload> {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true })
     await page.goto(BASE)
     await page.waitForFunction(() => (document.getElementById('__nuxt') as unknown as { __vue_app__?: { $nuxt?: { isHydrating?: boolean } } })?.__vue_app__?.$nuxt?.isHydrating === false)
-    await page.getByRole('button', { name: 'Try an example' }).click()
-    await page.getByRole('button', { name: 'Open the sample' }).click()
+    if (FILE === DEFAULT_FILE) {
+      await page.getByRole('button', { name: 'Try an example' }).click()
+      await page.getByRole('button', { name: 'Open the sample' }).click()
+    }
+    else {
+      // Another file: opened the way people open their own, so the column suggestions are the app's.
+      await page.getByTestId('file-input').setInputFiles(FILE)
+    }
     console.log('Getting the name model…')
     const download = page.getByRole('button', { name: /^Download name model/ })
     const stored = page.getByText(/^Name model stored in this browser/)
@@ -72,6 +82,16 @@ async function payloadFromApp(): Promise<AnalysisPayload> {
     const removeAll = page.getByRole('button', { name: /^Remove all [\d,]+ left$/ })
     if (await removeAll.count() > 0) await removeAll.last().click()
     await page.getByRole('link', { name: 'Continue to analyze' }).last().click()
+    // Analyze has two steps (#141): the check-and-send step, with the texts that will be sent and
+    // their download, appears once the connection test works. The test sends only "Hello"; the
+    // stand-in build answers it from here, so no key is needed.
+    if (standIn) {
+      await page.route('https://api.anthropic.com/**', route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'Hello' }], usage: { input_tokens: 1, output_tokens: 1 } }) }))
+    }
+    await page.getByLabel('API key', { exact: true }).fill(standIn ? 'stand-in-not-a-key' : key)
+    await page.getByRole('button', { name: 'Test connection' }).click()
+    await page.getByRole('region', { name: 'Connected' }).waitFor({ timeout: 60_000 })
+    await page.getByRole('button', { name: /^Review what will be sent/ }).click()
     const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download exactly what will be sent (.json)' }).click()])
     const payload = JSON.parse(readFileSync(await file.path(), 'utf8')) as AnalysisPayload
     return { ...payload, provider: 'anthropic', model }
@@ -119,7 +139,7 @@ const payload = await payloadFromApp()
 console.log(`Payload: ${payload.texts.length} cleaned texts.`)
 
 // The items, their rows and kept values, with the app's default column choices.
-const table = readCsv('support-tickets.csv', new Uint8Array(readFileSync('data/sample/support-tickets.csv')))
+const table = readCsv(FILE.split('/').pop()!, new Uint8Array(readFileSync(FILE)))
 const roles = suggestRoles(table).map(suggestion => suggestion.role)
 const feedbackColumn = guessFeedbackColumn(table)
 roles[feedbackColumn!] = 'scan'

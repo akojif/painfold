@@ -7,11 +7,13 @@ import { expect, openSample, test } from './fixtures'
 // Demo mode (#130): a stored real run on the sample file, shown with the real
 // report. It sends nothing: every test also fails if the page contacts any
 // other origin (fixtures.ts), and the AI endpoint is watched here as well.
+// Two stored runs: the sample people clean (offered on Analyze), and the larger sample behind the start page's demo (#205).
 const demo = JSON.parse(readFileSync('data/demo/analysis.json', 'utf8')) as DemoRun
+const demoLarge = JSON.parse(readFileSync('data/demo/analysis-large.json', 'utf8')) as DemoRun
 
 /** The report's numbers, replayed here, independently of the page. */
-async function expected(language: 'en' | 'de') {
-  const { result, merge, itemOf } = await replayDemo(demo, language)
+async function expected(language: 'en' | 'de', run: DemoRun = demoLarge) {
+  const { result, merge, itemOf } = await replayDemo(run, language)
   return countThemes(result.tagged, merge.themes, itemOf)
 }
 
@@ -43,7 +45,7 @@ test('from the start page, the demo report opens without importing anything, sen
   await expect(page).toHaveURL(/\/report\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What customers said')
   await expect(note(page)).toContainText('Demo with made-up data.')
-  await expect(note(page)).toContainText('No file is open here: rows refer to the sample file.')
+  await expect(note(page)).toContainText(`No file is open here: rows refer to the larger sample file, ${Object.keys(demoLarge.items).length.toLocaleString('en-US')} tickets.`)
   await expect(outbound(page)).toContainText('0 bytes')
   // No file is open: the top bar has the steps, as on every step, but claims no import,
   // links only to the report itself, and there is no cleaned file to offer.

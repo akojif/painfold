@@ -21,7 +21,7 @@ const cleanedFile = useCleanedFile()
 const demo = computed(() => tagging.demo.value)
 // The demo's theme names follow the interface language, like a live run's.
 watch(locale, (now) => {
-  if (demo.value && demo.value.language !== now) void tagging.loadDemo(now === 'de' ? 'de' : 'en')
+  if (demo.value && demo.value.language !== now) void tagging.loadDemo(now === 'de' ? 'de' : 'en', demo.value.which)
 })
 /** Leaves the demo: back to Analyze with the open file, or to the start page. */
 async function leaveDemo() {
@@ -134,7 +134,7 @@ function close() {
             <span class="font-medium">{{ $t('results.demo.label') }}</span>
             {{ $t('results.demo.note', { date: date(demo.createdAt) }) }}
             <template v-if="!session.review.value">
-              {{ $t('results.demo.noFile') }}
+              {{ $t('results.demo.noFile', { n: number(Object.keys(demo.items).length) }) }}
             </template>
           </p>
           <p
@@ -294,6 +294,7 @@ function close() {
             </ul>
           </div>
         </section>
+
       </div>
 
       <WorkspaceDrawer

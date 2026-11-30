@@ -30,7 +30,7 @@
       },
       "demo": {
         "title": "Fertige Analyse ansehen",
-        "body": "Der Bericht aus einem gespeicherten Lauf mit dieser Datei. Kein API-Schlüssel nötig, und nichts wird gesendet."
+        "body": "Der Bericht aus einem gespeicherten Lauf mit einer größeren Fassung dieser Datei, {n} Tickets. Kein API-Schlüssel nötig, und nichts wird gesendet."
       },
       "cancel": "Abbrechen",
       "openSample": "Beispieldatei öffnen",
