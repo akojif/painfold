@@ -2,7 +2,7 @@
   "analyze": {
     "title": "Analysieren",
     "heading": "Wo soll die Analyse laufen?",
-    "lead": "Painfold schickt das bereinigte Feedback an eine KI, die herausfindet, was Ihre Kundschaft erreichen will, was sie dabei behindert und was sie sich wünscht. Sie wählen die KI und sehen genau, was gesendet wird, bevor etwas hinausgeht.",
+    "lead": "Das bereinigte Feedback geht an die KI, die Sie wählen. Sie markiert, was Ihre Kundschaft erreichen will, was sie dabei behindert und was sie sich wünscht. Sie sehen genau, was gesendet wird, bevor etwas hinausgeht.",
     "where": {
       "label": "Wo die Analyse läuft",
       "withKey": "Mit Ihrem API-Schlüssel",
