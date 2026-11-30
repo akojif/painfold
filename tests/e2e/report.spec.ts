@@ -76,7 +76,7 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What customers said')
   await expect(page.getByText(`${total} texts analyzed with Claude Haiku 5.5.`)).toBeVisible()
   await expect(page.getByText('A text can appear under several themes.')).toBeVisible()
-  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'The cleaned file', 'Jobs', 'Pains', 'Gains', 'Segments', 'Over time'])
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Export', 'The cleaned file', 'Jobs', 'Pains', 'Gains', 'Segments', 'Over time'])
   await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Segments', 'Over time'])
 
   // Each kind is a table, one row per theme, with the numbers counted in code.
