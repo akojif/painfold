@@ -88,6 +88,31 @@
       "change": "{before} auf {after} Texte",
       "new": "neu",
       "noForecast": "Eine Veränderung zwischen zwei Zeiträumen, nie eine Vorhersage."
+    },
+    "export": {
+      "title": "Export",
+      "body": "Die Themen je Text als CSV und dieser Bericht als Markdown. Beide enthalten nur den bereinigten Text, wie er gesendet wurde, die Werte, die Sie behalten haben, und die Zahlen. Nie die Originalwerte.",
+      "themes": "Themen als CSV herunterladen",
+      "report": "Bericht als Markdown herunterladen",
+      "csv": {
+        "id": "painfold_id",
+        "row": "zeile",
+        "text": "text",
+        "sentiment": "stimmung",
+        "type": "art"
+      },
+      "privacy": {
+        "title": "Datenschutzbericht",
+        "removed": "{type}: {n} entfernt.",
+        "nothingRemoved": "Nichts wurde entfernt.",
+        "warnings": "{n} Hinweis auf Text, der jemanden erkennbar machen könnte. | {n} Hinweise auf Text, der jemanden erkennbar machen könnte.",
+        "demo": "Demo mit erfundenen Daten: Die Beispieldatei wurde im Browser bereinigt und am {date} analysiert; beim Anzeigen wurde nichts gesendet.",
+        "sent": "Nur der bereinigte Text, den Sie freigegeben haben, wurde gesendet, an {to}."
+      },
+      "accuracy": {
+        "title": "Genauigkeit",
+        "line": "Jede Zahl wird im Code aus den markierten Texten gezählt, und jedes Zitat steht wortwörtlich im bereinigten Text. Wie genau die Analyse ist, mit ihren bekannten Schwächen: {url}"
+      }
     }
   }
 }
