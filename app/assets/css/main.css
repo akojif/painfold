@@ -87,6 +87,7 @@
   --pf-light-on-pending: #111827;
   --pf-light-token: #111827;         /* placeholder tokens such as [EMAIL_1] */
   --pf-light-on-token: #F7F8FA;
+  --pf-light-hero-light: #E9F3F2;    /* the one atmospheric light: the hero of the start page only (accent at 9 % on the canvas) */
 
   --pf-dark-canvas: #11161F;
   --pf-dark-surface: #161C27;
@@ -108,6 +109,7 @@
   --pf-dark-on-pending: #E6EAF0;
   --pf-dark-token: #E6EAF0;
   --pf-dark-on-token: #11161F;
+  --pf-dark-hero-light: #142B31;
 }
 
 /* Light is the default; "System" follows the OS; data-theme on <html> overrides both. */
@@ -124,6 +126,7 @@
   --pf-fg: var(--pf-light-fg);
   --pf-fg-muted: var(--pf-light-fg-muted);
   --pf-accent: var(--pf-light-accent);
+  --pf-hero-light: var(--pf-light-hero-light);
   --pf-on-accent: var(--pf-light-on-accent);
   --pf-danger: var(--pf-light-danger);
   --pf-chart-bar: var(--pf-light-chart-bar);
@@ -150,6 +153,7 @@
     --pf-fg: var(--pf-dark-fg);
     --pf-fg-muted: var(--pf-dark-fg-muted);
     --pf-accent: var(--pf-dark-accent);
+    --pf-hero-light: var(--pf-dark-hero-light);
     --pf-on-accent: var(--pf-dark-on-accent);
     --pf-danger: var(--pf-dark-danger);
     --pf-chart-bar: var(--pf-dark-chart-bar);
@@ -176,6 +180,7 @@
   --pf-fg: var(--pf-dark-fg);
   --pf-fg-muted: var(--pf-dark-fg-muted);
   --pf-accent: var(--pf-dark-accent);
+  --pf-hero-light: var(--pf-dark-hero-light);
   --pf-on-accent: var(--pf-dark-on-accent);
   --pf-danger: var(--pf-dark-danger);
   --pf-chart-bar: var(--pf-dark-chart-bar);
@@ -212,6 +217,7 @@
   --color-fg: var(--pf-fg);
   --color-fg-muted: var(--pf-fg-muted);
   --color-accent: var(--pf-accent);
+  --color-hero-light: var(--pf-hero-light);
   --color-on-accent: var(--pf-on-accent);
   --color-danger: var(--pf-danger);
   --color-on-danger: var(--pf-on-danger);

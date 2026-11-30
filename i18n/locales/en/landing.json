@@ -1,0 +1,91 @@
+{
+  "landing": {
+    "boundary": {
+      "label": "This browser",
+      "note": "Everything inside this line happens on your computer: the file, the values found and the placeholders that replace them. The line is checked by tests, not promised: see below."
+    },
+    "proof": {
+      "heading": "Nothing leaves your browser",
+      "lead": "Each line links to the check that proves it. The checks run on every change to the code.",
+      "items": {
+        "noRequest": {
+          "text": "No request leaves the browser while you import, check and download. A test cleans a file from import to download and fails on any request that is not for this site's own files.",
+          "link": "The test"
+        },
+        "hosts": {
+          "text": "The browser may only call this site and the AI you chose. The content security policy names no other host, and a test checks the list.",
+          "link": "The policy"
+        },
+        "open": {
+          "text": "The code is open under the MIT license, and every privacy claim is listed with the test that checks it.",
+          "link": "The claims and their tests"
+        }
+      }
+    },
+    "before": {
+      "heading": "Before Painfold",
+      "items": {
+        "exports": "Customer feedback sits in exports from the help desk, the survey tool and the app store, with names, emails and phone numbers in the text.",
+        "pasting": "Pasting that into an AI is not allowed, and reading a thousand tickets by hand finds the loudest complaints, not the most frequent ones.",
+        "skimmed": "So the feedback is skimmed, summarized from memory, and the roadmap is argued from anecdotes."
+      }
+    },
+    "principles": {
+      "heading": "Principles",
+      "items": {
+        "file": {
+          "title": "Your file never leaves the browser.",
+          "body": "There is no server that receives it. Cleaning needs no account and no key."
+        },
+        "seen": {
+          "title": "Only cleaned text you have seen goes out.",
+          "body": "Before anything is sent, you see every text, where it goes and what it costs."
+        },
+        "key": {
+          "title": "Your AI, your key.",
+          "body": "Anthropic, OpenAI, xAI, Mistral or your own Azure resource, straight from the browser. Or Ollama on your computer, so nothing leaves it."
+        },
+        "counted": {
+          "title": "Counted in code, quoted word for word.",
+          "body": "The AI tags each text. Every number is counted by code, and every quote is checked against the cleaned text."
+        }
+      }
+    },
+    "faq": {
+      "heading": "Questions",
+      "items": {
+        "free": {
+          "q": "Is it free?",
+          "a": "Yes. Painfold is open source and free to use. Cleaning costs nothing. The analysis runs with your own API key, which your provider bills, or with Ollama on your computer at no cost."
+        },
+        "which": {
+          "q": "Which AI does the analysis?",
+          "a": "The one you choose: Anthropic, OpenAI, xAI, Mistral or your own Azure OpenAI resource with your key, or Ollama on your computer. The published accuracy numbers belong to Claude Haiku 5.5."
+        },
+        "german": {
+          "q": "Does it handle German and Austrian data?",
+          "a": "Yes. It finds Austrian social security numbers and VAT IDs, IBANs with their checksum, German and Austrian phone numbers, postcodes and street addresses, dates of birth, and names in German and English text, with a model that runs in the browser."
+        },
+        "accurate": {
+          "q": "How accurate is it?",
+          "a": "Measured on a labeled set of invented feedback and published per type. A missed name is worse than an extra placeholder, so the detectors lean towards finding more.",
+          "link": "Accuracy"
+        },
+        "missed": {
+          "q": "What if a name is missed?",
+          "a": "The review step shows every finding in its row. Select a missed value and mark it yourself; it gets a placeholder like the rest. Combinations that could identify someone, such as a job title and a small town, are flagged for you to decide."
+        },
+        "selfHost": {
+          "q": "Can my company self-host it?",
+          "a": "Painfold is a static site, so it runs anywhere that serves files. A Docker image for self-hosting with a local model is on the roadmap.",
+          "link": "Roadmap"
+        }
+      }
+    },
+    "closing": {
+      "body": "Start with a CSV or Excel export, or try the example.",
+      "choose": "Open your file",
+      "example": "Start with the example"
+    }
+  }
+}

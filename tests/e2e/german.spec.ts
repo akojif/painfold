@@ -48,6 +48,13 @@ test('the cleaning report follows the interface language', async ({ page }) => {
   expect(report).toContain('Die automatische Erkennung kann personenbezogene Daten übersehen.')
 })
 
+test('the start page below the hero reads in German', async ({ page }) => {
+  await page.goto('/de/')
+  await expect(page.getByRole('group', { name: 'Dieser Browser' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2 })).toContainText(['Nichts verlässt Ihren Browser', 'Vor Painfold', 'Grundsätze', 'Fragen'])
+  await expect(page.getByRole('link', { name: 'Der Test (öffnet in neuem Tab)' })).toHaveAttribute('href', /download\.spec\.ts$/)
+})
+
 test('the Analyze step names each provider\'s terms in German, with the same links', async ({ page }) => {
   await page.goto('/de/')
   await openSample(page)
