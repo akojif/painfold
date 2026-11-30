@@ -2,6 +2,27 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 0.4.0: Segments, trends and export (2026-11-30)
+
+The report now shows where its themes come from and how they change over time, exports what it found, and its demo runs on a larger file. Every number is still counted in code, and nothing new leaves the browser.
+
+### Added
+
+- **Segments:** the strongest jobs, pains and gains by one column of your file at a time (a channel, a plan, a country, a rating), with the count and share per group. One rule for counts everywhere, stated on the page: a group with fewer than 10 texts is merged into Other, and a theme's count within a group is shown from 5 texts. The page says how many texts are hidden, that such counts can sometimes be inferred by subtraction, never the texts, and links to how accurate the analysis is.
+- **Over time:** by month, or by week for a short span, from a kept date column: the texts per period, each strong theme's count and share, and what is more frequent than in the period before. A change between two periods, never a forecast.
+- **Export:** the themes per text as a CSV, and the report as Markdown, built only from the cleaned text as it was sent, the values you kept, and the counts. Never the original values; a test proves it.
+- **The theme drawer** lists a theme's sentiment and type counts as words and numbers.
+- **A larger demo:** "See a finished analysis" on the start page shows a stored run on 1,000 invented tickets over ten months, so segments and trends have enough texts. The 200-row sample stays for cleaning, with its own stored run.
+
+### Changed
+
+- Checked short columns (a channel, a plan) count as segments by their cleaned value: a removed finding is a placeholder there and lands in Other, never a heading.
+
+### Known limits
+
+- The analysis prompts are unchanged (version 1), so the measured accuracy still applies; prompt version 2 follows in a later version, after the new test set has been labelled by people and the pre-registered targets are met ([#178](https://github.com/akojif/painfold/issues/178)).
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
 ## 0.3.2 (2026-11-30)
 
 Small follow-ups to the workspace redesign, the evaluation-text disclosures, and housekeeping. Nothing about what is found, sent or counted has changed.

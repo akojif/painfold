@@ -1,104 +1,152 @@
 import { describe, expect, it } from 'vitest'
-import { detectItems } from '../../core/detect/items'
-import { itemsFromTable, textItems } from '../../core/items/table'
-import { cleanedFileName, cleanedTable, leakedValues, neutralizeFormula, removedByType, reportFileName, toCsv } from '../../core/export/csv'
-import { importFile } from '../../core/import'
-import { Review } from '../../core/review/review'
+import { attributeColumns, exportFileNames, leakedIntoExport, markdownReport, themesCsv, type CsvText, type ExportItem, type MarkdownText } from '../../core/ai/export'
+import { segment, trend, growing } from '../../core/ai/segments'
+import type { TaggedText } from '../../core/ai/tagging'
+import { labelKey } from '../../core/ai/merge'
+import { countThemes, type Theme } from '../../core/ai/themes'
+import { leakedValues } from '../../core/export/csv'
+import { reviewFor } from './review-helpers'
 
-describe('neutralizeFormula', () => {
-  it.each([
-    ['=1+1', "'=1+1"],
-    ['+cmd|" /C calc"!A0', '\'+cmd|" /C calc"!A0'],
-    ['-2+3', "'-2+3"],
-    ['@SUM(A1:A2)', "'@SUM(A1:A2)"],
-    ['\t=1+1', "'\t=1+1"],
-    ['\r=1+1', "'\r=1+1"],
-    ['  =HYPERLINK("https://example.com")', '\'  =HYPERLINK("https://example.com")'],
-    ['+43 664 1234567', "'+43 664 1234567"],
-  ])('protects %j', (cell, expected) => {
-    expect(neutralizeFormula(cell)).toBe(expected)
-  })
+// The report's exports (#204): built only from cleaned text and the rows'
+// kept values. Every value here is invented.
 
-  it.each(['Hello', '12,50', '-12,50', '-5', '+7', '1.299,00', 'a=b', 'E-Mail', ''])('leaves %j alone', (cell) => {
-    expect(neutralizeFormula(cell)).toBe(cell)
-  })
-})
-
-const CSV = [
-  'id,name,message,note',
-  '1,Anna Feldmoser,"Mail anna@example.com, IP 192.0.2.7",=1+1',
-  '2,James Dunmore,"Again anna@example.com ""soon""","-12,50"',
-  '3,Sophie,"No findings, just text",@SUM(A1)',
-].join('\n')
-
-async function setUp() {
-  const table = await importFile({ name: 'tickets.csv', bytes: new TextEncoder().encode(CSV) })
-  const roles = ['keep', 'drop', 'scan', 'keep'] as const
-  const { items } = itemsFromTable(table, roles)
-  const review = new Review(items, detectItems(textItems(items)))
-  return { table, roles: [...roles], review }
+const csvText: CsvText = {
+  id: 'id', row: 'row', text: 'text', sentiment: 'sentiment', type: 'type',
+  kinds: { jobs: 'jobs', pains: 'pains', gains: 'gains' },
+  intensity: { 1: 'mild', 2: 'moderate', 3: 'strong' },
 }
+const mdText: MarkdownText = {
+  title: 'What customers said',
+  lead: '4 texts analyzed with Claude Haiku 5.5 on 2026-11-30.',
+  several: 'A text can appear under several themes.',
+  kinds: {
+    jobs: { title: 'Jobs', lead: 'What customers are trying to get done.', none: 'No jobs were found.', few: '{n} more jobs, each found in fewer than {min} texts' },
+    pains: { title: 'Pains', lead: 'What frustrates customers.', none: 'No pains were found.', few: '{n} more pains, each found in fewer than {min} texts' },
+    gains: { title: 'Gains', lead: 'What customers want.', none: 'No gains were found.', few: '{n} more gains, each found in fewer than {min} texts' },
+  },
+  columns: { theme: 'Theme', texts: 'Texts', share: 'Share', intensity: 'Intensity', row: 'Row {n}' },
+  intensity: { mild: 'Mild', moderate: 'Moderate', strong: 'Strong' },
+  noQuote: 'No quote was found word for word.',
+  segments: { title: 'Segments', lead: 'Groups from {group} texts; cells from {cell}.', by: 'By {column}', overall: 'All texts', other: 'Other ({n} values)', fewer: 'fewer than {n}', withoutValue: '{n} texts have no value.', hidden: '{n} texts in groups under {group} are not shown.', disclosure: 'Counts under {cell} can sometimes be inferred, never the texts.' },
+  trends: { title: 'Over time', lead: 'By period from {column}; periods from {group} texts.', period: 'Period', tooFew: 'fewer than {n} texts', growing: 'New or growing', growingNone: 'Nothing grew (themes from {cell} texts).', change: '{before} to {after} texts', isNew: 'new', noForecast: 'Never a forecast.' },
+  privacy: { title: 'Privacy report', lines: ['2 email addresses removed.', 'Only cleaned text was sent, to Anthropic.'] },
+  accuracy: { title: 'Accuracy', lines: ['See painfold.com/accuracy/.'] },
+}
+const format = { number: (value: number) => String(value), percent: (share: number) => `${Math.round(share * 100)}%`, decimal: (value: number) => value.toFixed(1), date: (iso: string) => iso }
 
-describe('cleanedTable and toCsv', () => {
-  it('drops columns, replaces findings in checked columns and keeps the rest', async () => {
-    const { table, roles, review } = await setUp()
-    const file = cleanedTable(table, roles, review)
-    expect(file.header).toEqual(['id', 'message', 'note'])
-    expect(file.rows).toEqual([
-      ['1', 'Mail [EMAIL_1], IP [IP_1]', '=1+1'],
-      ['2', 'Again [EMAIL_1] "soon"', '-12,50'],
-      ['3', 'No findings, just text', '@SUM(A1)'],
-    ])
+const tag = (label: string, intensity: 1 | 2 | 3, quote = '') => ({ label, intensity, quote })
+const texts: ExportItem[] = [
+  { id: 't1', item: 'a', row: 1, text: 'The export is slow and =SUM(A1) looks odd.', attributes: { channel: 'Email', plan: 'Team' } },
+  { id: 't2', item: 'b', row: 2, text: 'Export hangs, "really" | annoying.', attributes: { channel: 'Chat' } },
+  { id: 't3', item: 'c', row: 3, text: 'Love the dark mode.', attributes: { channel: 'Email', plan: 'Solo' } },
+]
+const tagged = new Map<string, TaggedText>([
+  ['t1', { id: 't1', jobs: [tag('Export reports', 2)], pains: [tag('Slow export', 3, 'export is slow'), tag('Export is slow', 1)], gains: [], sentiment: 'negative', type: 'complaint' }],
+  ['t2', { id: 't2', jobs: [tag('export reports', 1)], pains: [tag('Slow export', 2, 'Export hangs')], gains: [], sentiment: 'negative', type: 'bug' }],
+  ['t3', { id: 't3', jobs: [], pains: [], gains: [tag('Dark mode', 2, 'dark mode')], sentiment: 'positive', type: 'praise' }],
+])
+const itemOf = new Map([['t1', 'a'], ['t2', 'b'], ['t3', 'c']])
+const themes = countThemes(tagged, { pains: [{ name: 'Exports are slow', labels: [labelKey('Slow export'), labelKey('Export is slow')] }] }, itemOf)
+
+describe('the themes CSV', () => {
+  const csv = themesCsv({ items: texts, tagged, themes }, csvText)
+  const lines = csv.replace(/^\uFEFF/, '').split('\r\n')
+
+  it('has the kept columns in order of first appearance, one row per text, and starts with a byte order mark', () => {
+    expect(csv.startsWith('\uFEFF')).toBe(true)
+    expect(attributeColumns(texts)).toEqual(['channel', 'plan'])
+    expect(lines[0]).toBe('id,row,text,channel,plan,jobs,pains,gains,sentiment,type')
+    expect(lines).toHaveLength(5)
+    expect(lines[4]).toBe('')
   })
 
-  it('writes data-only CSV with a byte order mark, CRLF, quoting and formula protection', async () => {
-    const { table, roles, review } = await setUp()
-    const csv = toCsv(cleanedTable(table, roles, review))
-    expect(csv.startsWith('﻿')).toBe(true)
-    const lines = csv.slice(1).split('\r\n')
-    expect(lines[0]).toBe('id,message,note')
-    expect(lines[1]).toBe('1,"Mail [EMAIL_1], IP [IP_1]",\'=1+1')
-    expect(lines[2]).toBe('2,"Again [EMAIL_1] ""soon""","-12,50"')
-    expect(lines[3]).toBe("3,\"No findings, just text\",'@SUM(A1)")
-    expect(lines.slice(4)).toEqual([''])
+  it('names the merged theme with the text\'s strongest intensity, keeps labels in no theme as their own, and quotes cells', () => {
+    expect(lines[1]).toBe('t1,1,The export is slow and =SUM(A1) looks odd.,Email,Team,Export reports (moderate),Exports are slow (strong),,negative,complaint')
+    expect(lines[2]).toBe('t2,2,"Export hangs, ""really"" | annoying.",Chat,,Export reports (mild),Exports are slow (moderate),,negative,bug')
+    expect(lines[3]).toBe('t3,3,Love the dark mode.,Email,Solo,,,Dark mode (moderate),positive,praise')
   })
 
-  it('uses the delimiter it is given', async () => {
-    const { table, roles, review } = await setUp()
-    expect(toCsv(cleanedTable(table, roles, review), { delimiter: ';' }).split('\r\n')[1]).toBe("1;Mail [EMAIL_1], IP [IP_1];'=1+1")
-  })
-
-  it('keeps values the reader decided to keep', async () => {
-    const { table, roles, review } = await setUp()
-    review.decide(review.findings[1]!.key, 'keep')
-    expect(cleanedTable(table, roles, review).rows[0]![1]).toBe('Mail [EMAIL_1], IP 192.0.2.7')
-  })
-
-  it('counts what is removed, by type', async () => {
-    const { review } = await setUp()
-    expect([...removedByType(review)]).toEqual([['EMAIL', 2], ['IP', 1]])
+  it('neutralizes a cell that could run as a formula', () => {
+    const risky = themesCsv({ items: [{ ...texts[0]!, text: '=HYPERLINK("x")', attributes: { note: '+foo', amount: '-12,50' } }], tagged, themes }, csvText)
+    expect(risky).toContain('"\'=HYPERLINK(""x"")"')
+    expect(risky).toContain(",'+foo,")
+    // A plain number is left alone.
+    expect(risky).toContain('"-12,50"')
   })
 })
 
-describe('leakedValues (the check behind the "nothing removed reaches the download" tests)', () => {
-  it('finds nothing in a cleaned export', async () => {
-    const { table, roles, review } = await setUp()
-    expect(leakedValues(toCsv(cleanedTable(table, roles, review)), review)).toEqual([])
+describe('the Markdown report', () => {
+  const contexts = texts.map(item => ({ item: item.item, attributes: item.attributes }))
+  const strong = Object.values(themes).flat() as Theme[]
+  const themeItems = strong.map(theme => ({ kind: theme.kind, name: theme.name, items: theme.items }))
+  const many = Array.from({ length: 24 }, (_, i) => ({ item: `m${i}`, attributes: { channel: i < 12 ? 'Email' : 'Chat', created_at: i < 12 ? '2026-01-10' : '2026-02-10' } }))
+  const trendData = trend(many, 'created_at', themeItems)
+  const report = markdownReport({
+    items: texts, tagged, themes,
+    segments: [segment([...contexts, ...many], 'channel', themeItems)],
+    trend: trendData,
+    growing: growing(themeItems, trendData.periods),
+    trendThemes: strong.slice(0, 2),
+    rowOf: item => texts.find(text => text.item === item)?.row,
+    format,
+  }, mdText)
+
+  it('reads top down: title, lead, the kinds with their tables, quotes with their rows, and the few-text themes as a list', () => {
+    expect(report.startsWith('# What customers said\n\n4 texts analyzed with Claude Haiku 5.5 on 2026-11-30.\n\nA text can appear under several themes.\n\n## Jobs\n')).toBe(true)
+    // Every theme here is under 5 texts, so each kind lists them instead of a table ("Export reports" and "export reports" are one theme).
+    expect(report).toContain('1 more jobs, each found in fewer than 5 texts\n\n- Export reports (2)\n')
+    expect(report).toContain('- Exports are slow (2)')
+    expect(report).toContain('- Dark mode (1)')
+    expect(report).toMatch(/## Pains\n\nWhat frustrates customers\.\n\n/)
   })
 
-  it('catches every value when redaction is switched off', async () => {
-    const { table, roles, review } = await setUp()
-    const unredacted = toCsv({ header: table.columns, rows: table.rows.map(cells => cells.filter((_, index) => roles[index] !== 'drop')) })
-    expect(leakedValues(unredacted, review)).toEqual(['anna@example.com', '192.0.2.7'])
+  it('holds the segments with the groups\' counts, "fewer than 5" cells and the disclosure, and the trends with what grew', () => {
+    expect(report).toContain('## Segments\n\nGroups from 10 texts; cells from 5.\n\n### By channel\n\n| Theme | All texts (27) | Email (14) | Chat (13) |')
+    // Only themes with 5 texts get a row; none here, so the table is its header alone.
+    expect(report).toContain('| Theme | All texts (27) | Email (14) | Chat (13) |\n| --- | --- | --- | --- |\n\n')
+    expect(report).toContain('Counts under 5 can sometimes be inferred, never the texts.')
+    expect(report).toContain('## Over time\n\nBy period from created_at; periods from 10 texts.\n\n| Period | Texts | ')
+    expect(report).toContain('| 2026-01-10 | 12 | fewer than 5 | fewer than 5 |')
+    expect(report).toContain('### New or growing\n\nNothing grew (themes from 5 texts).\n\nNever a forecast.')
+  })
+
+  it('ends with the privacy report and the accuracy note, and escapes pipes in cells', () => {
+    expect(report.trimEnd().endsWith('## Privacy report\n\n- 2 email addresses removed.\n- Only cleaned text was sent, to Anthropic.\n\n## Accuracy\n\nSee painfold.com/accuracy/.')).toBe(true)
+    expect(report).not.toMatch(/\| [^|\n]*[^\\]\| annoying/)
+  })
+
+  it('names the files after the cleaned file', () => {
+    expect(exportFileNames('support-tickets_cleaned.csv')).toEqual({ themes: 'support-tickets_themes.csv', report: 'support-tickets_report.md' })
   })
 })
 
-describe('file names', () => {
-  it.each([['tickets.csv', 'tickets_cleaned.csv'], ['Rückmeldungen.xlsx', 'Rückmeldungen_cleaned.csv'], ['notes', 'notes_cleaned.csv'], ['.csv', 'feedback_cleaned.csv']])('%s is cleaned to %s', (input, expected) => {
-    expect(cleanedFileName(input)).toBe(expected)
+describe('never the original values', () => {
+  // A review of invented texts with an email and a phone number; both get removed.
+  const rows = [
+    ['1', 'Bitte an vera.lind@example.com schreiben, Rückruf +43 660 234 2972. Der Export ist langsam.', 'email'],
+    ['2', 'The export is too slow.', 'chat'],
+  ]
+  const review = reviewFor(rows, [1])
+  const exportsFor = (textOf: (item: string) => string) => {
+    const items: ExportItem[] = review.items.map((item, index) => ({ id: `t${index + 1}`, item: item.id, row: index + 1, text: textOf(item.id), attributes: {} }))
+    // The analysis quotes the text it was given; a theme name may echo it too.
+    const tagged = new Map<string, TaggedText>(items.map(item => [item.id, { id: item.id, jobs: [], pains: [tag(`Slow export ${item.text.slice(0, 40)}`, 3, item.text.slice(0, 40))], gains: [], sentiment: 'negative', type: 'complaint' }]))
+    const themes = countThemes(tagged, {}, new Map(items.map(item => [item.id, item.item])))
+    const csv = themesCsv({ items, tagged, themes }, csvText)
+    const md = markdownReport({ items, tagged, themes, segments: [], growing: [], trendThemes: [], rowOf: () => 1, format }, mdText)
+    return csv + md
+  }
+
+  it('no value removed in the review appears in either export', () => {
+    expect(review.findings.length).toBeGreaterThan(0)
+    const output = exportsFor(item => review.cleanedItem(item))
+    expect(leakedValues(output, review)).toEqual([])
+    expect(leakedIntoExport(output, review.findings.map(finding => finding.value))).toEqual([])
+    expect(output).toContain('[EMAIL_1]')
   })
 
-  it('names the cleaning report after the original file', () => {
-    expect(reportFileName('tickets.xlsx')).toBe('tickets_cleaning-report.txt')
+  it('mutation check: with redaction switched off, the same check finds the leak', () => {
+    const output = exportsFor(item => review.textOf(item))
+    expect(leakedValues(output, review)).toEqual(['vera.lind@example.com', '+43 660 234 2972'])
   })
 })

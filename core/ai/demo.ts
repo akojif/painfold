@@ -13,6 +13,7 @@ import { replayRun, type Exchange } from './stored-run.ts'
 export const DEMO_FORMAT = 'painfold-demo/1'
 
 /** Where an item of the sample is, and the values kept from its row, so the report can show them without a file open. */
+/** A text's row, and the row's values for segments and trends: the columns kept as they are, and the checked short columns by their cleaned value. */
 export type DemoItem = { row: number, attributes: Record<string, string> }
 
 export type DemoRun = {

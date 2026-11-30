@@ -30,7 +30,7 @@
       },
       "demo": {
         "title": "See a finished analysis",
-        "body": "The report from a stored run on this file. No API key needed, and nothing is sent."
+        "body": "The report from a stored run on a larger version of this file, {n} tickets. No API key needed, and nothing is sent."
       },
       "cancel": "Cancel",
       "openSample": "Open the sample",

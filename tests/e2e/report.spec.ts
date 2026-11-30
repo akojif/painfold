@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs'
 import type { Page, Route } from '@playwright/test'
+import Papa from 'papaparse'
 import { connectAnthropic, expect, openSample, test } from './fixtures'
 
 // Stage 3, slice 6 (#128): the first report. Playwright stands in for
@@ -74,8 +76,8 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What customers said')
   await expect(page.getByText(`${total} texts analyzed with Claude Haiku 5.5.`)).toBeVisible()
   await expect(page.getByText('A text can appear under several themes.')).toBeVisible()
-  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'The cleaned file', 'Jobs', 'Pains', 'Gains'])
-  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1'])
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Export', 'The cleaned file', 'Jobs', 'Pains', 'Gains', 'Segments', 'Over time'])
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Segments', 'Over time'])
 
   // Each kind is a table, one row per theme, with the numbers counted in code.
   const jobs = page.getByRole('region', { name: 'Jobs' })
@@ -93,7 +95,8 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   const drawer = page.getByRole('region', { name: 'Slow exports' })
   await expect(drawer.getByRole('heading', { level: 2 })).toBeFocused()
   await expect(drawer).toContainText('Pains')
-  await expect(drawer.getByRole('definition')).toHaveText([`${pains}`, `${Math.round(pains / total * 100)}%`, /^Strong 3\.0/])
+  // The numbers, then the counts of sentiment and type as text: every stand-in answer is negative and a complaint.
+  await expect(drawer.getByRole('definition')).toHaveText([`${pains}`, `${Math.round(pains / total * 100)}%`, /^Strong 3\.0/, `negative ${pains}`, `complaint ${pains}`])
   // Three quotes, from the first texts with the pain, each word for word in its text.
   await expect(drawer.locator('q')).toHaveCount(3)
   const first = texts.find(({ id }) => number(id) % 3 === 0)!
@@ -166,6 +169,122 @@ for (const scheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+// Segments and trends (#187, #203): every number on the page is checked
+// against the sample file's kept columns and the stand-in answers above.
+const sampleRows = Papa.parse(readFileSync('data/sample/support-tickets.csv', 'utf8'), { header: true, skipEmptyLines: true }).data as Array<Record<string, string>>
+const byChannel = (pick: (index: number) => boolean) => {
+  const counts = new Map<string, number>()
+  sampleRows.forEach((row, index) => {
+    if (pick(index + 1)) counts.set(row.channel!, (counts.get(row.channel!) ?? 0) + 1)
+  })
+  return counts
+}
+
+test('segments: the strongest themes by one kept column at a time, with counts from 5 texts, Other, the disclosure and the accuracy link', async ({ page }) => {
+  const { texts } = await analyzeSample(page)
+  const total = texts.length
+  const all = byChannel(() => true)
+  const pains = byChannel(index => index % 3 === 0)
+  const section = page.getByRole('region', { name: 'Segments' })
+  await expect(section.getByRole('heading', { level: 2 })).toHaveText('Segments')
+  await expect(section).toContainText(`counted in this browser from ${total} texts`)
+  // The columns kept as they are, with 2 to 20 distinct values: channel, country, plan and rating; never the id or the date.
+  const control = section.getByRole('group')
+  await expect(control.locator('label')).toHaveText(['channel', 'country', 'plan', 'rating'])
+  await expect(control.getByRole('radio', { name: 'channel' })).toBeChecked()
+  // One column per group with its count, the most texts first.
+  const headers = section.getByRole('columnheader')
+  const expectedGroups = [...all].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  await expect(headers).toHaveText(['Theme', `All texts ${total}`, ...expectedGroups.map(([channel, count]) => `${channel} ${count}`)])
+  // The job is in every text: its count in every group is the group's size. The pain shows from 5 texts; the gain (2 texts) is under 5 overall and has no row.
+  const job = section.getByRole('row').filter({ hasText: 'Export reports' })
+  await expect(job.getByRole('cell').first()).toContainText(`${total} 100%`)
+  for (const [index, [channel, count]] of expectedGroups.entries()) {
+    await expect(job.getByRole('cell').nth(index + 1)).toContainText(`${count} 100%`)
+    const pain = section.getByRole('row').filter({ hasText: 'Slow exports' }).getByRole('cell').nth(index + 1)
+    const expected = pains.get(channel) ?? 0
+    if (expected >= 5) await expect(pain).toContainText(`${expected} ${Math.round(expected / count * 100)}%`)
+    else await expect(pain).toHaveText('fewer than 5')
+  }
+  await expect(section.getByRole('row').filter({ hasText: 'Dark mode' })).toHaveCount(0)
+  await expect(section).toContainText('can sometimes be worked out by subtraction, but never which texts they are')
+  await expect(section.getByRole('link', { name: 'how accurate the analysis is' })).toHaveAttribute('href', '/accuracy/')
+  // Another column: the groups change, the total does not.
+  await control.locator('label', { hasText: 'plan' }).click()
+  await expect(control.getByRole('radio', { name: 'plan' })).toBeChecked()
+  const plans = new Set(sampleRows.map(row => row.plan))
+  await expect(section.getByRole('columnheader')).toHaveCount(2 + plans.size)
+  await expect(section.getByRole('columnheader').nth(1)).toHaveText(`All texts ${total}`)
+  // The sidebar leads to both sections.
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Segments', 'Over time'])
+})
+
+test('trends: by month from the date column, the texts per period, cells from 5 texts, and what grew since the period before', async ({ page }) => {
+  const { texts } = await analyzeSample(page)
+  const months = new Map<string, number>()
+  for (const row of sampleRows) months.set(row.created_at!.slice(0, 7), (months.get(row.created_at!.slice(0, 7)) ?? 0) + 1)
+  const section = page.getByRole('region', { name: 'Over time' })
+  await expect(section).toContainText('By month, from the created_at column.')
+  // One row per month (every month of the sample has at least 10 texts), with its count; the job is in every text.
+  const rows = section.getByRole('rowgroup').last().getByRole('row')
+  await expect(rows).toHaveCount(months.size)
+  const sorted = [...months].sort(([a], [b]) => a.localeCompare(b))
+  for (const [index, [, count]] of sorted.entries()) {
+    const cells = rows.nth(index).getByRole('cell')
+    await expect(cells.first()).toHaveText(String(count))
+    await expect(cells.nth(1)).toContainText(`${count} 100%`)
+  }
+  // Nothing grew: the job is in every text of every period, the pain's share is a third of each, the gain is under 5.
+  await expect(section.getByRole('heading', { level: 3 })).toHaveText(/^More often than in /)
+  await expect(section).toContainText('A change between two periods, never a forecast.')
+  expect(texts.length).toBe(sampleRows.length)
+})
+
+test('at 768 px the segment tables scroll inside their own box, never the page, in English and German', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 })
+  await analyzeSample(page)
+  for (const language of ['en', 'de'] as const) {
+    if (language === 'de') {
+      await page.getByRole('button', { name: 'German' }).click()
+      await expect(page.getByRole('region', { name: 'Segmente' }).getByRole('heading', { level: 2 })).toHaveText('Segmente')
+      await expect(page.getByRole('region', { name: 'Im Zeitverlauf' })).toContainText('Nach Monat, aus der Spalte created_at.')
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768)
+  }
+})
+
+test('the report exports the themes as CSV and itself as Markdown, from the cleaned texts only (#204)', async ({ page }) => {
+  const { texts } = await analyzeSample(page)
+  const [csvFile] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download the themes as CSV' }).click()])
+  expect(csvFile.suggestedFilename()).toBe('support-tickets_themes.csv')
+  const csv = readFileSync(await csvFile.path(), 'utf8')
+  const lines = csv.replace(/^\uFEFF/, '').split('\r\n')
+  // Painfold's own columns, then the file's kept and checked short columns as they appear, then the themes.
+  expect(lines[0]).toMatch(/^painfold_id,row,text,/)
+  expect(lines[0]).toMatch(/,Jobs,Pains,Gains,sentiment,type$/)
+  for (const column of ['channel', 'plan', 'country', 'created_at', 'rating']) expect(lines[0]).toContain(`,${column},`)
+  expect(lines).toHaveLength(texts.length + 2)
+  expect(lines[1]).toMatch(/^t1,1,/)
+  expect(csv).toContain('Export reports (Moderate)')
+  // Cleaned text only: the sample's addresses are placeholders here, never the values.
+  expect(csv).toContain('[EMAIL_')
+  expect(csv).not.toMatch(/@example\.(com|org|net)/)
+
+  const [mdFile] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download the report as Markdown' }).click()])
+  expect(mdFile.suggestedFilename()).toBe('support-tickets_report.md')
+  const md = readFileSync(await mdFile.path(), 'utf8')
+  expect(md.startsWith(`# What customers said\n\n${texts.length} texts analyzed with Claude Haiku 5.5.`)).toBe(true)
+  expect(md).toContain('## Jobs\n')
+  expect(md).toContain('| Export reports | ')
+  expect(md).toContain('## Segments\n')
+  expect(md).toContain('### By channel\n')
+  expect(md).toContain('## Over time\n')
+  expect(md).toContain('## Privacy report\n')
+  expect(md).toContain('Only the cleaned text you approved was sent, to Anthropic, Claude Haiku 5.5, straight from this browser to api.anthropic.com.')
+  expect(md).toContain('https://painfold.com/accuracy/')
+  expect(md).not.toMatch(/@example\.(com|org|net)/)
+})
 
 /** Opens the report after the review, before any analysis: reachable only by going back and forth in history. */
 async function reportBeforeAnalysis(page: Page, start = '/') {

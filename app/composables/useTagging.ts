@@ -29,7 +29,9 @@ const sentText = computed(() => new Map((sent.value?.texts ?? []).map(({ id, tex
 
 // The demo (#130): a stored run on the sample file, replayed here without any
 // request (core/ai/demo.ts). Set while the demo is shown; a real run ends it.
-export type DemoInfo = { model: string, createdAt: string, language: ThemeLanguage, standIn: boolean, items: Readonly<Record<string, DemoItem>> }
+/** Which stored run: the sample people clean (offered on Analyze), or the larger sample behind the start page's demo (#205). */
+export type DemoWhich = 'sample' | 'large'
+export type DemoInfo = { model: string, createdAt: string, language: ThemeLanguage, standIn: boolean, which: DemoWhich, items: Readonly<Record<string, DemoItem>> }
 const demo = shallowRef<DemoInfo>()
 
 export function useTagging() {
@@ -102,9 +104,9 @@ export function useTagging() {
    * chunk and replayed through the same checks and counting as a live run,
    * with theme names in this language. Nothing is sent.
    */
-  async function loadDemo(language: ThemeLanguage) {
+  async function loadDemo(language: ThemeLanguage, which: DemoWhich = 'sample') {
     controller?.abort()
-    const [{ replayDemo }, { default: stored }] = await Promise.all([import('~~/core/ai/demo'), import('~~/data/demo/analysis.json')])
+    const [{ replayDemo }, { default: stored }] = await Promise.all([import('~~/core/ai/demo'), which === 'large' ? import('~~/data/demo/analysis-large.json') : import('~~/data/demo/analysis.json')])
     const run = stored as unknown as import('~~/core/ai/demo').DemoRun
     const replay = await replayDemo(run, language)
     sent.value = replay.payload
@@ -112,7 +114,7 @@ export function useTagging() {
     result.value = replay.result
     merge.value = replay.merge
     progress.value = { done: replay.result.tagged.size, total: replay.payload.texts.length }
-    demo.value = { model: run.model, createdAt: run.createdAt, language, standIn: run.standIn, items: run.items }
+    demo.value = { model: run.model, createdAt: run.createdAt, language, standIn: run.standIn, which, items: run.items }
     state.value = 'done'
   }
 

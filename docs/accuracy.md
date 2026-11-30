@@ -279,3 +279,14 @@ Stored test runs:
 | `test-en-claude-haiku-5-5-2026-11-17T22-20-37Z.json` | 60 | 0 | yes | 1.00 (143/143) |
 | `test-en-claude-haiku-5-5-2026-11-17T22-22-26Z.json` | 60 | 0 | yes | 1.00 (137/137) |
 <!-- analysis:end -->
+
+### Segments and over time
+
+The report's segments and trends (0.4.0) use the same two thresholds everywhere, both constants in `core/ai/segments.ts` with unit tests:
+
+- A group (a channel, a plan, a country, a rating) or a time period needs at least 10 texts to be shown on its own. Smaller groups are merged into "Other", which is itself shown only from 10 texts; a smaller period is merged with the previous one (or the next, for the first), or marked as too few.
+- A theme's count within a group or period is shown from 5 texts, the same threshold as the few-texts marker. Below that the cell says "fewer than 5" instead of a number or a bar.
+
+A column counts as a segment when it was kept as is, has between 2 and 20 distinct values after cleaning, and was not the text column. A column counts as a date when at least 90 % of its non-empty values parse as a date; the rest are counted and named, never guessed. Texts are grouped by month, or by week when the file spans less than 90 days. A theme is "more often than in the period before" only when both periods have at least 10 texts and the theme has at least 5 in the later one: a change between two periods, never a forecast.
+
+Counts in hidden groups and in "fewer than 5" cells can sometimes be worked out by subtraction from the totals. Never which texts they are, what they say or which rows they come from; quotes are never shown for them. Differences between groups that are smaller than the analysis' own error (above) are not findings.

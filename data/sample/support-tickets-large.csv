@@ -1,0 +1,1023 @@
+id,created_at,channel,rating,plan,country,customer_name,customer_email,message
+1,2026-01-01,Chat,,Solo,DE,Marie Rosenpichler,Marierosenpichler@example.com,"Warum kostet der Team-Tarif plötzlich € 1 438,90 mehr? Darüber wurden wir nicht informiert."
+2,2026-01-01,App review,5,Team,IE,Henry Merriweather-Stone,henry_merriweatherstone25@example.com,"Our payroll needs each employee's born on 2 September 1980, there's no field for it."
+3,2026-01-02,Email,,Free,AT,Hannah Birkenreiter,hannah.birkenreiter@example.org,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+4,2026-01-02,Email,,Free,IE,Emily Merriweather-Stone,emily_merriweatherstone12@example.com,"The card field rejects 4111 1111 1111 1112, is that a bug or did I mistype?"
+5,2026-01-03,Email,,Team,DE,Lena Winterquell,lena.winterquell+support@example.com,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+6,2026-01-03,Email,,Solo,AT,Elisabeth Ötzlinger,elisabethoetzlinger@example.com,"Rechnungsadresse geändert auf Rosenhügelstraße 22, 4020 Linz, die alte Adresse erscheint aber weiter auf den PDFs."
+7,2026-01-03,App review,4,Free,GB,Olivia Thistlewood,oliviathistlewood@example.net,"I added my card 4012888888881881 but the account still says ""payment failed""."
+8,2026-01-03,Email,,Solo,DE,Matthias Ötzlinger,matthias.oetzlinger@example.org,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+9,2026-01-05,NPS survey,2,Business,AT,Jonas Grubenhofer,jonas_grubenhofer98@example.net,"Überweisung von AT28 7687 2392 1922 0679 ist laut Bank raus, im System steht die Rechnung aber noch offen."
+10,2026-01-05,Email,,Team,AT,Katharina Mühlhofer,k.muehlhofer@example.net,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+11,2026-01-06,NPS survey,9,Business,AT,Florian Ötzlinger,florianoetzlinger@example.net,"Das Feld IBAN akzeptiert AT20 6804 0485 4408 5164 nicht, ist das ein Bug?"
+12,2026-01-07,Email,,Solo,DE,Marie Ahornegger,m.ahornegger@mail.example.com,"Mein Mann Marie Ahornegger (geb. 8.11.1962) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 5147110979."
+13,2026-01-07,Chat,,Business,AT,Lukas Talbacher,lukas.talbacher@example.net,"Kontakt: Lukas, lukastalbacher@example.net, 0676 0082000. Bitte bis Ende der Woche melden, sonst kündigen wir."
+14,2026-01-08,NPS survey,9,Solo,DE,Lukas Talbacher,Lukas.talbacher+support@example.net,"Exportiert man den Monatsbericht als Excel, fehlen die Fahrtkosten. In der Ansicht sind sie da."
+15,2026-01-08,Email,,Team,AT,Felix Feldmoser,felix.feldmoser@example.net,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+16,2026-01-08,Chat,,Team,DE,Hannah Rosenpichler,Hannah.rosenpichler@example.org,"Für die Steuerberatung brauche ich unsere UID ATU23286673 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+17,2026-01-08,NPS survey,5,Business,AT,Katharina Talbacher,k.talbacher@mail.example.com,"Bitte rufen Sie mich unter +49 (0)30 23125786 zurück, es geht um die Rechnung vom 10.11.2026."
+18,2026-01-09,Chat,,Business,AT,Julia Feldmoser,j.feldmoser@example.com,"Bitte rufen Sie mich unter 0664 2209321 zurück, es geht um die Rechnung vom 09.10.2023."
+19,2026-01-09,Chat,,Free,GB,Samuel Quillfeather,samuel_quillfeather13@example.org,"Why did the Team plan go up by €1,700.50? Nobody told us."
+20,2026-01-11,App review,2,Solo,IE,James Ashworth-Penn,james.ashworthpenn+support@example.org,"Solid product, but invoice numbers should be able to restart each year."
+21,2026-01-11,Email,,Business,AT,Matthias Weidenauer,matthiasweidenauer@mail.example.com,"Warum kostet der Team-Tarif plötzlich € 1 051,50 mehr? Darüber wurden wir nicht informiert."
+22,2026-01-11,NPS survey,1,Free,IE,Oliver Fenwick-Lowe,o.fenwicklowe@example.com,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+23,2026-01-11,Email,,Free,AT,Theresa Steinwander,Theresasteinwander@mail.example.com,"Die Erinnerungsmail landet bei Kunden im Spam. Bitte prüfen, ob das am Absender liegt."
+24,2026-01-11,NPS survey,8,Solo,AT,Lena Brunnthaler,Lena.brunnthaler+support@example.org,"Unsere neue UID lautet DE645244755, die alte bitte löschen."
+25,2026-01-12,Chat,,Solo,IE,Daniel Merriweather-Stone,danielmerriweatherstone@example.org,I can't find where to change the payment terms. The default is 14 days but we need 30.
+26,2026-01-12,NPS survey,4,Free,DE,Elisabeth Ötzlinger,Elisabeth.oetzlinger+support@example.net,Login-Versuche von 192.0.2.135 und 198.51.100.144 waren nicht von mir!
+27,2026-01-13,NPS survey,10,Business,IE,Grace Pendleworth,grace.pendleworth+support@mail.example.com,"Why did the Team plan go up by €2,316.99? Nobody told us."
+28,2026-01-13,Chat,,Solo,AT,Hannah Talbacher,h.talbacher@example.org,"Für die Steuerberatung brauche ich unsere UID ATU89326159 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+29,2026-01-13,Chat,,Solo,DE,Elisabeth Birkenreiter,elisabeth_birkenreiter66@example.com,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+30,2026-01-13,App review,5,Free,GB,Megan Calloway-Hart,megan.callowayhart@mail.example.com,"I added my card 5105105105105100 but the account still says ""payment failed""."
+31,2026-01-14,NPS survey,4,Team,IE,Hannah Merriweather-Stone,hannahmerriweatherstone@mail.example.com,I can't find where to change the payment terms. The default is 14 days but we need 30.
+32,2026-01-14,NPS survey,2,Solo,IE,George Dunmore,georgedunmore@example.com,SV number 5903140971 keeps getting rejected by the payroll export.
+33,2026-01-15,Email,,Free,DE,Matthias Mühlhofer,matthias_muehlhofer17@example.net,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 5107 120195 auf dem Lohnzettel.
+34,2026-01-15,NPS survey,5,Business,DE,Julia Steinwander,julia.steinwander+support@example.com,"Bitte die Kartennummer 5555 5555 5555 4445 ignorieren, das war ein Tippfehler. Die richtige Karte ist 5555555555554444."
+35,2026-01-15,NPS survey,8,Business,IE,Chloe Dunmore,c.dunmore@example.com,CSV import breaks accented characters: é and ë turn into question marks. Affects about a third of our clients.
+36,2026-01-16,App review,2,Business,IE,Lucy Fenwick-Lowe,lucy_fenwicklowe5@example.org,Please add my colleague Lucy (lucyfenwicklowe@example.com) as an admin on our workspace.
+37,2026-01-16,NPS survey,3,Team,AT,Elisabeth Haselsteiner,elisabeth.haselsteiner@mail.example.com,"Rechnungsadresse geändert auf Waldrandweg 131, 6020 Innsbruck, die alte Adresse erscheint aber weiter auf den PDFs."
+38,2026-01-16,Email,,Business,DE,Felix Rosenpichler,felix.rosenpichler+support@example.net,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+39,2026-01-17,NPS survey,2,Solo,AT,Maximilian Winterquell,Maximilianwinterquell@example.com,"Versicherungsnummer 2886180651, bitte im Personalstamm hinterlegen."
+40,2026-01-17,Email,,Team,AT,Jonas Weidenauer,jonasweidenauer@example.com,"Überweisung von DE47 8150 4857 7383 9296 74 ist laut Bank raus, im System steht die Rechnung aber noch offen."
+41,2026-01-17,Email,,Solo,GB,Chloe Quillfeather,chloe.quillfeather@example.org,Please add my colleague Chloe (chloe.quillfeather+support@mail.example.com) as an admin on our workspace.
+42,2026-01-17,Email,,Team,AT,Katharina Feldmoser,katharina_feldmoser94@example.org,"Hallo, ich bin Katharina und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist katharina_feldmoser78@example.net."
+43,2026-01-17,Email,,Team,AT,Hannah Grubenhofer,hannahgrubenhofer@mail.example.com,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+44,2026-01-17,App review,4,Business,DE,Stefan Mühlhofer,stefan.muehlhofer@example.net,"Unsere neue UID lautet ATU19817376, die alte bitte löschen."
+45,2026-01-17,NPS survey,9,Solo,DE,Katharina Weidenauer,Katharina.weidenauer@mail.example.com,"Für den Kreditantrag: Katharina, geboren am 28. Februar 1975, Waldrandweg 82/11, 50667 Köln."
+46,2026-01-17,Email,,Team,IE,Daniel Calloway-Hart,Danielcallowayhart@example.net,"I was charged €1,134.99 on 22 October 2023 even though I downgraded to Free."
+47,2026-01-18,NPS survey,2,Free,IE,Grace Ashworth-Penn,grace_ashworthpenn45@mail.example.com,"I was charged €1,671.99 on 13 August 2026 even though I downgraded to Free."
+48,2026-01-18,Chat,,Team,DE,Maximilian Rosenpichler,maximilian_rosenpichler77@example.org,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+49,2026-01-18,Chat,,Business,AT,Jonas Steinwander,jonas_steinwander7@example.org,"Den Link www.example.net/profile/25054 hat mir der Support geschickt, er führt aber nur auf eine leere Seite."
+50,2026-01-18,Email,,Business,DE,Sophie Birkenreiter,sophie.birkenreiter+support@example.org,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+51,2026-01-19,App review,5,Free,GB,Megan Merriweather-Stone,meganmerriweatherstone@example.com,I was charged €827.99 on 20 January 2023 even though I downgraded to Free.
+52,2026-01-19,Email,,Free,GB,George Merriweather-Stone,george_merriweatherstone33@example.net,SV number 3574090563 keeps getting rejected by the payroll export.
+53,2026-01-19,NPS survey,0,Business,AT,Elisabeth Winterquell,e.winterquell@example.net,"Bitte die Kartennummer 4111 1111 1111 1112 ignorieren, das war ein Tippfehler. Die richtige Karte ist 3782 822463 10005."
+54,2026-01-20,Chat,,Free,AT,Felix Mühlhofer,felix.muehlhofer+support@mail.example.com,"Kontakt: Felix Mühlhofer, Felix_muehlhofer91@mail.example.com, 0699/7317707. Bitte bis Ende der Woche melden, sonst kündigen wir."
+55,2026-01-21,Email,,Free,AT,Julia Rosenpichler,j.rosenpichler@example.net,"Seit gestern kann ich mich nicht mehr einloggen, die Zwei-Faktor-SMS kommt nicht an. Meine Nummer: +43 676 469 4328"
+56,2026-01-21,NPS survey,9,Free,IE,Daniel Hollinsby,daniel_hollinsby77@example.net,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+57,2026-01-21,Email,,Solo,AT,Jürgen Brunnthaler,juergen.brunnthaler+support@example.net,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+58,2026-01-22,Email,,Solo,DE,Maximilian Weidenauer,maximilian.weidenauer+support@example.net,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+59,2026-01-22,Chat,,Team,AT,Elisabeth Brunnthaler,e.brunnthaler@example.net,"Sehr freundlicher Support, Elisabeth Brunnthaler hat mir am Telefon super geholfen!"
+60,2026-01-22,NPS survey,3,Free,AT,Anna Mühlhofer,anna.muehlhofer+support@example.com,"Rechnungsadresse geändert auf Lindengasse 68/8, 8010 Graz, die alte Adresse erscheint aber weiter auf den PDFs."
+61,2026-01-22,Email,,Business,GB,Samuel Thistlewood,s.thistlewood@mail.example.com,"Great tool, saves me half a day of bookkeeping every month."
+62,2026-01-22,Email,,Solo,GB,Hannah Fenwick-Lowe,hannah.fenwicklowe@example.net,CSV import breaks accented characters: é and ë turn into question marks. Affects about a third of our clients.
+63,2026-01-22,NPS survey,7,Solo,AT,Stefan Birkenreiter,stefan.birkenreiter+support@example.net,Abbuchung bitte künftig von der Karte 4111-1111-1111-1111 statt per Überweisung.
+64,2026-01-22,NPS survey,9,Business,GB,Amelia Quillfeather,amelia.quillfeather@mail.example.com,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+65,2026-01-22,App review,5,Solo,DE,Stefan Winterquell,S.winterquell@mail.example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+66,2026-01-22,Email,,Team,AT,Florian Weidenauer,f.weidenauer@mail.example.com,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+67,2026-01-23,Chat,,Solo,GB,Chloe Pendleworth,chloependleworth@mail.example.com,"Our payroll needs each employee's born on 16 June 1959, there's no field for it."
+68,2026-01-23,Email,,Solo,IE,Chloe Quillfeather,chloe_quillfeather9@mail.example.com,I'd love to pull hours straight from my calendar instead of typing everything twice.
+69,2026-01-23,Email,,Team,GB,Megan Hollinsby,megan_hollinsby60@example.com,"Dashboard takes forever to load in the morning, sometimes 20 seconds."
+70,2026-01-23,Chat,,Business,AT,Tobias Lindgruber,tobias.lindgruber@mail.example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+71,2026-01-23,Chat,,Team,AT,Jürgen Rosenpichler,juergen_rosenpichler44@example.net,"Für den Kreditantrag: Jürgen Rosenpichler, geboren am 03.04.1963, Am Steinfeld 103, 10115 Berlin."
+72,2026-01-23,Email,,Solo,IE,Samuel Calloway-Hart,samuelcallowayhart@example.com,"Our Austrian employee's social insurance number is 3600 100367, where do I enter it?"
+73,2026-01-24,App review,2,Free,GB,Olivia Fenwick-Lowe,Olivia.fenwicklowe@example.com,I'd love to pull hours straight from my calendar instead of typing everything twice.
+74,2026-01-24,App review,3,Free,AT,Jonas Grubenhofer,jonas.grubenhofer+support@example.org,"Bestellung 74 442 6234 wurde doppelt abgebucht (€ 1 122,90). Ich möchte eine Gutschrift."
+75,2026-01-24,Chat,,Team,GB,Olivia Ashworth-Penn,olivia.ashworthpenn+support@example.org,"Our Austrian employee's social insurance number is 9258050268, where do I enter it?"
+76,2026-01-24,Email,,Team,IE,Daniel Dunmore,daniel.dunmore+support@example.org,"Please send the receipts to 79 Mill Row, Bristol BS1 4DJ, not the office. Thanks, Daniel Dunmore"
+77,2026-01-25,Chat,,Solo,AT,Elias Haselsteiner,elias.haselsteiner+support@mail.example.com,"Hallo, ich bin Elias Haselsteiner und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist e.haselsteiner@mail.example.com."
+78,2026-01-25,App review,2,Business,GB,James Thistlewood,jamesthistlewood@example.org,"Please send the receipts to 73 Mill Row, Bristol BS1 4DJ, not the office. Thanks, James"
+79,2026-01-26,App review,2,Solo,GB,Amelia Brindlecombe,ameliabrindlecombe@mail.example.com,The iPad app crashes when I attach a photo of a receipt. Version 6.13.4.
+80,2026-01-26,Chat,,Business,AT,Sabine Winterquell,s.winterquell@example.org,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 3507 061084 auf dem Lohnzettel.
+81,2026-01-26,Chat,,Team,AT,Lena Rosenpichler,lena.rosenpichler+support@example.com,"Mein Mann Lena Rosenpichler (geboren am 17. September 1968) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 8976 140394."
+82,2026-01-26,Chat,,Free,IE,Grace Brindlecombe,grace_brindlecombe43@example.org,The new interface is cleaner but the font in the invoice preview is far too small.
+83,2026-01-27,Email,,Free,IE,Hannah Quillfeather,hannah.quillfeather@example.net,"Please call me back on 07700 900137, it's about the invoice from 12 June 2024."
+84,2026-01-28,Chat,,Free,IE,Samuel Thistlewood,samuel.thistlewood+support@example.net,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+85,2026-01-28,NPS survey,10,Business,IE,Oliver Thistlewood,oliver.thistlewood+support@example.net,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+86,2026-01-28,NPS survey,8,Team,AT,Elisabeth Steinwander,elisabeth.steinwander+support@example.com,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+87,2026-01-30,App review,3,Free,AT,Sabine Winterquell,sabine.winterquell+support@example.net,"Im Exportlink http://example.com/u/42214 steht meine Kundennummer drin, ist das sicher?"
+88,2026-01-30,NPS survey,2,Solo,DE,Lena Steinwander,lenasteinwander@example.net,"Hallo, ich bin Lena und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist lenasteinwander@example.org."
+89,2026-01-30,NPS survey,6,Free,IE,Samuel Merriweather-Stone,samuel_merriweatherstone94@example.net,The monthly report export to Excel drops travel expenses. They show up in the app view.
+90,2026-01-30,Chat,,Free,AT,Sophie Birkenreiter,sophie.birkenreiter+support@example.org,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+91,2026-01-31,Chat,,Free,DE,Jürgen Mühlhofer,juergen.muehlhofer@example.net,Ich bin Steuerberaterin und betreue zwölf Mandanten. Ein Mandantenwechsel ohne Ausloggen würde viel Zeit sparen.
+92,2026-01-31,Chat,,Free,IE,George Hollinsby,g.hollinsby@mail.example.com,Refund went to DE50 7691 4698 1951 9737 66 according to your email but nothing has arrived yet.
+93,2026-02-01,Email,,Free,IE,Samuel Quillfeather,samuel.quillfeather+support@example.net,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+94,2026-02-01,NPS survey,4,Solo,GB,Daniel Ashworth-Penn,daniel.ashworthpenn+support@example.com,Ticket #74274: the bank feed disconnects every 90 days and I have to sign in again.
+95,2026-02-01,Chat,,Solo,IE,Chloe Hollinsby,Chloe_hollinsby49@example.net,The monthly report export to Excel drops travel expenses. They show up in the app view.
+96,2026-02-02,NPS survey,7,Business,GB,Thomas Dunmore,T.dunmore@mail.example.com,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+97,2026-02-02,App review,5,Free,IE,Oliver Thistlewood,oliverthistlewood@example.com,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+98,2026-02-02,Email,,Team,AT,Elisabeth Grubenhofer,e.grubenhofer@example.net,"Versicherungsnummer 7568 141158, bitte im Personalstamm hinterlegen."
+99,2026-02-02,Chat,,Free,IE,James Merriweather-Stone,james.merriweatherstone@example.org,"Our Austrian employee's social insurance number is 3344 200659, where do I enter it?"
+100,2026-02-02,Email,,Free,AT,Katharina Lindgruber,k.lindgruber@example.org,"Funktioniert, aber die Ladezeiten im Dashboard sind morgens unerträglich langsam."
+101,2026-02-03,Email,,Solo,GB,Henry Brindlecombe,henry.brindlecombe@example.net,"Since yesterday I can't log in, the two-factor SMS never arrives. My number is +44 (0)7700 900 640."
+102,2026-02-03,NPS survey,1,Business,IE,George Pendleworth,G.pendleworth@example.net,"Contact: George, george.pendleworth@mail.example.com, 020 7946 0795. Please get back to us this week or we'll cancel."
+103,2026-02-03,NPS survey,3,Solo,AT,Julia Kranzbichler,juliakranzbichler@example.com,"Versicherungsnummer 7054 160968, bitte im Personalstamm hinterlegen."
+104,2026-02-04,NPS survey,8,Free,DE,Felix Steinwander,felix_steinwander3@example.org,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+105,2026-02-04,Email,,Team,IE,Olivia Fenwick-Lowe,olivia_fenwicklowe91@example.org,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+106,2026-02-04,App review,2,Solo,IE,Amelia Fenwick-Lowe,a.fenwicklowe@example.com,"For the Austrian branch, use UID ATU98014040 on all invoices please."
+107,2026-02-05,Chat,,Solo,GB,Daniel Hollinsby,d.hollinsby@example.org,The new interface is cleaner but the font in the invoice preview is far too small.
+108,2026-02-05,NPS survey,8,Team,GB,George Calloway-Hart,george.callowayhart@example.net,"Why did the Team plan go up by €2,011.00? Nobody told us."
+109,2026-02-05,Chat,,Solo,GB,Oliver Ashworth-Penn,o.ashworthpenn@example.com,The time tracker on mobile sometimes resets to zero when the app goes to the background.
+110,2026-02-06,App review,3,Business,AT,Matthias Mühlhofer,matthiasmuehlhofer@example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+111,2026-02-06,NPS survey,8,Solo,IE,Henry Hollinsby,h.hollinsby@example.com,"Contact: Henry Hollinsby, Henry.hollinsby+support@example.org, 020 7946 0394. Please get back to us this week or we'll cancel."
+112,2026-02-06,Chat,,Team,IE,Lucy Pendleworth,lucy.pendleworth+support@example.org,The monthly report export to Excel drops travel expenses. They show up in the app view.
+113,2026-02-06,NPS survey,1,Business,AT,Maximilian Lindgruber,maximilian.lindgruber@mail.example.com,"Überweisung von AT868205221757139566 ist laut Bank raus, im System steht die Rechnung aber noch offen."
+114,2026-02-06,Email,,Free,IE,Henry Fenwick-Lowe,henryfenwicklowe@example.net,Order 10 939 9125 was charged twice (€689.00). I'd like a refund please.
+115,2026-02-06,App review,3,Solo,DE,Maximilian Grubenhofer,maximilian.grubenhofer@mail.example.com,"Im Exportlink https://example.com/account/40958 steht meine Kundennummer drin, ist das sicher?"
+116,2026-02-07,NPS survey,1,Free,GB,Emily Pendleworth,emily.pendleworth+support@example.org,"The card field rejects 5105 1051 0510 5101, is that a bug or did I mistype?"
+117,2026-02-07,Email,,Free,GB,Hannah Brindlecombe,hannah.brindlecombe+support@example.com,"For the credit check: Hannah, DOB: 1996-04-12, 65 Willow Lane, Bristol BS1 4DJ."
+118,2026-02-08,Email,,Business,AT,Matthias Mühlhofer,matthias.muehlhofer+support@example.org,"Das Feld IBAN akzeptiert DE74 2565 3085 3804 3145 73 nicht, ist das ein Bug?"
+119,2026-02-08,NPS survey,3,Free,DE,Elisabeth Winterquell,elisabeth.winterquell@example.net,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+120,2026-02-08,NPS survey,2,Business,AT,Lukas Weidenauer,lukas.weidenauer+support@example.org,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 3604250952 auf dem Lohnzettel.
+121,2026-02-08,NPS survey,8,Solo,GB,Daniel Pendleworth,d.pendleworth@example.net,"Please call me back on +44 (0)7700 900 604, it's about the invoice from 19 February 2025."
+122,2026-02-08,Chat,,Solo,DE,Julia Mühlhofer,juliamuehlhofer@example.org,"Funktioniert, aber die Ladezeiten im Dashboard sind morgens unerträglich langsam."
+123,2026-02-09,NPS survey,6,Free,IE,Hannah Dunmore,h.dunmore@example.org,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+124,2026-02-09,App review,1,Business,GB,James Hollinsby,jameshollinsby@mail.example.com,Refund went to DE81767780409946093516 according to your email but nothing has arrived yet.
+125,2026-02-09,App review,3,Team,GB,Henry Pendleworth,h.pendleworth@mail.example.com,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+126,2026-02-10,NPS survey,4,Solo,IE,Chloe Fenwick-Lowe,chloe_fenwicklowe18@example.net,"Good value. Reports could use more filters though, like by project and month."
+127,2026-02-11,Chat,,Business,GB,George Calloway-Hart,george.callowayhart@example.net,"Since yesterday I can't log in, the two-factor SMS never arrives. My number is +44 7700 900026."
+128,2026-02-11,App review,3,Business,GB,Emily Merriweather-Stone,emily_merriweatherstone95@example.org,"Please send the receipts to 70 Quarry Road, Leeds LS1 5AB, not the office. Thanks, Emily Merriweather-Stone"
+129,2026-02-11,NPS survey,6,Team,GB,Lucy Pendleworth,lucy_pendleworth38@example.org,Please charge 3782 822463 10005 from next month instead of invoicing us.
+130,2026-02-11,Email,,Free,IE,Hannah Pendleworth,hannahpendleworth@example.com,"Billing address changed to 73 Elmfield Close, Manchester M1 2WD but old invoices still show the previous one."
+131,2026-02-12,App review,3,Solo,DE,Hannah Rosenpichler,hannah_rosenpichler36@mail.example.com,"Mein Mann Hannah Rosenpichler (geb. 24.9.1950) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 3333 130659."
+132,2026-02-12,App review,2,Solo,GB,Hannah Ashworth-Penn,hannah.ashworthpenn+support@mail.example.com,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+133,2026-02-12,Email,,Solo,IE,Samuel Hollinsby,S.hollinsby@mail.example.com,Refund went to AT342159057579157625 according to your email but nothing has arrived yet.
+134,2026-02-12,App review,4,Solo,GB,Emily Pendleworth,emily.pendleworth@mail.example.com,SV number 8628 121162 keeps getting rejected by the payroll export.
+135,2026-02-12,Email,,Solo,GB,Emily Calloway-Hart,emilycallowayhart@example.org,"Our payroll needs each employee's born on 10 August 1976, there's no field for it."
+136,2026-02-13,Chat,,Team,IE,Olivia Fenwick-Lowe,olivia_fenwicklowe41@example.net,"Great tool, saves me half a day of bookkeeping every month."
+137,2026-02-13,App review,1,Team,AT,Julia Feldmoser,julia_feldmoser12@example.net,"Mein Mann Julia Feldmoser (geboren am 20. Juli 1989) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 6403 230780."
+138,2026-02-13,App review,4,Business,GB,Hannah Dunmore,hannah.dunmore@example.org,"Please send the receipts to 43 Quarry Road, Leeds LS1 5AB, not the office. Thanks, Hannah Dunmore"
+139,2026-02-13,Email,,Solo,AT,Sophie Rosenpichler,sophie_rosenpichler11@example.com,Der PDF-Export der Rechnungen dauert seit dem Update auf 6.30.1 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+140,2026-02-13,App review,3,Team,AT,Lukas Haselsteiner,lukas.haselsteiner+support@example.com,"Unsere neue UID lautet DE756890594, die alte bitte löschen."
+141,2026-02-13,NPS survey,8,Team,AT,Elisabeth Birkenreiter,Elisabeth_birkenreiter91@example.net,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+142,2026-02-13,Email,,Team,AT,Stefan Kranzbichler,stefan.kranzbichler@example.org,"Überweisung von DE03 5559 9432 6886 8908 86 ist laut Bank raus, im System steht die Rechnung aber noch offen."
+143,2026-02-14,App review,2,Team,AT,Lena Winterquell,lena.winterquell+support@mail.example.com,"Gutes Produkt, aber die Rechnungsnummern sollten fortlaufend pro Jahr beginnen dürfen."
+144,2026-02-14,Email,,Free,DE,Anna Feldmoser,annafeldmoser@mail.example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+145,2026-02-15,App review,2,Team,GB,Lucy Hollinsby,lucy_hollinsby10@mail.example.com,"For the Austrian branch, use UID DE890889243 on all invoices please."
+146,2026-02-15,Email,,Business,DE,Jürgen Ötzlinger,juergen.oetzlinger@example.com,Die Spesenabrechnung ist super – aber the mobile app still shows prices in USD statt Euro.
+147,2026-02-16,NPS survey,4,Team,AT,Stefan Birkenreiter,stefanbirkenreiter@example.org,"Überweisung von DE82 2906 9581 5085 1854 98 ist laut Bank raus, im System steht die Rechnung aber noch offen."
+148,2026-02-16,App review,4,Free,GB,Thomas Dunmore,thomas.dunmore@example.com,I can't find where to change the payment terms. The default is 14 days but we need 30.
+149,2026-02-17,Chat,,Free,AT,Jürgen Brunnthaler,juergenbrunnthaler@mail.example.com,"Wenn ich auf „Senden“ klicke, passiert nichts. Browser-Log zeigt einen Fehler, meine IP war 198.51.100.185."
+150,2026-02-17,NPS survey,8,Business,DE,Katharina Ahornegger,Katharina.ahornegger@example.com,"Wenn ich auf „Senden“ klicke, passiert nichts. Browser-Log zeigt einen Fehler, meine IP war 203.0.113.143."
+151,2026-02-17,App review,2,Business,IE,Samuel Brindlecombe,samuel.brindlecombe+support@example.net,Please add my colleague Samuel Brindlecombe (samuel.brindlecombe@example.com) as an admin on our workspace.
+152,2026-02-17,Chat,,Free,DE,Theresa Weidenauer,t.weidenauer@mail.example.com,"Das Feld IBAN akzeptiert AT90 7981 7788 5217 0592 nicht, ist das ein Bug?"
+153,2026-02-17,NPS survey,10,Team,GB,Lucy Dunmore,lucy.dunmore@example.org,Our German VAT number changed to DE931724426.
+154,2026-02-18,NPS survey,7,Team,AT,Hannah Feldmoser,hannah_feldmoser8@example.net,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+155,2026-02-18,NPS survey,3,Solo,AT,Lukas Mühlhofer,lukas_muehlhofer44@mail.example.com,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+156,2026-02-18,App review,5,Team,AT,Theresa Birkenreiter,theresa_birkenreiter25@example.net,"Super Tool, spart mir jeden Monat einen halben Tag Buchhaltung. Danke!"
+157,2026-02-18,App review,3,Solo,DE,Florian Mühlhofer,florian.muehlhofer+support@example.com,"Für die Steuerberatung brauche ich unsere UID ATU83185759 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+158,2026-02-18,Email,,Free,DE,Jonas Haselsteiner,j.haselsteiner@example.com,Die Spesenabrechnung ist super – aber the mobile app still shows prices in USD statt Euro.
+159,2026-02-19,App review,1,Team,AT,Sophie Steinwander,sophie_steinwander30@example.com,Abbuchung bitte künftig von der Karte 5555-5555-5555-4444 statt per Überweisung.
+160,2026-02-19,Email,,Solo,DE,Felix Weidenauer,f.weidenauer@example.org,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+161,2026-02-20,Chat,,Solo,GB,Emily Dunmore,emily.dunmore@example.com,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+162,2026-02-20,App review,1,Free,AT,Lukas Mühlhofer,l.muehlhofer@mail.example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+163,2026-02-20,Email,,Business,IE,Olivia Dunmore,o.dunmore@mail.example.com,"I was charged €1,925.99 on 18 January 2023 even though I downgraded to Free."
+164,2026-02-21,App review,5,Team,IE,Grace Dunmore,g.dunmore@example.org,"Dashboard takes forever to load in the morning, sometimes 20 seconds."
+165,2026-02-21,Chat,,Team,DE,Theresa Lindgruber,theresa_lindgruber18@example.net,"Mein Account läuft auf theresa_lindgruber77@example.com, die Rechnungen sollen aber an die Buchhaltung gehen."
+166,2026-02-21,App review,4,Free,GB,Megan Calloway-Hart,megan.callowayhart@example.org,"The card field rejects 4111 1111 1111 1112, is that a bug or did I mistype?"
+167,2026-02-21,Chat,,Business,DE,Jonas Talbacher,jonas_talbacher55@mail.example.com,Abbuchung bitte künftig von der Karte 4111-1111-1111-1111 statt per Überweisung.
+168,2026-02-22,Email,,Free,GB,Daniel Brindlecombe,daniel.brindlecombe@example.com,"Two logins from 198.51.100.207 were not me, please lock the account."
+169,2026-02-22,Email,,Solo,DE,Theresa Lindgruber,t.lindgruber@example.com,Der PDF-Export der Rechnungen dauert seit dem Update auf 5.22.2 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+170,2026-02-23,App review,1,Free,AT,Elisabeth Steinwander,elisabeth.steinwander+support@example.org,"Warum kostet der Team-Tarif plötzlich € 1 293,00 mehr? Darüber wurden wir nicht informiert."
+171,2026-02-23,Email,,Free,AT,Julia Ahornegger,juliaahornegger@mail.example.com,"Unsere neue UID lautet ATU29494384, die alte bitte löschen."
+172,2026-02-23,Chat,,Free,GB,Grace Dunmore,grace.dunmore@example.org,I can't find where to change the payment terms. The default is 14 days but we need 30.
+173,2026-02-23,NPS survey,0,Team,GB,Grace Merriweather-Stone,grace.merriweatherstone@example.com,The new interface is cleaner but the font in the invoice preview is far too small.
+174,2026-02-23,App review,2,Solo,GB,Megan Calloway-Hart,megan.callowayhart+support@example.net,The monthly report export to Excel drops travel expenses. They show up in the app view.
+175,2026-02-23,Chat,,Solo,AT,Katharina Steinwander,katharina.steinwander@example.com,"Rechnungsadresse geändert auf Rosenhügelstraße 82/10, 10115 Berlin, die alte Adresse erscheint aber weiter auf den PDFs."
+176,2026-02-23,NPS survey,2,Solo,DE,Katharina Birkenreiter,katharina.birkenreiter+support@example.net,Der PDF-Export der Rechnungen dauert seit dem Update auf 2.1.4 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+177,2026-02-23,Email,,Solo,IE,Samuel Calloway-Hart,samuelcallowayhart@example.com,"Billing address changed to 17 Elmfield Close, Manchester M1 2WD but old invoices still show the previous one."
+178,2026-02-23,Chat,,Business,DE,Anna Steinwander,anna.steinwander+support@mail.example.com,"Mein Mann Anna Steinwander (geb. 8.8.1989) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 9359210160."
+179,2026-02-24,NPS survey,7,Solo,DE,Lukas Ahornegger,l.ahornegger@example.net,"Funktioniert, aber die Ladezeiten im Dashboard sind morgens unerträglich langsam."
+180,2026-02-24,Email,,Team,AT,Jonas Weidenauer,Jonas.weidenauer@example.com,"Die Erinnerungsmail landet bei Kunden im Spam. Bitte prüfen, ob das am Absender liegt."
+181,2026-02-25,App review,1,Solo,IE,Oliver Merriweather-Stone,olivermerriweatherstone@example.com,"For the credit check: Oliver Merriweather-Stone, DOB: 1985-08-01, 91 Harbour Street, Manchester M1 2WD."
+182,2026-02-25,Chat,,Business,DE,Anna Feldmoser,Anna.feldmoser@mail.example.com,Der PDF-Export der Rechnungen dauert seit dem Update auf 6.26.7 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+183,2026-02-26,Email,,Free,IE,Amelia Fenwick-Lowe,amelia_fenwicklowe84@mail.example.com,The iPad app crashes when I attach a photo of a receipt. Version 5.30.1.
+184,2026-02-26,Chat,,Business,IE,Henry Pendleworth,Henrypendleworth@example.com,"Our Austrian employee's social insurance number is 5125 260167, where do I enter it?"
+185,2026-02-26,Chat,,Solo,AT,Lena Ötzlinger,lena.oetzlinger@mail.example.com,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+186,2026-02-26,Chat,,Free,IE,James Dunmore,jamesdunmore@example.net,Exporting invoices to PDF got really slow after the 6.14.3.48 update. Forty invoices take almost two minutes.
+187,2026-02-28,NPS survey,3,Team,AT,Hannah Weidenauer,h.weidenauer@mail.example.com,"Bestellung B-21428386 wurde doppelt abgebucht (€ 1 791,90). Ich möchte eine Gutschrift."
+188,2026-02-28,Chat,,Business,AT,Lena Kranzbichler,lena.kranzbichler+support@mail.example.com,"Bitte die Kartennummer 5555 5555 5555 4445 ignorieren, das war ein Tippfehler. Die richtige Karte ist 4111111111111111."
+189,2026-02-28,NPS survey,9,Free,IE,Hannah Fenwick-Lowe,h.fenwicklowe@mail.example.com,"Billing address changed to 79 Elmfield Close, Leeds LS1 5AB but old invoices still show the previous one."
+190,2026-03-01,NPS survey,5,Free,DE,Elisabeth Brunnthaler,Elisabeth.brunnthaler+support@example.org,"Im Exportlink https://example.com/account/11158 steht meine Kundennummer drin, ist das sicher?"
+191,2026-03-01,Email,,Business,IE,Amelia Ashworth-Penn,amelia.ashworthpenn+support@example.org,Exporting invoices to PDF got really slow after the 8.16.6 update. Forty invoices take almost two minutes.
+192,2026-03-01,App review,4,Solo,AT,Sabine Brunnthaler,sabine.brunnthaler+support@mail.example.com,"Die App stürzt auf dem iPad ab, sobald ich ein Foto vom Beleg anhängen will. Version 2.0.4.4."
+193,2026-03-01,App review,3,Solo,AT,Katharina Rosenpichler,katharina_rosenpichler42@example.com,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+194,2026-03-01,App review,2,Business,AT,Elias Talbacher,elias_talbacher56@example.com,"Im Exportlink https://app.example.org/invoices/88335?view=pdf steht meine Kundennummer drin, ist das sicher?"
+195,2026-03-02,App review,5,Team,DE,Theresa Feldmoser,theresa_feldmoser96@mail.example.com,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre AT405938991399206093, bitte korrigieren."
+196,2026-03-02,Email,,Free,IE,Oliver Thistlewood,oliver.thistlewood@example.com,Please charge 5105 1051 0510 5100 from next month instead of invoicing us.
+197,2026-03-02,NPS survey,2,Solo,IE,James Fenwick-Lowe,j.fenwicklowe@example.net,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+198,2026-03-02,Email,,Business,IE,George Calloway-Hart,georgecallowayhart@mail.example.com,"I was charged €1,758.50 on 11 June 2025 even though I downgraded to Free."
+199,2026-03-02,NPS survey,2,Team,GB,James Quillfeather,jamesquillfeather@example.org,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+200,2026-03-03,Chat,,Free,AT,Tobias Rosenpichler,T.rosenpichler@example.org,"Das Feld IBAN akzeptiert AT39 7857 0554 0231 3188 nicht, ist das ein Bug?"
+201,2026-03-03,Email,,Team,IE,George Ashworth-Penn,george_ashworthpenn25@example.com,Refund went to AT74 0993 3062 1195 9695 according to your email but nothing has arrived yet.
+202,2026-03-04,Email,,Business,AT,Julia Kranzbichler,j.kranzbichler@mail.example.com,"Wenn ich auf „Senden“ klicke, passiert nichts. Browser-Log zeigt einen Fehler, meine IP war 192.0.2.88."
+203,2026-03-04,App review,1,Team,DE,Julia Rosenpichler,julia_rosenpichler25@example.org,Login-Versuche von 198.51.100.53 und 192.0.2.126 waren nicht von mir!
+204,2026-03-05,App review,2,Solo,IE,Hannah Thistlewood,hannah.thistlewood+support@example.org,CSV import breaks accented characters: é and ë turn into question marks. Affects about a third of our clients.
+205,2026-03-05,Chat,,Business,AT,Florian Birkenreiter,florian.birkenreiter@example.net,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+206,2026-03-06,NPS survey,7,Solo,AT,Jonas Feldmoser,Jonas.feldmoser@mail.example.com,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+207,2026-03-06,Email,,Business,AT,Tobias Talbacher,t.talbacher@example.org,"Warum kostet der Team-Tarif plötzlich € 858,99 mehr? Darüber wurden wir nicht informiert."
+208,2026-03-06,NPS survey,0,Team,AT,Julia Ahornegger,julia.ahornegger@mail.example.com,Ich bin Steuerberaterin und betreue zwölf Mandanten. Ein Mandantenwechsel ohne Ausloggen würde viel Zeit sparen.
+209,2026-03-06,App review,3,Team,DE,Tobias Grubenhofer,t.grubenhofer@mail.example.com,"Exportiert man den Monatsbericht als Excel, fehlen die Fahrtkosten. In der Ansicht sind sie da."
+210,2026-03-07,NPS survey,3,Team,AT,Anna Grubenhofer,annagrubenhofer@example.org,"Den Link https://app.example.org/invoices/41858?view=pdf hat mir der Support geschickt, er führt aber nur auf eine leere Seite."
+211,2026-03-07,Email,,Free,AT,Florian Ötzlinger,florian.oetzlinger+support@example.net,"Sehr freundlicher Support, Florian Ötzlinger hat mir am Telefon super geholfen!"
+212,2026-03-08,Email,,Team,AT,Maximilian Kranzbichler,maximiliankranzbichler@mail.example.com,"Bitte die Kartennummer 5555 5555 5555 4445 ignorieren, das war ein Tippfehler. Die richtige Karte ist 5555-5555-5555-4444."
+213,2026-03-08,Email,,Business,IE,Chloe Hollinsby,chloehollinsby@mail.example.com,"The card field rejects 4111 1111 1111 1112, is that a bug or did I mistype?"
+214,2026-03-08,Email,,Business,AT,Maximilian Kranzbichler,maximilian.kranzbichler+support@example.com,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+215,2026-03-08,Email,,Free,IE,Megan Hollinsby,megan.hollinsby@example.net,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+216,2026-03-08,Email,,Team,DE,Lena Birkenreiter,lenabirkenreiter@example.org,"Exportiert man den Monatsbericht als Excel, fehlen die Fahrtkosten. In der Ansicht sind sie da."
+217,2026-03-08,App review,4,Solo,DE,Elisabeth Rosenpichler,elisabeth.rosenpichler+support@example.com,Abbuchung bitte künftig von der Karte 3782 822463 10005 statt per Überweisung.
+218,2026-03-09,App review,1,Free,DE,Matthias Talbacher,matthias.talbacher+support@example.org,"Ich habe meine Kreditkarte 3782 822463 10005 hinterlegt, trotzdem steht im Konto „Zahlung fehlgeschlagen“."
+219,2026-03-09,Email,,Free,DE,Lena Weidenauer,lenaweidenauer@example.com,"Bestellung B-64035765 wurde doppelt abgebucht (€ 2 446,99). Ich möchte eine Gutschrift."
+220,2026-03-09,NPS survey,7,Business,IE,Olivia Hollinsby,olivia_hollinsby94@example.org,"Please send the receipts to 58 Elmfield Close, Bristol BS1 4DJ, not the office. Thanks, Olivia"
+221,2026-03-10,NPS survey,8,Team,GB,Daniel Calloway-Hart,d.callowayhart@example.com,"I added my card 5555-5555-5555-4444 but the account still says ""payment failed""."
+222,2026-03-10,App review,4,Business,IE,George Ashworth-Penn,g.ashworthpenn@example.com,Please charge 3782 822463 10005 from next month instead of invoicing us.
+223,2026-03-11,Email,,Free,AT,Julia Mühlhofer,Juliamuehlhofer@example.com,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+224,2026-03-11,NPS survey,1,Solo,IE,Samuel Pendleworth,samuel_pendleworth15@example.org,"Our payroll needs each employee's born on 13 May 1995, there's no field for it."
+225,2026-03-11,NPS survey,8,Solo,GB,Olivia Dunmore,olivia.dunmore@example.com,"Order 33 093 4547 was charged twice (€2,379.90). I'd like a refund please."
+226,2026-03-11,Email,,Free,AT,Maximilian Steinwander,maximiliansteinwander@mail.example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 2169210299 auf dem Lohnzettel.
+227,2026-03-12,Email,,Team,AT,Elisabeth Haselsteiner,elisabeth_haselsteiner22@example.com,"Mein Mann Elisabeth (geboren am 1. Juli 1966) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 6308180367."
+228,2026-03-13,App review,4,Team,AT,Hannah Winterquell,hannah_winterquell59@example.org,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+229,2026-03-13,App review,3,Business,IE,Thomas Dunmore,Thomas.dunmore@example.net,I can't find where to change the payment terms. The default is 14 days but we need 30.
+230,2026-03-13,NPS survey,3,Free,IE,Oliver Dunmore,o.dunmore@example.org,"Billing address changed to 19 Mill Row, Manchester M1 2WD but old invoices still show the previous one."
+231,2026-03-13,Chat,,Solo,AT,Felix Haselsteiner,Felix.haselsteiner+support@example.com,"Funktioniert, aber die Ladezeiten im Dashboard sind morgens unerträglich langsam."
+232,2026-03-13,NPS survey,6,Business,AT,Felix Rosenpichler,felix_rosenpichler32@example.org,"Für die Steuerberatung brauche ich unsere UID DE973009155 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+233,2026-03-14,App review,4,Business,AT,Julia Winterquell,j.winterquell@mail.example.com,"Gutes Produkt, aber die Rechnungsnummern sollten fortlaufend pro Jahr beginnen dürfen."
+234,2026-03-15,App review,5,Business,GB,Olivia Dunmore,olivia_dunmore71@example.com,"The share link https://app.example.org/invoices/18626?view=pdf is visible to anyone, is that intended?"
+235,2026-03-15,Email,,Team,AT,Felix Rosenpichler,felix.rosenpichler@example.net,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre AT831468334300594577, bitte korrigieren."
+236,2026-03-15,App review,4,Free,AT,Florian Weidenauer,florianweidenauer@example.com,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+237,2026-03-15,App review,3,Business,AT,Maximilian Steinwander,maximiliansteinwander@mail.example.com,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+238,2026-03-15,NPS survey,0,Solo,DE,Katharina Winterquell,katharina.winterquell+support@example.org,"Mein Mann Katharina Winterquell (Geburtsdatum: 12.04.1993) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 8460 271254."
+239,2026-03-16,Chat,,Team,IE,Grace Hollinsby,g.hollinsby@mail.example.com,The time tracker on mobile sometimes resets to zero when the app goes to the background.
+240,2026-03-16,Chat,,Free,GB,James Brindlecombe,James_brindlecombe56@example.com,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+241,2026-03-16,Chat,,Free,DE,Tobias Birkenreiter,T.birkenreiter@example.net,Ticket #66880: Die Synchronisierung mit dem Bankkonto bricht nach 90 Tagen ab und ich muss mich neu anmelden.
+242,2026-03-16,App review,2,Team,IE,George Quillfeather,georgequillfeather@example.com,The new interface is cleaner but the font in the invoice preview is far too small.
+243,2026-03-17,App review,3,Solo,AT,Lena Winterquell,lena.winterquell@example.org,"Seit gestern kann ich mich nicht mehr einloggen, die Zwei-Faktor-SMS kommt nicht an. Meine Nummer: 0049 30 23125 364"
+244,2026-03-17,NPS survey,10,Solo,IE,Henry Hollinsby,henry.hollinsby+support@example.net,"Why did the Team plan go up by €2,481.00? Nobody told us."
+245,2026-03-17,App review,1,Free,DE,Theresa Mühlhofer,theresa.muehlhofer@example.org,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+246,2026-03-18,NPS survey,9,Solo,IE,Henry Calloway-Hart,henry.callowayhart@mail.example.com,The iPad app crashes when I attach a photo of a receipt. Version 1.15.4.
+247,2026-03-18,Chat,,Free,GB,Samuel Fenwick-Lowe,samuelfenwicklowe@example.net,"Our payroll needs each employee's date of birth 03/08/1959, there's no field for it."
+248,2026-03-19,Chat,,Solo,AT,Hannah Ahornegger,hannah_ahornegger36@mail.example.com,"Überweisung von AT20 5333 5305 0245 8243 ist laut Bank raus, im System steht die Rechnung aber noch offen."
+249,2026-03-19,App review,2,Free,GB,James Ashworth-Penn,jamesashworthpenn@mail.example.com,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+250,2026-03-19,App review,2,Solo,AT,Tobias Rosenpichler,Tobias.rosenpichler@example.net,"Sehr freundlicher Support, Tobias Rosenpichler hat mir am Telefon super geholfen!"
+251,2026-03-19,Email,,Business,GB,James Fenwick-Lowe,j.fenwicklowe@mail.example.com,"Please call me back on +44 (0)7700 900 771, it's about the invoice from 5 December 2026."
+252,2026-03-20,Chat,,Free,AT,Anna Mühlhofer,anna.muehlhofer@example.org,"Super Tool, spart mir jeden Monat einen halben Tag Buchhaltung. Danke!"
+253,2026-03-21,Chat,,Solo,GB,Thomas Ashworth-Penn,thomas.ashworthpenn+support@mail.example.com,Please add my colleague Thomas Ashworth-Penn (thomasashworthpenn@mail.example.com) as an admin on our workspace.
+254,2026-03-21,Chat,,Solo,GB,Thomas Ashworth-Penn,thomas.ashworthpenn@example.net,"Please send the receipts to 117 Mill Row, Bristol BS1 4DJ, not the office. Thanks, Thomas Ashworth-Penn"
+255,2026-03-21,Email,,Business,AT,Felix Feldmoser,felix_feldmoser9@mail.example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 4819151171 auf dem Lohnzettel.
+256,2026-03-22,NPS survey,1,Solo,IE,Thomas Thistlewood,thomas.thistlewood@example.com,"I added my card 4012-8888-8888-1881 but the account still says ""payment failed""."
+257,2026-03-22,Chat,,Solo,DE,Jürgen Kranzbichler,juergen.kranzbichler@example.org,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+258,2026-03-23,Email,,Solo,AT,Marie Feldmoser,Marie.feldmoser@mail.example.com,"Die App stürzt auf dem iPad ab, sobald ich ein Foto vom Beleg anhängen will. Version 3.19.2.61."
+259,2026-03-23,App review,5,Free,IE,Chloe Fenwick-Lowe,Chloe_fenwicklowe2@example.com,SV number 8290 210255 keeps getting rejected by the payroll export.
+260,2026-03-23,NPS survey,4,Business,AT,Jürgen Weidenauer,juergen.weidenauer@example.org,"Für die Steuerberatung brauche ich unsere UID DE336691333 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+261,2026-03-23,NPS survey,2,Solo,AT,Theresa Mühlhofer,t.muehlhofer@example.net,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+262,2026-03-23,App review,2,Business,GB,Hannah Calloway-Hart,hannah.callowayhart@example.net,Ticket #71111: the bank feed disconnects every 90 days and I have to sign in again.
+263,2026-03-24,App review,3,Solo,IE,Emily Hollinsby,e.hollinsby@example.com,"For the credit check: Emily Hollinsby, date of birth 11/07/1950, 28 Harbour Street, Manchester M1 2WD."
+264,2026-03-24,NPS survey,6,Team,AT,Jonas Winterquell,jonas_winterquell72@example.com,"Für die Steuerberatung brauche ich unsere UID ATU24509324 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+265,2026-03-24,NPS survey,6,Free,GB,Samuel Pendleworth,samuel.pendleworth@example.net,Our German VAT number changed to DE239783508.
+266,2026-03-24,NPS survey,3,Solo,GB,James Fenwick-Lowe,james.fenwicklowe@example.com,"Why did the Team plan go up by €1,172.50? Nobody told us."
+267,2026-03-25,Chat,,Free,GB,Grace Thistlewood,G.thistlewood@mail.example.com,"Contact: Grace Thistlewood, grace.thistlewood+support@mail.example.com, +44 20 7946 0327. Please get back to us this week or we'll cancel."
+268,2026-03-25,Email,,Solo,DE,Stefan Ahornegger,stefanahornegger@example.com,Abbuchung bitte künftig von der Karte 4111 1111 1111 1111 statt per Überweisung.
+269,2026-03-25,Email,,Business,GB,Emily Hollinsby,emily_hollinsby80@example.com,SV number 7032100251 keeps getting rejected by the payroll export.
+270,2026-03-26,Chat,,Free,AT,Julia Winterquell,julia.winterquell@example.net,"Für den Kreditantrag: Julia Winterquell, Geburtsdatum: 03.11.1970, Birkenallee 85, 50667 Köln."
+271,2026-03-26,Email,,Solo,GB,Lucy Calloway-Hart,l.callowayhart@mail.example.com,"For the credit check: Lucy Calloway-Hart, date of birth 12/11/1986, 79 Quarry Road, Manchester M1 2WD."
+272,2026-03-27,NPS survey,4,Business,IE,Thomas Pendleworth,thomas_pendleworth46@mail.example.com,"Please send the receipts to 134 Willow Lane, Leeds LS1 5AB, not the office. Thanks, Thomas Pendleworth"
+273,2026-03-27,NPS survey,8,Solo,AT,Jonas Lindgruber,jonas.lindgruber+support@example.com,"Sehr freundlicher Support, Jonas Lindgruber hat mir am Telefon super geholfen!"
+274,2026-03-27,Email,,Solo,GB,George Ashworth-Penn,george_ashworthpenn39@example.net,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+275,2026-03-27,App review,5,Business,AT,Matthias Lindgruber,matthias.lindgruber@example.net,Ich bin Steuerberaterin und betreue zwölf Mandanten. Ein Mandantenwechsel ohne Ausloggen würde viel Zeit sparen.
+276,2026-03-27,NPS survey,1,Free,AT,Lukas Winterquell,lukas.winterquell@mail.example.com,"Den Link www.example.net/profile/74321 hat mir der Support geschickt, er führt aber nur auf eine leere Seite."
+277,2026-03-28,Chat,,Business,DE,Elisabeth Steinwander,elisabeth_steinwander77@example.org,"Rechnungsadresse geändert auf Am Steinfeld 54/8, 8010 Graz, die alte Adresse erscheint aber weiter auf den PDFs."
+278,2026-03-28,Chat,,Solo,IE,Henry Thistlewood,henry.thistlewood@example.com,Our German VAT number changed to ATU74388986.
+279,2026-03-28,NPS survey,10,Business,GB,Thomas Fenwick-Lowe,thomas_fenwicklowe25@mail.example.com,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+280,2026-03-28,Email,,Free,DE,Felix Grubenhofer,felix.grubenhofer+support@example.org,"Bitte die Kartennummer 4012 8888 8888 1882 ignorieren, das war ein Tippfehler. Die richtige Karte ist 4012 8888 8888 1881."
+281,2026-03-28,Chat,,Solo,GB,Emily Quillfeather,e.quillfeather@example.com,Order 20 133 1394 was charged twice (€350.90). I'd like a refund please.
+282,2026-03-29,Chat,,Free,IE,Hannah Merriweather-Stone,hannah.merriweatherstone+support@example.net,SV number 6576 210155 keeps getting rejected by the payroll export.
+283,2026-03-29,NPS survey,5,Free,DE,Stefan Kranzbichler,stefan_kranzbichler11@example.net,Der PDF-Export der Rechnungen dauert seit dem Update auf 8.6.7 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+284,2026-03-29,Chat,,Free,GB,Chloe Fenwick-Lowe,chloe.fenwicklowe+support@example.net,CSV import breaks accented characters: é and ë turn into question marks. Affects about a third of our clients.
+285,2026-03-29,Email,,Team,AT,Tobias Talbacher,Tobias_talbacher46@example.net,"Für den Kreditantrag: Tobias Talbacher, geb. 4.10.1965, Birkenallee 22, 8010 Graz."
+286,2026-03-29,NPS survey,5,Solo,IE,Samuel Fenwick-Lowe,s.fenwicklowe@example.net,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+287,2026-03-30,NPS survey,9,Free,AT,Lukas Brunnthaler,L.brunnthaler@example.org,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+288,2026-03-30,Email,,Team,DE,Katharina Talbacher,katharinatalbacher@example.net,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+289,2026-03-30,Email,,Free,IE,Emily Merriweather-Stone,emily.merriweatherstone+support@example.org,"I added my card 5105 1051 0510 5100 but the account still says ""payment failed""."
+290,2026-03-31,NPS survey,8,Solo,IE,Thomas Ashworth-Penn,thomasashworthpenn@example.net,SV number 2575 090894 keeps getting rejected by the payroll export.
+291,2026-03-31,App review,1,Solo,GB,Samuel Quillfeather,samuelquillfeather@example.org,Our German VAT number changed to ATU88495708.
+292,2026-03-31,Email,,Team,AT,Katharina Weidenauer,katharina_weidenauer20@example.net,"Die Erinnerungsmail landet bei Kunden im Spam. Bitte prüfen, ob das am Absender liegt."
+293,2026-03-31,Email,,Free,DE,Felix Feldmoser,felix_feldmoser30@example.com,"Funktioniert, aber die Ladezeiten im Dashboard sind morgens unerträglich langsam."
+294,2026-04-01,NPS survey,2,Solo,AT,Maximilian Ahornegger,maximilian_ahornegger54@example.org,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+295,2026-04-01,App review,1,Business,AT,Jonas Steinwander,jonas_steinwander57@example.org,"Warum kostet der Team-Tarif plötzlich € 1 093,50 mehr? Darüber wurden wir nicht informiert."
+296,2026-04-01,NPS survey,4,Team,AT,Lena Ötzlinger,lena.oetzlinger+support@example.com,"Das Feld IBAN akzeptiert AT14 6077 7822 1527 0158 nicht, ist das ein Bug?"
+297,2026-04-01,App review,5,Business,IE,James Quillfeather,james_quillfeather40@example.org,"Hi, I'm James Quillfeather and I accidentally created two accounts. Can you merge them? My email is jamesquillfeather@example.com."
+298,2026-04-01,App review,4,Team,DE,Lukas Birkenreiter,Lukas.birkenreiter+support@mail.example.com,Ich bin Steuerberaterin und betreue zwölf Mandanten. Ein Mandantenwechsel ohne Ausloggen würde viel Zeit sparen.
+299,2026-04-01,Email,,Team,AT,Stefan Feldmoser,stefan.feldmoser@example.com,"Warum kostet der Team-Tarif plötzlich € 1 583,00 mehr? Darüber wurden wir nicht informiert."
+300,2026-04-02,Email,,Business,GB,Samuel Calloway-Hart,Samuel.callowayhart@example.net,"Why did the Team plan go up by €1,802.90? Nobody told us."
+301,2026-04-02,NPS survey,3,Solo,IE,Chloe Hollinsby,chloe.hollinsby+support@example.org,The iPad app crashes when I attach a photo of a receipt. Version 4.8.7.62.
+302,2026-04-02,Email,,Business,IE,Olivia Brindlecombe,olivia.brindlecombe+support@example.com,"The card field rejects 4111 1111 1111 1112, is that a bug or did I mistype?"
+303,2026-04-02,App review,5,Free,AT,Florian Haselsteiner,florian.haselsteiner+support@mail.example.com,Die Spesenabrechnung ist super – aber the mobile app still shows prices in USD statt Euro.
+304,2026-04-02,NPS survey,10,Business,AT,Matthias Ahornegger,matthiasahornegger@example.net,"Ich habe meine Kreditkarte 5555 5555 5555 4444 hinterlegt, trotzdem steht im Konto „Zahlung fehlgeschlagen“."
+305,2026-04-02,App review,5,Team,AT,Julia Haselsteiner,julia.haselsteiner+support@example.net,"Rechnungsadresse geändert auf Rosenhügelstraße 75/10, 4600 Wels, die alte Adresse erscheint aber weiter auf den PDFs."
+306,2026-04-02,Chat,,Team,DE,Florian Ötzlinger,Florian_oetzlinger39@mail.example.com,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+307,2026-04-04,Email,,Free,AT,Maximilian Grubenhofer,m.grubenhofer@example.org,"Bitte rufen Sie mich unter +43 664 647 1719 zurück, es geht um die Rechnung vom 19.12.2025."
+308,2026-04-04,Email,,Business,IE,Lucy Brindlecombe,l.brindlecombe@mail.example.com,"Solid product, but invoice numbers should be able to restart each year."
+309,2026-04-04,App review,3,Free,DE,Lena Grubenhofer,lenagrubenhofer@mail.example.com,"Für den Kreditantrag: Lena Grubenhofer, Geburtsdatum: 05.09.1977, Ahornweg 128, 8010 Graz."
+310,2026-04-05,NPS survey,9,Business,GB,Olivia Thistlewood,Olivia_thistlewood31@example.com,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+311,2026-04-05,Chat,,Team,DE,Maximilian Grubenhofer,maximiliangrubenhofer@example.org,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+312,2026-04-06,NPS survey,2,Solo,IE,Emily Ashworth-Penn,emily.ashworthpenn+support@example.org,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 198.51.100.41."
+313,2026-04-06,App review,2,Free,IE,Chloe Fenwick-Lowe,chloe.fenwicklowe@example.net,Exporting invoices to PDF got really slow after the 6.23.2 update. Forty invoices take almost two minutes.
+314,2026-04-06,NPS survey,1,Team,GB,Thomas Calloway-Hart,thomascallowayhart@example.com,"Good value. Reports could use more filters though, like by project and month."
+315,2026-04-06,Email,,Solo,GB,Daniel Dunmore,daniel.dunmore+support@example.com,"Order 7358-0265-3246 was charged twice (€1,539.50). I'd like a refund please."
+316,2026-04-06,Email,,Solo,DE,Hannah Talbacher,hannah_talbacher30@example.net,"Die App stürzt auf dem iPad ab, sobald ich ein Foto vom Beleg anhängen will. Version 4.5.7.53."
+317,2026-04-07,NPS survey,8,Free,DE,Hannah Feldmoser,hannah.feldmoser+support@example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 2405 150866 auf dem Lohnzettel.
+318,2026-04-07,NPS survey,4,Solo,IE,James Ashworth-Penn,james.ashworthpenn+support@example.net,"For the Austrian branch, use UID DE870123821 on all invoices please."
+319,2026-04-07,App review,5,Business,GB,Henry Pendleworth,h.pendleworth@example.com,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+320,2026-04-07,Chat,,Team,AT,Jonas Ötzlinger,j.oetzlinger@example.org,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+321,2026-04-07,Email,,Business,AT,Julia Kranzbichler,julia.kranzbichler@example.net,"Für den Kreditantrag: Julia Kranzbichler, geboren am 08.12.1950, Am Steinfeld 25, 5020 Salzburg."
+322,2026-04-07,Email,,Free,IE,Emily Fenwick-Lowe,emily_fenwicklowe98@example.net,"Hi, I'm Emily Fenwick-Lowe and I accidentally created two accounts. Can you merge them? My email is emily.fenwicklowe@example.net."
+323,2026-04-08,App review,4,Solo,DE,Sabine Rosenpichler,Sabine_rosenpichler5@example.com,"Im Exportlink http://example.com/u/79348 steht meine Kundennummer drin, ist das sicher?"
+324,2026-04-08,App review,4,Team,AT,Florian Ötzlinger,florianoetzlinger@mail.example.com,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+325,2026-04-08,App review,5,Business,AT,Lukas Steinwander,lukas.steinwander@example.org,Login-Versuche von 203.0.113.156 und 192.0.2.167 waren nicht von mir!
+326,2026-04-09,Chat,,Free,AT,Tobias Winterquell,tobiaswinterquell@example.org,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre DE43 2646 9121 2431 4291 05, bitte korrigieren."
+327,2026-04-09,Email,,Team,AT,Jonas Birkenreiter,jonas.birkenreiter+support@example.com,"Seit gestern kann ich mich nicht mehr einloggen, die Zwei-Faktor-SMS kommt nicht an. Meine Nummer: 030 23125341"
+328,2026-04-09,App review,5,Solo,AT,Florian Ötzlinger,florianoetzlinger@example.net,"Hallo, ich bin Florian Ötzlinger und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist Florian_oetzlinger90@mail.example.com."
+329,2026-04-09,Email,,Team,IE,Chloe Hollinsby,chloe.hollinsby@example.net,"For the Austrian branch, use UID ATU67898714 on all invoices please."
+330,2026-04-09,Email,,Solo,IE,Chloe Fenwick-Lowe,chloe_fenwicklowe53@example.net,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 2001:db8::47a6."
+331,2026-04-09,NPS survey,7,Solo,GB,Henry Thistlewood,henrythistlewood@mail.example.com,"Two logins from 2001:db8::b87b were not me, please lock the account."
+332,2026-04-10,Email,,Team,GB,Olivia Calloway-Hart,Olivia.callowayhart@example.net,"For the Austrian branch, use UID DE619394211 on all invoices please."
+333,2026-04-11,Email,,Solo,AT,Sabine Haselsteiner,sabine.haselsteiner@mail.example.com,Login-Versuche von 203.0.113.154 und 192.0.2.161 waren nicht von mir!
+334,2026-04-11,Chat,,Team,GB,Megan Dunmore,megan.dunmore+support@example.net,Refund went to DE57 2865 0418 8673 5391 65 according to your email but nothing has arrived yet.
+335,2026-04-12,Email,,Solo,GB,Amelia Ashworth-Penn,amelia_ashworthpenn53@example.org,Please charge 5105-1051-0510-5100 from next month instead of invoicing us.
+336,2026-04-14,App review,1,Free,GB,Megan Thistlewood,megan_thistlewood91@example.net,"Please call me back on +44 (0)7700 900 168, it's about the invoice from 17 May 2023."
+337,2026-04-15,NPS survey,9,Team,GB,Daniel Pendleworth,daniel.pendleworth@example.com,"Please call me back on 020 7946 0760, it's about the invoice from 20 July 2025."
+338,2026-04-15,Email,,Solo,DE,Maximilian Feldmoser,maximilian.feldmoser+support@example.com,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+339,2026-04-15,App review,2,Business,GB,Chloe Hollinsby,chloe_hollinsby73@example.org,Order 9311-4630-2106 was charged twice (€88.00). I'd like a refund please.
+340,2026-04-16,App review,1,Business,AT,Hannah Kranzbichler,hannahkranzbichler@example.com,"Mein Mann Hannah Kranzbichler (geboren am 13. Juni 2001) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 5042 101291."
+341,2026-04-16,App review,5,Solo,GB,Megan Fenwick-Lowe,meganfenwicklowe@mail.example.com,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+342,2026-04-17,App review,5,Solo,GB,Daniel Hollinsby,daniel.hollinsby@example.com,The iPad app crashes when I attach a photo of a receipt. Version 5.13.3.16.
+343,2026-04-17,App review,1,Free,GB,Thomas Thistlewood,thomas.thistlewood+support@example.com,"For the Austrian branch, use UID ATU40452764 on all invoices please."
+344,2026-04-17,Chat,,Business,AT,Elias Winterquell,elias_winterquell78@example.com,"Bestellung 62 216 6450 wurde doppelt abgebucht (€ 1 083,90). Ich möchte eine Gutschrift."
+345,2026-04-17,NPS survey,7,Free,DE,Felix Grubenhofer,felixgrubenhofer@mail.example.com,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+346,2026-04-18,Email,,Business,DE,Lukas Weidenauer,lukas_weidenauer10@mail.example.com,"Ich habe meine Kreditkarte 4012-8888-8888-1881 hinterlegt, trotzdem steht im Konto „Zahlung fehlgeschlagen“."
+347,2026-04-18,Chat,,Business,GB,Hannah Ashworth-Penn,h.ashworthpenn@example.org,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 198.51.100.114."
+348,2026-04-18,Email,,Solo,DE,Maximilian Lindgruber,maximilian.lindgruber@example.com,"Mein Account läuft auf maximilian_lindgruber30@example.org, die Rechnungen sollen aber an die Buchhaltung gehen."
+349,2026-04-18,Chat,,Team,GB,Chloe Calloway-Hart,chloe.callowayhart@mail.example.com,"For the Austrian branch, use UID DE646258792 on all invoices please."
+350,2026-04-19,NPS survey,6,Solo,AT,Sophie Ötzlinger,s.oetzlinger@example.com,"Mein Account läuft auf sophie.oetzlinger+support@mail.example.com, die Rechnungen sollen aber an die Buchhaltung gehen."
+351,2026-04-19,Email,,Team,IE,Olivia Brindlecombe,olivia.brindlecombe@mail.example.com,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+352,2026-04-19,NPS survey,0,Solo,AT,Elias Haselsteiner,e.haselsteiner@mail.example.com,"Seit gestern kann ich mich nicht mehr einloggen, die Zwei-Faktor-SMS kommt nicht an. Meine Nummer: +43 (0) 699 551 01 49"
+353,2026-04-20,App review,2,Team,AT,Elias Birkenreiter,e.birkenreiter@example.net,"Das Feld IBAN akzeptiert DE31 6447 5783 7974 0542 50 nicht, ist das ein Bug?"
+354,2026-04-20,NPS survey,6,Solo,AT,Elisabeth Winterquell,e.winterquell@example.org,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre AT97 3533 9610 2144 7414, bitte korrigieren."
+355,2026-04-21,Chat,,Solo,GB,Oliver Fenwick-Lowe,O.fenwicklowe@example.com,The new interface is cleaner but the font in the invoice preview is far too small.
+356,2026-04-22,Chat,,Team,AT,Sophie Winterquell,s.winterquell@mail.example.com,"Für die Steuerberatung brauche ich unsere UID ATU94316883 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+357,2026-04-22,NPS survey,0,Free,DE,Elias Feldmoser,e.feldmoser@mail.example.com,"Bestellung B-91398976 wurde doppelt abgebucht (€ 2 046,00). Ich möchte eine Gutschrift."
+358,2026-04-22,Chat,,Team,GB,George Pendleworth,g.pendleworth@mail.example.com,"Good value. Reports could use more filters though, like by project and month."
+359,2026-04-22,Chat,,Business,GB,Chloe Dunmore,chloedunmore@example.com,Ticket #56093: the bank feed disconnects every 90 days and I have to sign in again.
+360,2026-04-22,NPS survey,4,Solo,GB,Thomas Calloway-Hart,t.callowayhart@example.net,"Good value. Reports could use more filters though, like by project and month."
+361,2026-04-23,Email,,Free,DE,Theresa Feldmoser,t.feldmoser@example.com,"Kontakt: Theresa, theresa_feldmoser18@example.org, +43 650 913 1721. Bitte bis Ende der Woche melden, sonst kündigen wir."
+362,2026-04-23,App review,2,Business,AT,Julia Weidenauer,juliaweidenauer@example.com,"Für die Steuerberatung brauche ich unsere UID DE710755292 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+363,2026-04-23,App review,1,Free,DE,Lena Ahornegger,lena_ahornegger79@example.com,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+364,2026-04-23,NPS survey,1,Free,IE,George Calloway-Hart,george.callowayhart@example.net,Support sent me http://example.com/u/31023 but it only shows a blank page.
+365,2026-04-23,App review,4,Solo,IE,Thomas Calloway-Hart,thomas.callowayhart+support@example.com,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+366,2026-04-24,Chat,,Business,DE,Theresa Mühlhofer,theresa_muehlhofer39@example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 5138181265 auf dem Lohnzettel.
+367,2026-04-25,App review,4,Free,IE,Henry Ashworth-Penn,h.ashworthpenn@example.net,The monthly report export to Excel drops travel expenses. They show up in the app view.
+368,2026-04-25,Chat,,Team,IE,Chloe Thistlewood,chloe.thistlewood+support@mail.example.com,"I was charged €1,895.00 on 10 April 2025 even though I downgraded to Free."
+369,2026-04-25,Email,,Free,GB,Emily Fenwick-Lowe,e.fenwicklowe@mail.example.com,I'd love to pull hours straight from my calendar instead of typing everything twice.
+370,2026-04-26,App review,2,Business,AT,Theresa Birkenreiter,theresa.birkenreiter+support@example.org,Ticket #31107: Die Synchronisierung mit dem Bankkonto bricht nach 90 Tagen ab und ich muss mich neu anmelden.
+371,2026-04-26,Chat,,Team,AT,Tobias Birkenreiter,t.birkenreiter@mail.example.com,"Die App stürzt auf dem iPad ab, sobald ich ein Foto vom Beleg anhängen will. Version 3.0.4."
+372,2026-04-27,NPS survey,1,Business,IE,Hannah Hollinsby,hannah.hollinsby+support@example.com,"For the Austrian branch, use UID DE109980220 on all invoices please."
+373,2026-04-27,NPS survey,3,Solo,DE,Theresa Ötzlinger,theresa_oetzlinger38@example.org,"Kontakt: Theresa Ötzlinger, t.oetzlinger@mail.example.com, 030 23125838. Bitte bis Ende der Woche melden, sonst kündigen wir."
+374,2026-04-27,App review,4,Free,IE,Lucy Ashworth-Penn,lucyashworthpenn@example.org,I can't find where to change the payment terms. The default is 14 days but we need 30.
+375,2026-04-27,NPS survey,6,Free,AT,Jürgen Brunnthaler,Juergen.brunnthaler+support@example.com,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+376,2026-04-28,Email,,Team,IE,Grace Pendleworth,grace.pendleworth+support@example.com,"Hi, I'm Grace and I accidentally created two accounts. Can you merge them? My email is grace_pendleworth30@example.net."
+377,2026-04-28,Email,,Business,GB,Daniel Quillfeather,d.quillfeather@example.com,"Two logins from 192.0.2.20 were not me, please lock the account."
+378,2026-04-28,App review,4,Solo,IE,Samuel Calloway-Hart,samuel.callowayhart+support@example.org,"Contact: Samuel, Samuel.callowayhart@example.com, +44 (0)7700 900 037. Please get back to us this week or we'll cancel."
+379,2026-04-28,App review,2,Team,IE,Lucy Dunmore,lucy.dunmore@example.net,The iPad app crashes when I attach a photo of a receipt. Version 6.5.8.
+380,2026-04-28,App review,1,Free,AT,Lukas Steinwander,lukas.steinwander@example.org,"Unsere neue UID lautet ATU93157592, die alte bitte löschen."
+381,2026-04-28,Email,,Free,IE,Amelia Quillfeather,ameliaquillfeather@mail.example.com,Our German VAT number changed to ATU20439586.
+382,2026-04-29,Email,,Free,AT,Stefan Birkenreiter,s.birkenreiter@example.net,"Mein Mann Stefan Birkenreiter (Geburtsdatum: 08.12.1953) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 6643 020766."
+383,2026-04-29,Chat,,Business,GB,James Ashworth-Penn,j.ashworthpenn@example.com,"The share link https://example.com/account/26839 is visible to anyone, is that intended?"
+384,2026-04-29,Email,,Business,GB,Daniel Ashworth-Penn,daniel.ashworthpenn@example.com,"The share link www.example.net/profile/67417 is visible to anyone, is that intended?"
+385,2026-04-29,App review,4,Free,IE,Henry Brindlecombe,henry.brindlecombe@example.com,"Our payroll needs each employee's DOB: 2003-01-14, there's no field for it."
+386,2026-04-30,App review,5,Free,AT,Sophie Kranzbichler,sophie.kranzbichler+support@mail.example.com,"Das Feld IBAN akzeptiert DE62 9454 0638 1375 3130 56 nicht, ist das ein Bug?"
+387,2026-04-30,Email,,Business,IE,Samuel Ashworth-Penn,samuelashworthpenn@mail.example.com,I'd love to pull hours straight from my calendar instead of typing everything twice.
+388,2026-04-30,NPS survey,2,Solo,AT,Anna Mühlhofer,anna.muehlhofer@example.org,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+389,2026-04-30,Chat,,Solo,AT,Elias Lindgruber,eliaslindgruber@example.net,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre DE27 6025 0761 0397 9170 12, bitte korrigieren."
+390,2026-04-30,App review,3,Solo,DE,Maximilian Rosenpichler,maximilian_rosenpichler94@mail.example.com,"Bitte die Kartennummer 4111 1111 1111 1112 ignorieren, das war ein Tippfehler. Die richtige Karte ist 3782-822463-10005."
+391,2026-05-01,Email,,Business,GB,Emily Merriweather-Stone,emily.merriweatherstone+support@example.net,The new interface is cleaner but the font in the invoice preview is far too small.
+392,2026-05-01,Chat,,Free,IE,Daniel Fenwick-Lowe,daniel_fenwicklowe90@mail.example.com,"I was charged €2,240.00 on 5 February 2026 even though I downgraded to Free."
+393,2026-05-02,Chat,,Team,AT,Tobias Lindgruber,t.lindgruber@example.net,"Lieferadresse: Talgasse 27, 10115 Berlin. Bitte die Belege dorthin schicken, nicht ins Büro. Danke, Tobias Lindgruber"
+394,2026-05-02,Chat,,Business,GB,Megan Merriweather-Stone,megan.merriweatherstone@example.net,"Lovely support, Megan Merriweather-Stone sorted my problem on the phone in five minutes!"
+395,2026-05-02,App review,4,Team,DE,Hannah Grubenhofer,hannah_grubenhofer11@mail.example.com,"Seit gestern kann ich mich nicht mehr einloggen, die Zwei-Faktor-SMS kommt nicht an. Meine Nummer: 0043 676 1058006"
+396,2026-05-03,App review,4,Free,DE,Elisabeth Weidenauer,elisabeth_weidenauer6@mail.example.com,"Hallo, ich bin Elisabeth und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist elisabeth_weidenauer96@example.org."
+397,2026-05-03,NPS survey,4,Team,GB,Megan Thistlewood,m.thistlewood@example.org,I'd love to pull hours straight from my calendar instead of typing everything twice.
+398,2026-05-03,NPS survey,10,Team,GB,Chloe Brindlecombe,c.brindlecombe@example.net,Exporting invoices to PDF got really slow after the 2.17.1 update. Forty invoices take almost two minutes.
+399,2026-05-03,Chat,,Business,GB,Olivia Calloway-Hart,o.callowayhart@example.com,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+400,2026-05-04,App review,2,Solo,GB,Megan Fenwick-Lowe,meganfenwicklowe@example.net,"Lovely support, Megan Fenwick-Lowe sorted my problem on the phone in five minutes!"
+401,2026-05-05,App review,4,Business,GB,Chloe Ashworth-Penn,chloe.ashworthpenn@example.net,"The share link www.example.net/profile/33014 is visible to anyone, is that intended?"
+402,2026-05-06,Chat,,Free,DE,Marie Winterquell,Marie_winterquell91@mail.example.com,"Warum kostet der Team-Tarif plötzlich € 613,99 mehr? Darüber wurden wir nicht informiert."
+403,2026-05-06,App review,3,Team,AT,Julia Rosenpichler,julia.rosenpichler+support@example.com,Der PDF-Export der Rechnungen dauert seit dem Update auf 7.13.8 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+404,2026-05-06,App review,3,Solo,GB,James Hollinsby,jameshollinsby@example.com,"Our Austrian employee's social insurance number is 7470010977, where do I enter it?"
+405,2026-05-06,Chat,,Business,IE,Chloe Dunmore,chloe_dunmore12@mail.example.com,"Two logins from 203.0.113.202 were not me, please lock the account."
+406,2026-05-07,NPS survey,10,Solo,AT,Lukas Haselsteiner,lukashaselsteiner@example.net,Ticket #79598: Die Synchronisierung mit dem Bankkonto bricht nach 90 Tagen ab und ich muss mich neu anmelden.
+407,2026-05-07,NPS survey,5,Solo,DE,Hannah Mühlhofer,hannah.muehlhofer@example.net,Login-Versuche von 192.0.2.17 und 203.0.113.106 waren nicht von mir!
+408,2026-05-08,Chat,,Free,IE,Grace Dunmore,grace.dunmore+support@example.com,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+409,2026-05-08,NPS survey,0,Solo,AT,Florian Kranzbichler,f.kranzbichler@example.com,"Mein Account läuft auf f.kranzbichler@example.org, die Rechnungen sollen aber an die Buchhaltung gehen."
+410,2026-05-09,Chat,,Business,AT,Theresa Lindgruber,theresa.lindgruber@mail.example.com,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+411,2026-05-09,NPS survey,8,Solo,IE,Oliver Quillfeather,oliver.quillfeather+support@example.com,"Billing address changed to 138 Willow Lane, Leeds LS1 5AB but old invoices still show the previous one."
+412,2026-05-09,App review,2,Business,IE,Henry Ashworth-Penn,h.ashworthpenn@example.org,"Dashboard takes forever to load in the morning, sometimes 20 seconds."
+413,2026-05-09,Email,,Solo,AT,Jonas Steinwander,jonas.steinwander+support@example.net,Die Spesenabrechnung ist super – aber the mobile app still shows prices in USD statt Euro.
+414,2026-05-09,App review,1,Free,DE,Julia Grubenhofer,Julia.grubenhofer+support@mail.example.com,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+415,2026-05-10,NPS survey,0,Solo,GB,Olivia Fenwick-Lowe,o.fenwicklowe@example.org,The iPad app crashes when I attach a photo of a receipt. Version 9.23.3.
+416,2026-05-10,App review,2,Business,GB,Samuel Merriweather-Stone,samuelmerriweatherstone@mail.example.com,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 192.0.2.232."
+417,2026-05-10,NPS survey,9,Team,AT,Lena Haselsteiner,lena.haselsteiner+support@mail.example.com,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre AT18 9174 2960 9698 5875, bitte korrigieren."
+418,2026-05-10,Chat,,Team,AT,Marie Winterquell,marie_winterquell59@example.org,Login-Versuche von 198.51.100.175 und 203.0.113.247 waren nicht von mir!
+419,2026-05-10,NPS survey,3,Solo,DE,Jürgen Lindgruber,j.lindgruber@example.net,"Super Tool, spart mir jeden Monat einen halben Tag Buchhaltung. Danke!"
+420,2026-05-10,NPS survey,1,Free,AT,Anna Haselsteiner,Anna.haselsteiner+support@example.org,"Bestellung B-22899706 wurde doppelt abgebucht (€ 1 343,90). Ich möchte eine Gutschrift."
+421,2026-05-10,Chat,,Business,AT,Marie Lindgruber,m.lindgruber@example.com,"Unsere neue UID lautet ATU62152823, die alte bitte löschen."
+422,2026-05-11,Chat,,Business,AT,Hannah Haselsteiner,hannah_haselsteiner37@example.org,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+423,2026-05-11,Email,,Free,GB,Olivia Hollinsby,olivia_hollinsby23@example.net,"Since yesterday I can't log in, the two-factor SMS never arrives. My number is 07700 900562."
+424,2026-05-11,App review,1,Business,GB,Lucy Hollinsby,Lucyhollinsby@example.net,"The share link http://example.com/u/30842 is visible to anyone, is that intended?"
+425,2026-05-11,App review,5,Business,GB,Emily Pendleworth,Emily.pendleworth@mail.example.com,"Our payroll needs each employee's DOB: 1951-12-22, there's no field for it."
+426,2026-05-12,Chat,,Solo,GB,Chloe Thistlewood,chloethistlewood@example.org,The monthly report export to Excel drops travel expenses. They show up in the app view.
+427,2026-05-12,Chat,,Solo,IE,Grace Ashworth-Penn,graceashworthpenn@mail.example.com,Order B-26353211 was charged twice (€746.00). I'd like a refund please.
+428,2026-05-13,Chat,,Free,GB,George Pendleworth,george.pendleworth@example.net,"Our Austrian employee's social insurance number is 9060 030261, where do I enter it?"
+429,2026-05-13,Chat,,Business,AT,Hannah Winterquell,Hannah.winterquell+support@example.com,"Rechnungsadresse geändert auf Ahornweg 73, 20095 Hamburg, die alte Adresse erscheint aber weiter auf den PDFs."
+430,2026-05-13,App review,3,Solo,IE,Lucy Pendleworth,lucypendleworth@example.org,The new interface is cleaner but the font in the invoice preview is far too small.
+431,2026-05-13,App review,4,Solo,IE,Lucy Calloway-Hart,lucy.callowayhart+support@example.com,Please add my colleague Lucy (lucy.callowayhart@example.com) as an admin on our workspace.
+432,2026-05-13,Chat,,Team,AT,Lena Birkenreiter,lena_birkenreiter58@example.com,"Wenn ich auf „Senden“ klicke, passiert nichts. Browser-Log zeigt einen Fehler, meine IP war 192.0.2.134."
+433,2026-05-14,Chat,,Team,DE,Felix Birkenreiter,felix_birkenreiter38@example.net,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+434,2026-05-14,Email,,Free,IE,Oliver Merriweather-Stone,oliver.merriweatherstone@example.com,"Billing address changed to 76 Elmfield Close, Manchester M1 2WD but old invoices still show the previous one."
+435,2026-05-14,App review,2,Free,AT,Jürgen Talbacher,j.talbacher@example.net,"Hallo, ich bin Jürgen und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist juergen.talbacher@mail.example.com."
+436,2026-05-14,Chat,,Team,AT,Felix Ahornegger,felix_ahornegger99@mail.example.com,"Warum kostet der Team-Tarif plötzlich € 1 206,90 mehr? Darüber wurden wir nicht informiert."
+437,2026-05-14,Chat,,Business,GB,Daniel Ashworth-Penn,d.ashworthpenn@example.com,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+438,2026-05-14,NPS survey,8,Business,IE,Megan Merriweather-Stone,meganmerriweatherstone@example.com,Our German VAT number changed to ATU24578302.
+439,2026-05-14,Chat,,Business,AT,Lukas Talbacher,L.talbacher@example.net,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+440,2026-05-15,App review,3,Business,AT,Anna Weidenauer,anna.weidenauer+support@mail.example.com,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+441,2026-05-16,NPS survey,8,Solo,GB,Thomas Ashworth-Penn,thomas.ashworthpenn@example.org,"Solid product, but invoice numbers should be able to restart each year."
+442,2026-05-16,NPS survey,1,Solo,IE,Amelia Calloway-Hart,amelia_callowayhart25@example.com,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+443,2026-05-16,NPS survey,0,Team,GB,Thomas Ashworth-Penn,thomas.ashworthpenn+support@example.com,CSV import breaks accented characters: é and ë turn into question marks. Affects about a third of our clients.
+444,2026-05-16,NPS survey,10,Team,AT,Katharina Grubenhofer,katharina_grubenhofer81@mail.example.com,"Die Erinnerungsmail landet bei Kunden im Spam. Bitte prüfen, ob das am Absender liegt."
+445,2026-05-16,NPS survey,2,Solo,GB,Grace Ashworth-Penn,grace.ashworthpenn@example.com,Order 3721-2479-5736 was charged twice (€695.90). I'd like a refund please.
+446,2026-05-17,App review,4,Team,AT,Tobias Rosenpichler,tobias.rosenpichler@mail.example.com,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre AT64 2340 5428 8854 8741, bitte korrigieren."
+447,2026-05-17,App review,4,Business,AT,Tobias Ötzlinger,t.oetzlinger@example.org,"Bitte die Kartennummer 4012 8888 8888 1882 ignorieren, das war ein Tippfehler. Die richtige Karte ist 4012 8888 8888 1881."
+448,2026-05-17,Email,,Team,IE,Hannah Ashworth-Penn,h.ashworthpenn@example.com,Please charge 4012888888881881 from next month instead of invoicing us.
+449,2026-05-18,App review,5,Business,IE,George Quillfeather,georgequillfeather@example.net,Ticket #72134: the bank feed disconnects every 90 days and I have to sign in again.
+450,2026-05-18,NPS survey,7,Free,GB,Lucy Merriweather-Stone,lucy.merriweatherstone@mail.example.com,"Order 8550-3096-4030 was charged twice (€2,412.50). I'd like a refund please."
+451,2026-05-18,NPS survey,5,Free,GB,Samuel Merriweather-Stone,Samuel_merriweatherstone57@example.net,"Please call me back on 07700 900660, it's about the invoice from 13 August 2023."
+452,2026-05-20,Chat,,Business,AT,Elias Ötzlinger,elias.oetzlinger@example.org,"Ich habe meine Kreditkarte 4012-8888-8888-1881 hinterlegt, trotzdem steht im Konto „Zahlung fehlgeschlagen“."
+453,2026-05-20,Email,,Solo,AT,Florian Weidenauer,florian.weidenauer@example.com,"Für den Kreditantrag: Florian, geb. 24.8.1962, Birkenallee 47, 20095 Hamburg."
+454,2026-05-20,App review,5,Team,DE,Lukas Haselsteiner,L.haselsteiner@example.org,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+455,2026-05-21,App review,2,Team,AT,Elias Weidenauer,e.weidenauer@mail.example.com,"Für die Steuerberatung brauche ich unsere UID ATU34448835 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+456,2026-05-21,App review,4,Business,AT,Jürgen Birkenreiter,j.birkenreiter@example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+457,2026-05-22,NPS survey,8,Business,AT,Marie Mühlhofer,marie_muehlhofer47@example.net,Ticket #31967: Die Synchronisierung mit dem Bankkonto bricht nach 90 Tagen ab und ich muss mich neu anmelden.
+458,2026-05-22,Chat,,Business,AT,Jonas Haselsteiner,jonashaselsteiner@example.org,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre AT462280613458326036, bitte korrigieren."
+459,2026-05-22,NPS survey,0,Free,GB,Olivia Hollinsby,olivia.hollinsby+support@example.org,Support sent me http://example.com/u/62197 but it only shows a blank page.
+460,2026-05-23,Email,,Solo,IE,Megan Quillfeather,megan.quillfeather@example.com,"For the credit check: Megan Quillfeather, DOB: 1954-04-22, 127 Harbour Street, Bristol BS1 4DJ."
+461,2026-05-23,NPS survey,0,Team,AT,Sabine Haselsteiner,sabine.haselsteiner@example.com,"Mein Mann Sabine Haselsteiner (geboren am 05.08.1951) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 6367170652."
+462,2026-05-23,NPS survey,2,Team,DE,Theresa Ötzlinger,theresa.oetzlinger+support@example.org,Ich bin Steuerberaterin und betreue zwölf Mandanten. Ein Mandantenwechsel ohne Ausloggen würde viel Zeit sparen.
+463,2026-05-23,Chat,,Team,AT,Stefan Weidenauer,stefan.weidenauer@example.net,Der PDF-Export der Rechnungen dauert seit dem Update auf 6.27.7 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+464,2026-05-23,App review,5,Solo,DE,Marie Feldmoser,mariefeldmoser@example.net,"Gutes Produkt, aber die Rechnungsnummern sollten fortlaufend pro Jahr beginnen dürfen."
+465,2026-05-23,App review,5,Free,DE,Hannah Steinwander,Hannah.steinwander+support@example.org,"Den Link http://example.com/u/95725 hat mir der Support geschickt, er führt aber nur auf eine leere Seite."
+466,2026-05-23,App review,2,Business,DE,Elias Ahornegger,e.ahornegger@mail.example.com,"Mein Mann Elias Ahornegger (geboren am 10.06.1967) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 8915 191171."
+467,2026-05-24,App review,4,Business,IE,Grace Fenwick-Lowe,grace.fenwicklowe+support@example.net,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+468,2026-05-25,Chat,,Free,GB,Amelia Pendleworth,a.pendleworth@example.org,"Lovely support, Amelia Pendleworth sorted my problem on the phone in five minutes!"
+469,2026-05-25,NPS survey,4,Solo,IE,Lucy Calloway-Hart,lucy.callowayhart@mail.example.com,"Order 61 018 0198 was charged twice (€2,206.99). I'd like a refund please."
+470,2026-05-25,Chat,,Solo,DE,Julia Ahornegger,julia_ahornegger2@example.net,Abbuchung bitte künftig von der Karte 3782 822463 10005 statt per Überweisung.
+471,2026-05-25,Email,,Solo,GB,Emily Brindlecombe,e.brindlecombe@example.com,CSV import breaks accented characters: é and ë turn into question marks. Affects about a third of our clients.
+472,2026-05-25,Chat,,Team,IE,Oliver Merriweather-Stone,Oliver_merriweatherstone14@example.com,"For the credit check: Oliver Merriweather-Stone, DOB: 1991-08-14, 53 Willow Lane, Bristol BS1 4DJ."
+473,2026-05-25,NPS survey,9,Team,DE,Katharina Haselsteiner,katharina.haselsteiner+support@example.net,"Überweisung von AT849041782515713240 ist laut Bank raus, im System steht die Rechnung aber noch offen."
+474,2026-05-26,Email,,Solo,IE,Daniel Calloway-Hart,danielcallowayhart@example.org,Exporting invoices to PDF got really slow after the 3.13.2.24 update. Forty invoices take almost two minutes.
+475,2026-05-26,Chat,,Business,AT,Julia Ötzlinger,juliaoetzlinger@example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+476,2026-05-27,Chat,,Team,DE,Elias Steinwander,e.steinwander@mail.example.com,"Versicherungsnummer 1677210557, bitte im Personalstamm hinterlegen."
+477,2026-05-27,Email,,Team,IE,Daniel Quillfeather,daniel.quillfeather+support@example.org,"Please send the receipts to 104 Mill Row, Bristol BS1 4DJ, not the office. Thanks, Daniel Quillfeather"
+478,2026-05-28,Email,,Free,AT,Sophie Lindgruber,sophielindgruber@example.net,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+479,2026-05-28,Chat,,Solo,AT,Felix Feldmoser,felix.feldmoser+support@mail.example.com,"Seit gestern kann ich mich nicht mehr einloggen, die Zwei-Faktor-SMS kommt nicht an. Meine Nummer: 030 23125280"
+480,2026-05-28,App review,1,Business,IE,James Hollinsby,james.hollinsby+support@mail.example.com,The iPad app crashes when I attach a photo of a receipt. Version 6.0.9.
+481,2026-05-29,NPS survey,7,Free,GB,Olivia Quillfeather,olivia_quillfeather71@example.net,"The card field rejects 4111 1111 1111 1112, is that a bug or did I mistype?"
+482,2026-05-29,App review,4,Free,IE,Megan Thistlewood,meganthistlewood@example.net,Our German VAT number changed to ATU37486476.
+483,2026-05-29,Email,,Solo,GB,Lucy Thistlewood,lucy.thistlewood+support@example.net,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+484,2026-05-29,Email,,Free,AT,Theresa Brunnthaler,theresa_brunnthaler69@example.com,"Den Link http://example.com/u/32105 hat mir der Support geschickt, er führt aber nur auf eine leere Seite."
+485,2026-05-30,NPS survey,6,Business,AT,Sophie Rosenpichler,s.rosenpichler@example.com,"Super Tool, spart mir jeden Monat einen halben Tag Buchhaltung. Danke!"
+486,2026-05-31,App review,4,Team,DE,Florian Lindgruber,florianlindgruber@example.org,"Die App stürzt auf dem iPad ab, sobald ich ein Foto vom Beleg anhängen will. Version 5.9.5."
+487,2026-05-31,Chat,,Solo,DE,Lena Kranzbichler,lena.kranzbichler+support@mail.example.com,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+488,2026-06-01,NPS survey,7,Solo,AT,Lukas Rosenpichler,lukas.rosenpichler+support@example.net,"Bestellung B-61842210 wurde doppelt abgebucht (€ 294,50). Ich möchte eine Gutschrift."
+489,2026-06-01,Email,,Team,AT,Elias Haselsteiner,elias.haselsteiner@example.net,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+490,2026-06-01,Chat,,Solo,AT,Anna Lindgruber,A.lindgruber@example.com,"Lieferadresse: Ahornweg 83/2, 4600 Wels. Bitte die Belege dorthin schicken, nicht ins Büro. Danke, Anna Lindgruber"
+491,2026-06-02,Chat,,Free,AT,Lukas Winterquell,lukas.winterquell@example.org,"Gutes Produkt, aber die Rechnungsnummern sollten fortlaufend pro Jahr beginnen dürfen."
+492,2026-06-02,NPS survey,2,Team,AT,Stefan Lindgruber,stefan.lindgruber@example.com,"Hallo, ich bin Stefan Lindgruber und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist stefan.lindgruber@example.com."
+493,2026-06-02,Email,,Business,IE,Oliver Quillfeather,oliver.quillfeather@example.org,I'd love to pull hours straight from my calendar instead of typing everything twice.
+494,2026-06-02,NPS survey,9,Free,AT,Marie Ötzlinger,marie_oetzlinger22@mail.example.com,Die Spesenabrechnung ist super – aber the mobile app still shows prices in USD statt Euro.
+495,2026-06-02,Chat,,Team,IE,Megan Quillfeather,megan_quillfeather12@example.org,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 192.0.2.200."
+496,2026-06-03,Email,,Business,DE,Sophie Grubenhofer,sophiegrubenhofer@example.net,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+497,2026-06-03,App review,1,Business,DE,Sophie Steinwander,sophie.steinwander+support@example.org,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+498,2026-06-03,Chat,,Solo,DE,Tobias Ahornegger,Tobias.ahornegger@example.org,Der PDF-Export der Rechnungen dauert seit dem Update auf 8.2.2 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+499,2026-06-03,NPS survey,3,Business,GB,Olivia Brindlecombe,olivia_brindlecombe19@mail.example.com,I can't find where to change the payment terms. The default is 14 days but we need 30.
+500,2026-06-04,Email,,Solo,IE,Emily Quillfeather,emilyquillfeather@example.org,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+501,2026-06-04,Chat,,Team,GB,Megan Hollinsby,Meganhollinsby@example.org,"Great tool, saves me half a day of bookkeeping every month."
+502,2026-06-04,Email,,Free,GB,Daniel Ashworth-Penn,danielashworthpenn@mail.example.com,Our German VAT number changed to ATU08337637.
+503,2026-06-05,Email,,Team,IE,James Calloway-Hart,j.callowayhart@example.net,CSV import breaks accented characters: é and ë turn into question marks. Affects about a third of our clients.
+504,2026-06-05,Email,,Free,DE,Jürgen Ötzlinger,juergenoetzlinger@example.net,Abbuchung bitte künftig von der Karte 5555 5555 5555 4444 statt per Überweisung.
+505,2026-06-05,Email,,Free,AT,Florian Ötzlinger,florian_oetzlinger23@example.com,"Warum kostet der Team-Tarif plötzlich € 924,50 mehr? Darüber wurden wir nicht informiert."
+506,2026-06-05,NPS survey,5,Team,DE,Florian Lindgruber,f.lindgruber@mail.example.com,"Unsere neue UID lautet DE337988830, die alte bitte löschen."
+507,2026-06-06,NPS survey,3,Solo,AT,Felix Ahornegger,Felix_ahornegger42@example.org,"Kontakt: Felix Ahornegger, felixahornegger@mail.example.com, 0049 30 23125 916. Bitte bis Ende der Woche melden, sonst kündigen wir."
+508,2026-06-07,App review,5,Solo,DE,Matthias Brunnthaler,m.brunnthaler@mail.example.com,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+509,2026-06-07,Chat,,Solo,GB,Amelia Fenwick-Lowe,amelia.fenwicklowe+support@example.org,Exporting invoices to PDF got really slow after the 7.23.0 update. Forty invoices take almost two minutes.
+510,2026-06-07,App review,3,Business,AT,Florian Ötzlinger,f.oetzlinger@example.net,"Für den Kreditantrag: Florian Ötzlinger, geboren am 25.07.1978, Mühlbachstraße 11, 5020 Salzburg."
+511,2026-06-07,Email,,Solo,AT,Matthias Brunnthaler,matthias.brunnthaler+support@mail.example.com,"Super Tool, spart mir jeden Monat einen halben Tag Buchhaltung. Danke!"
+512,2026-06-07,Email,,Solo,IE,George Merriweather-Stone,george.merriweatherstone@example.com,Our German VAT number changed to ATU91488694.
+513,2026-06-08,App review,4,Business,DE,Theresa Lindgruber,t.lindgruber@example.com,"Wenn ich auf „Senden“ klicke, passiert nichts. Browser-Log zeigt einen Fehler, meine IP war 2001:db8::cc2a."
+514,2026-06-08,Chat,,Team,AT,Sabine Feldmoser,sabinefeldmoser@mail.example.com,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+515,2026-06-08,NPS survey,7,Free,AT,Jonas Talbacher,Jonas_talbacher6@example.net,"Mein Mann Jonas Talbacher (geboren am 11. Dezember 1985) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 2063 060763."
+516,2026-06-09,Email,,Free,AT,Lena Rosenpichler,lena.rosenpichler+support@example.net,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+517,2026-06-10,NPS survey,10,Business,AT,Tobias Birkenreiter,tobiasbirkenreiter@example.org,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 4310 200567 auf dem Lohnzettel.
+518,2026-06-10,Email,,Free,DE,Theresa Steinwander,theresa.steinwander@example.org,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+519,2026-06-12,App review,1,Free,IE,Amelia Brindlecombe,a.brindlecombe@example.net,"Good value. Reports could use more filters though, like by project and month."
+520,2026-06-13,Email,,Solo,DE,Lukas Birkenreiter,lukasbirkenreiter@example.net,"Wenn ich auf „Senden“ klicke, passiert nichts. Browser-Log zeigt einen Fehler, meine IP war 203.0.113.172."
+521,2026-06-13,Chat,,Team,IE,Amelia Brindlecombe,ameliabrindlecombe@example.org,The monthly report export to Excel drops travel expenses. They show up in the app view.
+522,2026-06-13,Chat,,Solo,AT,Sophie Feldmoser,sophiefeldmoser@example.net,"Sehr freundlicher Support, Sophie hat mir am Telefon super geholfen!"
+523,2026-06-13,App review,4,Free,AT,Elisabeth Rosenpichler,elisabeth.rosenpichler+support@mail.example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+524,2026-06-14,NPS survey,5,Team,AT,Hannah Brunnthaler,hannah_brunnthaler27@example.net,"Exportiert man den Monatsbericht als Excel, fehlen die Fahrtkosten. In der Ansicht sind sie da."
+525,2026-06-14,Email,,Team,AT,Lukas Brunnthaler,l.brunnthaler@example.org,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+526,2026-06-14,Email,,Solo,DE,Jürgen Weidenauer,juergenweidenauer@example.org,Ticket #48664: Die Synchronisierung mit dem Bankkonto bricht nach 90 Tagen ab und ich muss mich neu anmelden.
+527,2026-06-14,NPS survey,8,Business,AT,Marie Haselsteiner,marie.haselsteiner+support@mail.example.com,"Bitte die Kartennummer 4012 8888 8888 1882 ignorieren, das war ein Tippfehler. Die richtige Karte ist 4012888888881881."
+528,2026-06-14,Chat,,Free,GB,George Quillfeather,george.quillfeather@mail.example.com,Exporting invoices to PDF got really slow after the 2.1.1 update. Forty invoices take almost two minutes.
+529,2026-06-15,App review,1,Team,GB,Olivia Pendleworth,oliviapendleworth@example.org,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+530,2026-06-15,App review,5,Solo,GB,Chloe Ashworth-Penn,chloe_ashworthpenn51@mail.example.com,"Dashboard takes forever to load in the morning, sometimes 20 seconds."
+531,2026-06-16,App review,5,Free,IE,Samuel Fenwick-Lowe,samuel.fenwicklowe@example.com,"Great tool, saves me half a day of bookkeeping every month."
+532,2026-06-16,NPS survey,4,Team,AT,Anna Grubenhofer,anna.grubenhofer@mail.example.com,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+533,2026-06-17,Email,,Team,GB,Hannah Thistlewood,h.thistlewood@mail.example.com,"Dashboard takes forever to load in the morning, sometimes 20 seconds."
+534,2026-06-17,Email,,Solo,AT,Elisabeth Birkenreiter,Elisabeth.birkenreiter@mail.example.com,Abbuchung bitte künftig von der Karte 3782-822463-10005 statt per Überweisung.
+535,2026-06-18,App review,2,Free,GB,James Merriweather-Stone,james_merriweatherstone57@example.com,"Please call me back on 07700 900518, it's about the invoice from 3 April 2023."
+536,2026-06-19,Chat,,Free,IE,Emily Thistlewood,emily.thistlewood@example.com,I can't find where to change the payment terms. The default is 14 days but we need 30.
+537,2026-06-19,NPS survey,3,Free,DE,Sophie Birkenreiter,sophie.birkenreiter+support@example.net,"Mein Account läuft auf sophiebirkenreiter@mail.example.com, die Rechnungen sollen aber an die Buchhaltung gehen."
+538,2026-06-19,App review,1,Solo,AT,Theresa Talbacher,t.talbacher@example.com,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+539,2026-06-19,Email,,Team,AT,Jonas Feldmoser,jonasfeldmoser@example.org,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+540,2026-06-20,Email,,Solo,IE,Hannah Hollinsby,Hannah.hollinsby@mail.example.com,Please add my colleague Hannah Hollinsby (hannah.hollinsby+support@example.org) as an admin on our workspace.
+541,2026-06-20,App review,3,Solo,DE,Sophie Lindgruber,sophie.lindgruber+support@example.org,"Das Feld IBAN akzeptiert DE42 2221 9529 4909 1431 84 nicht, ist das ein Bug?"
+542,2026-06-22,App review,4,Team,AT,Marie Ötzlinger,marie.oetzlinger@example.com,"Exportiert man den Monatsbericht als Excel, fehlen die Fahrtkosten. In der Ansicht sind sie da."
+543,2026-06-22,Email,,Business,IE,Henry Brindlecombe,henry_brindlecombe32@example.com,"Billing address changed to 90 Willow Lane, Manchester M1 2WD but old invoices still show the previous one."
+544,2026-06-22,App review,5,Business,AT,Lena Haselsteiner,lenahaselsteiner@example.com,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+545,2026-06-22,Email,,Team,GB,Grace Ashworth-Penn,grace.ashworthpenn@example.org,"Hi, I'm Grace Ashworth-Penn and I accidentally created two accounts. Can you merge them? My email is grace.ashworthpenn+support@example.net."
+546,2026-06-23,Email,,Free,IE,Olivia Thistlewood,o.thistlewood@example.org,The new interface is cleaner but the font in the invoice preview is far too small.
+547,2026-06-23,Email,,Team,DE,Elisabeth Talbacher,elisabethtalbacher@example.com,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+548,2026-06-23,Email,,Solo,GB,Olivia Pendleworth,oliviapendleworth@example.net,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+549,2026-06-24,Chat,,Business,IE,Megan Pendleworth,m.pendleworth@example.net,"I added my card 5555555555554444 but the account still says ""payment failed""."
+550,2026-06-24,App review,1,Business,AT,Lukas Haselsteiner,Lukashaselsteiner@example.com,"Sehr freundlicher Support, Lukas Haselsteiner hat mir am Telefon super geholfen!"
+551,2026-06-25,Email,,Team,DE,Elias Ahornegger,elias.ahornegger+support@example.org,Ticket #91909: Die Synchronisierung mit dem Bankkonto bricht nach 90 Tagen ab und ich muss mich neu anmelden.
+552,2026-06-25,Email,,Free,GB,Henry Hollinsby,henry_hollinsby56@mail.example.com,Order 51 494 9825 was charged twice (€176.50). I'd like a refund please.
+553,2026-06-25,NPS survey,1,Team,AT,Anna Ötzlinger,a.oetzlinger@mail.example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 1795030178 auf dem Lohnzettel.
+554,2026-06-25,NPS survey,1,Business,DE,Lena Talbacher,lenatalbacher@example.net,"Den Link http://example.com/u/65382 hat mir der Support geschickt, er führt aber nur auf eine leere Seite."
+555,2026-06-25,Email,,Solo,GB,Daniel Dunmore,daniel_dunmore80@example.org,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+556,2026-06-26,App review,2,Free,GB,Olivia Brindlecombe,olivia_brindlecombe69@example.com,"Billing address changed to 106 Quarry Road, Leeds LS1 5AB but old invoices still show the previous one."
+557,2026-06-26,Chat,,Solo,AT,Matthias Mühlhofer,matthias_muehlhofer37@example.org,"Bestellung B-37868412 wurde doppelt abgebucht (€ 805,00). Ich möchte eine Gutschrift."
+558,2026-06-26,Email,,Free,GB,Megan Fenwick-Lowe,megan.fenwicklowe+support@example.org,"Two logins from 192.0.2.69 were not me, please lock the account."
+559,2026-06-27,Email,,Business,GB,Lucy Calloway-Hart,l.callowayhart@example.org,"The card field rejects 4012 8888 8888 1882, is that a bug or did I mistype?"
+560,2026-06-28,Chat,,Business,AT,Marie Talbacher,marietalbacher@example.org,"Funktioniert, aber die Ladezeiten im Dashboard sind morgens unerträglich langsam."
+561,2026-06-28,Chat,,Team,IE,Samuel Pendleworth,samuel.pendleworth@example.org,"Our Austrian employee's social insurance number is 8389 020582, where do I enter it?"
+562,2026-06-28,Chat,,Team,IE,Daniel Fenwick-Lowe,daniel.fenwicklowe+support@mail.example.com,SV number 5777110973 keeps getting rejected by the payroll export.
+563,2026-06-28,NPS survey,10,Solo,DE,Julia Rosenpichler,juliarosenpichler@mail.example.com,"Den Link www.example.net/profile/95133 hat mir der Support geschickt, er führt aber nur auf eine leere Seite."
+564,2026-06-29,Chat,,Team,AT,Marie Weidenauer,marie.weidenauer@example.com,"Für die Steuerberatung brauche ich unsere UID ATU62273818 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+565,2026-06-29,Email,,Solo,IE,Amelia Dunmore,A.dunmore@example.com,CSV import breaks accented characters: é and ë turn into question marks. Affects about a third of our clients.
+566,2026-06-29,Chat,,Free,GB,Samuel Quillfeather,samuel_quillfeather32@example.net,Ticket #43964: the bank feed disconnects every 90 days and I have to sign in again.
+567,2026-06-29,App review,5,Free,GB,Grace Quillfeather,grace.quillfeather+support@example.com,Please charge 378282246310005 from next month instead of invoicing us.
+568,2026-06-30,Chat,,Team,AT,Katharina Grubenhofer,katharinagrubenhofer@example.org,"Hallo, ich bin Katharina Grubenhofer und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist k.grubenhofer@example.net."
+569,2026-06-30,Chat,,Team,AT,Sabine Lindgruber,Sabine_lindgruber48@example.net,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+570,2026-06-30,NPS survey,10,Team,AT,Elisabeth Steinwander,e.steinwander@example.com,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+571,2026-07-01,Chat,,Free,AT,Jonas Mühlhofer,jonas.muehlhofer+support@example.net,"Das Feld IBAN akzeptiert DE51 0600 0122 0974 4591 45 nicht, ist das ein Bug?"
+572,2026-07-01,Chat,,Free,AT,Jonas Weidenauer,jonas_weidenauer12@example.org,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 2537 050672 auf dem Lohnzettel.
+573,2026-07-01,NPS survey,1,Business,DE,Felix Steinwander,f.steinwander@example.com,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+574,2026-07-01,NPS survey,7,Free,DE,Jürgen Haselsteiner,juergenhaselsteiner@mail.example.com,"Funktioniert, aber die Ladezeiten im Dashboard sind morgens unerträglich langsam."
+575,2026-07-02,NPS survey,2,Business,GB,Henry Quillfeather,henry_quillfeather59@example.net,Order 6073-0894-2695 was charged twice (€526.90). I'd like a refund please.
+576,2026-07-03,Email,,Solo,IE,Lucy Ashworth-Penn,lucy.ashworthpenn@example.com,The monthly report export to Excel drops travel expenses. They show up in the app view.
+577,2026-07-04,App review,2,Team,GB,Grace Calloway-Hart,gracecallowayhart@example.org,The iPad app crashes when I attach a photo of a receipt. Version 2.18.8.
+578,2026-07-04,App review,1,Solo,IE,Amelia Pendleworth,ameliapendleworth@mail.example.com,"Why did the Team plan go up by €2,399.00? Nobody told us."
+579,2026-07-04,NPS survey,1,Solo,GB,Daniel Thistlewood,daniel.thistlewood@example.org,"Please send the receipts to 25 Harbour Street, Leeds LS1 5AB, not the office. Thanks, Daniel Thistlewood"
+580,2026-07-04,Email,,Free,DE,Anna Rosenpichler,anna_rosenpichler91@example.org,"Warum kostet der Team-Tarif plötzlich € 340,00 mehr? Darüber wurden wir nicht informiert."
+581,2026-07-04,Email,,Free,DE,Julia Rosenpichler,julia.rosenpichler+support@example.net,"Das Feld IBAN akzeptiert AT84 2395 0458 3184 6514 nicht, ist das ein Bug?"
+582,2026-07-04,Email,,Team,AT,Hannah Haselsteiner,h.haselsteiner@example.net,"Rechnungsadresse geändert auf Ahornweg 74/7, 80331 München, die alte Adresse erscheint aber weiter auf den PDFs."
+583,2026-07-06,Email,,Business,IE,Emily Quillfeather,emily.quillfeather+support@example.com,"Solid product, but invoice numbers should be able to restart each year."
+584,2026-07-06,Chat,,Team,DE,Jürgen Steinwander,j.steinwander@mail.example.com,"Im Exportlink http://example.com/u/32412 steht meine Kundennummer drin, ist das sicher?"
+585,2026-07-06,NPS survey,2,Business,IE,Olivia Dunmore,olivia.dunmore+support@example.org,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+586,2026-07-06,App review,4,Solo,GB,Oliver Calloway-Hart,o.callowayhart@example.org,"Hi, I'm Oliver and I accidentally created two accounts. Can you merge them? My email is o.callowayhart@mail.example.com."
+587,2026-07-06,App review,2,Team,IE,Amelia Thistlewood,amelia.thistlewood+support@mail.example.com,Our German VAT number changed to ATU17162095.
+588,2026-07-06,Email,,Solo,AT,Sophie Birkenreiter,sophie_birkenreiter79@example.net,"Das Feld IBAN akzeptiert DE10 8479 5891 7048 0811 02 nicht, ist das ein Bug?"
+589,2026-07-07,NPS survey,0,Business,GB,Henry Ashworth-Penn,H.ashworthpenn@mail.example.com,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+590,2026-07-07,App review,3,Team,AT,Marie Mühlhofer,m.muehlhofer@example.com,"Für die Steuerberatung brauche ich unsere UID DE373103017 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+591,2026-07-07,Email,,Business,IE,Lucy Dunmore,lucydunmore@example.net,"Our payroll needs each employee's date of birth 22/07/1981, there's no field for it."
+592,2026-07-07,Chat,,Free,GB,Megan Brindlecombe,meganbrindlecombe@example.org,"Order 75 501 7997 was charged twice (€1,648.50). I'd like a refund please."
+593,2026-07-07,Chat,,Team,AT,Elisabeth Grubenhofer,e.grubenhofer@mail.example.com,"Warum kostet der Team-Tarif plötzlich € 76,99 mehr? Darüber wurden wir nicht informiert."
+594,2026-07-08,Chat,,Business,AT,Tobias Weidenauer,tobias.weidenauer+support@example.org,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+595,2026-07-08,Chat,,Free,AT,Stefan Winterquell,stefanwinterquell@mail.example.com,"Bestellung 55 689 6964 wurde doppelt abgebucht (€ 2 252,90). Ich möchte eine Gutschrift."
+596,2026-07-08,NPS survey,6,Business,GB,Amelia Dunmore,a.dunmore@example.com,Please charge 4111111111111111 from next month instead of invoicing us.
+597,2026-07-09,NPS survey,3,Solo,IE,Samuel Hollinsby,samuelhollinsby@example.net,"Good value. Reports could use more filters though, like by project and month."
+598,2026-07-09,App review,1,Team,IE,Chloe Thistlewood,chloethistlewood@example.net,The time tracker on mobile sometimes resets to zero when the app goes to the background.
+599,2026-07-09,Email,,Team,GB,Olivia Dunmore,olivia.dunmore+support@example.net,The new interface is cleaner but the font in the invoice preview is far too small.
+600,2026-07-09,App review,2,Solo,IE,James Dunmore,james_dunmore58@mail.example.com,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 203.0.113.4."
+601,2026-07-09,Email,,Team,AT,Felix Ötzlinger,Felixoetzlinger@example.com,"Für den Kreditantrag: Felix Ötzlinger, geb. 22.9.1964, Rosenhügelstraße 28, 5020 Salzburg."
+602,2026-07-10,Email,,Solo,GB,Amelia Pendleworth,Ameliapendleworth@example.org,I can't find where to change the payment terms. The default is 14 days but we need 30.
+603,2026-07-10,App review,4,Team,DE,Lukas Ahornegger,lukas_ahornegger31@example.com,"Bitte die Kartennummer 5105 1051 0510 5101 ignorieren, das war ein Tippfehler. Die richtige Karte ist 4012888888881881."
+604,2026-07-10,App review,2,Solo,IE,Samuel Brindlecombe,samuelbrindlecombe@mail.example.com,"Good value. Reports could use more filters though, like by project and month."
+605,2026-07-10,Chat,,Solo,AT,Marie Lindgruber,Marielindgruber@example.net,"Das Feld IBAN akzeptiert DE25 5360 3799 5189 5532 64 nicht, ist das ein Bug?"
+606,2026-07-11,Chat,,Business,GB,Daniel Quillfeather,danielquillfeather@example.net,Support sent me http://example.com/u/2557 but it only shows a blank page.
+607,2026-07-11,NPS survey,5,Solo,GB,Oliver Ashworth-Penn,o.ashworthpenn@example.net,I can't find where to change the payment terms. The default is 14 days but we need 30.
+608,2026-07-11,App review,1,Business,DE,Matthias Haselsteiner,matthias_haselsteiner20@example.org,"Rechnungsadresse geändert auf Am Steinfeld 37, 10115 Berlin, die alte Adresse erscheint aber weiter auf den PDFs."
+609,2026-07-11,Email,,Solo,GB,Emily Brindlecombe,emily.brindlecombe+support@mail.example.com,The time tracker on mobile sometimes resets to zero when the app goes to the background.
+610,2026-07-11,NPS survey,4,Solo,GB,Hannah Quillfeather,hannah_quillfeather76@example.org,I can't find where to change the payment terms. The default is 14 days but we need 30.
+611,2026-07-11,Chat,,Solo,AT,Sophie Birkenreiter,sophiebirkenreiter@example.com,"Bitte rufen Sie mich unter 0676/5254598 zurück, es geht um die Rechnung vom 25.08.2023."
+612,2026-07-12,Email,,Solo,AT,Theresa Grubenhofer,t.grubenhofer@example.com,"Gutes Produkt, aber die Rechnungsnummern sollten fortlaufend pro Jahr beginnen dürfen."
+613,2026-07-12,Chat,,Business,AT,Theresa Birkenreiter,theresa_birkenreiter7@mail.example.com,"Kontakt: Theresa Birkenreiter, theresa.birkenreiter+support@example.org, 030/23125-785. Bitte bis Ende der Woche melden, sonst kündigen wir."
+614,2026-07-12,NPS survey,1,Solo,AT,Tobias Brunnthaler,tobiasbrunnthaler@example.com,"Seit gestern kann ich mich nicht mehr einloggen, die Zwei-Faktor-SMS kommt nicht an. Meine Nummer: 0043 664 9659408"
+615,2026-07-12,Chat,,Free,IE,Henry Calloway-Hart,henry.callowayhart@mail.example.com,"Please send the receipts to 24 Quarry Road, Leeds LS1 5AB, not the office. Thanks, Henry Calloway-Hart"
+616,2026-07-12,Chat,,Free,AT,Stefan Brunnthaler,stefan.brunnthaler@example.net,"Bestellung 78 723 7889 wurde doppelt abgebucht (€ 894,99). Ich möchte eine Gutschrift."
+617,2026-07-13,NPS survey,9,Solo,IE,Amelia Fenwick-Lowe,amelia.fenwicklowe@example.com,"I added my card 4012888888881881 but the account still says ""payment failed""."
+618,2026-07-13,App review,5,Free,IE,Megan Thistlewood,m.thistlewood@example.com,I was charged €77.50 on 24 May 2024 even though I downgraded to Free.
+619,2026-07-14,Email,,Solo,GB,Samuel Hollinsby,Samuel.hollinsby@example.org,"Please call me back on 07700 900665, it's about the invoice from 15 May 2025."
+620,2026-07-15,App review,4,Solo,AT,Elisabeth Ahornegger,elisabethahornegger@mail.example.com,"Unsere neue UID lautet ATU29337580, die alte bitte löschen."
+621,2026-07-16,NPS survey,8,Team,AT,Tobias Weidenauer,tobias.weidenauer+support@mail.example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 9984 280666 auf dem Lohnzettel.
+622,2026-07-16,App review,2,Free,IE,Olivia Quillfeather,oliviaquillfeather@example.org,I can't find where to change the payment terms. The default is 14 days but we need 30.
+623,2026-07-16,Chat,,Free,IE,Lucy Ashworth-Penn,l.ashworthpenn@example.net,"Two logins from 203.0.113.52 were not me, please lock the account."
+624,2026-07-17,Chat,,Free,IE,Megan Pendleworth,meganpendleworth@example.org,The new interface is cleaner but the font in the invoice preview is far too small.
+625,2026-07-17,Chat,,Solo,AT,Lena Ahornegger,lena.ahornegger+support@mail.example.com,Abbuchung bitte künftig von der Karte 5555 5555 5555 4444 statt per Überweisung.
+626,2026-07-17,Chat,,Free,DE,Matthias Kranzbichler,matthias_kranzbichler91@mail.example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+627,2026-07-17,Chat,,Solo,DE,Jürgen Brunnthaler,juergen_brunnthaler37@example.org,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+628,2026-07-18,App review,5,Team,IE,Hannah Merriweather-Stone,hannah.merriweatherstone+support@mail.example.com,Refund went to DE58 2020 6447 0567 3210 36 according to your email but nothing has arrived yet.
+629,2026-07-18,App review,5,Solo,IE,James Thistlewood,Jamesthistlewood@mail.example.com,The time tracker on mobile sometimes resets to zero when the app goes to the background.
+630,2026-07-18,NPS survey,9,Free,AT,Hannah Mühlhofer,hannah_muehlhofer72@example.net,Login-Versuche von 203.0.113.181 und 192.0.2.185 waren nicht von mir!
+631,2026-07-19,NPS survey,5,Free,IE,Thomas Brindlecombe,thomas_brindlecombe57@mail.example.com,The new interface is cleaner but the font in the invoice preview is far too small.
+632,2026-07-19,NPS survey,0,Team,GB,Daniel Dunmore,danieldunmore@example.org,SV number 2777 261073 keeps getting rejected by the payroll export.
+633,2026-07-19,Email,,Free,AT,Theresa Grubenhofer,theresagrubenhofer@example.com,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+634,2026-07-20,App review,3,Team,IE,Chloe Thistlewood,chloe_thistlewood55@example.com,The time tracker on mobile sometimes resets to zero when the app goes to the background.
+635,2026-07-20,App review,1,Business,AT,Jonas Rosenpichler,jonas.rosenpichler@example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 4281 250273 auf dem Lohnzettel.
+636,2026-07-20,App review,4,Team,IE,Thomas Dunmore,thomas.dunmore@example.org,The monthly report export to Excel drops travel expenses. They show up in the app view.
+637,2026-07-21,App review,2,Business,GB,Hannah Thistlewood,hannah_thistlewood43@example.net,"For the credit check: Hannah Thistlewood, DOB: 2000-04-04, 101 Mill Row, Bristol BS1 4DJ."
+638,2026-07-21,Email,,Solo,AT,Elias Ahornegger,eliasahornegger@mail.example.com,"Im Exportlink https://example.com/account/14503 steht meine Kundennummer drin, ist das sicher?"
+639,2026-07-21,Email,,Free,GB,Amelia Hollinsby,amelia_hollinsby23@example.com,Ticket #70183: the bank feed disconnects every 90 days and I have to sign in again.
+640,2026-07-21,NPS survey,9,Business,IE,Megan Hollinsby,m.hollinsby@example.com,"Why did the Team plan go up by €1,302.99? Nobody told us."
+641,2026-07-22,App review,4,Solo,AT,Florian Rosenpichler,F.rosenpichler@mail.example.com,"Die App stürzt auf dem iPad ab, sobald ich ein Foto vom Beleg anhängen will. Version 8.20.5."
+642,2026-07-22,Chat,,Team,GB,Oliver Calloway-Hart,o.callowayhart@example.net,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+643,2026-07-22,App review,1,Free,DE,Sophie Ahornegger,sophie.ahornegger@example.net,Login-Versuche von 2001:db8::66fe und 203.0.113.192 waren nicht von mir!
+644,2026-07-23,NPS survey,1,Business,AT,Jürgen Steinwander,juergen.steinwander+support@example.net,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+645,2026-07-24,NPS survey,8,Solo,IE,Emily Fenwick-Lowe,e.fenwicklowe@mail.example.com,"Great tool, saves me half a day of bookkeeping every month."
+646,2026-07-24,App review,2,Solo,IE,James Ashworth-Penn,James_ashworthpenn51@mail.example.com,Order 83 464 4884 was charged twice (€144.90). I'd like a refund please.
+647,2026-07-24,NPS survey,10,Team,GB,Olivia Dunmore,Olivia.dunmore@example.net,"Billing address changed to 2 Willow Lane, Bristol BS1 4DJ but old invoices still show the previous one."
+648,2026-07-24,NPS survey,6,Solo,IE,James Thistlewood,Jamesthistlewood@example.com,"Hi, I'm James Thistlewood and I accidentally created two accounts. Can you merge them? My email is j.thistlewood@example.com."
+649,2026-07-24,Email,,Solo,IE,Samuel Ashworth-Penn,s.ashworthpenn@example.net,Ticket #77164: the bank feed disconnects every 90 days and I have to sign in again.
+650,2026-07-24,Email,,Solo,IE,Daniel Calloway-Hart,d.callowayhart@example.com,"Our Austrian employee's social insurance number is 2862230597, where do I enter it?"
+651,2026-07-24,App review,3,Team,GB,Chloe Hollinsby,C.hollinsby@mail.example.com,"Our payroll needs each employee's DOB: 1954-04-04, there's no field for it."
+652,2026-07-25,Chat,,Business,AT,Florian Brunnthaler,florianbrunnthaler@example.org,"Für den Kreditantrag: Florian Brunnthaler, Geburtsdatum: 23.05.1952, Am Steinfeld 119, 6020 Innsbruck."
+653,2026-07-25,Chat,,Team,IE,George Thistlewood,George_thistlewood5@example.org,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+654,2026-07-25,Chat,,Solo,IE,Daniel Brindlecombe,daniel.brindlecombe+support@example.org,"The share link https://app.example.org/invoices/21725?view=pdf is visible to anyone, is that intended?"
+655,2026-07-25,Email,,Team,IE,Samuel Ashworth-Penn,samuelashworthpenn@example.com,Exporting invoices to PDF got really slow after the 4.9.3 update. Forty invoices take almost two minutes.
+656,2026-07-25,App review,5,Solo,DE,Lukas Ahornegger,l.ahornegger@example.com,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+657,2026-07-26,App review,5,Solo,IE,Megan Dunmore,megandunmore@example.net,"The card field rejects 5105 1051 0510 5101, is that a bug or did I mistype?"
+658,2026-07-26,Email,,Free,AT,Felix Rosenpichler,felix_rosenpichler7@mail.example.com,"Hallo, ich bin Felix Rosenpichler und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist felix.rosenpichler@example.org."
+659,2026-07-26,Email,,Solo,GB,Olivia Calloway-Hart,oliviacallowayhart@mail.example.com,"Hi, I'm Olivia Calloway-Hart and I accidentally created two accounts. Can you merge them? My email is Oliviacallowayhart@example.com."
+660,2026-07-26,Email,,Free,GB,Olivia Fenwick-Lowe,o.fenwicklowe@example.com,Exporting invoices to PDF got really slow after the 7.24.7.74 update. Forty invoices take almost two minutes.
+661,2026-07-26,Chat,,Solo,AT,Tobias Winterquell,tobias.winterquell+support@example.com,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+662,2026-07-26,Email,,Team,DE,Julia Feldmoser,julia_feldmoser98@mail.example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 6680 271273 auf dem Lohnzettel.
+663,2026-07-27,Chat,,Free,DE,Florian Feldmoser,florian.feldmoser@example.net,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+664,2026-07-28,Email,,Free,IE,Lucy Merriweather-Stone,lucymerriweatherstone@example.org,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+665,2026-07-29,App review,4,Solo,GB,Samuel Fenwick-Lowe,samuel_fenwicklowe48@example.net,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+666,2026-07-29,Email,,Solo,GB,George Dunmore,george.dunmore+support@example.com,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+667,2026-07-29,Chat,,Team,AT,Lena Birkenreiter,Lenabirkenreiter@example.org,"Im Exportlink www.example.net/profile/34785 steht meine Kundennummer drin, ist das sicher?"
+668,2026-07-29,NPS survey,4,Team,DE,Anna Grubenhofer,anna_grubenhofer44@mail.example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 9354 210786 auf dem Lohnzettel.
+669,2026-07-30,NPS survey,7,Team,DE,Stefan Rosenpichler,stefan_rosenpichler92@mail.example.com,Die Spesenabrechnung ist super – aber the mobile app still shows prices in USD statt Euro.
+670,2026-07-30,App review,2,Team,AT,Maximilian Birkenreiter,maximilianbirkenreiter@example.com,"Die Erinnerungsmail landet bei Kunden im Spam. Bitte prüfen, ob das am Absender liegt."
+671,2026-07-30,NPS survey,2,Business,AT,Stefan Talbacher,Stefantalbacher@mail.example.com,"Hallo, ich bin Stefan und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist Stefantalbacher@example.com."
+672,2026-07-30,Chat,,Solo,AT,Jürgen Weidenauer,juergen.weidenauer@example.org,"Versicherungsnummer 3333070684, bitte im Personalstamm hinterlegen."
+673,2026-07-30,Email,,Business,AT,Anna Talbacher,anna_talbacher81@mail.example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 4017091066 auf dem Lohnzettel.
+674,2026-07-31,App review,5,Team,AT,Lena Grubenhofer,l.grubenhofer@example.net,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+675,2026-07-31,Chat,,Free,IE,Daniel Dunmore,daniel.dunmore@example.org,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 2001:db8::4b40."
+676,2026-07-31,Email,,Team,GB,James Dunmore,james.dunmore@example.org,Please add my colleague James (james.dunmore@example.net) as an admin on our workspace.
+677,2026-07-31,App review,5,Free,DE,Hannah Grubenhofer,hannah.grubenhofer@example.net,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 7144 240371 auf dem Lohnzettel.
+678,2026-07-31,NPS survey,3,Team,AT,Anna Birkenreiter,annabirkenreiter@example.net,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+679,2026-07-31,Chat,,Team,GB,Amelia Quillfeather,a.quillfeather@mail.example.com,"The card field rejects 5105 1051 0510 5101, is that a bug or did I mistype?"
+680,2026-08-01,Email,,Business,DE,Maximilian Ahornegger,m.ahornegger@example.org,"Die App stürzt auf dem iPad ab, sobald ich ein Foto vom Beleg anhängen will. Version 7.25.7."
+681,2026-08-01,Chat,,Business,IE,Olivia Dunmore,olivia.dunmore@example.net,The iPad app crashes when I attach a photo of a receipt. Version 7.18.9.
+682,2026-08-01,Chat,,Team,AT,Hannah Rosenpichler,hannahrosenpichler@example.com,"Mein Account läuft auf hannah.rosenpichler+support@example.org, die Rechnungen sollen aber an die Buchhaltung gehen."
+683,2026-08-02,NPS survey,2,Team,AT,Maximilian Lindgruber,maximilian.lindgruber+support@example.org,"Für den Kreditantrag: Maximilian Lindgruber, geb. 19.7.1959, Birkenallee 4/1, 80331 München."
+684,2026-08-02,NPS survey,4,Free,GB,Oliver Dunmore,oliver.dunmore@mail.example.com,Please charge 4012888888881881 from next month instead of invoicing us.
+685,2026-08-03,NPS survey,10,Team,GB,Daniel Thistlewood,daniel_thistlewood90@example.org,Please charge 4012 8888 8888 1881 from next month instead of invoicing us.
+686,2026-08-03,Chat,,Business,IE,James Thistlewood,james_thistlewood8@example.org,SV number 3150100684 keeps getting rejected by the payroll export.
+687,2026-08-03,Chat,,Solo,DE,Sophie Ahornegger,s.ahornegger@example.net,"Für die Steuerberatung brauche ich unsere UID DE672681589 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+688,2026-08-03,Chat,,Business,GB,Emily Brindlecombe,emily.brindlecombe+support@example.net,"Our Austrian employee's social insurance number is 4102 140483, where do I enter it?"
+689,2026-08-03,App review,4,Solo,AT,Felix Talbacher,felixtalbacher@mail.example.com,"Für die Steuerberatung brauche ich unsere UID ATU13472197 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+690,2026-08-03,App review,3,Free,IE,Thomas Pendleworth,thomas.pendleworth@example.com,I can't find where to change the payment terms. The default is 14 days but we need 30.
+691,2026-08-03,NPS survey,4,Business,DE,Lena Lindgruber,l.lindgruber@example.org,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+692,2026-08-04,Email,,Business,AT,Marie Winterquell,marie.winterquell+support@example.com,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre DE53 9661 7966 2673 1755 76, bitte korrigieren."
+693,2026-08-04,App review,1,Solo,AT,Lena Feldmoser,l.feldmoser@example.net,"Hallo, ich bin Lena und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist l.feldmoser@example.com."
+694,2026-08-04,Chat,,Team,AT,Katharina Rosenpichler,k.rosenpichler@example.org,"Lieferadresse: Rosenhügelstraße 96, 50667 Köln. Bitte die Belege dorthin schicken, nicht ins Büro. Danke, Katharina Rosenpichler"
+695,2026-08-04,App review,4,Free,DE,Jonas Winterquell,jonaswinterquell@example.org,"Super Tool, spart mir jeden Monat einen halben Tag Buchhaltung. Danke!"
+696,2026-08-04,App review,4,Business,AT,Anna Winterquell,Anna_winterquell35@mail.example.com,"Bestellung 97 970 8797 wurde doppelt abgebucht (€ 1 820,50). Ich möchte eine Gutschrift."
+697,2026-08-05,NPS survey,3,Free,AT,Florian Mühlhofer,florian.muehlhofer+support@example.org,"Bitte die Kartennummer 4012 8888 8888 1882 ignorieren, das war ein Tippfehler. Die richtige Karte ist 378282246310005."
+698,2026-08-05,Email,,Business,DE,Katharina Steinwander,katharinasteinwander@example.com,"Bitte rufen Sie mich unter +49 30 23125 583 zurück, es geht um die Rechnung vom 17.05.2024."
+699,2026-08-05,App review,4,Business,IE,Daniel Dunmore,danieldunmore@mail.example.com,"Contact: Daniel Dunmore, daniel_dunmore55@mail.example.com, 07700 900682. Please get back to us this week or we'll cancel."
+700,2026-08-05,App review,4,Business,AT,Jürgen Rosenpichler,juergen.rosenpichler+support@mail.example.com,"Das Feld IBAN akzeptiert AT55 5987 7498 3696 6763 nicht, ist das ein Bug?"
+701,2026-08-05,App review,4,Free,AT,Florian Grubenhofer,Floriangrubenhofer@example.net,"Rechnungsadresse geändert auf Lindengasse 11, 1070 Wien, die alte Adresse erscheint aber weiter auf den PDFs."
+702,2026-08-06,App review,4,Team,IE,Samuel Fenwick-Lowe,samuel_fenwicklowe49@example.org,"Great tool, saves me half a day of bookkeeping every month."
+703,2026-08-06,Email,,Solo,AT,Matthias Winterquell,m.winterquell@example.org,"Bitte rufen Sie mich unter 0043 660 8154607 zurück, es geht um die Rechnung vom 02.03.2023."
+704,2026-08-07,NPS survey,2,Team,AT,Julia Mühlhofer,J.muehlhofer@mail.example.com,"Hallo, ich bin Julia Mühlhofer und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist julia.muehlhofer+support@example.org."
+705,2026-08-07,App review,5,Solo,AT,Theresa Feldmoser,theresa.feldmoser+support@example.org,Der PDF-Export der Rechnungen dauert seit dem Update auf 8.16.0 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+706,2026-08-07,Email,,Free,AT,Marie Winterquell,mariewinterquell@example.com,"Die App stürzt auf dem iPad ab, sobald ich ein Foto vom Beleg anhängen will. Version 9.19.4."
+707,2026-08-07,Chat,,Business,GB,Olivia Dunmore,olivia.dunmore@mail.example.com,Please charge 4111111111111111 from next month instead of invoicing us.
+708,2026-08-07,Email,,Solo,AT,Elias Ahornegger,elias.ahornegger+support@example.com,"Sehr freundlicher Support, Elias Ahornegger hat mir am Telefon super geholfen!"
+709,2026-08-07,Email,,Business,GB,George Merriweather-Stone,george.merriweatherstone@mail.example.com,Our German VAT number changed to ATU61607354.
+710,2026-08-07,Chat,,Business,AT,Jonas Lindgruber,jonas.lindgruber+support@example.org,"Exportiert man den Monatsbericht als Excel, fehlen die Fahrtkosten. In der Ansicht sind sie da."
+711,2026-08-08,Email,,Team,IE,Grace Hollinsby,grace_hollinsby86@example.net,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+712,2026-08-08,App review,5,Free,AT,Felix Kranzbichler,felix_kranzbichler67@example.com,Ich bin Steuerberaterin und betreue zwölf Mandanten. Ein Mandantenwechsel ohne Ausloggen würde viel Zeit sparen.
+713,2026-08-08,Email,,Business,AT,Hannah Weidenauer,Hannahweidenauer@mail.example.com,"Mein Account läuft auf hannah.weidenauer@example.com, die Rechnungen sollen aber an die Buchhaltung gehen."
+714,2026-08-08,Email,,Team,DE,Tobias Ötzlinger,t.oetzlinger@example.net,Die Spesenabrechnung ist super – aber the mobile app still shows prices in USD statt Euro.
+715,2026-08-08,Email,,Free,GB,Oliver Pendleworth,oliver.pendleworth@mail.example.com,The iPad app crashes when I attach a photo of a receipt. Version 4.10.6.
+716,2026-08-08,NPS survey,7,Solo,DE,Sophie Rosenpichler,sophierosenpichler@example.net,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+717,2026-08-09,Chat,,Solo,IE,Henry Dunmore,henry.dunmore@example.com,"I added my card 5555555555554444 but the account still says ""payment failed""."
+718,2026-08-09,Chat,,Free,GB,George Fenwick-Lowe,georgefenwicklowe@example.net,Why did the Team plan go up by €992.00? Nobody told us.
+719,2026-08-09,NPS survey,10,Business,AT,Anna Winterquell,anna.winterquell@example.net,"Das Feld IBAN akzeptiert AT92 5426 8391 6801 3903 nicht, ist das ein Bug?"
+720,2026-08-10,Chat,,Free,AT,Stefan Grubenhofer,stefan_grubenhofer28@example.com,"Funktioniert, aber die Ladezeiten im Dashboard sind morgens unerträglich langsam."
+721,2026-08-10,NPS survey,3,Solo,GB,Amelia Pendleworth,amelia_pendleworth6@example.org,The new interface is cleaner but the font in the invoice preview is far too small.
+722,2026-08-10,NPS survey,4,Free,DE,Elias Winterquell,eliaswinterquell@mail.example.com,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+723,2026-08-11,NPS survey,5,Free,IE,Samuel Calloway-Hart,samuelcallowayhart@example.net,"Good value. Reports could use more filters though, like by project and month."
+724,2026-08-11,Email,,Team,AT,Elias Ötzlinger,e.oetzlinger@mail.example.com,"Versicherungsnummer 9978050952, bitte im Personalstamm hinterlegen."
+725,2026-08-11,NPS survey,8,Solo,AT,Jonas Mühlhofer,jonas.muehlhofer@example.net,Die Spesenabrechnung ist super – aber the mobile app still shows prices in USD statt Euro.
+726,2026-08-12,Email,,Business,IE,Daniel Dunmore,d.dunmore@example.org,Ticket #14392: the bank feed disconnects every 90 days and I have to sign in again.
+727,2026-08-12,Email,,Business,AT,Sophie Steinwander,sophiesteinwander@mail.example.com,"Für die Steuerberatung brauche ich unsere UID ATU65042447 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+728,2026-08-12,App review,3,Solo,IE,Amelia Dunmore,ameliadunmore@example.com,"Solid product, but invoice numbers should be able to restart each year."
+729,2026-08-12,App review,2,Business,AT,Lukas Talbacher,lukas.talbacher+support@example.org,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+730,2026-08-13,NPS survey,8,Free,IE,Thomas Pendleworth,thomas_pendleworth89@mail.example.com,"Lovely support, Thomas sorted my problem on the phone in five minutes!"
+731,2026-08-13,NPS survey,5,Solo,AT,Katharina Kranzbichler,katharina.kranzbichler@example.com,"Mein Mann Katharina (geboren am 15. November 1953) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 5648 200657."
+732,2026-08-14,Email,,Free,AT,Maximilian Talbacher,maximilian.talbacher+support@example.org,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+733,2026-08-14,NPS survey,5,Solo,AT,Anna Ötzlinger,A.oetzlinger@example.org,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+734,2026-08-14,App review,3,Solo,IE,Emily Ashworth-Penn,emilyashworthpenn@mail.example.com,I'd love to pull hours straight from my calendar instead of typing everything twice.
+735,2026-08-14,App review,3,Solo,IE,Daniel Ashworth-Penn,danielashworthpenn@example.com,SV number 7266010857 keeps getting rejected by the payroll export.
+736,2026-08-15,Chat,,Free,AT,Hannah Steinwander,hannahsteinwander@example.net,"Für die Steuerberatung brauche ich unsere UID ATU87630939 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+737,2026-08-15,NPS survey,0,Business,AT,Felix Brunnthaler,felix.brunnthaler@example.com,"Für die Steuerberatung brauche ich unsere UID DE410790318 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+738,2026-08-15,Email,,Free,GB,Hannah Brindlecombe,hannahbrindlecombe@example.net,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+739,2026-08-15,NPS survey,10,Team,IE,Hannah Calloway-Hart,hannah_callowayhart74@example.org,"Great tool, saves me half a day of bookkeeping every month."
+740,2026-08-15,NPS survey,4,Solo,AT,Tobias Ahornegger,tobiasahornegger@example.com,"Für den Kreditantrag: Tobias Ahornegger, geboren am 24.10.1989, Mühlbachstraße 41, 6020 Innsbruck."
+741,2026-08-15,Email,,Business,GB,James Thistlewood,j.thistlewood@example.net,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+742,2026-08-15,App review,4,Solo,DE,Lukas Mühlhofer,lukasmuehlhofer@mail.example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+743,2026-08-15,App review,5,Business,IE,Hannah Pendleworth,Hannahpendleworth@example.net,"Dashboard takes forever to load in the morning, sometimes 20 seconds."
+744,2026-08-16,App review,3,Free,IE,Daniel Ashworth-Penn,Daniel.ashworthpenn+support@example.com,"Please call me back on +44 20 7946 0945, it's about the invoice from 9 October 2023."
+745,2026-08-16,Email,,Team,AT,Jonas Winterquell,j.winterquell@example.net,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+746,2026-08-17,Chat,,Business,IE,Samuel Hollinsby,samuelhollinsby@example.com,Exporting invoices to PDF got really slow after the 3.26.6 update. Forty invoices take almost two minutes.
+747,2026-08-17,Chat,,Business,IE,James Hollinsby,j.hollinsby@example.org,"The card field rejects 5105 1051 0510 5101, is that a bug or did I mistype?"
+748,2026-08-17,Chat,,Solo,IE,James Calloway-Hart,james.callowayhart+support@mail.example.com,The time tracker on mobile sometimes resets to zero when the app goes to the background.
+749,2026-08-18,NPS survey,0,Team,AT,Florian Mühlhofer,florian.muehlhofer@mail.example.com,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre DE53962300410595121016, bitte korrigieren."
+750,2026-08-19,App review,5,Free,IE,Lucy Brindlecombe,lucy.brindlecombe+support@example.net,"Please call me back on +44 20 7946 0045, it's about the invoice from 12 November 2023."
+751,2026-08-19,NPS survey,0,Free,IE,Hannah Dunmore,h.dunmore@example.org,"Our payroll needs each employee's born on 12 November 1992, there's no field for it."
+752,2026-08-19,Chat,,Free,GB,Chloe Fenwick-Lowe,chloe.fenwicklowe@example.net,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+753,2026-08-19,NPS survey,10,Business,AT,Maximilian Mühlhofer,maximilianmuehlhofer@example.com,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+754,2026-08-19,Chat,,Free,AT,Marie Rosenpichler,marierosenpichler@example.com,"Versicherungsnummer 5708150883, bitte im Personalstamm hinterlegen."
+755,2026-08-19,App review,4,Free,AT,Elisabeth Weidenauer,E.weidenauer@example.com,"Die App stürzt auf dem iPad ab, sobald ich ein Foto vom Beleg anhängen will. Version 4.19.2."
+756,2026-08-20,App review,2,Free,GB,George Ashworth-Penn,george_ashworthpenn89@mail.example.com,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+757,2026-08-20,NPS survey,4,Business,DE,Maximilian Birkenreiter,maximilian.birkenreiter+support@example.org,"Überweisung von DE96 5137 6432 6399 9363 15 ist laut Bank raus, im System steht die Rechnung aber noch offen."
+758,2026-08-20,NPS survey,3,Solo,GB,Emily Pendleworth,Emily.pendleworth+support@example.com,"Two logins from 198.51.100.114 were not me, please lock the account."
+759,2026-08-20,Chat,,Solo,DE,Sabine Birkenreiter,S.birkenreiter@example.net,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+760,2026-08-21,Chat,,Business,GB,Lucy Hollinsby,l.hollinsby@mail.example.com,"Since yesterday I can't log in, the two-factor SMS never arrives. My number is +44 (0)7700 900 995."
+761,2026-08-21,App review,4,Free,GB,Thomas Quillfeather,thomas.quillfeather@example.org,I can't find where to change the payment terms. The default is 14 days but we need 30.
+762,2026-08-23,NPS survey,3,Team,IE,Thomas Thistlewood,thomas.thistlewood@example.org,"Our Austrian employee's social insurance number is 5750 050165, where do I enter it?"
+763,2026-08-23,Email,,Free,IE,Daniel Ashworth-Penn,danielashworthpenn@example.com,The time tracker on mobile sometimes resets to zero when the app goes to the background.
+764,2026-08-23,App review,3,Business,DE,Lena Feldmoser,lenafeldmoser@mail.example.com,"Mein Mann Lena (Geburtsdatum: 06.07.1994) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 3070221160."
+765,2026-08-23,Email,,Business,DE,Stefan Kranzbichler,stefankranzbichler@example.net,Ich bin Steuerberaterin und betreue zwölf Mandanten. Ein Mandantenwechsel ohne Ausloggen würde viel Zeit sparen.
+766,2026-08-24,Email,,Business,AT,Matthias Mühlhofer,m.muehlhofer@example.org,Login-Versuche von 192.0.2.243 und 2001:db8::843f waren nicht von mir!
+767,2026-08-24,NPS survey,0,Team,AT,Julia Lindgruber,julia.lindgruber+support@mail.example.com,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+768,2026-08-24,App review,3,Free,AT,Elias Mühlhofer,eliasmuehlhofer@example.net,"Seit gestern kann ich mich nicht mehr einloggen, die Zwei-Faktor-SMS kommt nicht an. Meine Nummer: 030/23125-175"
+769,2026-08-25,Chat,,Free,AT,Julia Lindgruber,J.lindgruber@example.net,"Versicherungsnummer 3914 130155, bitte im Personalstamm hinterlegen."
+770,2026-08-25,NPS survey,0,Business,AT,Julia Talbacher,j.talbacher@example.com,Abbuchung bitte künftig von der Karte 5555 5555 5555 4444 statt per Überweisung.
+771,2026-08-25,Chat,,Business,IE,George Dunmore,george_dunmore25@example.com,I can't find where to change the payment terms. The default is 14 days but we need 30.
+772,2026-08-25,NPS survey,10,Solo,AT,Elisabeth Winterquell,e.winterquell@mail.example.com,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 5449260462 auf dem Lohnzettel.
+773,2026-08-26,Email,,Business,GB,Emily Quillfeather,emily_quillfeather34@example.net,I can't find where to change the payment terms. The default is 14 days but we need 30.
+774,2026-08-26,NPS survey,7,Solo,AT,Elisabeth Steinwander,Elisabeth_steinwander12@example.com,Abbuchung bitte künftig von der Karte 4111111111111111 statt per Überweisung.
+775,2026-08-27,App review,4,Free,GB,Chloe Ashworth-Penn,chloeashworthpenn@example.net,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+776,2026-08-27,Email,,Free,DE,Stefan Haselsteiner,stefanhaselsteiner@example.org,"Mein Account läuft auf Stefanhaselsteiner@example.org, die Rechnungen sollen aber an die Buchhaltung gehen."
+777,2026-08-27,Chat,,Business,IE,Thomas Dunmore,t.dunmore@mail.example.com,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+778,2026-08-27,NPS survey,1,Free,AT,Sabine Birkenreiter,sabine.birkenreiter+support@mail.example.com,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+779,2026-08-27,App review,4,Team,AT,Sabine Talbacher,sabine_talbacher33@mail.example.com,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+780,2026-08-27,Email,,Free,AT,Marie Ötzlinger,m.oetzlinger@example.net,"Funktioniert, aber die Ladezeiten im Dashboard sind morgens unerträglich langsam."
+781,2026-08-28,Email,,Team,GB,Emily Dunmore,Emily.dunmore+support@example.net,Please charge 5105-1051-0510-5100 from next month instead of invoicing us.
+782,2026-08-28,Email,,Free,AT,Maximilian Kranzbichler,maximilian_kranzbichler79@mail.example.com,"Im Exportlink https://app.example.org/invoices/42890?view=pdf steht meine Kundennummer drin, ist das sicher?"
+783,2026-08-29,Email,,Solo,GB,Grace Quillfeather,gracequillfeather@example.org,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+784,2026-08-31,NPS survey,8,Solo,AT,Lena Birkenreiter,l.birkenreiter@example.net,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+785,2026-08-31,Email,,Free,GB,Emily Thistlewood,e.thistlewood@mail.example.com,Support sent me http://example.com/u/17705 but it only shows a blank page.
+786,2026-08-31,NPS survey,8,Solo,AT,Julia Mühlhofer,juliamuehlhofer@example.net,Für die Anmeldung bei der Krankenkasse brauche ich meine SV-Nummer 2590 280581 auf dem Lohnzettel.
+787,2026-08-31,App review,5,Business,DE,Felix Kranzbichler,felix_kranzbichler69@example.com,"Funktioniert, aber die Ladezeiten im Dashboard sind morgens unerträglich langsam."
+788,2026-08-31,NPS survey,2,Team,AT,Maximilian Feldmoser,maximilianfeldmoser@example.net,Login-Versuche von 2001:db8::9243 und 192.0.2.140 waren nicht von mir!
+789,2026-08-31,App review,1,Solo,IE,George Pendleworth,G.pendleworth@example.org,"Our payroll needs each employee's born on 12 June 1992, there's no field for it."
+790,2026-09-01,Email,,Team,AT,Elias Ötzlinger,elias.oetzlinger@example.org,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre AT172694701056847705, bitte korrigieren."
+791,2026-09-01,Chat,,Business,GB,Samuel Thistlewood,samuel.thistlewood+support@example.com,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 192.0.2.31."
+792,2026-09-01,Email,,Business,DE,Anna Ötzlinger,anna.oetzlinger@example.net,"Mein Mann Anna Ötzlinger (geb. 13.10.1986) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 7625 031095."
+793,2026-09-01,Chat,,Free,GB,Emily Fenwick-Lowe,emily_fenwicklowe26@example.com,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+794,2026-09-02,App review,3,Solo,IE,Megan Fenwick-Lowe,megan.fenwicklowe+support@example.org,SV number 5487 140189 keeps getting rejected by the payroll export.
+795,2026-09-02,App review,2,Free,IE,Megan Quillfeather,megan_quillfeather94@example.org,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+796,2026-09-02,App review,5,Solo,AT,Marie Birkenreiter,mariebirkenreiter@example.org,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+797,2026-09-02,Email,,Team,AT,Hannah Lindgruber,hannah.lindgruber+support@example.org,Ich bin Steuerberaterin und betreue zwölf Mandanten. Ein Mandantenwechsel ohne Ausloggen würde viel Zeit sparen.
+798,2026-09-03,Email,,Free,DE,Sophie Ahornegger,s.ahornegger@example.net,"Mein Mann Sophie (geboren am 27. Juni 1984) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 2548 240973."
+799,2026-09-03,App review,3,Free,AT,Marie Steinwander,marie.steinwander+support@mail.example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+800,2026-09-04,NPS survey,2,Team,AT,Hannah Winterquell,hannah_winterquell5@example.org,"Bitte die Kartennummer 4012 8888 8888 1882 ignorieren, das war ein Tippfehler. Die richtige Karte ist 4111 1111 1111 1111."
+801,2026-09-05,Email,,Free,DE,Elias Brunnthaler,elias.brunnthaler+support@example.net,"Seit gestern kann ich mich nicht mehr einloggen, die Zwei-Faktor-SMS kommt nicht an. Meine Nummer: 0049 30 23125 965"
+802,2026-09-05,App review,4,Business,DE,Tobias Kranzbichler,t.kranzbichler@example.org,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+803,2026-09-06,Chat,,Business,GB,Daniel Merriweather-Stone,daniel.merriweatherstone+support@example.net,"Contact: Daniel Merriweather-Stone, daniel_merriweatherstone79@example.org, +44 (0)7700 900 386. Please get back to us this week or we'll cancel."
+804,2026-09-06,App review,5,Business,AT,Anna Rosenpichler,annarosenpichler@example.net,"Warum kostet der Team-Tarif plötzlich € 2 002,90 mehr? Darüber wurden wir nicht informiert."
+805,2026-09-06,Chat,,Business,GB,Olivia Ashworth-Penn,olivia_ashworthpenn87@example.org,"Since yesterday I can't log in, the two-factor SMS never arrives. My number is 020 7946 0313."
+806,2026-09-06,Chat,,Team,AT,Jürgen Ötzlinger,juergen.oetzlinger+support@example.com,"Wenn ich auf „Senden“ klicke, passiert nichts. Browser-Log zeigt einen Fehler, meine IP war 203.0.113.91."
+807,2026-09-06,Chat,,Team,AT,Florian Haselsteiner,florian.haselsteiner+support@mail.example.com,"Versicherungsnummer 1360090382, bitte im Personalstamm hinterlegen."
+808,2026-09-07,NPS survey,8,Solo,IE,Lucy Fenwick-Lowe,l.fenwicklowe@example.com,I can't find where to change the payment terms. The default is 14 days but we need 30.
+809,2026-09-08,Chat,,Business,AT,Katharina Birkenreiter,k.birkenreiter@example.com,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+810,2026-09-08,Email,,Team,IE,George Hollinsby,g.hollinsby@example.com,"Solid product, but invoice numbers should be able to restart each year."
+811,2026-09-08,Email,,Solo,AT,Sabine Grubenhofer,sabine.grubenhofer+support@mail.example.com,"Bitte rufen Sie mich unter 030/23125-741 zurück, es geht um die Rechnung vom 02.03.2025."
+812,2026-09-09,NPS survey,2,Solo,AT,Lukas Rosenpichler,lukas_rosenpichler71@example.org,"Die App stürzt auf dem iPad ab, sobald ich ein Foto vom Beleg anhängen will. Version 7.30.0."
+813,2026-09-09,NPS survey,3,Team,AT,Matthias Mühlhofer,matthiasmuehlhofer@example.net,"Das Feld IBAN akzeptiert AT46 1390 4961 4436 1343 nicht, ist das ein Bug?"
+814,2026-09-09,NPS survey,8,Free,AT,Julia Brunnthaler,Julia_brunnthaler64@mail.example.com,"Hallo, ich bin Julia Brunnthaler und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist j.brunnthaler@mail.example.com."
+815,2026-09-09,NPS survey,0,Team,AT,Marie Ötzlinger,marie_oetzlinger58@example.org,"Rechnungsadresse geändert auf Am Steinfeld 75/3, 50667 Köln, die alte Adresse erscheint aber weiter auf den PDFs."
+816,2026-09-10,Chat,,Solo,GB,Oliver Ashworth-Penn,oliver_ashworthpenn47@mail.example.com,"Since yesterday I can't log in, the two-factor SMS never arrives. My number is +44 (0)7700 900 176."
+817,2026-09-10,Email,,Solo,DE,Anna Birkenreiter,Anna.birkenreiter+support@example.org,"Sehr freundlicher Support, Anna Birkenreiter hat mir am Telefon super geholfen!"
+818,2026-09-10,App review,3,Business,AT,Lena Talbacher,lena_talbacher12@mail.example.com,"Kontakt: Lena Talbacher, lena_talbacher16@mail.example.com, +43 650 635 4801. Bitte bis Ende der Woche melden, sonst kündigen wir."
+819,2026-09-10,Email,,Free,AT,Matthias Winterquell,matthias_winterquell18@example.net,"Im Exportlink https://app.example.org/invoices/70513?view=pdf steht meine Kundennummer drin, ist das sicher?"
+820,2026-09-11,NPS survey,6,Free,DE,Jonas Talbacher,jonas.talbacher@example.net,Ticket #52018: Die Synchronisierung mit dem Bankkonto bricht nach 90 Tagen ab und ich muss mich neu anmelden.
+821,2026-09-11,Chat,,Team,GB,Thomas Brindlecombe,t.brindlecombe@mail.example.com,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 203.0.113.32."
+822,2026-09-12,Email,,Team,AT,Tobias Grubenhofer,tobiasgrubenhofer@example.com,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+823,2026-09-12,App review,1,Solo,AT,Marie Steinwander,mariesteinwander@example.com,"Unsere neue UID lautet DE354338188, die alte bitte löschen."
+824,2026-09-12,Email,,Business,GB,Megan Dunmore,megandunmore@example.org,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 2001:db8::5e31."
+825,2026-09-13,NPS survey,5,Solo,IE,Grace Fenwick-Lowe,grace.fenwicklowe+support@example.com,Support sent me www.example.net/profile/80207 but it only shows a blank page.
+826,2026-09-13,NPS survey,4,Team,AT,Matthias Mühlhofer,m.muehlhofer@mail.example.com,"Sehr freundlicher Support, Matthias Mühlhofer hat mir am Telefon super geholfen!"
+827,2026-09-13,NPS survey,4,Business,AT,Jonas Ötzlinger,j.oetzlinger@mail.example.com,"Warum kostet der Team-Tarif plötzlich € 81,90 mehr? Darüber wurden wir nicht informiert."
+828,2026-09-13,App review,5,Free,AT,Lena Weidenauer,lena.weidenauer+support@example.org,"Lieferadresse: Lindengasse 83, 4020 Linz. Bitte die Belege dorthin schicken, nicht ins Büro. Danke, Lena Weidenauer"
+829,2026-09-13,NPS survey,9,Free,GB,Daniel Calloway-Hart,daniel_callowayhart80@example.org,"Order 8383-2164-1205 was charged twice (€1,485.00). I'd like a refund please."
+830,2026-09-14,NPS survey,7,Team,IE,Samuel Quillfeather,samuel_quillfeather87@example.net,Order B-24944075 was charged twice (€853.00). I'd like a refund please.
+831,2026-09-14,Chat,,Solo,DE,Jonas Winterquell,jonas.winterquell@mail.example.com,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+832,2026-09-14,NPS survey,5,Business,AT,Jürgen Weidenauer,Juergen.weidenauer@example.net,"Warum kostet der Team-Tarif plötzlich € 2 011,50 mehr? Darüber wurden wir nicht informiert."
+833,2026-09-14,Chat,,Business,AT,Matthias Lindgruber,Matthias.lindgruber+support@example.org,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre DE59 1497 3889 0268 5911 80, bitte korrigieren."
+834,2026-09-14,NPS survey,0,Team,AT,Elias Mühlhofer,eliasmuehlhofer@mail.example.com,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+835,2026-09-15,Chat,,Free,DE,Theresa Lindgruber,theresa_lindgruber9@mail.example.com,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+836,2026-09-15,NPS survey,9,Solo,DE,Marie Mühlhofer,m.muehlhofer@mail.example.com,Ticket #27280: Die Synchronisierung mit dem Bankkonto bricht nach 90 Tagen ab und ich muss mich neu anmelden.
+837,2026-09-15,NPS survey,4,Free,AT,Lukas Haselsteiner,lukas_haselsteiner39@example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+838,2026-09-15,Chat,,Solo,AT,Katharina Weidenauer,k.weidenauer@mail.example.com,Login-Versuche von 2001:db8::8981 und 2001:db8::8c34 waren nicht von mir!
+839,2026-09-16,NPS survey,3,Business,AT,Elisabeth Steinwander,elisabethsteinwander@example.org,"Lieferadresse: Talgasse 46, 5020 Salzburg. Bitte die Belege dorthin schicken, nicht ins Büro. Danke, Elisabeth Steinwander"
+840,2026-09-16,NPS survey,7,Team,AT,Tobias Feldmoser,tobias.feldmoser+support@mail.example.com,"Hallo, ich bin Tobias und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist tobiasfeldmoser@example.com."
+841,2026-09-16,Email,,Team,DE,Katharina Mühlhofer,Katharinamuehlhofer@example.org,"Bestellung B-51887232 wurde doppelt abgebucht (€ 1 370,99). Ich möchte eine Gutschrift."
+842,2026-09-16,App review,4,Solo,GB,Samuel Hollinsby,samuel.hollinsby@example.com,"Contact: Samuel Hollinsby, s.hollinsby@mail.example.com, 07700 900385. Please get back to us this week or we'll cancel."
+843,2026-09-17,NPS survey,4,Business,IE,Chloe Merriweather-Stone,chloe.merriweatherstone+support@example.com,"Missing an English invoice template for international customers.
+Honestly this is the main reason we are looking at alternatives."
+844,2026-09-18,NPS survey,0,Solo,IE,Daniel Calloway-Hart,d.callowayhart@example.org,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+845,2026-09-18,NPS survey,10,Free,DE,Elias Weidenauer,E.weidenauer@mail.example.com,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+846,2026-09-18,App review,5,Business,AT,Felix Haselsteiner,f.haselsteiner@example.net,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+847,2026-09-18,NPS survey,8,Team,DE,Matthias Winterquell,matthias.winterquell+support@example.net,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+848,2026-09-18,Chat,,Free,IE,Hannah Dunmore,H.dunmore@example.com,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+849,2026-09-18,Email,,Free,AT,Hannah Feldmoser,Hannah.feldmoser@example.net,"Bitte die Kartennummer 4012 8888 8888 1882 ignorieren, das war ein Tippfehler. Die richtige Karte ist 3782-822463-10005."
+850,2026-09-18,Chat,,Free,GB,Emily Thistlewood,emily_thistlewood47@example.com,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+851,2026-09-19,NPS survey,6,Team,AT,Jonas Haselsteiner,Jonas_haselsteiner27@example.com,"Bitte die Kartennummer 4012 8888 8888 1882 ignorieren, das war ein Tippfehler. Die richtige Karte ist 4012 8888 8888 1881."
+852,2026-09-19,App review,1,Business,DE,Maximilian Birkenreiter,maximilianbirkenreiter@example.com,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+853,2026-09-19,App review,5,Business,GB,Oliver Quillfeather,oliver.quillfeather+support@example.com,Ticket #22501: the bank feed disconnects every 90 days and I have to sign in again.
+854,2026-09-20,NPS survey,1,Solo,DE,Maximilian Winterquell,maximilian_winterquell84@example.com,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+855,2026-09-20,Chat,,Team,IE,Amelia Thistlewood,amelia_thistlewood29@example.net,"Dashboard takes forever to load in the morning, sometimes 20 seconds."
+856,2026-09-21,NPS survey,7,Business,AT,Felix Haselsteiner,felixhaselsteiner@example.org,Der PDF-Export der Rechnungen dauert seit dem Update auf 5.5.5.75 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+857,2026-09-21,App review,4,Solo,IE,Hannah Dunmore,hannah.dunmore+support@example.net,"Great tool, saves me half a day of bookkeeping every month."
+858,2026-09-21,App review,3,Team,AT,Julia Brunnthaler,juliabrunnthaler@example.net,"Rechnungsadresse geändert auf Birkenallee 75, 5020 Salzburg, die alte Adresse erscheint aber weiter auf den PDFs."
+859,2026-09-21,App review,2,Business,DE,Stefan Winterquell,s.winterquell@mail.example.com,"Kontakt: Stefan Winterquell, s.winterquell@example.org, +43 660 096 0100. Bitte bis Ende der Woche melden, sonst kündigen wir."
+860,2026-09-22,App review,4,Free,IE,Olivia Quillfeather,olivia.quillfeather+support@example.net,"Since yesterday I can't log in, the two-factor SMS never arrives. My number is 020 7946 0618."
+861,2026-09-22,Chat,,Business,GB,Henry Hollinsby,henry.hollinsby+support@example.org,"I added my card 4012-8888-8888-1881 but the account still says ""payment failed""."
+862,2026-09-23,Chat,,Free,IE,Hannah Brindlecombe,hannahbrindlecombe@example.com,"Solid product, but invoice numbers should be able to restart each year."
+863,2026-09-23,Email,,Free,GB,Emily Merriweather-Stone,emily_merriweatherstone62@example.net,"For the credit check: Emily, born on 7 December 1968, 7 Harbour Street, Bristol BS1 4DJ."
+864,2026-09-23,NPS survey,2,Team,AT,Hannah Lindgruber,hannah.lindgruber+support@example.org,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+865,2026-09-24,Chat,,Team,GB,James Dunmore,james.dunmore+support@example.net,CSV import breaks accented characters: é and ë turn into question marks. Affects about a third of our clients.
+866,2026-09-24,App review,2,Team,DE,Lena Feldmoser,lena.feldmoser@mail.example.com,"Super Tool, spart mir jeden Monat einen halben Tag Buchhaltung. Danke!"
+867,2026-09-25,NPS survey,8,Team,IE,Samuel Fenwick-Lowe,samuel_fenwicklowe96@example.net,"I was charged €1,604.00 on 7 June 2023 even though I downgraded to Free."
+868,2026-09-25,App review,3,Solo,AT,Elisabeth Brunnthaler,elisabeth_brunnthaler38@example.net,Login-Versuche von 198.51.100.113 und 198.51.100.254 waren nicht von mir!
+869,2026-09-26,App review,4,Team,IE,Amelia Pendleworth,amelia.pendleworth+support@mail.example.com,"Lovely support, Amelia Pendleworth sorted my problem on the phone in five minutes!"
+870,2026-09-26,Email,,Solo,AT,Matthias Brunnthaler,matthias_brunnthaler22@example.org,"Für den Kreditantrag: Matthias Brunnthaler, geboren am 3. November 1957, Lindengasse 46/11, 4600 Wels."
+871,2026-09-26,Chat,,Business,DE,Sophie Brunnthaler,sophie.brunnthaler+support@example.com,"Bitte rufen Sie mich unter 0676/6323758 zurück, es geht um die Rechnung vom 22.04.2026."
+872,2026-09-26,App review,3,Solo,AT,Maximilian Brunnthaler,m.brunnthaler@example.com,"Im Exportlink http://example.com/u/60421 steht meine Kundennummer drin, ist das sicher?"
+873,2026-09-27,Chat,,Solo,AT,Sophie Birkenreiter,s.birkenreiter@example.com,"Sehr freundlicher Support, Sophie Birkenreiter hat mir am Telefon super geholfen!"
+874,2026-09-28,NPS survey,10,Solo,AT,Tobias Feldmoser,tobiasfeldmoser@example.org,"Wenn ich auf „Senden“ klicke, passiert nichts. Browser-Log zeigt einen Fehler, meine IP war 198.51.100.246."
+875,2026-09-28,App review,2,Free,AT,Katharina Haselsteiner,k.haselsteiner@example.net,"Wenn ich auf „Senden“ klicke, passiert nichts. Browser-Log zeigt einen Fehler, meine IP war 198.51.100.51."
+876,2026-09-28,App review,1,Business,IE,Hannah Pendleworth,hannah.pendleworth@example.com,SV number 6985 071299 keeps getting rejected by the payroll export.
+877,2026-09-28,Email,,Free,GB,George Hollinsby,george_hollinsby88@example.net,I can't find where to change the payment terms. The default is 14 days but we need 30.
+878,2026-09-28,NPS survey,9,Solo,GB,George Calloway-Hart,g.callowayhart@example.org,The iPad app crashes when I attach a photo of a receipt. Version 1.14.5.
+879,2026-09-28,App review,1,Team,AT,Elias Ahornegger,elias.ahornegger@example.net,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+880,2026-09-28,Chat,,Free,AT,Lukas Ötzlinger,lukasoetzlinger@mail.example.com,"Hallo, ich bin Lukas Ötzlinger und habe zwei Konten angelegt. Können Sie die zusammenführen? Meine E-Mail ist lukas.oetzlinger@example.com."
+881,2026-09-29,Email,,Business,AT,Matthias Lindgruber,matthiaslindgruber@example.org,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+882,2026-09-29,Email,,Solo,IE,Thomas Brindlecombe,thomas.brindlecombe+support@example.org,"Please send the receipts to 55 Quarry Road, Bristol BS1 4DJ, not the office. Thanks, Thomas"
+883,2026-09-29,NPS survey,10,Business,AT,Sophie Birkenreiter,sophiebirkenreiter@example.org,"Die Erinnerungsmail landet bei Kunden im Spam. Bitte prüfen, ob das am Absender liegt."
+884,2026-09-29,App review,1,Team,AT,Lena Talbacher,lena.talbacher+support@example.com,"Kontakt: Lena Talbacher, lena_talbacher26@example.net, 0699 7580188. Bitte bis Ende der Woche melden, sonst kündigen wir."
+885,2026-09-30,App review,3,Team,IE,Megan Calloway-Hart,megan_callowayhart44@mail.example.com,Exporting invoices to PDF got really slow after the 7.13.1 update. Forty invoices take almost two minutes.
+886,2026-09-30,NPS survey,1,Free,IE,Henry Quillfeather,henry.quillfeather+support@mail.example.com,"The share link http://example.com/u/86253 is visible to anyone, is that intended?"
+887,2026-09-30,Chat,,Solo,AT,Julia Haselsteiner,j.haselsteiner@example.com,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+888,2026-09-30,Email,,Team,DE,Florian Grubenhofer,f.grubenhofer@example.com,"Das Feld IBAN akzeptiert AT80 5554 2380 6733 7303 nicht, ist das ein Bug?"
+889,2026-10-01,Email,,Team,GB,Grace Brindlecombe,g.brindlecombe@example.net,Ticket #78024: the bank feed disconnects every 90 days and I have to sign in again.
+890,2026-10-01,App review,4,Solo,IE,Oliver Quillfeather,oliver.quillfeather@example.com,SV number 7707 201297 keeps getting rejected by the payroll export.
+891,2026-10-02,Chat,,Free,DE,Maximilian Ötzlinger,maximilianoetzlinger@mail.example.com,"Unsere neue UID lautet ATU54055383, die alte bitte löschen."
+892,2026-10-02,App review,1,Business,AT,Katharina Talbacher,katharina_talbacher81@example.org,"Mein Account läuft auf katharinatalbacher@example.org, die Rechnungen sollen aber an die Buchhaltung gehen."
+893,2026-10-02,Chat,,Team,AT,Theresa Birkenreiter,theresa.birkenreiter+support@example.net,Der PDF-Export der Rechnungen dauert seit dem Update auf 7.24.9.38 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+894,2026-10-02,App review,1,Solo,AT,Jürgen Ötzlinger,juergen_oetzlinger75@mail.example.com,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+895,2026-10-03,Chat,,Solo,AT,Sabine Kranzbichler,sabinekranzbichler@example.net,"Rechnungsadresse geändert auf Am Steinfeld 30/7, 6020 Innsbruck, die alte Adresse erscheint aber weiter auf den PDFs."
+896,2026-10-03,Chat,,Team,GB,Olivia Ashworth-Penn,Olivia.ashworthpenn@example.org,The iPad app crashes when I attach a photo of a receipt. Version 2.18.2.
+897,2026-10-03,Email,,Team,IE,Lucy Merriweather-Stone,l.merriweatherstone@example.net,"Our Austrian employee's social insurance number is 4830 160554, where do I enter it?"
+898,2026-10-03,App review,1,Solo,DE,Theresa Haselsteiner,theresa.haselsteiner+support@example.com,"Warum kostet der Team-Tarif plötzlich € 1 099,90 mehr? Darüber wurden wir nicht informiert."
+899,2026-10-03,NPS survey,9,Team,GB,George Quillfeather,george.quillfeather@example.com,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+900,2026-10-03,Chat,,Solo,IE,Oliver Calloway-Hart,oliver.callowayhart+support@example.org,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+901,2026-10-04,Chat,,Free,AT,Sophie Kranzbichler,sophie.kranzbichler+support@example.net,"Rechnungsadresse geändert auf Ahornweg 36, 4020 Linz, die alte Adresse erscheint aber weiter auf den PDFs."
+902,2026-10-04,NPS survey,5,Free,GB,Amelia Dunmore,Amelia.dunmore+support@mail.example.com,Our German VAT number changed to DE659471938.
+903,2026-10-04,App review,5,Free,IE,Oliver Quillfeather,o.quillfeather@example.org,"Dashboard takes forever to load in the morning, sometimes 20 seconds."
+904,2026-10-04,App review,4,Team,AT,Felix Talbacher,felix.talbacher+support@mail.example.com,Der PDF-Export der Rechnungen dauert seit dem Update auf 7.30.1.21 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+905,2026-10-04,App review,2,Free,GB,Olivia Merriweather-Stone,o.merriweatherstone@example.org,Refund went to AT17 2322 3606 4781 3733 according to your email but nothing has arrived yet.
+906,2026-10-04,Chat,,Team,AT,Jürgen Rosenpichler,juergenrosenpichler@example.org,"Die Erinnerungsmail landet bei Kunden im Spam. Bitte prüfen, ob das am Absender liegt."
+907,2026-10-04,App review,1,Business,AT,Marie Winterquell,mariewinterquell@example.org,"Ich habe meine Kreditkarte 5555555555554444 hinterlegt, trotzdem steht im Konto „Zahlung fehlgeschlagen“."
+908,2026-10-05,Email,,Free,AT,Elias Ötzlinger,elias.oetzlinger+support@mail.example.com,"Bitte die Kartennummer 4111 1111 1111 1112 ignorieren, das war ein Tippfehler. Die richtige Karte ist 378282246310005."
+909,2026-10-05,NPS survey,6,Solo,AT,Felix Feldmoser,felix.feldmoser@example.com,"Mein Account läuft auf felixfeldmoser@mail.example.com, die Rechnungen sollen aber an die Buchhaltung gehen."
+910,2026-10-05,NPS survey,6,Business,IE,James Pendleworth,j.pendleworth@example.net,"The card field rejects 4111 1111 1111 1112, is that a bug or did I mistype?"
+911,2026-10-05,NPS survey,5,Business,IE,Lucy Merriweather-Stone,Lucy.merriweatherstone@example.org,I'd love to pull hours straight from my calendar instead of typing everything twice.
+912,2026-10-06,Email,,Free,AT,Elisabeth Lindgruber,elisabethlindgruber@example.org,"Bitte die Kartennummer 5555 5555 5555 4445 ignorieren, das war ein Tippfehler. Die richtige Karte ist 5105105105105100."
+913,2026-10-06,NPS survey,6,Business,AT,Marie Feldmoser,marie.feldmoser@example.org,"Lieferadresse: Am Steinfeld 58, 20095 Hamburg. Bitte die Belege dorthin schicken, nicht ins Büro. Danke, Marie Feldmoser"
+914,2026-10-06,Email,,Solo,DE,Lukas Feldmoser,lukas.feldmoser@example.org,"Die neue Oberfläche ist übersichtlicher, aber die Schrift im Rechnungsentwurf ist viel zu klein."
+915,2026-10-06,Chat,,Free,AT,Lukas Brunnthaler,l.brunnthaler@example.net,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+916,2026-10-07,Chat,,Solo,GB,George Ashworth-Penn,george.ashworthpenn@example.org,"Our Austrian employee's social insurance number is 4927 120575, where do I enter it?"
+917,2026-10-07,NPS survey,3,Free,AT,Lukas Ahornegger,lukas_ahornegger13@example.net,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+918,2026-10-07,Chat,,Team,DE,Tobias Brunnthaler,tobiasbrunnthaler@example.org,"Warum kostet der Team-Tarif plötzlich € 1 607,99 mehr? Darüber wurden wir nicht informiert."
+919,2026-10-07,Email,,Team,GB,James Brindlecombe,james.brindlecombe+support@example.com,"Solid product, but invoice numbers should be able to restart each year."
+920,2026-10-07,NPS survey,6,Team,DE,Anna Kranzbichler,anna.kranzbichler@mail.example.com,"Die Bankverbindung auf der Rechnung ist falsch. Richtig wäre DE93 7966 5312 7323 9125 88, bitte korrigieren."
+921,2026-10-07,Email,,Solo,GB,Grace Merriweather-Stone,Grace.merriweatherstone+support@example.net,"Solid product, but invoice numbers should be able to restart each year."
+922,2026-10-07,Chat,,Solo,DE,Hannah Brunnthaler,h.brunnthaler@example.org,"Für die Steuerberatung brauche ich unsere UID ATU32354715 auf jeder Rechnung, das Feld wird aber nicht gedruckt."
+923,2026-10-08,Email,,Free,AT,Jonas Feldmoser,jonas_feldmoser62@mail.example.com,"Bestellung B-62923501 wurde doppelt abgebucht (€ 153,90). Ich möchte eine Gutschrift."
+924,2026-10-08,NPS survey,2,Solo,IE,Grace Quillfeather,grace.quillfeather@example.net,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+925,2026-10-08,Chat,,Free,IE,George Quillfeather,george.quillfeather@example.org,"Why did the Team plan go up by €2,022.00? Nobody told us."
+926,2026-10-08,NPS survey,5,Team,IE,Oliver Fenwick-Lowe,oliver_fenwicklowe76@example.com,Ticket #21748: the bank feed disconnects every 90 days and I have to sign in again.
+927,2026-10-09,Chat,,Solo,AT,Marie Steinwander,Mariesteinwander@example.com,"Super Tool, spart mir jeden Monat einen halben Tag Buchhaltung. Danke!"
+928,2026-10-09,Email,,Free,IE,George Quillfeather,George.quillfeather@mail.example.com,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+929,2026-10-09,App review,3,Solo,AT,Felix Feldmoser,f.feldmoser@mail.example.com,"Unsere neue UID lautet DE770984636, die alte bitte löschen."
+930,2026-10-09,App review,1,Team,GB,James Merriweather-Stone,james_merriweatherstone15@example.net,Why did the Team plan go up by €289.00? Nobody told us.
+931,2026-10-10,App review,3,Solo,IE,Grace Ashworth-Penn,g.ashworthpenn@mail.example.com,Please charge 4012-8888-8888-1881 from next month instead of invoicing us.
+932,2026-10-10,Chat,,Solo,DE,Julia Birkenreiter,julia.birkenreiter@mail.example.com,Die Spesenabrechnung ist super – aber the mobile app still shows prices in USD statt Euro.
+933,2026-10-10,Chat,,Team,AT,Stefan Kranzbichler,s.kranzbichler@mail.example.com,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+934,2026-10-11,NPS survey,2,Team,DE,Elisabeth Steinwander,elisabethsteinwander@example.net,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+935,2026-10-11,Chat,,Solo,AT,Florian Ötzlinger,florianoetzlinger@example.org,"Die Zeiterfassung auf dem Handy springt manchmal auf 0 zurück, wenn ich die App im Hintergrund habe."
+936,2026-10-11,NPS survey,7,Free,DE,Elias Grubenhofer,e.grubenhofer@example.net,"Die Erinnerungsmail landet bei Kunden im Spam. Bitte prüfen, ob das am Absender liegt."
+937,2026-10-13,App review,3,Free,DE,Jürgen Haselsteiner,juergen_haselsteiner14@example.com,"Ich würde gern Stunden direkt aus dem Kalender übernehmen, statt alles doppelt einzutragen."
+938,2026-10-13,NPS survey,8,Team,IE,Chloe Calloway-Hart,chloe.callowayhart@mail.example.com,"For the Austrian branch, use UID DE933272202 on all invoices please."
+939,2026-10-13,NPS survey,9,Team,AT,Jonas Mühlhofer,j.muehlhofer@mail.example.com,Der PDF-Export der Rechnungen dauert seit dem Update auf 5.15.2.13 ewig. Bei 40 Rechnungen warte ich fast zwei Minuten.
+940,2026-10-13,NPS survey,5,Business,AT,Katharina Weidenauer,katharina_weidenauer67@example.net,"Lieferadresse: Talgasse 91, 80331 München. Bitte die Belege dorthin schicken, nicht ins Büro. Danke, Katharina Weidenauer"
+941,2026-10-14,Email,,Free,AT,Sabine Winterquell,s.winterquell@example.net,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+942,2026-10-14,Chat,,Team,IE,Grace Thistlewood,grace_thistlewood26@example.com,SV number 9231 190383 keeps getting rejected by the payroll export.
+943,2026-10-14,NPS survey,9,Team,GB,Amelia Dunmore,Ameliadunmore@example.org,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 192.0.2.89."
+944,2026-10-14,Email,,Business,IE,Chloe Dunmore,chloedunmore@example.net,"Why did the Team plan go up by €1,432.99? Nobody told us."
+945,2026-10-15,Email,,Free,DE,Matthias Ahornegger,M.ahornegger@example.net,"Sehr freundlicher Support, Matthias Ahornegger hat mir am Telefon super geholfen!"
+946,2026-10-15,Chat,,Free,IE,Daniel Fenwick-Lowe,Daniel.fenwicklowe+support@mail.example.com,I'm an accountant with twelve clients. Switching between them without logging out would save me so much time.
+947,2026-10-15,Chat,,Business,GB,Lucy Thistlewood,lucy.thistlewood@mail.example.com,"Contact: Lucy, l.thistlewood@example.com, +44 20 7946 0799. Please get back to us this week or we'll cancel."
+948,2026-10-15,App review,4,Free,DE,Tobias Steinwander,tobias.steinwander@example.com,"Seit gestern kann ich mich nicht mehr einloggen, die Zwei-Faktor-SMS kommt nicht an. Meine Nummer: 0043 650 5950633"
+949,2026-10-15,NPS survey,6,Free,AT,Maximilian Weidenauer,maximilian.weidenauer@mail.example.com,"Lieferadresse: Waldrandweg 122, 5020 Salzburg. Bitte die Belege dorthin schicken, nicht ins Büro. Danke, Maximilian Weidenauer"
+950,2026-10-16,NPS survey,8,Solo,DE,Julia Ahornegger,julia_ahornegger9@example.org,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+951,2026-10-16,App review,2,Solo,GB,Daniel Dunmore,danieldunmore@example.com,Reminder emails end up in my clients' spam folders. Could you check the sender setup?
+952,2026-10-17,NPS survey,4,Solo,AT,Elias Brunnthaler,elias.brunnthaler+support@mail.example.com,"Super Tool, spart mir jeden Monat einen halben Tag Buchhaltung. Danke!"
+953,2026-10-18,Chat,,Business,IE,James Fenwick-Lowe,james.fenwicklowe+support@example.org,"Clicking ""Send"" does nothing. The console shows an error; my IP at the time was 203.0.113.158."
+954,2026-10-18,Email,,Business,GB,Olivia Calloway-Hart,Olivia_callowayhart50@example.com,We're a team of eight and the permissions are too coarse. Everyone can see every client.
+955,2026-10-18,Email,,Free,AT,Sabine Brunnthaler,sabinebrunnthaler@mail.example.com,"Preis-Leistung passt. Einzig die Berichte könnten mehr Filter haben, z. B. nach Projekt und Monat."
+956,2026-10-19,App review,4,Team,IE,Grace Brindlecombe,grace.brindlecombe+support@example.net,Refund went to AT28 7633 1717 9577 0799 according to your email but nothing has arrived yet.
+957,2026-10-19,Email,,Business,AT,Marie Talbacher,marie.talbacher+support@example.com,Login-Versuche von 203.0.113.1 und 2001:db8::d58e waren nicht von mir!
+958,2026-10-19,Email,,Team,AT,Stefan Steinwander,stefan_steinwander12@example.com,"Mein Mann Stefan (geb. 25.7.2000) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 9227 170777."
+959,2026-10-20,App review,4,Solo,DE,Jonas Haselsteiner,Jonashaselsteiner@example.net,"Exportiert man den Monatsbericht als Excel, fehlen die Fahrtkosten. In der Ansicht sind sie da."
+960,2026-10-20,Email,,Team,DE,Theresa Brunnthaler,t.brunnthaler@example.org,Login-Versuche von 192.0.2.54 und 192.0.2.135 waren nicht von mir!
+961,2026-10-20,Email,,Solo,IE,James Hollinsby,james.hollinsby@mail.example.com,"Contact: James, jameshollinsby@example.org, 07700 900303. Please get back to us this week or we'll cancel."
+962,2026-10-20,Email,,Free,AT,Florian Winterquell,florian_winterquell49@example.com,Abbuchung bitte künftig von der Karte 378282246310005 statt per Überweisung.
+963,2026-10-20,Chat,,Solo,DE,Sophie Mühlhofer,Sophiemuehlhofer@example.com,Wir sind ein Team von acht Leuten und die Rechteverwaltung reicht nicht. Jeder sieht alle Kundendaten.
+964,2026-10-20,App review,1,Solo,GB,Oliver Ashworth-Penn,o.ashworthpenn@mail.example.com,"The card field rejects 5105 1051 0510 5101, is that a bug or did I mistype?"
+965,2026-10-21,Email,,Business,AT,Theresa Ötzlinger,t.oetzlinger@example.org,"Kontakt: Theresa Ötzlinger, t.oetzlinger@example.org, +43 (0) 664 051 73 53. Bitte bis Ende der Woche melden, sonst kündigen wir."
+966,2026-10-21,Email,,Solo,AT,Theresa Grubenhofer,theresa_grubenhofer4@example.org,Ich bin Steuerberaterin und betreue zwölf Mandanten. Ein Mandantenwechsel ohne Ausloggen würde viel Zeit sparen.
+967,2026-10-21,NPS survey,10,Business,GB,Chloe Calloway-Hart,Chloe.callowayhart@example.org,"Solid product, but invoice numbers should be able to restart each year."
+968,2026-10-21,Chat,,Team,IE,Megan Fenwick-Lowe,megan.fenwicklowe@example.com,"I was charged €1,415.50 on 23 May 2026 even though I downgraded to Free."
+969,2026-10-22,Chat,,Solo,GB,Olivia Dunmore,o.dunmore@example.net,"For the credit check: Olivia Dunmore, date of birth 27/04/1985, 2 Harbour Street, Leeds LS1 5AB."
+970,2026-10-22,NPS survey,10,Business,GB,Emily Hollinsby,emily.hollinsby+support@example.org,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+971,2026-10-22,Email,,Solo,DE,Marie Weidenauer,marieweidenauer@example.net,"Überweisung von DE79 2258 8804 7741 8993 04 ist laut Bank raus, im System steht die Rechnung aber noch offen."
+972,2026-10-22,Chat,,Free,IE,Olivia Dunmore,oliviadunmore@mail.example.com,"Good value. Reports could use more filters though, like by project and month."
+973,2026-10-22,Chat,,Team,GB,Thomas Merriweather-Stone,thomas.merriweatherstone+support@example.net,"Our payroll needs each employee's born on 1 January 1987, there's no field for it."
+974,2026-10-23,NPS survey,7,Solo,IE,Daniel Calloway-Hart,danielcallowayhart@example.net,The time tracker on mobile sometimes resets to zero when the app goes to the background.
+975,2026-10-23,App review,2,Solo,IE,Lucy Brindlecombe,lucybrindlecombe@example.com,"Solid product, but invoice numbers should be able to restart each year."
+976,2026-10-23,Chat,,Business,AT,Julia Ötzlinger,juliaoetzlinger@mail.example.com,"Mein Account läuft auf julia.oetzlinger@example.com, die Rechnungen sollen aber an die Buchhaltung gehen."
+977,2026-10-23,Email,,Solo,AT,Elisabeth Ötzlinger,elisabeth.oetzlinger+support@mail.example.com,"Super Tool, spart mir jeden Monat einen halben Tag Buchhaltung. Danke!"
+978,2026-10-23,Chat,,Free,DE,Matthias Kranzbichler,matthias_kranzbichler77@mail.example.com,Ticket #34912: Die Synchronisierung mit dem Bankkonto bricht nach 90 Tagen ab und ich muss mich neu anmelden.
+979,2026-10-24,App review,5,Free,GB,Grace Merriweather-Stone,grace.merriweatherstone@example.net,"Good value. Reports could use more filters though, like by project and month."
+980,2026-10-24,App review,3,Team,AT,Elias Talbacher,Elias.talbacher+support@example.net,"Ich vermisse eine Englisch-Version der Rechnungsvorlage für internationale Kunden.
+Das ist für uns ein Grund zu wechseln."
+981,2026-10-25,Email,,Solo,DE,Felix Kranzbichler,felix_kranzbichler83@example.net,"Mein Mann Felix Kranzbichler (geb. 24.10.1998) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 4932 260687."
+982,2026-10-25,Email,,Free,DE,Jonas Weidenauer,jonas_weidenauer94@mail.example.com,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+983,2026-10-26,App review,1,Free,DE,Sabine Ötzlinger,sabine_oetzlinger5@mail.example.com,"Ich finde nicht, wo ich die Zahlungsfrist ändern kann. Standard sind 14 Tage, wir brauchen 30."
+984,2026-10-26,Email,,Team,IE,Daniel Merriweather-Stone,daniel.merriweatherstone@mail.example.com,"Great tool, saves me half a day of bookkeeping every month."
+985,2026-10-26,NPS survey,6,Solo,GB,Oliver Brindlecombe,oliverbrindlecombe@mail.example.com,The time tracker on mobile sometimes resets to zero when the app goes to the background.
+986,2026-10-26,Email,,Free,GB,Thomas Calloway-Hart,thomas_callowayhart1@example.net,Automatic payment reminders would be amazing. Right now I chase late payers by hand every Friday.
+987,2026-10-27,Chat,,Free,AT,Florian Kranzbichler,f.kranzbichler@mail.example.com,Login-Versuche von 192.0.2.95 und 198.51.100.241 waren nicht von mir!
+988,2026-10-27,App review,4,Solo,AT,Katharina Lindgruber,katharina.lindgruber+support@example.org,"Für den Kreditantrag: Katharina Lindgruber, geb. 5.7.1993, Talgasse 73, 8010 Graz."
+989,2026-10-27,App review,4,Team,AT,Stefan Rosenpichler,Stefan_rosenpichler6@example.net,Mahnungen automatisch verschicken wäre ein Traum. Momentan mache ich das jeden Freitag händisch.
+990,2026-10-27,Chat,,Team,IE,James Calloway-Hart,jamescallowayhart@example.net,Support sent me http://example.com/u/70788 but it only shows a blank page.
+991,2026-10-28,Chat,,Business,DE,Katharina Brunnthaler,katharina_brunnthaler30@example.org,"Fehler beim Import der CSV: Umlaute werden zu Fragezeichen. Das betrifft alle Kunden mit ä, ö, ü."
+992,2026-10-28,NPS survey,4,Business,AT,Theresa Kranzbichler,theresa.kranzbichler+support@example.com,"Im Exportlink https://app.example.org/invoices/3495?view=pdf steht meine Kundennummer drin, ist das sicher?"
+993,2026-10-28,Email,,Free,DE,Lena Weidenauer,l.weidenauer@example.com,"Mein Mann Lena Weidenauer (Geburtsdatum: 07.12.1989) soll als Mitarbeiter angelegt werden, die Personalnummer ist seine SV-Nummer 9544 020262."
+994,2026-10-28,Email,,Business,AT,Elisabeth Weidenauer,elisabeth_weidenauer38@example.net,"Kontakt: Elisabeth, e.weidenauer@example.com, 0043 650 7180038. Bitte bis Ende der Woche melden, sonst kündigen wir."
+995,2026-10-28,Email,,Team,DE,Katharina Brunnthaler,katharinabrunnthaler@example.org,"Exportiert man den Monatsbericht als Excel, fehlen die Fahrtkosten. In der Ansicht sind sie da."
+996,2026-10-28,App review,3,Free,IE,Amelia Fenwick-Lowe,ameliafenwicklowe@example.org,Our German VAT number changed to ATU64094063.
+997,2026-10-29,Email,,Solo,AT,Anna Birkenreiter,anna.birkenreiter+support@example.com,"Unsere neue UID lautet DE797738874, die alte bitte löschen."
+998,2026-10-30,Email,,Solo,DE,Matthias Feldmoser,m.feldmoser@example.com,Die Spesenabrechnung ist super – aber the mobile app still shows prices in USD statt Euro.
+999,2026-10-30,App review,3,Business,AT,Elias Feldmoser,e.feldmoser@example.org,"Die Erinnerungsmail landet bei Kunden im Spam. Bitte prüfen, ob das am Absender liegt."
+1000,2026-10-30,Chat,,Business,GB,Olivia Thistlewood,olivia_thistlewood78@example.net,Support sent me http://example.com/u/77707 but it only shows a blank page.

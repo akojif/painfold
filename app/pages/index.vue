@@ -88,7 +88,7 @@ const exampleDialog = useTemplateRef<{ open: () => void }>('exampleDialog')
 const onExample = () => act(() => exampleDialog.value?.open())
 const tagging = useTagging()
 const onSample = () => void openSample()
-const onDemo = () => void tagging.loadDemo(locale.value === 'de' ? 'de' : 'en').then(() => navigateTo(localePath('/report')))
+const onDemo = () => void tagging.loadDemo(locale.value === 'de' ? 'de' : 'en', 'large').then(() => navigateTo(localePath('/report')))
 
 function onSheet(event: Event) {
   void openSheet((event.target as HTMLSelectElement).value)

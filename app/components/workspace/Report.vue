@@ -6,6 +6,7 @@
 // memory and sends nothing. It also shows the demo (#130), a stored run on the
 // sample file, with a note saying so.
 import { barLength, intensityLevel, reportOf } from '~~/core/ai/results'
+import { dateColumn, segmentColumns } from '~~/core/ai/segments'
 import type { Kind } from '~~/core/ai/merge'
 import { LOW_CONFIDENCE_BELOW } from '~~/core/ai/themes'
 import type { Theme } from '~~/core/ai/themes'
@@ -17,11 +18,13 @@ const { number, percent, decimal, date } = useFormat()
 const tagging = useTagging()
 const session = useSession()
 const cleanedFile = useCleanedFile()
+// The report's own downloads (#204): the themes per text as CSV, the report as Markdown.
+const reportExport = useReportExport()
 
 const demo = computed(() => tagging.demo.value)
 // The demo's theme names follow the interface language, like a live run's.
 watch(locale, (now) => {
-  if (demo.value && demo.value.language !== now) void tagging.loadDemo(now === 'de' ? 'de' : 'en')
+  if (demo.value && demo.value.language !== now) void tagging.loadDemo(now === 'de' ? 'de' : 'en', demo.value.which)
 })
 /** Leaves the demo: back to Analyze with the open file, or to the start page. */
 async function leaveDemo() {
@@ -30,6 +33,10 @@ async function leaveDemo() {
 }
 
 const report = computed(() => (tagging.themes.value ? reportOf(tagging.themes.value) : undefined))
+// Segments and trends (#187): the texts with their rows' kept-as-is values, for the sidebar's entries and the sections.
+const contexts = useReportContexts()
+const hasSegments = computed(() => segmentColumns(contexts.value).length > 0)
+const hasTrends = computed(() => dateColumn(contexts.value) !== undefined)
 const analyzed = computed(() => tagging.result.value?.tagged.size ?? 0)
 const model = computed(() => {
   const id = tagging.sent.value?.model ?? ''
@@ -37,6 +44,9 @@ const model = computed(() => {
 })
 const total = (section: { main: unknown[], few: unknown[] }) => section.main.length + section.few.length
 const level = (theme: Theme) => intensityLevel(theme.intensity)
+// The drawer's counts of sentiment and type, as text: the non-zero ones, the most texts first.
+const typeKey = (type: string) => (type === 'feature request' ? 'featureRequest' : type)
+const counted = (record: Readonly<Record<string, number>>) => Object.entries(record).filter(([, count]) => count > 0).sort((a, b) => b[1] - a[1])
 
 // The drawer: one theme at a time. Escape or Close returns focus to its row.
 const keyOf = (kind: Kind, theme: Theme) => `${kind}:${theme.labels[0]}`
@@ -83,8 +93,51 @@ function close() {
             >{{ $t(`results.kinds.${section.kind}.title`) }}
               <span class="font-mono text-xs text-fg-muted tabular-nums">{{ number(total(section)) }}</span></a>
           </li>
+          <li v-if="hasSegments">
+            <a
+              href="#segments"
+              class="focus-ring flex items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-tint"
+            >{{ $t('results.segments.title') }}</a>
+          </li>
+          <li v-if="hasTrends">
+            <a
+              href="#trends"
+              class="focus-ring flex items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-tint"
+            >{{ $t('results.trends.title') }}</a>
+          </li>
         </ul>
       </nav>
+
+      <section
+        class="space-y-2 text-sm"
+        aria-labelledby="report-export"
+      >
+        <h2
+          id="report-export"
+          class="font-medium"
+        >
+          {{ $t('results.export.title') }}
+        </h2>
+        <p class="text-fg-muted">
+          {{ $t('results.export.body') }}
+        </p>
+        <div class="flex flex-col items-start gap-2">
+          <button
+            type="button"
+            class="focus-ring press inline-flex h-9 items-center rounded-md border border-line-strong bg-canvas px-3.5 font-medium hover:border-fg"
+            @click="reportExport.downloadThemes()"
+          >
+            {{ $t('results.export.themes') }}
+          </button>
+          <button
+            type="button"
+            class="focus-ring press inline-flex h-9 items-center rounded-md border border-line-strong bg-canvas px-3.5 font-medium hover:border-fg"
+            @click="reportExport.downloadReport()"
+          >
+            {{ $t('results.export.report') }}
+          </button>
+        </div>
+      </section>
 
       <!-- Many people also want the cleaned file itself; the report offers it too (#142). -->
       <section
@@ -134,7 +187,7 @@ function close() {
             <span class="font-medium">{{ $t('results.demo.label') }}</span>
             {{ $t('results.demo.note', { date: date(demo.createdAt) }) }}
             <template v-if="!session.review.value">
-              {{ $t('results.demo.noFile') }}
+              {{ $t('results.demo.noFile', { n: number(Object.keys(demo.items).length) }) }}
             </template>
           </p>
           <p
@@ -294,6 +347,11 @@ function close() {
             </ul>
           </div>
         </section>
+
+        <WorkspaceReportSegments
+          :themes="tagging.themes.value!"
+          :contexts="contexts"
+        />
       </div>
 
       <WorkspaceDrawer
@@ -332,6 +390,30 @@ function close() {
                 </dd>
               </div>
             </template>
+          </dl>
+          <dl class="mt-4 space-y-1 text-sm">
+            <div class="flex flex-wrap gap-x-2 gap-y-0.5">
+              <dt class="text-fg-muted">
+                {{ $t('results.sentiments.label') }}
+              </dt>
+              <dd
+                v-for="[sentiment, count] in counted(openTheme.theme.sentiment)"
+                :key="sentiment"
+              >
+                {{ $t(`results.sentiments.${sentiment}`) }} <span class="font-mono text-fg-muted tabular-nums">{{ number(count) }}</span>
+              </dd>
+            </div>
+            <div class="flex flex-wrap gap-x-2 gap-y-0.5">
+              <dt class="text-fg-muted">
+                {{ $t('results.types.label') }}
+              </dt>
+              <dd
+                v-for="[type, count] in counted(openTheme.theme.types)"
+                :key="type"
+              >
+                {{ $t(`results.types.${typeKey(type)}`) }} <span class="font-mono text-fg-muted tabular-nums">{{ number(count) }}</span>
+              </dd>
+            </div>
           </dl>
           <h3 class="mt-6 border-b border-line pb-2 text-sm font-medium">
             {{ $t('workspace.report.quotes') }}
