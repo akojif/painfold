@@ -160,10 +160,11 @@ for (const scheme of ['light', 'dark'] as const) {
     })
     expect(contrast(colours.bar, colours.page)).toBeGreaterThanOrEqual(3)
     expect(contrast(colours.bar, colours.track)).toBeGreaterThanOrEqual(3)
-    // Decoration only: hidden from screen readers, and the share is written in the same cell.
+    // Decoration only: hidden from screen readers, and the share is written in the same cell,
+    // on its own or after a count ("20 100%" in the segment tables, #203).
     for (const bar of await bars.all()) {
       await expect(bar).toHaveAttribute('aria-hidden', 'true')
-      await expect(bar.locator('xpath=ancestor::td[1]')).toHaveText(/^\d+(\.\d+)?\s?%$/)
+      await expect(bar.locator('xpath=ancestor::td[1]')).toHaveText(/^(\d+ )?\d+(\.\d+)?\s?%$/)
     }
   })
 }
