@@ -39,49 +39,47 @@ export const CFPB_RULES = {
   perDay: 100,
 } as const
 
-const API = 'https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/'
+/**
+ * The CFPB stopped publishing narratives in September 2026 (API release 24),
+ * after announcing it on 2026-08-14. The narratives published before that are
+ * in its FOIA reading room, declared public domain for FOIA purposes:
+ * https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/
+ * These six export files cover 2025. Each is a zip with one CSV.
+ */
+export const ARCHIVE_FILES = [
+  'CCDB_Export_9_January_2025_through_February_2025',
+  'CCDB_Export_10_March_2025_through_April_2025',
+  'CCDB_Export_11_May_2025_through_June_2025',
+  'CCDB_Export_12_July_2025_through_August_2025',
+  'CCDB_Export_13_September_2025_through_October_2025',
+  'CCDB_Export_14_November_2025_through_December_2025',
+].map(name => ({ name, url: `https://files.consumerfinance.gov/f/documents/${name}.zip` }))
 
-/** The days queried, the same on every run: CFPB_RULES.days dates in CFPB_RULES.year, sorted. */
+/** The days sampled, the same on every run: CFPB_RULES.days dates in CFPB_RULES.year, sorted. */
 export function cfpbDays(seed = SEED): string[] {
   const random = seededRandom(seed)
   const all = Array.from({ length: 365 }, (_, index) => new Date(Date.UTC(CFPB_RULES.year, 0, 1 + index)).toISOString().slice(0, 10))
   return shuffled(all, random).slice(0, CFPB_RULES.days).sort()
 }
 
-/** The search API request for one day's complaints with a published narrative. */
-export function cfpbDayUrl(day: string): string {
-  const query = new URLSearchParams({
-    has_narrative: 'true',
-    date_received_min: day,
-    date_received_max: day,
-    size: String(CFPB_RULES.perDay),
-    sort: 'created_date_desc',
-    no_aggs: 'true',
-    format: 'json',
-  })
-  return `${API}?${query}`
+/** One archive CSV row (header names as in the export) as a record, or nothing when it has no narrative. */
+export function archiveRecord(row: Record<string, string | undefined>): CfpbRecord | undefined {
+  const text = (row['Consumer complaint narrative'] ?? '').trim()
+  const id = (row['Complaint ID'] ?? '').trim()
+  if (!text || !id) return undefined
+  return { id, text, product: (row['Product'] ?? '').trim(), company: (row['Company'] ?? '').trim(), date: (row['Date received'] ?? '').slice(0, 10) }
 }
 
-type CfpbSource = { complaint_id?: unknown, complaint_what_happened?: unknown, product?: unknown, company?: unknown, date_received?: unknown }
-
-/** The records in one API answer. Accepts the search shape (hits.hits[]._source) and a plain list; anything else is an error that names the shape, never a text. */
-export function cfpbRecords(answer: unknown): CfpbRecord[] {
-  const list: unknown[] = Array.isArray(answer)
-    ? answer
-    : ((answer as { hits?: { hits?: unknown[] } })?.hits?.hits ?? [])
-  if (!Array.isArray(answer) && !(answer as { hits?: unknown })?.hits) throw new Error(`Unexpected CFPB answer: keys ${Object.keys(answer ?? {}).join(', ')}`)
-  return list.flatMap((entry) => {
-    const source = ((entry as { _source?: CfpbSource })._source ?? entry) as CfpbSource
-    const text = typeof source.complaint_what_happened === 'string' ? source.complaint_what_happened.trim() : ''
-    if (!text) return []
-    return [{
-      id: String(source.complaint_id ?? ''),
-      text,
-      product: String(source.product ?? ''),
-      company: String(source.company ?? ''),
-      date: String(source.date_received ?? '').slice(0, 10),
-    }]
-  }).filter(record => record.id !== '')
+/**
+ * Keeps, for each sampled day, up to CFPB_RULES.perDay narratives: the ones
+ * with the highest complaint IDs, the newest, as the API's newest-first page
+ * did. Deterministic, so the draw is the same on every run.
+ */
+export function perDay(records: readonly CfpbRecord[], days: readonly string[]): CfpbRecord[] {
+  const wanted = new Set(days)
+  const byDay = new Map<string, CfpbRecord[]>()
+  for (const record of records) if (wanted.has(record.date)) byDay.set(record.date, [...(byDay.get(record.date) ?? []), record])
+  return [...byDay.values()].flatMap(list => [...list].sort((a, b) => Number(b.id) - Number(a.id)).slice(0, CFPB_RULES.perDay))
 }
 
 /**
