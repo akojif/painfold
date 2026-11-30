@@ -114,7 +114,7 @@ export function llmsTxt(sources: LlmsSources): string {
 
   return `# Painfold
 
-> Painfold removes personal data from customer feedback (CSV or Excel files, in German and English) in the person's own browser, then, if they choose, finds what their customers are trying to get done, what frustrates them and what they wish for: jobs, pains and gains, as in the Value Proposition Canvas. The analysis uses an AI the person chooses: their own Anthropic API key, sent straight from the browser, or a local model with Ollama. Painfold has no server that receives files. It is open source under the MIT licence.
+> Painfold removes personal data from customer feedback (CSV or Excel files, in German and English) in the person's own browser, then, if they choose, finds what their customers are trying to get done, what frustrates them and what they wish for: jobs, pains and gains, as in the Value Proposition Canvas. The analysis uses an AI the person chooses: their own API key for Anthropic, OpenAI, xAI, Mistral or their own Azure OpenAI resource, sent straight from the browser, or a local model with Ollama. Painfold has no server that receives files. It is open source under the MIT licence.
 
 Current version: ${version}. English and German interface. Website: ${SITE}/
 
@@ -123,11 +123,15 @@ Current version: ${version}. English and German interface. Website: ${SITE}/
 - Opens a CSV or Excel file in the browser and lets the person choose which columns are checked, kept as they are or left out.
 - Finds personal data with rules (email addresses, phone numbers, IBANs, card numbers, social security numbers, VAT IDs, links, IP addresses, dates of birth, street addresses, postcodes) and, with an optional name model downloaded to the browser, names and places. It warns about text that could identify someone together with other details.
 - The person reviews every finding, by value or by row, and downloads the cleaned file with a cleaning report.
-- Optionally, it sends only the cleaned text to the chosen AI and shows a report of jobs, pains and gains. Every count is computed in code, and every quote is checked word for word against the cleaned text.
+- Optionally, it sends only the cleaned text to the chosen AI (Anthropic, OpenAI, xAI, Mistral, the person's own Azure OpenAI resource, or Ollama locally) and shows a report of jobs, pains and gains, with segments and trends. Every count is computed in code, and every quote is checked word for word against the cleaned text.
 
 ## Privacy
 
 ${privacySection(sources.privacyDoc, 'Privacy')}
+
+### Where the cleaned text can go
+
+${privacySection(sources.privacyDoc, 'Where the cleaned text can go')}
 
 ### What is stored in the browser
 

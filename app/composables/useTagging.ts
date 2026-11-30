@@ -1,8 +1,8 @@
 import type { DemoItem } from '~~/core/ai/demo'
 import type { AnalysisPayload, ThemeLanguage } from '~~/core/ai/payload'
-import { ANTHROPIC, OLLAMA, type AiRequest } from '~~/core/ai/providers'
+import { apiOf, providerOf, type AiRequest, type Provider } from '~~/core/ai/providers'
 import { runTagging, type BatchReply, type RunResult } from '~~/core/ai/run'
-import { anthropicJsonRequest, anthropicTaggingRequest, ollamaJsonRequest, ollamaTaggingRequest, type TaggedText } from '~~/core/ai/tagging'
+import { anthropicJsonRequest, anthropicTaggingRequest, ollamaJsonRequest, ollamaTaggingRequest, openAiJsonRequest, openAiTaggingRequest, type TaggedText } from '~~/core/ai/tagging'
 import { MERGE_SCHEMA, runMerge, type MergeResult } from '~~/core/ai/merge'
 import { countThemes } from '~~/core/ai/themes'
 
@@ -33,7 +33,7 @@ export type DemoInfo = { model: string, createdAt: string, language: ThemeLangua
 const demo = shallowRef<DemoInfo>()
 
 export function useTagging() {
-  const { key } = useAiSettings()
+  const settings = useAiSettings()
 
   async function run(payload: AnalysisPayload, items: ReadonlyMap<string, string>, done?: ReadonlyMap<string, TaggedText>) {
     controller = new AbortController()
@@ -46,8 +46,12 @@ export function useTagging() {
       signal: controller.signal,
       onProgress: (tagged, total) => (progress.value = { done: tagged, total }),
       send: async (batch) => {
-        const request = payload.provider === 'anthropic' ? anthropicTaggingRequest(key.value.trim(), payload, batch) : ollamaTaggingRequest(payload, batch)
-        return reply(payload, request)
+        const target = providerFor(payload)
+        const api = apiOf(payload.provider)
+        const request = api === 'anthropic'
+          ? anthropicTaggingRequest(keyFor(payload), payload, batch)
+          : api === 'openai' ? openAiTaggingRequest(target, keyFor(payload), payload, batch) : ollamaTaggingRequest(payload, batch)
+        return reply(target, request)
       },
     })
     result.value = outcome
@@ -66,18 +70,30 @@ export function useTagging() {
       done: merge.value?.themes,
       signal: controller.signal,
       send: async (content) => {
-        const request = payload.provider === 'anthropic'
-          ? anthropicJsonRequest(key.value.trim(), payload.model, payload.mergeInstructions, content, MERGE_SCHEMA)
-          : ollamaJsonRequest(payload.model, payload.mergeInstructions, content, MERGE_SCHEMA)
-        return reply(payload, request)
+        const target = providerFor(payload)
+        const api = apiOf(payload.provider)
+        const request = api === 'anthropic'
+          ? anthropicJsonRequest(keyFor(payload), payload.model, payload.mergeInstructions, content, MERGE_SCHEMA)
+          : api === 'openai'
+            ? openAiJsonRequest(target, keyFor(payload), payload.model, payload.mergeInstructions, content, MERGE_SCHEMA, 'merge')
+            : ollamaJsonRequest(payload.model, payload.mergeInstructions, content, MERGE_SCHEMA)
+        return reply(target, request)
       },
     })
     merge.value = outcome
     state.value = outcome.stopped ? 'stopped' : 'done'
   }
 
-  async function reply(payload: AnalysisPayload, request: AiRequest): Promise<BatchReply> {
-    const answer = await sendAiRequest(payload.provider === 'anthropic' ? ANTHROPIC : OLLAMA, request)
+  /** The provider a payload goes to: Azure's endpoint comes from the settings' resource; every other one is a preset. */
+  function providerFor(payload: AnalysisPayload): Provider {
+    const active = settings.activeProvider.value
+    if (payload.provider === 'azure' && active?.id === 'azure') return active
+    return providerOf(payload.provider)
+  }
+  const keyFor = (payload: AnalysisPayload) => settings.keys[payload.provider].trim()
+
+  async function reply(target: Provider, request: AiRequest): Promise<BatchReply> {
+    const answer = await sendAiRequest(target, request)
     return answer.ok ? { ok: true, body: answer.body } : { ok: false, problem: answer.problem, retryAfter: answer.retryAfter }
   }
 

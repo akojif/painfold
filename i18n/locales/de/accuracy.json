@@ -115,6 +115,7 @@
       "classmate": "einem deutschsprachigen Studienkollegen",
       "sample": "Das ist eine kleine Stichprobe: {n} Texte pro Sprache, also verschiebt ein einzelner Text einen Prozentwert um {points} Punkte oder mehr.",
       "source": "Die Texte hat ein Claude-Modell (Claude Opus 5.5) während der Entwicklung geschrieben, in derselben Arbeitssitzung, in der auch die erste Fassung der Anweisungen entstand, Prompt-Version 1. Die Labels stammen von Menschen, wie oben beschrieben. Die Anweisungen wurden nur an den Texten zum Abstimmen abgestimmt, und beide Abstimmungsrunden wurden zurückgenommen; gemessen wird also Prompt-Version 1.",
+      "scope": "Diese Zahlen gelten für Claude Haiku 5.5 mit Prompt-Version 1. Andere Anbieter und Modelle, die Painfold nutzen kann, sind nicht bewertet.",
       "tags": "Unter dem richtigen Thema",
       "presence": "In den richtigen Texten",
       "kind": "Art",

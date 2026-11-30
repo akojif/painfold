@@ -199,13 +199,17 @@
     "count": "1 bereinigter Text aus {file} | {n} bereinigte Texte aus {file}",
     "to": "An",
     "toValue": {
-      "anthropic": "Anthropic, {model}, direkt aus diesem Browser an api.anthropic.com",
+      "key": "{provider}, {model}, direkt aus diesem Browser an {host}",
       "ollama": "{model} in Ollama auf diesem Computer"
     },
     "terms": "Bedingungen",
     "termsValue": {
       "anthropic": "Anthropic speichert Anfragen bis zu 30 Tage und nutzt sie nicht zum Training (laut seinen Bedingungen, geprüft am 13. November 2026).",
-      "ollama": "Nichts verlässt diesen Computer."
+      "ollama": "Nichts verlässt diesen Computer.",
+      "openai": "OpenAI gibt an, Daten an seine API nicht zum Training zu verwenden und sie zur Missbrauchskontrolle bis zu 30 Tage zu speichern (seine Datenkontrollen, geprüft am 19. November 2026).",
+      "xai": "xAI gibt an, nie ohne Erlaubnis mit API-Ein- und Ausgaben zu trainieren und sie 30 Tage zu speichern (seine Sicherheits-FAQ, geprüft am 19. November 2026).",
+      "mistral": "Mistral darf API-Daten zum Training verwenden, sofern die Einstellung „Anonymous improvement data“ des Kontos nicht aus ist (sein Hilfeartikel, geprüft am 13. November 2026). Bestätigen Sie unten, dass sie aus ist.",
+      "azure": "Microsoft gibt an, dass Prompts und Antworten nicht zum Training der Basismodelle verwendet werden und OpenAI nicht zugänglich sind; eine Standard-Speicherdauer nennt es nicht, prüfen Sie also Ihre Azure-Vereinbarung (seine Datenschutzseite, geprüft am 19. November 2026)."
     },
     "notSent": "Nicht gesendet",
     "notSentValue": "Ihre Datei, die entfernten personenbezogenen Daten, die Spaltennamen, kurze Werte wie Kanal oder Tarif, und die unverändert behaltenen Spalten.",
@@ -229,6 +233,7 @@
     "nothing": "In den geprüften Spalten gibt es keinen Text zum Analysieren.",
     "after": "Danach",
     "afterValue": "Die kurzen Bezeichnungen, die die KI gefunden hat, etwa „Export dauert zu lange“, gehen noch einmal an sie, um ähnliche zu gruppieren. Nie die Texte oder Zitate.",
-    "mergeInstructions": "Painfolds Anweisungen zum Gruppieren, mit den Bezeichnungen gesendet"
+    "mergeInstructions": "Painfolds Anweisungen zum Gruppieren, mit den Bezeichnungen gesendet",
+    "mistralConfirm": "Ich habe „Anonymous improvement data“ für dieses Mistral-Konto ausgeschaltet (Admin panel, Privacy)."
   }
 }

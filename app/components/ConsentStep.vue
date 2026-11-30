@@ -8,7 +8,7 @@
 // report (#128).
 import { estimate } from '~~/core/ai/cost'
 import { buildPayload, payloadFileName, payloadJson } from '~~/core/ai/payload'
-import { ANTHROPIC_MODELS } from '~~/core/ai/providers'
+import { providerOf } from '~~/core/ai/providers'
 import { leakedValues } from '~~/core/export/csv'
 
 const PREVIEW = 20
@@ -17,12 +17,16 @@ const localePath = useLocalePath()
 const { locale } = useI18n()
 const { number } = useFormat()
 const { table, review, items, revision } = useSession()
-const { where, model, ollamaModel } = useAiSettings()
+const settings = useAiSettings()
 const nameScan = useNameScan()
 
-const provider = computed(() => (where.value === 'key' ? 'anthropic' as const : 'ollama' as const))
-const modelId = computed(() => (where.value === 'key' ? model.value : ollamaModel.value ?? ''))
-const modelName = computed(() => ANTHROPIC_MODELS.find(choice => choice.id === modelId.value)?.name ?? modelId.value)
+const provider = computed(() => settings.provider.value)
+const modelId = computed(() => settings.activeModel.value)
+const modelName = computed(() => settings.activeModelName.value)
+const providerName = computed(() => providerOf(provider.value).name)
+const host = computed(() => new URL(settings.activeProvider.value?.endpoint ?? providerOf(provider.value).endpoint).host)
+// Mistral may train on API data unless the account's setting is off (docs/ai-providers.md): the person confirms it before the first send.
+const mistralConfirmed = ref(false)
 
 // The payload, rebuilt whenever a decision in the review changes the cleaned texts.
 const built = computed(() => {
@@ -42,12 +46,13 @@ const money = (dollars: number) => new Intl.NumberFormat(undefined, { style: 'cu
 const namesChecked = computed(() => nameScan.status.value === 'done')
 const namesConfirmed = ref(false)
 
-const { key } = useAiSettings()
 const tagging = useTagging()
 // What is still needed before the button sends: in this order, the first one shown.
 const missing = computed(() => {
-  if (where.value === 'key' && !key.value.trim()) return 'needKey'
-  if (where.value === 'local' && !ollamaModel.value) return 'needOllama'
+  if (provider.value !== 'ollama' && !settings.key.value.trim()) return 'needKey'
+  if (provider.value === 'ollama' && !settings.ollamaModel.value) return 'needOllama'
+  if (provider.value === 'azure' && !settings.activeProvider.value) return 'needKey'
+  if (provider.value === 'mistral' && !mistralConfirmed.value) return 'needMistral'
   if (!namesChecked.value && !namesConfirmed.value) return 'needNames'
   if (leaks.value.length > 0) return 'leak'
   return undefined
@@ -126,11 +131,24 @@ function download() {
         <dt class="text-fg-muted">
           {{ $t('consent.to') }}
         </dt>
-        <dd>{{ $t(`consent.toValue.${provider}`, { model: modelName }) }}</dd>
+        <dd>{{ provider === 'ollama' ? $t('consent.toValue.ollama', { model: modelName }) : $t('consent.toValue.key', { provider: providerName, model: modelName, host }) }}</dd>
         <dt class="text-fg-muted">
           {{ $t('consent.terms') }}
         </dt>
-        <dd>{{ $t(`consent.termsValue.${provider}`) }}</dd>
+        <dd>
+          {{ $t(`consent.termsValue.${provider}`) }}
+          <label
+            v-if="provider === 'mistral'"
+            class="mt-2 flex items-start gap-2"
+          >
+            <input
+              v-model="mistralConfirmed"
+              type="checkbox"
+              class="focus-ring mt-0.5 size-4 accent-fg"
+            >
+            <span>{{ $t('consent.mistralConfirm') }}</span>
+          </label>
+        </dd>
         <dt class="text-fg-muted">
           {{ $t('consent.notSent') }}
         </dt>
@@ -276,8 +294,8 @@ function download() {
           :aria-describedby="missing ? 'send-note' : undefined"
           @click="send"
         >
-          {{ provider === 'anthropic'
-            ? $t('consent.send', { n: number(payload.texts.length), provider: 'Anthropic' })
+          {{ provider !== 'ollama'
+            ? $t('consent.send', { n: number(payload.texts.length), provider: providerName })
             : $t('consent.sendLocal', { n: number(payload.texts.length), model: modelName }) }}
         </button>
         <p
@@ -332,7 +350,7 @@ function download() {
                 : $t('analyze.run.cancelled', { done: number(tagging.progress.value.done), total: number(tagging.progress.value.total) }) }}
             </template>
             <template v-else-if="tagging.state.value === 'stopped' && stopped">
-              <span class="text-danger">{{ provider === 'anthropic' ? $t(`analyze.problem.${stopped}`, { model: modelName }) : $t('analyze.ollama.notFound') }}</span>
+              <span class="text-danger">{{ provider !== 'ollama' ? $t(`analyze.problem.${stopped}`, { model: modelName, provider: providerName }) : $t('analyze.ollama.notFound') }}</span>
               {{ stoppedMerging
                 ? $t('analyze.run.mergePaused')
                 : $t('analyze.run.paused', { done: number(tagging.progress.value.done), total: number(tagging.progress.value.total) }) }}

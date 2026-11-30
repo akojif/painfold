@@ -5,8 +5,13 @@
     "lead": "Painfold schickt das bereinigte Feedback an eine KI, die herausfindet, was Ihre Kundschaft erreichen will, was sie dabei behindert und was sie sich wünscht. Sie wählen die KI und sehen genau, was gesendet wird, bevor etwas hinausgeht.",
     "where": {
       "label": "Wo die Analyse läuft",
-      "key": "Mit Ihrem API-Schlüssel",
-      "local": "Auf diesem Computer (Ollama)"
+      "withKey": "Mit Ihrem API-Schlüssel",
+      "anthropic": "Anthropic",
+      "openai": "OpenAI",
+      "xai": "xAI",
+      "mistral": "Mistral",
+      "azure": "Azure OpenAI",
+      "ollama": "Auf diesem Computer (Ollama)"
     },
     "model": "Modell",
     "modelNote": {
@@ -18,7 +23,7 @@
       "show": "Anzeigen",
       "hide": "Verbergen",
       "remember": "Auf diesem Gerät merken",
-      "get": "API-Schlüssel bei Anthropic holen",
+      "get": "API-Schlüssel bei {provider} holen",
       "newTab": "(öffnet in neuem Tab)"
     },
     "test": {
@@ -26,15 +31,16 @@
       "testing": "Wird getestet …",
       "ok": "Mit {model} verbunden.",
       "okLocal": "Mit {model} auf diesem Computer verbunden.",
-      "needKey": "Bitte zuerst den API-Schlüssel eingeben."
+      "needKey": "Bitte zuerst den API-Schlüssel eingeben.",
+      "needModel": "Wählen Sie zuerst ein Modell."
     },
     "problem": {
-      "unreachable": "Anthropic ist nicht erreichbar. Prüfen Sie die Internetverbindung und versuchen Sie es noch einmal.",
+      "unreachable": "{provider} war nicht erreichbar. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
       "browserBlocked": "Ihre Anthropic-Organisation erlaubt keine Aufrufe aus dem Browser. Ein Admin kann sie in der Anthropic Console erlauben.",
-      "invalidKey": "Anthropic hat diesen Schlüssel nicht angenommen. Bitte prüfen und noch einmal versuchen.",
+      "invalidKey": "{provider} hat diesen Schlüssel nicht akzeptiert. Prüfen Sie ihn und versuchen Sie es erneut.",
       "noAccess": "Dieser Schlüssel hat keinen Zugriff auf {model}.",
       "rateLimited": "Gerade zu viele Anfragen. Bitte eine Minute warten und noch einmal versuchen.",
-      "overloaded": "Anthropic ist gerade ausgelastet. Bitte in einer Minute noch einmal versuchen.",
+      "overloaded": "{provider} ist gerade ausgelastet. Versuchen Sie es in einer Minute erneut.",
       "modelMissing": "{model} ist für diesen Schlüssel nicht verfügbar.",
       "other": "Etwas ist schiefgegangen. Bitte gleich noch einmal versuchen."
     },
@@ -85,7 +91,8 @@
       "jobs": "1 Aufgabe | {n} Aufgaben",
       "pains": "1 Problem | {n} Probleme",
       "gains": "1 Wunsch | {n} Wünsche",
-      "showReport": "Bericht anzeigen"
+      "showReport": "Bericht anzeigen",
+      "needMistral": "Bestätigen Sie zuerst die Trainingseinstellung von Mistral."
     },
     "demo": {
       "offer": "Kein API-Schlüssel? Sehen Sie sich eine Demo-Analyse dieser Beispieldatei an: ein echter Lauf mit diesen erfundenen Tickets, in Painfold gespeichert. Beim Anzeigen wird nichts gesendet.",
@@ -98,15 +105,40 @@
       "title": "Verbunden",
       "ai": "KI",
       "how": "Wie",
-      "anthropic": "Anthropic, {model}",
       "ollama": "Ollama, {model}",
-      "direct": "Direkt aus diesem Browser zu Anthropic",
+      "direct": "Direkt aus diesem Browser an {host}",
       "local": "Auf diesem Computer, nichts verlässt ihn",
       "keyEnding": "Endet auf {last}",
       "remembered": ", auf diesem Gerät gemerkt",
       "forgotten": ", vergessen, wenn Sie den Tab schließen",
       "change": "Ändern",
-      "disconnect": "Trennen"
-    }
+      "disconnect": "Trennen",
+      "provider": "{provider}, {model}"
+    },
+    "access": {
+      "supported": "{provider} dokumentiert Aufrufe aus Browsern: Ihr Schlüssel geht direkt aus diesem Browser an {host}.",
+      "undocumented": "Funktionierte bei der Prüfung am {date} aus diesem Browser, aber {provider} dokumentiert das nicht; eine Anfrage könnte eines Tages blockiert werden. Ihr Schlüssel geht direkt aus diesem Browser an {host}.",
+      "terms": "Seine Bedingungen zu Training und Speicherung: {link}."
+    },
+    "notEvaluated": "Nicht bewertet: Die veröffentlichte Genauigkeit von Painfold gilt für Claude Haiku 5.5 mit Prompt-Version 1.",
+    "models": {
+      "load": "Modelle laden",
+      "loading": "Lädt …",
+      "label": "Modell",
+      "pick": "Modell wählen",
+      "none": "Für diesen Schlüssel kamen keine Modelle zurück.",
+      "note": "Die Modelle, die dieser Schlüssel nutzen kann, wie der Anbieter sie auflistet."
+    },
+    "azure": {
+      "resource": "Ressourcenname",
+      "resourceNote": "Der erste Teil von <name>.openai.azure.com, Ihre eigene Ressource. Nichts anderes wird aufgerufen.",
+      "resourceInvalid": "Ein Ressourcenname enthält nur Buchstaben, Ziffern und Bindestriche.",
+      "deployment": "Name des Deployments",
+      "deploymentNote": "Das Deployment in dieser Ressource, das Painfold aufruft; wird als Modell gesendet.",
+      "model": "Modell dahinter",
+      "modelNote": "Painfold kann es nicht aus dem Deployment lesen; es nennt es nur im Bericht."
+    },
+    "keyGet": "API-Schlüssel bei {provider} holen",
+    "blocked": "{provider} war nicht erreichbar. Entweder wurde die Anfrage für Browser blockiert, was {provider} nicht dokumentiert, oder Ihre Verbindung ist unterbrochen."
   }
 }

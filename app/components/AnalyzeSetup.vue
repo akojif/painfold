@@ -1,18 +1,64 @@
 <script setup lang="ts">
-// Where the analysis runs (#124): the person's API key or Ollama on this
-// computer, with a connection test that sends only "Hello".
-import { ANTHROPIC, ANTHROPIC_MODELS, anthropicRequest, OLLAMA, ollamaModels, ollamaModelsRequest, ollamaRequest, TEST_TEXT, type AiProblem, type ModelChoice } from '~~/core/ai/providers'
+// Where the analysis runs (#124, #181): one of the preset providers with the
+// person's own key, or Ollama on this computer, with a connection test that
+// sends only "Hello". Azure OpenAI calls the person's own resource; OpenAI,
+// xAI and Mistral list their models once the key is in.
+import { ANTHROPIC_MODELS, anthropicRequest, AZURE_RESOURCE, OLLAMA, ollamaModels, ollamaModelsRequest, ollamaRequest, openAiModels, openAiModelsRequest, openAiRequest, PROVIDERS, providerOf, TEST_TEXT, type AiProblem, type ModelChoice } from '~~/core/ai/providers'
+
+/** Where a person gets a key: the providers' own consoles. */
+const KEY_URLS: Record<string, string> = {
+  anthropic: 'https://console.anthropic.com/settings/keys',
+  openai: 'https://platform.openai.com/api-keys',
+  xai: 'https://console.x.ai/',
+  mistral: 'https://console.mistral.ai/api-keys',
+  azure: 'https://portal.azure.com/',
+}
+/** The providers in the order offered: the ones with a key first, Ollama on this computer last. */
+const OFFERED = [...PROVIDERS.filter(option => option.id !== 'ollama'), OLLAMA]
+/** When browser access was last checked for the providers that do not document it (docs/ai-providers.md). */
+const ACCESS_CHECKED = '2026-11-19'
 
 // An example model: small enough for most laptops, good enough to test with.
 const PULL = 'ollama pull llama3.2:3b'
 
-const { where, model, key, remember, ollamaModel, tested } = useAiSettings()
+const settings = useAiSettings()
+const { provider, model, key, rememberKey: remember, ollamaModel, tested, listedModel, listedModels, azure } = settings
+const { date } = useFormat()
 const showKey = ref(false)
-const modelName = computed(() => ANTHROPIC_MODELS.find(choice => choice.id === model.value)?.name ?? model.value)
+const modelName = computed(() => settings.activeModelName.value)
+const current = computed(() => providerOf(provider.value))
+const providerName = computed(() => current.value.name)
+const host = computed(() => new URL(settings.activeProvider.value?.endpoint ?? current.value.endpoint).host)
+const azureResourceOk = computed(() => AZURE_RESOURCE.test(azure.resource.trim().toLowerCase()))
 
-type Test = { state: 'idle' | 'testing' } | { state: 'ok', model: string } | { state: 'failed', problem: AiProblem | 'needKey' }
+type Test = { state: 'idle' | 'testing' } | { state: 'ok', model: string } | { state: 'failed', problem: AiProblem | 'needKey' | 'needModel' | 'needResource' }
 const test = ref<Test>({ state: 'idle' })
-watch([where, model, key, ollamaModel], () => (test.value = { state: 'idle' }))
+watch([provider, model, key, ollamaModel, () => listedModel[provider.value], () => azure.resource, () => azure.deployment], () => (test.value = { state: 'idle' }))
+
+// OpenAI, xAI and Mistral: the models this key can use, from the provider's own list.
+const models = ref<'idle' | 'loading' | 'failed'>('idle')
+async function loadModels() {
+  const target = settings.activeProvider.value
+  if (!target || !key.value.trim()) {
+    test.value = { state: 'failed', problem: 'needKey' }
+    return
+  }
+  models.value = 'loading'
+  const answer = await sendAiRequest(target, openAiModelsRequest(target, key.value.trim()))
+  if (!answer.ok) {
+    models.value = 'failed'
+    test.value = { state: 'failed', problem: answer.problem }
+    return
+  }
+  try {
+    listedModels[provider.value] = openAiModels(JSON.parse(answer.body))
+    models.value = 'idle'
+  }
+  catch {
+    listedModels[provider.value] = []
+    models.value = 'idle'
+  }
+}
 // Analyze shows the step that sends once the test works for these settings.
 watch(test, current => (tested.value = current.state === 'ok'))
 
@@ -35,7 +81,7 @@ async function change() {
 }
 /** Forgets the key (also on this device) or the chosen local model, and goes back to choosing. */
 async function disconnect() {
-  if (where.value === 'key') {
+  if (provider.value !== 'ollama') {
     remember.value = false
     key.value = ''
   }
@@ -50,8 +96,20 @@ async function testKey() {
     test.value = { state: 'failed', problem: 'needKey' }
     return
   }
+  const target = settings.activeProvider.value
+  if (!target) {
+    test.value = { state: 'failed', problem: 'needResource' }
+    return
+  }
+  if (!settings.activeModel.value) {
+    test.value = { state: 'failed', problem: 'needModel' }
+    return
+  }
   test.value = { state: 'testing' }
-  const answer = await sendAiRequest(ANTHROPIC, anthropicRequest(key.value.trim(), model.value, TEST_TEXT))
+  const request = target.api === 'anthropic'
+    ? anthropicRequest(key.value.trim(), model.value, TEST_TEXT)
+    : openAiRequest(target, key.value.trim(), settings.activeModel.value, TEST_TEXT)
+  const answer = await sendAiRequest(target, request)
   test.value = answer.ok ? { state: 'ok', model: modelName.value } : { state: 'failed', problem: answer.problem }
 }
 
@@ -99,9 +157,18 @@ async function testOllama() {
   test.value = answer.ok ? { state: 'ok', model: ollamaModel.value } : { state: 'failed', problem: answer.problem }
 }
 
-watch(where, (now) => {
-  if (now === 'local' && ollama.value.state === 'unknown' && !safari.value) void checkOllama()
+watch(provider, (now) => {
+  if (now === 'ollama' && ollama.value.state === 'unknown' && !safari.value) void checkOllama()
 })
+/** Why the last request failed, in this provider's name; a blocked request on a provider that does not document browser access says so. */
+const problemText = (problem: Test & { state: 'failed' }) => {
+  if (problem.problem === 'needKey') return t('analyze.test.needKey')
+  if (problem.problem === 'needModel') return t('analyze.test.needModel')
+  if (problem.problem === 'needResource') return t('analyze.azure.resourceInvalid')
+  if (problem.problem === 'unreachable' && current.value.browserAccess === 'undocumented') return t('analyze.blocked', { provider: providerName.value })
+  return t(`analyze.problem.${problem.problem}`, { model: modelName.value, provider: providerName.value })
+}
+const { t } = useI18n()
 
 async function copy(text: string) {
   try {
@@ -138,12 +205,12 @@ async function copy(text: string) {
           <dt class="text-fg-muted">
             {{ $t('analyze.connected.ai') }}
           </dt>
-          <dd>{{ where === 'key' ? $t('analyze.connected.anthropic', { model: modelName }) : $t('analyze.connected.ollama', { model: ollamaModel }) }}</dd>
+          <dd>{{ provider !== 'ollama' ? $t('analyze.connected.provider', { provider: providerName, model: modelName }) : $t('analyze.connected.ollama', { model: ollamaModel }) }}</dd>
           <dt class="text-fg-muted">
             {{ $t('analyze.connected.how') }}
           </dt>
-          <dd>{{ where === 'key' ? $t('analyze.connected.direct') : $t('analyze.connected.local') }}</dd>
-          <template v-if="where === 'key'">
+          <dd>{{ provider !== 'ollama' ? $t('analyze.connected.direct', { host }) : $t('analyze.connected.local') }}</dd>
+          <template v-if="provider !== 'ollama'">
             <dt class="text-fg-muted">
               {{ $t('analyze.key.label') }}
             </dt>
@@ -183,24 +250,24 @@ async function copy(text: string) {
         {{ $t('analyze.where.label') }}
       </legend>
       <label
-        v-for="option in (['key', 'local'] as const)"
-        :key="option"
+        v-for="option in OFFERED"
+        :key="option.id"
         class="press cursor-pointer rounded-sm px-3 py-1.5 text-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-accent"
-        :class="where === option ? 'bg-canvas font-medium text-fg shadow-raised' : 'text-fg-muted hover:text-fg'"
+        :class="provider === option.id ? 'bg-canvas font-medium text-fg shadow-raised' : 'text-fg-muted hover:text-fg'"
       >
         <input
-          v-model="where"
+          v-model="provider"
           type="radio"
           name="where"
-          :value="option"
+          :value="option.id"
           class="sr-only"
         >
-        {{ $t(`analyze.where.${option}`) }}
+        {{ $t(`analyze.where.${option.id}`) }}
       </label>
     </fieldset>
 
     <section
-      v-if="where === 'key'"
+      v-if="provider !== 'ollama'"
       class="mt-8 max-w-measure space-y-6"
       aria-labelledby="key-settings"
     >
@@ -208,10 +275,103 @@ async function copy(text: string) {
         id="key-settings"
         class="sr-only"
       >
-        {{ $t('analyze.where.key') }}
+        {{ $t('analyze.where.withKey') }}
       </h2>
-      <!-- One provider for now: the key note says where the key goes. A provider choice joins here with OpenAI (#123). -->
-      <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-start">
+      <!-- Whether the provider documents calls from browsers, and its terms (docs/ai-providers.md). -->
+      <p class="text-sm text-fg-muted">
+        {{ current.browserAccess === 'supported' ? $t('analyze.access.supported', { provider: providerName, host }) : $t('analyze.access.undocumented', { provider: providerName, host, date: date(ACCESS_CHECKED) }) }}
+        <i18n-t keypath="analyze.access.terms">
+          <template #link>
+            <a
+              :href="current.terms.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-ring rounded-sm text-accent underline-offset-4 hover:underline"
+            >{{ current.terms.name }}<span class="sr-only"> {{ $t('analyze.key.newTab') }}</span></a>
+          </template>
+        </i18n-t>
+      </p>
+
+      <div
+        v-if="provider === 'azure'"
+        class="space-y-4"
+      >
+        <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-start">
+          <label
+            for="azure-resource"
+            class="text-sm text-fg-muted sm:pt-2"
+          >{{ $t('analyze.azure.resource') }}</label>
+          <div>
+            <input
+              id="azure-resource"
+              v-model="azure.resource"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              class="focus-ring h-9 w-full max-w-xs rounded-md border border-line-strong bg-canvas px-2.5 font-mono text-sm"
+              aria-describedby="azure-resource-note"
+            >
+            <p
+              id="azure-resource-note"
+              class="mt-1 text-sm"
+              :class="azure.resource.trim() && !azureResourceOk ? 'text-danger' : 'text-fg-muted'"
+            >
+              {{ azure.resource.trim() && !azureResourceOk ? $t('analyze.azure.resourceInvalid') : $t('analyze.azure.resourceNote') }}
+            </p>
+          </div>
+        </div>
+        <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-start">
+          <label
+            for="azure-deployment"
+            class="text-sm text-fg-muted sm:pt-2"
+          >{{ $t('analyze.azure.deployment') }}</label>
+          <div>
+            <input
+              id="azure-deployment"
+              v-model="azure.deployment"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              class="focus-ring h-9 w-full max-w-xs rounded-md border border-line-strong bg-canvas px-2.5 font-mono text-sm"
+              aria-describedby="azure-deployment-note"
+            >
+            <p
+              id="azure-deployment-note"
+              class="mt-1 text-sm text-fg-muted"
+            >
+              {{ $t('analyze.azure.deploymentNote') }}
+            </p>
+          </div>
+        </div>
+        <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-start">
+          <label
+            for="azure-model"
+            class="text-sm text-fg-muted sm:pt-2"
+          >{{ $t('analyze.azure.model') }}</label>
+          <div>
+            <input
+              id="azure-model"
+              v-model="azure.model"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              class="focus-ring h-9 w-full max-w-xs rounded-md border border-line-strong bg-canvas px-2.5 font-mono text-sm"
+              aria-describedby="azure-model-note"
+            >
+            <p
+              id="azure-model-note"
+              class="mt-1 text-sm text-fg-muted"
+            >
+              {{ $t('analyze.azure.modelNote') }} {{ $t('analyze.notEvaluated') }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        v-if="provider === 'anthropic'"
+        class="grid gap-x-6 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-start"
+      >
         <label
           for="model"
           class="text-sm text-fg-muted sm:pt-2"
@@ -235,7 +395,9 @@ async function copy(text: string) {
             id="model-note"
             class="mt-1 text-sm text-fg-muted"
           >
-            {{ $t(`analyze.modelNote.${model}`) }}
+            {{ $t(`analyze.modelNote.${model}`) }}<template v-if="model !== 'claude-haiku-5-5'">
+              {{ $t('analyze.notEvaluated') }}
+            </template>
           </p>
         </div>
       </div>
@@ -271,11 +433,11 @@ async function copy(text: string) {
           >
             {{ $t('aiPrivacy.keyNote') }}
             <a
-              href="https://console.anthropic.com/settings/keys"
+              :href="KEY_URLS[provider]"
               target="_blank"
               rel="noopener noreferrer"
               class="focus-ring rounded-sm text-accent underline-offset-4 hover:underline"
-            >{{ $t('analyze.key.get') }}<span class="sr-only"> {{ $t('analyze.key.newTab') }}</span></a>
+            >{{ $t('analyze.key.get', { provider: providerName }) }}<span class="sr-only"> {{ $t('analyze.key.newTab') }}</span></a>
           </p>
           <label class="mt-3 flex items-start gap-2 text-sm">
             <input
@@ -292,6 +454,56 @@ async function copy(text: string) {
               >{{ $t('aiPrivacy.rememberNote') }}</span>
             </span>
           </label>
+        </div>
+      </div>
+
+      <div
+        v-if="current.models === 'listed'"
+        class="grid gap-x-6 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-start"
+      >
+        <label
+          for="listed-model"
+          class="text-sm text-fg-muted sm:pt-2"
+        >{{ $t('analyze.models.label') }}</label>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              v-if="listedModels[provider]?.length"
+              id="listed-model"
+              v-model="listedModel[provider]"
+              class="focus-ring h-9 w-full max-w-xs rounded-md border border-line-strong bg-canvas px-2.5"
+              aria-describedby="listed-model-note"
+            >
+              <option
+                :value="undefined"
+                disabled
+              >
+                {{ $t('analyze.models.pick') }}
+              </option>
+              <option
+                v-for="choice in listedModels[provider]"
+                :key="choice.id"
+                :value="choice.id"
+              >
+                {{ choice.name }}
+              </option>
+            </select>
+            <button
+              id="load-models"
+              type="button"
+              class="focus-ring press h-9 rounded-md border border-line-strong bg-canvas px-3.5 text-sm hover:border-fg disabled:opacity-50"
+              :disabled="models === 'loading'"
+              @click="loadModels"
+            >
+              {{ models === 'loading' ? $t('analyze.models.loading') : $t('analyze.models.load') }}
+            </button>
+          </div>
+          <p
+            id="listed-model-note"
+            class="mt-1 text-sm text-fg-muted"
+          >
+            {{ listedModels[provider] && listedModels[provider]!.length === 0 ? $t('analyze.models.none') : $t('analyze.models.note') }} {{ $t('analyze.notEvaluated') }}
+          </p>
         </div>
       </div>
 
@@ -465,13 +677,13 @@ async function copy(text: string) {
       :class="test.state === 'ok' ? 'text-fg' : 'text-danger'"
     >
       <template v-if="test.state === 'ok'">
-        {{ where === 'key' ? $t('analyze.test.ok', { model: test.model }) : $t('analyze.test.okLocal', { model: test.model }) }}
+        {{ provider !== 'ollama' ? $t('analyze.test.ok', { model: test.model }) : $t('analyze.test.okLocal', { model: test.model }) }}
       </template>
       <template v-else-if="test.problem === 'needKey'">
         {{ $t('analyze.test.needKey') }}
       </template>
       <template v-else>
-        {{ where === 'key' ? $t(`analyze.problem.${test.problem}`, { model: modelName }) : $t('analyze.ollama.notFound') }}
+        {{ provider !== 'ollama' ? problemText(test) : $t('analyze.ollama.notFound') }}
       </template>
     </p>
   </div>
