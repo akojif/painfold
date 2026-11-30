@@ -223,3 +223,35 @@ This is Painfold's answer to Nestuge's earnings calculator: a sentence the visit
   - Sandbox result counts go in an `aria-live="polite"` region. Every control must be keyboard-reachable with a visible 2 px teal focus ring.
   - Toasts must not steal focus and must stay readable for at least 5 s.
   - Hit targets at least 44 px; body text at least 16 px; respect reduced motion.
+
+## 4. Changes made when the brief was applied (2026-11-30, #235)
+
+### Typography
+
+- Display face: **Bricolage Grotesque** (variable: weight 200 to 800, optical size 12 to 96, width 75 to 100; tabular figures available), by the Bricolage Grotesque Project Authors, under the **SIL Open Font License 1.1**. Self-hosted in `app/assets/fonts/bricolage/` (latin and latin-ext subsets as woff2, 154 KB and 53 KB) with the license next to the files. Chosen instead of Archivo for its character at display sizes and its optical-size axis, which keeps the 72 px headline and the big figures crisp without a second cut. Geist stays for UI and body, Geist Mono for tokens, counts and bytes. Sora, the previous display face, is removed.
+- Scale: `--text-display` is `clamp(2.5rem, 1.5rem + 4vw, 4.5rem)` (40 px on a phone, 72 px on a desktop) at weight 700 and −3 % tracking; `--text-heading` is `clamp(2rem, 1.25rem + 2.5vw, 3rem)` at −2.5 %; `--text-4xl` is 72 px for the big figures. H3 stays 20 px at 600; landing body uses the 16 px step. The workspace keeps its 14 px density.
+
+### Colour
+
+The gain green of section 3 (#7EDC9A) sat too close to the cleaned teal, and the pain coral (#FF8A7A) was indistinguishable from the danger red. The categories were re-chosen by a search over OKLCH with these criteria, which `tests/unit/design-tokens.test.ts` now enforces: AA (4.5:1) as text on the band they are used on; at least 15 OKLab units (×100) apart with normal vision and at least 6 under protanopia and deuteranopia, among jobs, pains and gains and against the cleaned teal chip and the amber mark (every category colour always carries a label, which is the floor with a secondary encoding; tritanopia is reported); at least 8 with normal vision from the danger red, which never shares a chart with them.
+
+| Token | Dark (on ink #0C1117) | Light (on paper #F6F5F0) | Contrast dark / light |
+| --- | --- | --- | --- |
+| cleaned (teal chip, both themes) | #2DD4BF | #2DD4BF | 10.2:1 on ink; ink text on the chip 10.2:1 |
+| teal as text and links on paper | — | #0F766E | 5.0:1 |
+| found (amber mark) | #F5B841 line on a #4A3A14 fill | #B45309 line on a #FCE7B0 fill | 10.7:1 / 4.6:1 on the fill, ≥ 3:1 as a line |
+| job | #8AB4FF | #2F5FD0 | 9.1:1 / 5.2:1 |
+| pain | #E0629F (pink, was coral) | #A8286A | 5.9:1 / 6.3:1 |
+| gain | #64A33A (green, darker than before) | #4F7A0B | 5.7:1 / 4.6:1 |
+| danger (status, unchanged) | #F87171 | #B91C1C | 7.1:1 / 6.0:1 |
+
+Measured separations (OKLab ×100: normal / protan / deutan / tritan), dark: teal–job 16.1 / 12.6 / 10.9 / 6.1; teal–pain 29.4 / 16.6 / 7.3 / 30.0; teal–gain 19.2 / 18.6 / 18.9 / 10.9; amber–job 26.9 / 25.3 / 27.6 / 20.9; amber–pain 29.5 / 25.9 / 22.0 / 23.6; amber–gain 23.3 / 15.6 / 11.0 / 23.4; job–pain 23.6 / 17.4 / 15.7 / 23.6; job–gain 29.0 / 28.0 / 28.2 / 21.1; pain–gain 38.5 / 30.9 / 23.7 / 38.9. The unit test prints the current values when one falls short.
+
+The rest of section 3's palette is applied as given; the two-theme mapping is in `app/assets/css/main.css` (`band`, `on-band`, `band-muted`, `band-line`, `band-surface` are the contrasting band in each theme; `teal-band` and `on-teal-band` the proof band).
+
+### Rules
+
+- Radii: 6 px chips and tokens, 12 px controls and inner cards, 20 px section cards and mockup windows, full for buttons and pills (`--radius-sm/md/lg/full`).
+- Public pages: bands (ink, paper, one teal), a wider column (72 rem), one idea per section with a 60/40 visual/text split, mono eyebrow pills, the dashed "This browser" boundary around everything that runs locally, honest toasts, the facts band generated from code. The word budget (docs/design.md) covers Principles and FAQ: the landing page at most half of its 2026-11-30 count (745 visible words, so 372).
+- The workspace takes the colours, type and radii only: no bands, no decorative motion.
+- A build test (`tests/e2e/self-hosted.spec.ts`) fails on any font, image, script or style loaded from another origin.
