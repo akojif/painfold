@@ -18,11 +18,13 @@ const { number, percent, decimal, date } = useFormat()
 const tagging = useTagging()
 const session = useSession()
 const cleanedFile = useCleanedFile()
+// The report's own downloads (#204): the themes per text as CSV, the report as Markdown.
+const reportExport = useReportExport()
 
 const demo = computed(() => tagging.demo.value)
 // The demo's theme names follow the interface language, like a live run's.
 watch(locale, (now) => {
-  if (demo.value && demo.value.language !== now) void tagging.loadDemo(now === 'de' ? 'de' : 'en')
+  if (demo.value && demo.value.language !== now) void tagging.loadDemo(now === 'de' ? 'de' : 'en', demo.value.which)
 })
 /** Leaves the demo: back to Analyze with the open file, or to the start page. */
 async function leaveDemo() {
@@ -106,6 +108,37 @@ function close() {
         </ul>
       </nav>
 
+      <section
+        class="space-y-2 text-sm"
+        aria-labelledby="report-export"
+      >
+        <h2
+          id="report-export"
+          class="font-medium"
+        >
+          {{ $t('results.export.title') }}
+        </h2>
+        <p class="text-fg-muted">
+          {{ $t('results.export.body') }}
+        </p>
+        <div class="flex flex-col items-start gap-2">
+          <button
+            type="button"
+            class="focus-ring press inline-flex h-9 items-center rounded-md border border-line-strong bg-canvas px-3.5 font-medium hover:border-fg"
+            @click="reportExport.downloadThemes()"
+          >
+            {{ $t('results.export.themes') }}
+          </button>
+          <button
+            type="button"
+            class="focus-ring press inline-flex h-9 items-center rounded-md border border-line-strong bg-canvas px-3.5 font-medium hover:border-fg"
+            @click="reportExport.downloadReport()"
+          >
+            {{ $t('results.export.report') }}
+          </button>
+        </div>
+      </section>
+
       <!-- Many people also want the cleaned file itself; the report offers it too (#142). -->
       <section
         v-if="session.review.value"
@@ -154,7 +187,7 @@ function close() {
             <span class="font-medium">{{ $t('results.demo.label') }}</span>
             {{ $t('results.demo.note', { date: date(demo.createdAt) }) }}
             <template v-if="!session.review.value">
-              {{ $t('results.demo.noFile') }}
+              {{ $t('results.demo.noFile', { n: number(Object.keys(demo.items).length) }) }}
             </template>
           </p>
           <p

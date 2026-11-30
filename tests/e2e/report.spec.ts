@@ -76,7 +76,7 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What customers said')
   await expect(page.getByText(`${total} texts analyzed with Claude Haiku 5.5.`)).toBeVisible()
   await expect(page.getByText('A text can appear under several themes.')).toBeVisible()
-  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'The cleaned file', 'Jobs', 'Pains', 'Gains', 'Segments', 'Over time'])
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Export', 'The cleaned file', 'Jobs', 'Pains', 'Gains', 'Segments', 'Over time'])
   await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Segments', 'Over time'])
 
   // Each kind is a table, one row per theme, with the numbers counted in code.
@@ -252,6 +252,38 @@ test('at 768 px the segment tables scroll inside their own box, never the page, 
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768)
   }
+})
+
+test('the report exports the themes as CSV and itself as Markdown, from the cleaned texts only (#204)', async ({ page }) => {
+  const { texts } = await analyzeSample(page)
+  const [csvFile] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download the themes as CSV' }).click()])
+  expect(csvFile.suggestedFilename()).toBe('support-tickets_themes.csv')
+  const csv = readFileSync(await csvFile.path(), 'utf8')
+  const lines = csv.replace(/^\uFEFF/, '').split('\r\n')
+  // Painfold's own columns, then the file's kept and checked short columns as they appear, then the themes.
+  expect(lines[0]).toMatch(/^painfold_id,row,text,/)
+  expect(lines[0]).toMatch(/,Jobs,Pains,Gains,sentiment,type$/)
+  for (const column of ['channel', 'plan', 'country', 'created_at', 'rating']) expect(lines[0]).toContain(`,${column},`)
+  expect(lines).toHaveLength(texts.length + 2)
+  expect(lines[1]).toMatch(/^t1,1,/)
+  expect(csv).toContain('Export reports (Moderate)')
+  // Cleaned text only: the sample's addresses are placeholders here, never the values.
+  expect(csv).toContain('[EMAIL_')
+  expect(csv).not.toMatch(/@example\.(com|org|net)/)
+
+  const [mdFile] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download the report as Markdown' }).click()])
+  expect(mdFile.suggestedFilename()).toBe('support-tickets_report.md')
+  const md = readFileSync(await mdFile.path(), 'utf8')
+  expect(md.startsWith(`# What customers said\n\n${texts.length} texts analyzed with Claude Haiku 5.5.`)).toBe(true)
+  expect(md).toContain('## Jobs\n')
+  expect(md).toContain('| Export reports | ')
+  expect(md).toContain('## Segments\n')
+  expect(md).toContain('### By channel\n')
+  expect(md).toContain('## Over time\n')
+  expect(md).toContain('## Privacy report\n')
+  expect(md).toContain('Only the cleaned text you approved was sent, to Anthropic, Claude Haiku 5.5, straight from this browser to api.anthropic.com.')
+  expect(md).toContain('https://painfold.com/accuracy/')
+  expect(md).not.toMatch(/@example\.(com|org|net)/)
 })
 
 /** Opens the report after the review, before any analysis: reachable only by going back and forth in history. */

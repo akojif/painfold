@@ -52,7 +52,7 @@
     "demo": {
       "label": "Demo with made-up data.",
       "note": "The sample file's support tickets were cleaned in the browser, analyzed on {date} and stored in Painfold. Showing it sent nothing from your browser.",
-      "noFile": "No file is open here: rows refer to the sample file.",
+      "noFile": "No file is open here: rows refer to the larger sample file, {n} tickets.",
       "standIn": "Stand-in: invented answers, not a real model run.",
       "leave": "Analyze a file yourself"
     },
@@ -88,6 +88,31 @@
       "change": "{before} to {after} texts",
       "new": "new",
       "noForecast": "A change between two periods, never a forecast."
+    },
+    "export": {
+      "title": "Export",
+      "body": "The themes per text as a CSV, and this report as Markdown. Both hold only the cleaned text as it was sent, the values you kept, and the counts. Never the original values.",
+      "themes": "Download the themes as CSV",
+      "report": "Download the report as Markdown",
+      "csv": {
+        "id": "painfold_id",
+        "row": "row",
+        "text": "text",
+        "sentiment": "sentiment",
+        "type": "type"
+      },
+      "privacy": {
+        "title": "Privacy report",
+        "removed": "{type}: {n} removed.",
+        "nothingRemoved": "Nothing was removed.",
+        "warnings": "{n} warning about text that could identify someone. | {n} warnings about text that could identify someone.",
+        "demo": "Demo with made-up data: the sample file was cleaned in the browser and analyzed on {date}; showing it sent nothing.",
+        "sent": "Only the cleaned text you approved was sent, to {to}."
+      },
+      "accuracy": {
+        "title": "Accuracy",
+        "line": "Every number is counted in code from the tagged texts, and every quote appears word for word in the cleaned text. How accurate the analysis is, with its known weaknesses: {url}"
+      }
     },
     "sentiments": {
       "label": "Sentiment",
