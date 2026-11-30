@@ -76,6 +76,21 @@ test('from the start page, the demo report opens without importing anything, sen
   expect(asked).toEqual([])
 })
 
+test('the demo report has segments by the sample\'s channel, plan and country, and the months, from the stored rows', async ({ page }) => {
+  const asked = await noAi(page)
+  await page.goto('/')
+  await openDemo(page)
+  const segments = page.getByRole('region', { name: 'Segments' })
+  await expect(segments.getByRole('group').locator('label')).toHaveText(['channel', 'country', 'plan', 'rating'])
+  // The groups and their counts come from the stored rows' values, counted here independently.
+  const channels = new Map<string, number>()
+  for (const item of Object.values(demoLarge.items)) channels.set(item.attributes.channel!, (channels.get(item.attributes.channel!) ?? 0) + 1)
+  const expected = [...channels].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  await expect(segments.getByRole('columnheader')).toHaveText(['Theme', `All texts ${Object.keys(demoLarge.items).length.toLocaleString('en-US')}`, ...expected.map(([channel, count]) => `${channel} ${count}`)])
+  await expect(page.getByRole('region', { name: 'Over time' })).toContainText('By month, from the created_at column.')
+  expect(asked).toEqual([])
+})
+
 test('"Try an example" offers both paths as one choice, works from the keyboard, and names what happens next', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Try an example' }).click()
@@ -138,6 +153,11 @@ test('on Analyze, the sample offers the demo; it opens the report, and leaving i
   await expect(page).toHaveURL(/\/report\/$/)
   await expect(note(page)).toContainText('Demo with made-up data.')
   await expect(note(page)).not.toContainText('No file is open here')
+  // With the sample open, the demo is the sample's own stored run, not the larger one.
+  const sampleThemes = await expected('en', demo)
+  const top = sampleThemes.pains[0] ?? sampleThemes.jobs[0]!
+  await expect(page.getByRole('main').getByRole('button', { name: top.name, exact: true }).first()).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Steps' })).toContainText(`${[...sampleThemes.jobs, ...sampleThemes.pains, ...sampleThemes.gains].length} themes`)
   await expect(page.getByRole('navigation', { name: 'Steps' }).locator('[aria-current="step"]')).toHaveText(/Report/)
   await expect(outbound(page)).toContainText('0 bytes')
 
