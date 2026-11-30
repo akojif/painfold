@@ -113,6 +113,22 @@
         "title": "Accuracy",
         "line": "Every number is counted in code from the tagged texts, and every quote appears word for word in the cleaned text. How accurate the analysis is, with its known weaknesses: {url}"
       }
+    },
+    "sentiments": {
+      "label": "Sentiment",
+      "positive": "positive",
+      "negative": "negative",
+      "mixed": "mixed",
+      "neutral": "neutral"
+    },
+    "types": {
+      "label": "Type of feedback",
+      "bug": "bug",
+      "featureRequest": "feature request",
+      "question": "question",
+      "praise": "praise",
+      "complaint": "complaint",
+      "other": "other"
     }
   }
 }

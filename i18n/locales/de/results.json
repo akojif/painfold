@@ -113,6 +113,22 @@
         "title": "Genauigkeit",
         "line": "Jede Zahl wird im Code aus den markierten Texten gezählt, und jedes Zitat steht wortwörtlich im bereinigten Text. Wie genau die Analyse ist, mit ihren bekannten Schwächen: {url}"
       }
+    },
+    "sentiments": {
+      "label": "Stimmung",
+      "positive": "positiv",
+      "negative": "negativ",
+      "mixed": "gemischt",
+      "neutral": "neutral"
+    },
+    "types": {
+      "label": "Art der Rückmeldung",
+      "bug": "Fehler",
+      "featureRequest": "Funktionswunsch",
+      "question": "Frage",
+      "praise": "Lob",
+      "complaint": "Beschwerde",
+      "other": "Sonstiges"
     }
   }
 }
