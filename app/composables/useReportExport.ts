@@ -1,0 +1,138 @@
+import { exportFileNames, markdownReport, themesCsv, type ExportItem, type MarkdownText } from '~~/core/ai/export'
+import { KINDS } from '~~/core/ai/merge'
+import { ANTHROPIC_MODELS } from '~~/core/ai/providers'
+import { dateColumn, growing, MIN_CELL, segment, segmentColumns, trend, type ThemeItems } from '~~/core/ai/segments'
+import type { Theme } from '~~/core/ai/themes'
+import { removedByType } from '~~/core/export/csv'
+import { useReportContexts } from './useReportContexts'
+
+/**
+ * The report's downloads (#187, #204): the themes per text as CSV and the
+ * report as Markdown, built in the browser from the cleaned texts as they
+ * were sent, the rows' kept or cleaned values and the counts. Never the
+ * original file or the removed values. Downloaded only, never sent.
+ */
+export function useReportExport() {
+  const { t } = useI18n()
+  const { number, percent, decimal, date } = useFormat()
+  const tagging = useTagging()
+  const session = useSession()
+  const contexts = useReportContexts()
+  const cleanedFile = useCleanedFile()
+
+  const TREND_THEMES = 6
+  const fileNames = computed(() => exportFileNames(session.table.value ? cleanedFile.fileName.value : tagging.demo.value ? 'painfold-demo_cleaned.csv' : 'painfold_cleaned.csv'))
+
+  function items(): ExportItem[] {
+    const tagged = tagging.result.value?.tagged
+    if (!tagged) return []
+    const demo = tagging.demo.value
+    const attributesOf = new Map(contexts.value.map(context => [context.item, context.attributes]))
+    return [...tagged.keys()].map((id) => {
+      const item = tagging.itemOf.value.get(id) ?? id
+      const row = demo ? (demo.items[item]?.row ?? 0) : session.placeOfUnit(session.itemById(item)?.unit ?? '').number
+      return { id, item, row, text: tagging.sentText.value.get(item) ?? '', attributes: attributesOf.get(item) ?? {} }
+    })
+  }
+
+  const modelName = (id: string) => ANTHROPIC_MODELS.find(choice => choice.id === id)?.name ?? id
+
+  function privacyLines(): string[] {
+    const demo = tagging.demo.value
+    const lines: string[] = []
+    const review = (session.revision.value, session.review.value)
+    if (review) {
+      const removed = [...removedByType(review)].sort((a, b) => b[1] - a[1])
+      lines.push(...(removed.length > 0 ? removed.map(([type, count]) => t('results.export.privacy.removed', { type: t(`typeMany.${type}`), n: number(count) })) : [t('results.export.privacy.nothingRemoved')]))
+      const warnings = review.warningCounts()
+      if (warnings.total > 0) lines.push(t('results.export.privacy.warnings', { n: number(warnings.total) }, warnings.total))
+    }
+    if (demo) lines.push(t('results.export.privacy.demo', { date: date(demo.createdAt) }))
+    const sent = tagging.sent.value
+    if (sent) lines.push(t('results.export.privacy.sent', { to: t(`consent.toValue.${sent.provider}`, { model: modelName(sent.model) }) }))
+    return lines
+  }
+
+  function text(): MarkdownText {
+    const sent = tagging.sent.value
+    const analyzed = tagging.result.value?.tagged.size ?? 0
+    const kind = (name: typeof KINDS[number]) => ({ title: t(`results.kinds.${name}.title`), lead: t(`results.kinds.${name}.lead`), none: t(`results.kinds.${name}.none`), few: t(`results.kinds.${name}.few`, { n: '{n}', min: '{min}' }, 2) })
+    return {
+      title: t('results.heading'),
+      lead: t('results.lead', { n: number(analyzed), model: modelName(sent?.model ?? '') }, analyzed),
+      several: t('results.several'),
+      kinds: { jobs: kind('jobs'), pains: kind('pains'), gains: kind('gains') },
+      columns: { theme: t('workspace.report.theme'), texts: t('results.column.texts'), share: t('results.column.share'), intensity: t('results.column.intensity'), row: t('review.row', { n: '{n}' }) },
+      intensity: { mild: t('results.intensity.mild'), moderate: t('results.intensity.moderate'), strong: t('results.intensity.strong') },
+      noQuote: t('results.noQuote'),
+      segments: {
+        title: t('results.segments.title'),
+        lead: t('results.segments.lead', { n: number(analyzed), group: '{group}', cell: '{cell}' }),
+        by: `${t('results.segments.by')} {column}`,
+        overall: t('results.segments.overall'),
+        other: t('results.segments.other', { n: '{n}' }, 2),
+        fewer: t('results.segments.fewer', { n: '{n}' }),
+        withoutValue: t('results.segments.withoutValue', { n: '{n}' }, 2),
+        hidden: t('results.segments.hidden', { n: '{n}', group: '{group}' }, 2),
+        disclosure: t('results.segments.disclosure', { cell: '{cell}' }),
+      },
+      trends: {
+        title: t('results.trends.title'),
+        lead: t('results.trends.leadMonth', { column: '{column}', group: '{group}' }),
+        period: t('results.trends.periodColumn'),
+        tooFew: t('results.trends.tooFew', { n: '{n}' }),
+        growing: t('results.trends.growingTitleNone'),
+        growingNone: t('results.trends.growingNone', { cell: '{cell}' }),
+        change: t('results.trends.change', { before: '{before}', after: '{after}' }),
+        isNew: t('results.trends.new'),
+        noForecast: t('results.trends.noForecast'),
+      },
+      privacy: { title: t('results.export.privacy.title'), lines: privacyLines() },
+      accuracy: { title: t('results.export.accuracy.title'), lines: [t('results.export.accuracy.line', { url: 'https://painfold.com/accuracy/' })] },
+    }
+  }
+
+  function downloadThemes() {
+    const themes = tagging.themes.value
+    const tagged = tagging.result.value?.tagged
+    if (!themes || !tagged) return
+    const csv = themesCsv({ items: items(), tagged, themes }, {
+      id: t('results.export.csv.id'),
+      row: t('results.export.csv.row'),
+      text: t('results.export.csv.text'),
+      sentiment: t('results.export.csv.sentiment'),
+      type: t('results.export.csv.type'),
+      kinds: { jobs: t('results.kinds.jobs.title'), pains: t('results.kinds.pains.title'), gains: t('results.kinds.gains.title') },
+      intensity: { 1: t('results.intensity.mild'), 2: t('results.intensity.moderate'), 3: t('results.intensity.strong') },
+    })
+    saveTextFile(fileNames.value.themes, csv)
+  }
+
+  function downloadReport() {
+    const themes = tagging.themes.value
+    const tagged = tagging.result.value?.tagged
+    if (!themes || !tagged) return
+    const strong: Theme[] = KINDS.flatMap(kind => [...themes[kind]].filter(theme => theme.count >= MIN_CELL).sort((a, b) => b.count - a.count))
+    const themeItems: ThemeItems[] = strong.map(theme => ({ kind: theme.kind, name: theme.name, items: theme.items }))
+    const list = contexts.value
+    const segments = segmentColumns(list).map(column => segment(list, column, themeItems))
+    const dated = dateColumn(list)
+    const trendData = dated ? trend(list, dated.column, themeItems.slice(0, TREND_THEMES)) : undefined
+    const exported = items()
+    const rowOf = new Map(exported.map(item => [item.item, item.row]))
+    const markdown = markdownReport({
+      items: exported,
+      tagged,
+      themes,
+      segments,
+      trend: trendData,
+      growing: trendData ? growing(themeItems, trendData.periods) : [],
+      trendThemes: strong.slice(0, TREND_THEMES),
+      rowOf: item => rowOf.get(item),
+      format: { number, percent, decimal: value => decimal(value, 1), date },
+    }, text())
+    saveTextFile(fileNames.value.report, markdown, 'text/markdown;charset=utf-8')
+  }
+
+  return { fileNames, downloadThemes, downloadReport }
+}

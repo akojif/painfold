@@ -55,6 +55,64 @@
       "noFile": "Hier ist keine Datei geöffnet: Die Zeilen beziehen sich auf die Beispieldatei.",
       "standIn": "Platzhalter: erfundene Antworten, kein echter Modelllauf.",
       "leave": "Selbst eine Datei analysieren"
+    },
+    "segments": {
+      "title": "Segmente",
+      "lead": "Die stärksten Themen nach jeweils einer Spalte Ihrer Datei, in diesem Browser aus {n} Texten gezählt. Eine Gruppe mit weniger als {group} Texten wird in „Sonstige“ zusammengefasst, und die Zahl eines Themas innerhalb einer Gruppe wird ab {cell} Texten gezeigt.",
+      "summary": "Segmente nach {column}: {groups} Gruppen und {themes} Themen, mit Zahlen und Anteilen in der Tabelle darunter.",
+      "by": "Nach",
+      "caption": "Themen nach {column}: eine Zeile pro Thema, eine Spalte pro Gruppe, mit der Zahl und dem Anteil an den Texten der Gruppe.",
+      "overall": "Alle Texte",
+      "other": "Sonstige ({n} Wert) | Sonstige ({n} Werte)",
+      "fewer": "weniger als {n}",
+      "withoutValue": "{n} Text hat in dieser Spalte keinen Wert und ist in keiner Gruppe. | {n} Texte haben in dieser Spalte keinen Wert und sind in keiner Gruppe.",
+      "hidden": "{n} Text liegt in einer Gruppe mit weniger als {group} Texten und wird nicht gezeigt. | {n} Texte liegen in Gruppen mit weniger als {group} Texten und werden nicht gezeigt.",
+      "disclosure": "Zahlen in verborgenen Gruppen und in Zellen mit „weniger als {cell}“ lassen sich manchmal durch Abziehen ermitteln, aber nie, welche Texte das sind, was sie sagen oder aus welchen Zeilen sie stammen. Zitate werden dafür nie gezeigt.",
+      "accuracy": "Unterschiede zwischen Gruppen, die kleiner sind als der Fehler der Analyse selbst, sind keine Befunde: siehe {link}.",
+      "accuracyLink": "wie genau die Analyse ist"
+    },
+    "trends": {
+      "title": "Im Zeitverlauf",
+      "leadMonth": "Nach Monat, aus der Spalte {column}. Ein Monat mit weniger als {group} Texten wird mit dem davor zusammengefasst.",
+      "leadWeek": "Nach Woche, aus der Spalte {column}. Eine Woche mit weniger als {group} Texten wird mit der davor zusammengefasst.",
+      "withoutDate": "{n} Text hat kein Datum und wird hier nicht gezählt. | {n} Texte haben kein Datum und werden hier nicht gezählt.",
+      "summary": "{periods} Zeiträume und {themes} Themen, mit Zahlen und Anteilen in der Tabelle darunter.",
+      "caption": "Themen im Zeitverlauf: eine Zeile pro Zeitraum, mit den Texten darin und der Zahl und dem Anteil jedes Themas.",
+      "periodColumn": "Zeitraum",
+      "period": "{start} bis {end}",
+      "tooFew": "weniger als {n} Texte: nicht einzeln gezeigt",
+      "growingTitle": "Häufiger als im Zeitraum {period}",
+      "growingTitleNone": "Neu oder zunehmend",
+      "growingNone": "Kein Thema kommt im letzten Zeitraum häufiger vor als im davor, unter denen mit mindestens {cell} Texten darin.",
+      "growingNeeds": "Zum Vergleich braucht es zwei Zeiträume mit je mindestens {group} Texten.",
+      "change": "{before} auf {after} Texte",
+      "new": "neu",
+      "noForecast": "Eine Veränderung zwischen zwei Zeiträumen, nie eine Vorhersage."
+    },
+    "export": {
+      "title": "Export",
+      "body": "Die Themen je Text als CSV und dieser Bericht als Markdown. Beide enthalten nur den bereinigten Text, wie er gesendet wurde, die Werte, die Sie behalten haben, und die Zahlen. Nie die Originalwerte.",
+      "themes": "Themen als CSV herunterladen",
+      "report": "Bericht als Markdown herunterladen",
+      "csv": {
+        "id": "painfold_id",
+        "row": "zeile",
+        "text": "text",
+        "sentiment": "stimmung",
+        "type": "art"
+      },
+      "privacy": {
+        "title": "Datenschutzbericht",
+        "removed": "{type}: {n} entfernt.",
+        "nothingRemoved": "Nichts wurde entfernt.",
+        "warnings": "{n} Hinweis auf Text, der jemanden erkennbar machen könnte. | {n} Hinweise auf Text, der jemanden erkennbar machen könnte.",
+        "demo": "Demo mit erfundenen Daten: Die Beispieldatei wurde im Browser bereinigt und am {date} analysiert; beim Anzeigen wurde nichts gesendet.",
+        "sent": "Nur der bereinigte Text, den Sie freigegeben haben, wurde gesendet, an {to}."
+      },
+      "accuracy": {
+        "title": "Genauigkeit",
+        "line": "Jede Zahl wird im Code aus den markierten Texten gezählt, und jedes Zitat steht wortwörtlich im bereinigten Text. Wie genau die Analyse ist, mit ihren bekannten Schwächen: {url}"
+      }
     }
   }
 }

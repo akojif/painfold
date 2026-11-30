@@ -17,6 +17,8 @@ const { number, percent, decimal, date } = useFormat()
 const tagging = useTagging()
 const session = useSession()
 const cleanedFile = useCleanedFile()
+// The report's own downloads (#204): the themes per text as CSV, the report as Markdown.
+const reportExport = useReportExport()
 
 const demo = computed(() => tagging.demo.value)
 // The demo's theme names follow the interface language, like a live run's.
@@ -85,6 +87,37 @@ function close() {
           </li>
         </ul>
       </nav>
+
+      <section
+        class="space-y-2 text-sm"
+        aria-labelledby="report-export"
+      >
+        <h2
+          id="report-export"
+          class="font-medium"
+        >
+          {{ $t('results.export.title') }}
+        </h2>
+        <p class="text-fg-muted">
+          {{ $t('results.export.body') }}
+        </p>
+        <div class="flex flex-col items-start gap-2">
+          <button
+            type="button"
+            class="focus-ring press inline-flex h-9 items-center rounded-md border border-line-strong bg-canvas px-3.5 font-medium hover:border-fg"
+            @click="reportExport.downloadThemes()"
+          >
+            {{ $t('results.export.themes') }}
+          </button>
+          <button
+            type="button"
+            class="focus-ring press inline-flex h-9 items-center rounded-md border border-line-strong bg-canvas px-3.5 font-medium hover:border-fg"
+            @click="reportExport.downloadReport()"
+          >
+            {{ $t('results.export.report') }}
+          </button>
+        </div>
+      </section>
 
       <!-- Many people also want the cleaned file itself; the report offers it too (#142). -->
       <section
