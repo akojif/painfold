@@ -87,6 +87,9 @@
   --pf-light-on-pending: #111827;
   --pf-light-token: #111827;         /* placeholder tokens such as [EMAIL_1] */
   --pf-light-on-token: #F7F8FA;
+  --pf-light-jobs: #1D3FC9;          /* category colours (docs/design.md): jobs, pains and gains in every chart, bar, dot and tag */
+  --pf-light-pains: #7A2E5B;
+  --pf-light-gains: #7E9240;
   --pf-light-hero-light: #E9F3F2;    /* the one atmospheric light: the hero of the start page only (accent at 9 % on the canvas) */
 
   --pf-dark-canvas: #11161F;
@@ -109,6 +112,9 @@
   --pf-dark-on-pending: #E6EAF0;
   --pf-dark-token: #E6EAF0;
   --pf-dark-on-token: #11161F;
+  --pf-dark-jobs: #4076F5;
+  --pf-dark-pains: #F2A6F6;
+  --pf-dark-gains: #CFE57A;
   --pf-dark-hero-light: #142B31;
 }
 
@@ -126,6 +132,9 @@
   --pf-fg: var(--pf-light-fg);
   --pf-fg-muted: var(--pf-light-fg-muted);
   --pf-accent: var(--pf-light-accent);
+  --pf-jobs: var(--pf-light-jobs);
+  --pf-pains: var(--pf-light-pains);
+  --pf-gains: var(--pf-light-gains);
   --pf-hero-light: var(--pf-light-hero-light);
   --pf-on-accent: var(--pf-light-on-accent);
   --pf-danger: var(--pf-light-danger);
@@ -153,6 +162,9 @@
     --pf-fg: var(--pf-dark-fg);
     --pf-fg-muted: var(--pf-dark-fg-muted);
     --pf-accent: var(--pf-dark-accent);
+    --pf-jobs: var(--pf-dark-jobs);
+    --pf-pains: var(--pf-dark-pains);
+    --pf-gains: var(--pf-dark-gains);
     --pf-hero-light: var(--pf-dark-hero-light);
     --pf-on-accent: var(--pf-dark-on-accent);
     --pf-danger: var(--pf-dark-danger);
@@ -180,6 +192,9 @@
   --pf-fg: var(--pf-dark-fg);
   --pf-fg-muted: var(--pf-dark-fg-muted);
   --pf-accent: var(--pf-dark-accent);
+  --pf-jobs: var(--pf-dark-jobs);
+  --pf-pains: var(--pf-dark-pains);
+  --pf-gains: var(--pf-dark-gains);
   --pf-hero-light: var(--pf-dark-hero-light);
   --pf-on-accent: var(--pf-dark-on-accent);
   --pf-danger: var(--pf-dark-danger);
@@ -217,6 +232,9 @@
   --color-fg: var(--pf-fg);
   --color-fg-muted: var(--pf-fg-muted);
   --color-accent: var(--pf-accent);
+  --color-jobs: var(--pf-jobs);
+  --color-pains: var(--pf-pains);
+  --color-gains: var(--pf-gains);
   --color-hero-light: var(--pf-hero-light);
   --color-on-accent: var(--pf-on-accent);
   --color-danger: var(--pf-danger);

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { separation } from './colour-vision'
 import { contrastRatio } from './contrast'
 
 const css = readFileSync(new URL('../../app/assets/css/main.css', import.meta.url), 'utf8')
@@ -39,6 +40,13 @@ const pairs: Array<[foreground: string, background: string, minimum: number]> = 
   ['pending-line', 'pending', NON_TEXT],
   ['pending-line', 'canvas', NON_TEXT],
   ['token', 'canvas', NON_TEXT],
+  // Category colours (docs/design.md): marks on the canvas and the surface, never text.
+  ['jobs', 'canvas', NON_TEXT],
+  ['jobs', 'surface', NON_TEXT],
+  ['pains', 'canvas', NON_TEXT],
+  ['pains', 'surface', NON_TEXT],
+  ['gains', 'canvas', NON_TEXT],
+  ['gains', 'surface', NON_TEXT],
   // Charts (#141): a bar must stand out from every surface it sits on, a
   // selected row's tint and its own track; the status bars too.
   ['chart-bar', 'canvas', NON_TEXT],
@@ -81,6 +89,32 @@ describe('design tokens', () => {
         const ratio = contrastRatio(tokens[foreground]!, tokens[background]!)
         expect(ratio, `${foreground} on ${background} is ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(minimum)
       })
+    })
+  }
+})
+
+// The category colours tell jobs, pains and gains apart for every reader: at
+// least 15 OKLab units (times 100) apart with normal vision and 8 under each
+// colour-vision deficiency, and at least 15 with normal vision from the status
+// colours (accent, danger, pending-line), which never share a chart with them
+// and always come with a label or an icon.
+describe('category colours', () => {
+  const categories = ['jobs', 'pains', 'gains'] as const
+  for (const [name, theme] of Object.entries(themes)) {
+    it(`stay apart from each other for colour-blind readers in ${name}`, () => {
+      for (let i = 0; i < categories.length; i++) {
+        for (let j = i + 1; j < categories.length; j++) {
+          const apart = separation(theme[categories[i]!]!, theme[categories[j]!]!)
+          expect(apart.normal, `${categories[i]} vs ${categories[j]} (${name}, normal)`).toBeGreaterThanOrEqual(15)
+          for (const kind of ['protan', 'deutan', 'tritan'] as const) expect(apart[kind], `${categories[i]} vs ${categories[j]} (${name}, ${kind})`).toBeGreaterThanOrEqual(8)
+        }
+      }
+    })
+
+    it(`stay apart from the status colours in ${name}`, () => {
+      for (const category of categories) {
+        for (const status of ['accent', 'danger', 'pending-line'] as const) expect(separation(theme[category]!, theme[status]!).normal, `${category} vs ${status} (${name})`).toBeGreaterThanOrEqual(15)
+      }
     })
   }
 })
