@@ -58,7 +58,7 @@
     },
     "segments": {
       "title": "Segments",
-      "lead": "The strongest themes by one column of your file, counted from {n} texts. A group needs {group} texts; a count is shown from {cell}.",
+      "lead": "The strongest themes by one column of your file, counted in this browser from {n} texts. A group needs {group} texts; a count is shown from {cell}.",
       "summary": "Segments by {column}: {groups} groups and {themes} themes, with counts and shares in the table below.",
       "by": "By",
       "caption": "Themes by {column}: one row per theme, one column per group, with the count and the share of the group's texts.",

@@ -58,7 +58,7 @@
     },
     "segments": {
       "title": "Segmente",
-      "lead": "Die stärksten Themen nach einer Spalte Ihrer Datei, aus {n} Texten gezählt. Eine Gruppe braucht {group} Texte; eine Zahl wird ab {cell} gezeigt.",
+      "lead": "Die stärksten Themen nach einer Spalte Ihrer Datei, in diesem Browser aus {n} Texten gezählt. Eine Gruppe braucht {group} Texte; eine Zahl wird ab {cell} gezeigt.",
       "summary": "Segmente nach {column}: {groups} Gruppen und {themes} Themen, mit Zahlen und Anteilen in der Tabelle darunter.",
       "by": "Nach",
       "caption": "Themen nach {column}: eine Zeile pro Thema, eine Spalte pro Gruppe, mit der Zahl und dem Anteil an den Texten der Gruppe.",
