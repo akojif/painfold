@@ -11,7 +11,7 @@
     "reportButton": "Download cleaning report (.txt)",
     "next": {
       "title": "Your file is clean.",
-      "body": "Next: find what your customers are trying to get done, what hurts, and what they wish for. You see exactly what is sent before anything leaves your browser.",
+      "body": "Next: find what your customers want to get done, what hurts, and what they wish for. Nothing is sent before you have seen it.",
       "link": "Continue to analyze"
     }
   }
