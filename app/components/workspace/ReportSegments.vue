@@ -9,7 +9,7 @@ import { dateColumn, growing, MIN_CELL, MIN_GROUP, OTHER, segment, segmentColumn
 import type { Theme } from '~~/core/ai/themes'
 
 const props = defineProps<{ themes: Readonly<Record<Kind, readonly Theme[]>>, contexts: readonly ItemContext[] }>()
-const { number, percent, date } = useFormat()
+const { number, percent, date, month } = useFormat()
 const localePath = useLocalePath()
 
 /** The themes worth a row: at least MIN_CELL texts overall, the most texts first, up to this many per kind. */
@@ -34,7 +34,11 @@ const trendData = computed(() => (dated.value ? trend(props.contexts, dated.valu
 const trendThemes = computed(() => strong.value.slice(0, TREND_THEMES))
 const growingList = computed(() => (trendData.value ? growing(themeItems.value, trendData.value.periods) : []))
 const shownPeriods = computed(() => trendData.value?.periods.filter(period => !period.tooFew) ?? [])
-const periodLabel = (period: { start: string, end: string }) => (period.start === period.end ? date(period.start) : t('results.trends.period', { start: date(period.start), end: date(period.end) }))
+// A whole calendar month reads as its name; a week, a merged span or a single day as its dates.
+const periodLabel = (period: { start: string, end: string }) => {
+  if (trendData.value?.unit === 'month' && period.start.slice(0, 7) === period.end.slice(0, 7)) return month(period.start)
+  return period.start === period.end ? date(period.start) : t('results.trends.period', { start: date(period.start), end: date(period.end) })
+}
 const cell = (cells: Map<string, { count: number | undefined, share: number | undefined }>, theme: ThemeItems) => cells.get(themeKey(theme))
 </script>
 
@@ -144,7 +148,7 @@ const cell = (cells: Map<string, { count: number | undefined, share: number | un
               </template>
               <span
                 v-else
-                class="text-fg-muted"
+                class="text-fg-muted whitespace-nowrap"
               >{{ $t('results.segments.fewer', { n: number(MIN_CELL) }) }}</span>
             </td>
           </tr>
@@ -264,7 +268,7 @@ const cell = (cells: Map<string, { count: number | undefined, share: number | un
                 </template>
                 <span
                   v-else
-                  class="text-fg-muted"
+                  class="text-fg-muted whitespace-nowrap"
                 >{{ $t('results.segments.fewer', { n: number(MIN_CELL) }) }}</span>
               </td>
             </template>
