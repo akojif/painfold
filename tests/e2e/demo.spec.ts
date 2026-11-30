@@ -7,11 +7,13 @@ import { expect, openSample, test } from './fixtures'
 // Demo mode (#130): a stored real run on the sample file, shown with the real
 // report. It sends nothing: every test also fails if the page contacts any
 // other origin (fixtures.ts), and the AI endpoint is watched here as well.
+// Two stored runs: the sample people clean (offered on Analyze), and the larger sample behind the start page's demo (#205).
 const demo = JSON.parse(readFileSync('data/demo/analysis.json', 'utf8')) as DemoRun
+const demoLarge = JSON.parse(readFileSync('data/demo/analysis-large.json', 'utf8')) as DemoRun
 
 /** The report's numbers, replayed here, independently of the page. */
-async function expected(language: 'en' | 'de') {
-  const { result, merge, itemOf } = await replayDemo(demo, language)
+async function expected(language: 'en' | 'de', run: DemoRun = demoLarge) {
+  const { result, merge, itemOf } = await replayDemo(run, language)
   return countThemes(result.tagged, merge.themes, itemOf)
 }
 
@@ -43,7 +45,7 @@ test('from the start page, the demo report opens without importing anything, sen
   await expect(page).toHaveURL(/\/report\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What customers said')
   await expect(note(page)).toContainText('Demo with made-up data.')
-  await expect(note(page)).toContainText('No file is open here: rows refer to the sample file.')
+  await expect(note(page)).toContainText(`No file is open here: rows refer to the larger sample file, ${Object.keys(demoLarge.items).length.toLocaleString('en-US')} tickets.`)
   await expect(outbound(page)).toContainText('0 bytes')
   // No file is open: the top bar has the steps, as on every step, but claims no import,
   // links only to the report itself, and there is no cleaned file to offer.
@@ -71,6 +73,21 @@ test('from the start page, the demo report opens without importing anything, sen
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find what hurts your customers. Without exposing who they are.')
   await expect(page.getByRole('navigation', { name: 'Steps' })).toHaveCount(0)
+  expect(asked).toEqual([])
+})
+
+test('the demo report has segments by the sample\'s channel, plan and country, and the months, from the stored rows', async ({ page }) => {
+  const asked = await noAi(page)
+  await page.goto('/')
+  await openDemo(page)
+  const segments = page.getByRole('region', { name: 'Segments' })
+  await expect(segments.getByRole('group').locator('label')).toHaveText(['channel', 'country', 'plan', 'rating'])
+  // The groups and their counts come from the stored rows' values, counted here independently.
+  const channels = new Map<string, number>()
+  for (const item of Object.values(demoLarge.items)) channels.set(item.attributes.channel!, (channels.get(item.attributes.channel!) ?? 0) + 1)
+  const expected = [...channels].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  await expect(segments.getByRole('columnheader')).toHaveText(['Theme', `All texts ${Object.keys(demoLarge.items).length.toLocaleString('en-US')}`, ...expected.map(([channel, count]) => `${channel} ${count}`)])
+  await expect(page.getByRole('region', { name: 'Over time' })).toContainText('By month, from the created_at column.')
   expect(asked).toEqual([])
 })
 
@@ -136,6 +153,11 @@ test('on Analyze, the sample offers the demo; it opens the report, and leaving i
   await expect(page).toHaveURL(/\/report\/$/)
   await expect(note(page)).toContainText('Demo with made-up data.')
   await expect(note(page)).not.toContainText('No file is open here')
+  // With the sample open, the demo is the sample's own stored run, not the larger one.
+  const sampleThemes = await expected('en', demo)
+  const top = sampleThemes.pains[0] ?? sampleThemes.jobs[0]!
+  await expect(page.getByRole('main').getByRole('button', { name: top.name, exact: true }).first()).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Steps' })).toContainText(`${[...sampleThemes.jobs, ...sampleThemes.pains, ...sampleThemes.gains].length} themes`)
   await expect(page.getByRole('navigation', { name: 'Steps' }).locator('[aria-current="step"]')).toHaveText(/Report/)
   await expect(outbound(page)).toContainText('0 bytes')
 

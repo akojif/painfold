@@ -52,7 +52,7 @@
     "demo": {
       "label": "Demo mit erfundenen Daten.",
       "note": "Die Support-Tickets der Beispieldatei wurden im Browser bereinigt, am {date} analysiert und in Painfold gespeichert. Beim Anzeigen wurde nichts aus Ihrem Browser gesendet.",
-      "noFile": "Hier ist keine Datei geöffnet: Die Zeilen beziehen sich auf die Beispieldatei.",
+      "noFile": "Hier ist keine Datei geöffnet: Die Zeilen beziehen sich auf die größere Beispieldatei, {n} Tickets.",
       "standIn": "Platzhalter: erfundene Antworten, kein echter Modelllauf.",
       "leave": "Selbst eine Datei analysieren"
     },

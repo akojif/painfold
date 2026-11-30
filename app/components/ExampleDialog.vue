@@ -4,7 +4,10 @@
 // dialog: focus stays inside, Escape closes it, and the rest of the page is
 // inert; Cancel, Escape or a click outside close it. The two options are a radio group (arrow keys move between them);
 // the button names what happens next. It enters like the other dialogs (overlay-in).
+import { LARGE_SAMPLE_ROWS } from '~~/core/demo-sample'
+
 const emit = defineEmits<{ sample: [], demo: [] }>()
+const { number } = useFormat()
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const choice = ref<'sample' | 'demo'>('sample')
 
@@ -74,7 +77,7 @@ const OPTIONS = ['sample', 'demo'] as const
             <span
               :id="`example-${option}`"
               class="mt-0.5 block text-sm text-fg-muted"
-            >{{ $t(`start.example.${option}.body`) }}</span>
+            >{{ $t(`start.example.${option}.body`, { n: number(LARGE_SAMPLE_ROWS) }) }}</span>
           </span>
         </label>
       </fieldset>
