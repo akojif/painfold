@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs'
 import type { Page, Route } from '@playwright/test'
+import Papa from 'papaparse'
 import { connectAnthropic, expect, openSample, test } from './fixtures'
 
 // Stage 3, slice 6 (#128): the first report. Playwright stands in for
@@ -74,8 +76,8 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What customers said')
   await expect(page.getByText(`${total} texts analyzed with Claude Haiku 5.5.`)).toBeVisible()
   await expect(page.getByText('A text can appear under several themes.')).toBeVisible()
-  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'The cleaned file', 'Jobs', 'Pains', 'Gains'])
-  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1'])
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'The cleaned file', 'Jobs', 'Pains', 'Gains', 'Segments', 'Over time'])
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Segments', 'Over time'])
 
   // Each kind is a table, one row per theme, with the numbers counted in code.
   const jobs = page.getByRole('region', { name: 'Jobs' })
@@ -165,6 +167,90 @@ for (const scheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+// Segments and trends (#187, #203): every number on the page is checked
+// against the sample file's kept columns and the stand-in answers above.
+const sampleRows = Papa.parse(readFileSync('data/sample/support-tickets.csv', 'utf8'), { header: true, skipEmptyLines: true }).data as Array<Record<string, string>>
+const byChannel = (pick: (index: number) => boolean) => {
+  const counts = new Map<string, number>()
+  sampleRows.forEach((row, index) => {
+    if (pick(index + 1)) counts.set(row.channel!, (counts.get(row.channel!) ?? 0) + 1)
+  })
+  return counts
+}
+
+test('segments: the strongest themes by one kept column at a time, with counts from 5 texts, Other, the disclosure and the accuracy link', async ({ page }) => {
+  const { texts } = await analyzeSample(page)
+  const total = texts.length
+  const all = byChannel(() => true)
+  const pains = byChannel(index => index % 3 === 0)
+  const section = page.getByRole('region', { name: 'Segments' })
+  await expect(section.getByRole('heading', { level: 2 })).toHaveText('Segments')
+  await expect(section).toContainText(`counted in this browser from ${total} texts`)
+  // The columns kept as they are, with 2 to 20 distinct values: channel, country, plan and rating; never the id or the date.
+  const control = section.getByRole('group')
+  await expect(control.locator('label')).toHaveText(['channel', 'country', 'plan', 'rating'])
+  await expect(control.getByRole('radio', { name: 'channel' })).toBeChecked()
+  // One column per group with its count, the most texts first.
+  const headers = section.getByRole('columnheader')
+  const expectedGroups = [...all].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  await expect(headers).toHaveText(['Theme', `All texts ${total}`, ...expectedGroups.map(([channel, count]) => `${channel} ${count}`)])
+  // The job is in every text: its count in every group is the group's size. The pain shows from 5 texts; the gain (2 texts) is under 5 overall and has no row.
+  const job = section.getByRole('row').filter({ hasText: 'Export reports' })
+  await expect(job.getByRole('cell').first()).toContainText(`${total} 100%`)
+  for (const [index, [channel, count]] of expectedGroups.entries()) {
+    await expect(job.getByRole('cell').nth(index + 1)).toContainText(`${count} 100%`)
+    const pain = section.getByRole('row').filter({ hasText: 'Slow exports' }).getByRole('cell').nth(index + 1)
+    const expected = pains.get(channel) ?? 0
+    if (expected >= 5) await expect(pain).toContainText(`${expected} ${Math.round(expected / count * 100)}%`)
+    else await expect(pain).toHaveText('fewer than 5')
+  }
+  await expect(section.getByRole('row').filter({ hasText: 'Dark mode' })).toHaveCount(0)
+  await expect(section).toContainText('can sometimes be worked out by subtraction, but never which texts they are')
+  await expect(section.getByRole('link', { name: 'how accurate the analysis is' })).toHaveAttribute('href', '/accuracy/')
+  // Another column: the groups change, the total does not.
+  await control.locator('label', { hasText: 'plan' }).click()
+  await expect(control.getByRole('radio', { name: 'plan' })).toBeChecked()
+  const plans = new Set(sampleRows.map(row => row.plan))
+  await expect(section.getByRole('columnheader')).toHaveCount(2 + plans.size)
+  await expect(section.getByRole('columnheader').nth(1)).toHaveText(`All texts ${total}`)
+  // The sidebar leads to both sections.
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Segments', 'Over time'])
+})
+
+test('trends: by month from the date column, the texts per period, cells from 5 texts, and what grew since the period before', async ({ page }) => {
+  const { texts } = await analyzeSample(page)
+  const months = new Map<string, number>()
+  for (const row of sampleRows) months.set(row.created_at!.slice(0, 7), (months.get(row.created_at!.slice(0, 7)) ?? 0) + 1)
+  const section = page.getByRole('region', { name: 'Over time' })
+  await expect(section).toContainText('By month, from the created_at column.')
+  // One row per month (every month of the sample has at least 10 texts), with its count; the job is in every text.
+  const rows = section.getByRole('rowgroup').last().getByRole('row')
+  await expect(rows).toHaveCount(months.size)
+  const sorted = [...months].sort(([a], [b]) => a.localeCompare(b))
+  for (const [index, [, count]] of sorted.entries()) {
+    const cells = rows.nth(index).getByRole('cell')
+    await expect(cells.first()).toHaveText(String(count))
+    await expect(cells.nth(1)).toContainText(`${count} 100%`)
+  }
+  // Nothing grew: the job is in every text of every period, the pain's share is a third of each, the gain is under 5.
+  await expect(section.getByRole('heading', { level: 3 })).toHaveText(/^More often than in /)
+  await expect(section).toContainText('A change between two periods, never a forecast.')
+  expect(texts.length).toBe(sampleRows.length)
+})
+
+test('at 768 px the segment tables scroll inside their own box, never the page, in English and German', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 })
+  await analyzeSample(page)
+  for (const language of ['en', 'de'] as const) {
+    if (language === 'de') {
+      await page.getByRole('button', { name: 'German' }).click()
+      await expect(page.getByRole('region', { name: 'Segmente' }).getByRole('heading', { level: 2 })).toHaveText('Segmente')
+      await expect(page.getByRole('region', { name: 'Im Zeitverlauf' })).toContainText('Nach Monat, aus der Spalte created_at.')
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768)
+  }
+})
 
 /** Opens the report after the review, before any analysis: reachable only by going back and forth in history. */
 async function reportBeforeAnalysis(page: Page, start = '/') {
