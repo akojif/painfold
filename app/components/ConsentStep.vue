@@ -161,9 +161,12 @@ function download() {
           {{ $t('consent.cost') }}
         </dt>
         <dd class="tabular-nums">
+          <!-- Three cases: a stored price, Ollama on this computer, or a model Painfold has no price for (never "free"). -->
           {{ cost.cost
             ? $t('consent.costValue', { tokens: number(cost.inputTokens + cost.outputTokens), low: money(cost.cost.low), high: money(cost.cost.high) })
-            : $t('consent.costFree', { tokens: number(cost.inputTokens + cost.outputTokens) }) }}
+            : provider === 'ollama'
+              ? $t('consent.costFree', { tokens: number(cost.inputTokens + cost.outputTokens) })
+              : $t('consent.costUnknown', { tokens: number(cost.inputTokens + cost.outputTokens), provider: providerName }) }}
         </dd>
       </dl>
 

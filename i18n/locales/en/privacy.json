@@ -216,6 +216,7 @@
     "cost": "Cost",
     "costValue": "About {tokens} tokens, roughly {low} to {high}.",
     "costFree": "About {tokens} tokens, at no cost: the model runs on this computer.",
+    "costUnknown": "About {tokens} tokens. Painfold has no stored price for this model, so check {provider}'s pricing; a billed account pays for it.",
     "names": "Names were not checked, so these texts may still contain names.",
     "namesCheck": "Check names first",
     "namesConfirm": "I have checked these texts for names, or they contain none.",

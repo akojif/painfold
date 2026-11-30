@@ -216,6 +216,7 @@
     "cost": "Kosten",
     "costValue": "Etwa {tokens} Token, ungefähr {low} bis {high}.",
     "costFree": "Etwa {tokens} Token, kostenlos: Das Modell läuft auf diesem Computer.",
+    "costUnknown": "Etwa {tokens} Token. Painfold hat für dieses Modell keinen gespeicherten Preis; prüfen Sie die Preise von {provider}. Ein abgerechnetes Konto zahlt dafür.",
     "names": "Namen wurden nicht geprüft, diese Texte können also noch Namen enthalten.",
     "namesCheck": "Zuerst Namen prüfen",
     "namesConfirm": "Ich habe diese Texte auf Namen geprüft, oder sie enthalten keine.",
