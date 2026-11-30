@@ -288,7 +288,7 @@ async function copy(text: string) {
               target="_blank"
               rel="noopener noreferrer"
               class="focus-ring rounded-sm text-accent underline-offset-4 hover:underline"
-            >{{ current.terms.name }}<span class="sr-only"> {{ $t('analyze.key.newTab') }}</span></a>
+            >{{ $t(`analyze.termsName.${current.id}`) }}<span class="sr-only"> {{ $t('analyze.key.newTab') }}</span></a>
           </template>
         </i18n-t>
       </p>
