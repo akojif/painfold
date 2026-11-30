@@ -46,6 +46,8 @@ const FAQ: ReadonlyArray<{ key: string, to?: string }> = [{ key: 'free' }, { key
       </ul>
     </section>
 
+    <LandingHowItWorks />
+
     <section aria-labelledby="landing-before">
       <h2
         id="landing-before"

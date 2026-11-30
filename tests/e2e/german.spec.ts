@@ -51,7 +51,8 @@ test('the cleaning report follows the interface language', async ({ page }) => {
 test('the start page below the hero reads in German', async ({ page }) => {
   await page.goto('/de/')
   await expect(page.getByRole('group', { name: 'Dieser Browser' })).toBeVisible()
-  await expect(page.getByRole('heading', { level: 2 })).toContainText(['Nichts verlässt Ihren Browser', 'Vor Painfold', 'Grundsätze', 'Fragen'])
+  await expect(page.getByRole('heading', { level: 2 })).toContainText(['Nichts verlässt Ihren Browser', 'So funktioniert es', 'Vor Painfold', 'Grundsätze', 'Fragen'])
+  await expect(page.getByRole('region', { name: 'So funktioniert es' }).getByRole('heading', { level: 3 })).toHaveText(['Bereinigen', 'Finden', 'Lesen'])
   await expect(page.getByRole('link', { name: 'Der Test (öffnet in neuem Tab)' })).toHaveAttribute('href', /download\.spec\.ts$/)
 })
 

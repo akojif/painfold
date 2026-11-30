@@ -323,6 +323,65 @@
   }
 }
 
+/*
+ * "How it works" on the start page (#97): each step sticks below the header
+ * and the next slides over it; the covered step scales to 0.95 and dims as
+ * the next one enters the viewport. Driven by the next step's view timeline,
+ * so it follows the scroll exactly and never runs on its own. Without
+ * support, or with reduced motion, the steps simply stack and scroll.
+ */
+@utility stack-scope {
+  timeline-scope: --stack-1, --stack-2, --stack-3;
+}
+@utility stack-step-1 {
+  view-timeline-name: --stack-1;
+  @supports (animation-timeline: --a) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: stack-cover linear both;
+      animation-timeline: --stack-2;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@utility stack-step-2 {
+  view-timeline-name: --stack-2;
+  @supports (animation-timeline: --a) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: stack-cover linear both;
+      animation-timeline: --stack-3;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@utility stack-step-3 {
+  view-timeline-name: --stack-3;
+}
+/* The card scales; its content dims (stack-dim-*), so the card itself stays opaque and covers the one beneath. */
+@utility stack-dim-1 {
+  @supports (animation-timeline: --a) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: stack-dim linear both;
+      animation-timeline: --stack-2;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@utility stack-dim-2 {
+  @supports (animation-timeline: --a) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: stack-dim linear both;
+      animation-timeline: --stack-3;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes stack-cover {
+  to { transform: scale(0.95); }
+}
+@keyframes stack-dim {
+  to { opacity: 0.4; }
+}
+
 /* With reduced motion, changes are instant. */
 @media (prefers-reduced-motion: reduce) {
   :root {
