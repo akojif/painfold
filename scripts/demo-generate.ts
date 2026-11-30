@@ -61,7 +61,7 @@ if (!standIn && !key) {
 }
 
 // ── 1. The payload, from the built app ─────────────────────────────────────
-async function payloadFromApp(): Promise<AnalysisPayload> {
+async function payloadFromApp(): Promise<{ payload: AnalysisPayload, cleanedCsv: string }> {
   workerPath() // fails early if there is no build
   const server = spawn(process.execPath, ['scripts/serve-static.ts', '--port', String(PORT)], { stdio: 'ignore' })
   const browser = await chromium.launch()
