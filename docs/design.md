@@ -36,7 +36,7 @@ Visible words in the page's main content, with disclosures collapsed, in English
 
 ## Type, space and edges
 
-- Geist for the interface, Geist Mono for placeholders, key caps, counts in tables and other tokens, Sora for page and section headings. All self-hosted. Sizes from the scale in `app/assets/css/main.css`; line length under 80 characters; sentence case; tabular numbers wherever numbers line up.
+- Geist for the interface, Geist Mono for placeholders, key caps, counts in tables and other tokens, Bricolage Grotesque for page and section headings and big figures. All self-hosted. Sizes from the scale in `app/assets/css/main.css`; line length under 80 characters; sentence case; tabular numbers wherever numbers line up.
 - Hairline borders over shadows; depth only for something genuinely raised. Radii: 6 px for controls and panels, 4 px for small elements, full only for status dots.
 - Every interactive element responds: hover (behind `(hover: hover) and (pointer: fine)`), a visible focus ring, `scale(0.97)` on press.
 
