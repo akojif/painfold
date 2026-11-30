@@ -120,6 +120,14 @@
       "undocumented": "Funktionierte bei der Prüfung am {date} aus diesem Browser, aber {provider} dokumentiert das nicht; eine Anfrage könnte eines Tages blockiert werden. Ihr Schlüssel geht direkt aus diesem Browser an {host}.",
       "terms": "Seine Bedingungen zu Training und Speicherung: {link}."
     },
+    "termsName": {
+      "anthropic": "Anthropic, wie lange Daten gespeichert werden",
+      "ollama": "Ollama-FAQ",
+      "openai": "OpenAI, Datenkontrollen in der API",
+      "xai": "xAI, FAQ zur API-Sicherheit",
+      "mistral": "Mistral, Widerspruch gegen Training",
+      "azure": "Microsoft, Daten, Datenschutz und Sicherheit für Azure OpenAI"
+    },
     "notEvaluated": "Nicht bewertet: Die veröffentlichte Genauigkeit von Painfold gilt für Claude Haiku 5.5 mit Prompt-Version 1.",
     "models": {
       "load": "Modelle laden",

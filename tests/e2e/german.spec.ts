@@ -48,6 +48,17 @@ test('the cleaning report follows the interface language', async ({ page }) => {
   expect(report).toContain('Die automatische Erkennung kann personenbezogene Daten übersehen.')
 })
 
+test('the Analyze step names each provider\'s terms in German, with the same links', async ({ page }) => {
+  await page.goto('/de/')
+  await openSample(page)
+  await page.getByRole('button', { name: /^Personenbezogene Daten in/ }).click()
+  await page.getByRole('link', { name: 'Weiter zur Analyse' }).last().click()
+  await expect(page).toHaveURL(/\/de\/analyze\/$/)
+  await expect(page.getByRole('link', { name: /^Anthropic, wie lange Daten gespeichert werden/ })).toHaveAttribute('href', 'https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data')
+  await page.getByText('OpenAI', { exact: true }).first().click()
+  await expect(page.getByRole('link', { name: /^OpenAI, Datenkontrollen in der API/ })).toHaveAttribute('href', 'https://developers.openai.com/api/docs/guides/your-data')
+})
+
 test('only the language choice is stored, in localStorage, besides the theme', async ({ page, context }) => {
   await page.goto('/')
   await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
