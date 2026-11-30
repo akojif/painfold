@@ -85,11 +85,11 @@
   --pf-light-pending: #FCE7B0;         /* amber: personal data found, waiting for review */
   --pf-light-pending-line: #B45309;    /* its underline and mark, so colour is not the only cue */
   --pf-light-on-pending: #10161F;
-  --pf-light-token: #2DD4BF;           /* placeholder chips such as [EMAIL_1]: teal means cleaned, in both themes */
+  --pf-light-token: #0F9B8A;           /* placeholder chips such as [EMAIL_1]: teal means cleaned, in both themes (darker on paper for 3:1) */
   --pf-light-on-token: #0C1117;
   --pf-light-jobs: #2F5FD0;            /* category colours (docs/design.md): jobs, pains and gains, always with a label */
-  --pf-light-pains: #A8286A;
-  --pf-light-gains: #4F7A0B;
+  --pf-light-pains: #A02479;
+  --pf-light-gains: #17552E;
   --pf-light-band: #0C1117;            /* the contrasting band of the public pages: ink on paper, paper on ink */
   --pf-light-on-band: #E8EDF3;         /* text on the band */
   --pf-light-band-muted: #9AA6B6;      /* secondary text on the band */
@@ -322,6 +322,24 @@
   --text-3xl: 3rem;
   --text-3xl--line-height: 3.25rem;
   --text-3xl--letter-spacing: -0.035em;
+  --text-4xl: 4.5rem;
+  --text-4xl--line-height: 1.02;
+  --text-4xl--letter-spacing: -0.03em;
+  --text-display: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-heading: clamp(2rem, 1.25rem + 2.5vw, 3rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.025em;
+  --text-4xl: 4.5rem;
+  --text-4xl--line-height: 1.02;
+  --text-4xl--letter-spacing: -0.03em;
+  --text-display: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-heading: clamp(2rem, 1.25rem + 2.5vw, 3rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.025em;
   --text-4xl: 4.5rem;
   --text-4xl--line-height: 1.02;
   --text-4xl--letter-spacing: -0.03em;

@@ -237,15 +237,22 @@ The gain green of section 3 (#7EDC9A) sat too close to the cleaned teal, and the
 
 | Token | Dark (on ink #0C1117) | Light (on paper #F6F5F0) | Contrast dark / light |
 | --- | --- | --- | --- |
-| cleaned (teal chip, both themes) | #2DD4BF | #2DD4BF | 10.2:1 on ink; ink text on the chip 10.2:1 |
-| teal as text and links on paper | — | #0F766E | 5.0:1 |
-| found (amber mark) | #F5B841 line on a #4A3A14 fill | #B45309 line on a #FCE7B0 fill | 10.7:1 / 4.6:1 on the fill, ≥ 3:1 as a line |
+| cleaned (`token`, the placeholder chip; `accent` for links and focus) | #2DD4BF | chip #0F9B8A, links #0F766E | chip 10.2:1 / 3.2:1 as a mark (ink text on the chip 10.2:1 / 5.5:1); links 5.0:1 on paper |
+| found (`pending-line` on the `pending` fill) | #F5B841 on #4A3A14 | #B45309 on #FCE7B0 | 10.7:1 / 4.6:1 on the page |
 | job | #8AB4FF | #2F5FD0 | 9.1:1 / 5.2:1 |
-| pain | #E0629F (pink, was coral) | #A8286A | 5.9:1 / 6.3:1 |
-| gain | #64A33A (green, darker than before) | #4F7A0B | 5.7:1 / 4.6:1 |
+| pain | #E0629F (pink; the coral was indistinguishable from the danger red) | #A02479 | 5.8:1 / 6.4:1 |
+| gain | #64A33A (darker green than #7EDC9A, which sat on the teal) | #17552E | 6.2:1 / 8.1:1 |
 | danger (status, unchanged) | #F87171 | #B91C1C | 7.1:1 / 6.0:1 |
 
-Measured separations (OKLab ×100: normal / protan / deutan / tritan), dark: teal–job 16.1 / 12.6 / 10.9 / 6.1; teal–pain 29.4 / 16.6 / 7.3 / 30.0; teal–gain 19.2 / 18.6 / 18.9 / 10.9; amber–job 26.9 / 25.3 / 27.6 / 20.9; amber–pain 29.5 / 25.9 / 22.0 / 23.6; amber–gain 23.3 / 15.6 / 11.0 / 23.4; job–pain 23.6 / 17.4 / 15.7 / 23.6; job–gain 29.0 / 28.0 / 28.2 / 21.1; pain–gain 38.5 / 30.9 / 23.7 / 38.9. The unit test prints the current values when one falls short.
+The category colours are marks (bars, dots, chips) and always sit next to their name in the text colour, so 3:1 is their floor on the page and the test requires it on the canvas and the surface; the values above all reach 4.5:1 except the light chip teal (3.2:1), whose text is ink at 5.5:1.
+
+Measured separations (OKLab ×100: normal / protan / deutan / tritan).
+
+Dark: teal–amber 22.0 / 14.4 / 16.9 / 24.3; teal–job 16.1 / 12.6 / 10.9 / 6.1; teal–pain 32.2 / 23.8 / 10.6 / 34.3; teal–gain 17.7 / 19.3 / 17.1 / 16.3; amber–job 26.9 / 25.3 / 27.6 / 20.9; amber–pain 26.6 / 27.1 / 22.0 / 16.2; amber–gain 21.8 / 11.5 / 18.2 / 23.2; job–pain 23.1 / 19.5 / 14.0 / 29.2; job–gain 26.9 / 25.6 / 24.3 / 12.3; pain–gain 30.6 / 18.9 / 11.1 / 24.7; pain–danger 9.6 with normal vision.
+
+Light: teal–amber 24.2 / 18.8 / 13.7 / 29.1; teal–job 22.4 / 21.9 / 20.8 / 10.6; teal–pain 31.4 / 25.5 / 12.5 / 31.3; teal–gain 22.6 / 23.9 / 22.1 / 23.4; amber–job 31.5 / 27.9 / 30.5 / 26.8; amber–pain 18.9 / 19.8 / 16.9 / 7.7; amber–gain 24.4 / 8.7 / 18.5 / 29.2; job–pain 23.5 / 15.6 / 15.4 / 26.3; job–gain 26.1 / 25.9 / 24.8 / 14.4; pain–gain 28.4 / 13.5 / 11.8 / 25.9; pain–danger 13.9 with normal vision.
+
+The weakest pair under a deficiency is teal–job in the dark theme (tritanopia 6.1, protanopia 12.6, deuteranopia 10.9), which the brief's own blue and teal set; both always carry text. The unit test prints the current values when one falls short.
 
 The rest of section 3's palette is applied as given; the two-theme mapping is in `app/assets/css/main.css` (`band`, `on-band`, `band-muted`, `band-line`, `band-surface` are the contrasting band in each theme; `teal-band` and `on-teal-band` the proof band).
 

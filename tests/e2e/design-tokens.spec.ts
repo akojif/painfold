@@ -24,8 +24,8 @@ test('the interface font is self-hosted and loads', async ({ page }) => {
 })
 
 for (const [scheme, canvas, fg] of [
-  ['light', 'rgb(255, 255, 255)', 'rgb(17, 24, 39)'],
-  ['dark', 'rgb(17, 22, 31)', 'rgb(230, 234, 240)'],
+  ['light', 'rgb(246, 245, 240)', 'rgb(16, 22, 31)'],
+  ['dark', 'rgb(12, 17, 23)', 'rgb(232, 237, 243)'],
 ] as const) {
   test(`the ${scheme} system theme applies its page and text colours`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme })
@@ -41,11 +41,11 @@ test('the theme toggle overrides the system and is remembered', async ({ page })
   await page.goto('/')
   await page.getByRole('button', { name: 'Dark' }).click()
   const body = page.locator('body')
-  await expect(body).toHaveCSS('background-color', 'rgb(17, 22, 31)')
+  await expect(body).toHaveCSS('background-color', 'rgb(12, 17, 23)')
   await page.reload()
-  await expect(body).toHaveCSS('background-color', 'rgb(17, 22, 31)')
+  await expect(body).toHaveCSS('background-color', 'rgb(12, 17, 23)')
   await expect(page.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'System' }).click()
-  await expect(body).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await expect(body).toHaveCSS('background-color', 'rgb(246, 245, 240)')
   expect(await page.evaluate(() => localStorage.length)).toBe(0)
 })

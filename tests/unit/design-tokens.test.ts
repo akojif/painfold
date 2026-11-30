@@ -63,8 +63,9 @@ describe('design tokens', () => {
     expect(Object.keys(themes.dark).sort()).toEqual(Object.keys(themes.light).sort())
   })
 
-  it('use the dark page colours agreed for the design pass', () => {
-    expect(themes.dark).toMatchObject({ 'canvas': '#11161F', 'surface': '#161C27', 'line': '#232B38', 'fg': '#E6EAF0', 'fg-muted': '#94A0B0' })
+  it('use the ink colours of the redesign brief (docs/design/redesign-brief.md, section 3)', () => {
+    expect(themes.dark).toMatchObject({ 'canvas': '#0C1117', 'surface': '#151C26', 'line': '#263140', 'fg': '#E8EDF3', 'fg-muted': '#9AA6B6', 'accent': '#2DD4BF', 'pending-line': '#F5B841' })
+    expect(themes.light).toMatchObject({ 'canvas': '#F6F5F0', 'fg': '#10161F', 'fg-muted': '#5B6472', 'accent': '#0F766E', 'teal-band': '#0F5F58' })
   })
 
   it('map every Tailwind colour to a defined role', () => {
