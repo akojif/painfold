@@ -20,7 +20,7 @@ The report now shows where its themes come from and how they change over time, e
 
 ### Known limits
 
-- The analysis prompts are unchanged (version 1), so the measured accuracy still applies; prompt version 2 follows in 0.4.1, after the new test set is labelled.
+- The analysis prompts are unchanged (version 1), so the measured accuracy still applies; prompt version 2 follows in a later version, after the new test set has been labelled by people and the pre-registered targets are met ([#178](https://github.com/akojif/painfold/issues/178)).
 - The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
 
 ## 0.3.2 (2026-11-30)
