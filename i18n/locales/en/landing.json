@@ -112,7 +112,7 @@
           "a": "The one you choose: Anthropic, OpenAI, xAI, Mistral or your own Azure OpenAI resource with your key, or Ollama on your computer. The published accuracy numbers belong to Claude Haiku 5.5."
         },
         "german": {
-          "q": "Does it handle German and Austrian data?",
+          "q": "German and Austrian data?",
           "a": "Yes. It finds Austrian social security numbers and VAT IDs, IBANs with their checksum, German and Austrian phone numbers, postcodes and street addresses, dates of birth, and names in German and English text, with a model that runs in the browser."
         },
         "accurate": {
@@ -135,6 +135,53 @@
       "body": "Start with a CSV or Excel export, or try the example.",
       "choose": "Open your file",
       "example": "Start with the example"
+    },
+    "dir": {
+      "hero": {
+        "sentence": "Clean the names, emails and numbers out of your feedback file in this browser, then find what your customers struggle with."
+      },
+      "boundary": {
+        "label": "This browser",
+        "meter": "Nothing has left it"
+      },
+      "privacy": {
+        "checked": "Checked by a test",
+        "proof": {
+          "noRequest": "No request while cleaning",
+          "hosts": "Only the AI you choose",
+          "open": "Open source, every claim tested"
+        }
+      },
+      "steps": {
+        "clean": {
+          "title": "Clean",
+          "caption": "Names, emails and numbers become placeholders, here in the browser."
+        },
+        "find": {
+          "title": "Find",
+          "caption": "The AI you choose tags jobs, pains and gains. Every number is counted in code."
+        },
+        "read": {
+          "title": "Read",
+          "caption": "Themes ranked with quotes, by segment and over time. Export as CSV and Markdown."
+        }
+      },
+      "figures": {
+        "heading": "Measured, not promised",
+        "names": "of 100 names removed",
+        "hard": "of 100 hard cases found",
+        "pains": "of 100 pains found",
+        "link": "How it is measured"
+      },
+      "faq": {
+        "heading": "Questions"
+      },
+      "switcher": {
+        "label": "Direction",
+        "a": "A Product first",
+        "b": "B The boundary",
+        "c": "C Brief"
+      }
     }
   }
 }

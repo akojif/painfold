@@ -112,7 +112,7 @@
           "a": "Die, die Sie wählen: Anthropic, OpenAI, xAI, Mistral oder Ihre eigene Azure-OpenAI-Ressource mit Ihrem Schlüssel, oder Ollama auf Ihrem Computer. Die veröffentlichten Genauigkeitswerte gelten für Claude Haiku 5.5."
         },
         "german": {
-          "q": "Kommt es mit deutschen und österreichischen Daten zurecht?",
+          "q": "Deutsche und österreichische Daten?",
           "a": "Ja. Es findet österreichische Sozialversicherungsnummern und UID-Nummern, IBANs mit Prüfsumme, deutsche und österreichische Telefonnummern, Postleitzahlen und Straßenadressen, Geburtsdaten und Namen in deutschem und englischem Text, mit einem Modell, das im Browser läuft."
         },
         "accurate": {
@@ -135,6 +135,53 @@
       "body": "Beginnen Sie mit einem CSV- oder Excel-Export, oder probieren Sie das Beispiel.",
       "choose": "Eigene Datei öffnen",
       "example": "Mit dem Beispiel starten"
+    },
+    "dir": {
+      "hero": {
+        "sentence": "Bereinigen Sie Namen, E-Mail-Adressen und Nummern in Ihrer Feedback-Datei in diesem Browser, und finden Sie dann, womit Ihre Kundschaft kämpft."
+      },
+      "boundary": {
+        "label": "Dieser Browser",
+        "meter": "Nichts hat ihn verlassen"
+      },
+      "privacy": {
+        "checked": "Durch einen Test geprüft",
+        "proof": {
+          "noRequest": "Keine Anfrage beim Bereinigen",
+          "hosts": "Nur die KI, die Sie wählen",
+          "open": "Open Source, jede Zusage getestet"
+        }
+      },
+      "steps": {
+        "clean": {
+          "title": "Bereinigen",
+          "caption": "Namen, E-Mail-Adressen und Nummern werden zu Platzhaltern, hier im Browser."
+        },
+        "find": {
+          "title": "Finden",
+          "caption": "Die KI, die Sie wählen, markiert Aufgaben, Probleme und Wünsche. Jede Zahl wird im Code gezählt."
+        },
+        "read": {
+          "title": "Lesen",
+          "caption": "Themen geordnet mit Zitaten, nach Segment und über die Zeit. Export als CSV und Markdown."
+        }
+      },
+      "figures": {
+        "heading": "Gemessen, nicht versprochen",
+        "names": "von 100 Namen entfernt",
+        "hard": "von 100 schweren Fällen gefunden",
+        "pains": "von 100 Problemen gefunden",
+        "link": "Wie gemessen wird"
+      },
+      "faq": {
+        "heading": "Fragen"
+      },
+      "switcher": {
+        "label": "Richtung",
+        "a": "A Produkt zuerst",
+        "b": "B Die Grenze",
+        "c": "C Kurz"
+      }
     }
   }
 }
