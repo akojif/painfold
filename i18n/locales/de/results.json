@@ -2,7 +2,7 @@
   "results": {
     "title": "Bericht",
     "heading": "Was Ihre Kunden sagen",
-    "lead": "1 Text mit {model} analysiert. Jede Zahl wird in diesem Browser gezählt, und jedes Zitat steht wortwörtlich im bereinigten Text. | {n} Texte mit {model} analysiert. Jede Zahl wird in diesem Browser gezählt, und jedes Zitat steht wortwörtlich im bereinigten Text.",
+    "lead": "1 Text mit {model} analysiert. Jede Zahl in diesem Browser gezählt, jedes Zitat wortwörtlich geprüft. | {n} Texte mit {model} analysiert. Jede Zahl in diesem Browser gezählt, jedes Zitat wortwörtlich geprüft.",
     "several": "Ein Text kann unter mehreren Themen vorkommen.",
     "sections": "Abschnitte",
     "kinds": {
@@ -42,7 +42,7 @@
     "noQuote": "Für dieses Thema wurde kein wortwörtliches Zitat gefunden.",
     "empty": {
       "heading": "Noch kein Bericht",
-      "body": "Der Bericht entsteht aus einer Analyse in diesem Besuch. Die Ergebnisse liegen nur im Speicher dieses Tabs und sind nach dem Neuladen oder Schließen weg.",
+      "body": "Die Ergebnisse liegen nur in diesem Tab und sind nach dem Neuladen weg. Analysieren Sie eine Datei, um ihren Bericht zu sehen.",
       "analyze": "Zur Analyse"
     },
     "download": {
@@ -58,7 +58,7 @@
     },
     "segments": {
       "title": "Segmente",
-      "lead": "Die stärksten Themen nach jeweils einer Spalte Ihrer Datei, in diesem Browser aus {n} Texten gezählt. Eine Gruppe mit weniger als {group} Texten wird in „Sonstige“ zusammengefasst, und die Zahl eines Themas innerhalb einer Gruppe wird ab {cell} Texten gezeigt.",
+      "lead": "Die stärksten Themen nach einer Spalte Ihrer Datei, aus {n} Texten gezählt. Eine Gruppe braucht {group} Texte; eine Zahl wird ab {cell} gezeigt.",
       "summary": "Segmente nach {column}: {groups} Gruppen und {themes} Themen, mit Zahlen und Anteilen in der Tabelle darunter.",
       "by": "Nach",
       "caption": "Themen nach {column}: eine Zeile pro Thema, eine Spalte pro Gruppe, mit der Zahl und dem Anteil an den Texten der Gruppe.",
@@ -91,7 +91,7 @@
     },
     "export": {
       "title": "Export",
-      "body": "Die Themen je Text als CSV und dieser Bericht als Markdown. Beide enthalten nur den bereinigten Text, wie er gesendet wurde, die Werte, die Sie behalten haben, und die Zahlen. Nie die Originalwerte.",
+      "body": "Die Themen je Text als CSV und dieser Bericht als Markdown, nur aus dem bereinigten Text und den Zahlen. Nie die Originalwerte.",
       "themes": "Themen als CSV herunterladen",
       "report": "Bericht als Markdown herunterladen",
       "csv": {
