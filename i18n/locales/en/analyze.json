@@ -2,7 +2,7 @@
   "analyze": {
     "title": "Analyze",
     "heading": "Where should the analysis run?",
-    "lead": "Painfold sends the cleaned feedback to an AI, which finds what your customers are trying to do, what gets in their way and what they wish for. You choose the AI, and you see exactly what is sent before anything goes.",
+    "lead": "The cleaned feedback goes to the AI you choose, which tags what your customers are trying to do, what gets in the way and what they wish for. You see exactly what is sent before anything leaves.",
     "where": {
       "label": "Where the analysis runs",
       "withKey": "With your API key",
