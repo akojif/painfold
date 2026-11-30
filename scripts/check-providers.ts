@@ -9,7 +9,8 @@
 // (the page reads a status such as 401) from "blocked" (the page gets nothing).
 //
 // With a real key in the environment (ANTHROPIC_API_KEY, OPENAI_API_KEY,
-// MISTRAL_API_KEY), that provider is also asked for a real, short answer, to
+// MISTRAL_API_KEY, XAI_API_KEY, AZURE_OPENAI_API_KEY with AZURE_OPENAI_RESOURCE
+// and AZURE_OPENAI_DEPLOYMENT), that provider is also asked for a real, short answer, to
 // confirm a successful response is readable too. Keys are never printed or
 // stored. No feedback text is ever sent: only the fixed word "Hello".
 //
@@ -50,6 +51,11 @@ const checks = (keys: Record<string, string | undefined>): Check[] => {
     { ...openAiStyle('OpenAI', 'https://api.openai.com/v1/chat/completions', 'gpt-4.1-nano', keys.openai ?? FAKE_KEY), realKey: keys.openai },
     { ...openAiStyle('Mistral', 'https://api.mistral.ai/v1/chat/completions', 'ministral-8b-latest', keys.mistral ?? FAKE_KEY), realKey: keys.mistral },
     { ...openAiStyle('Mistral, EU endpoint', 'https://api.eu.mistral.ai/v1/chat/completions', 'ministral-8b-latest', keys.mistral ?? FAKE_KEY), realKey: keys.mistral },
+    { ...openAiStyle('xAI', 'https://api.x.ai/v1/chat/completions', 'grok-4', keys.xai ?? FAKE_KEY), realKey: keys.xai },
+    // Azure OpenAI (#181): only the maintainer's own resource is ever called (AZURE_OPENAI_RESOURCE); without it, the check is skipped.
+    ...(keys.azureResource
+      ? [{ provider: 'Azure OpenAI (own resource)', url: `https://${keys.azureResource}.openai.azure.com/openai/v1/chat/completions`, headers: { 'content-type': 'application/json', 'api-key': keys.azure ?? FAKE_KEY }, body: { model: keys.azureDeployment ?? 'deployment', max_tokens: 16, messages: [{ role: 'user', content: TEXT }] }, realKey: keys.azure } as Check]
+      : []),
   ]
 }
 
@@ -73,7 +79,7 @@ page.on('response', (response) => {
 })
 
 const results: Result[] = []
-for (const check of checks({ anthropic: process.env.ANTHROPIC_API_KEY, openai: process.env.OPENAI_API_KEY, mistral: process.env.MISTRAL_API_KEY })) {
+for (const check of checks({ anthropic: process.env.ANTHROPIC_API_KEY, openai: process.env.OPENAI_API_KEY, mistral: process.env.MISTRAL_API_KEY, xai: process.env.XAI_API_KEY, azure: process.env.AZURE_OPENAI_API_KEY, azureResource: process.env.AZURE_OPENAI_RESOURCE, azureDeployment: process.env.AZURE_OPENAI_DEPLOYMENT })) {
   const outcome = await page.evaluate(async ({ url, headers, body }) => {
     try {
       const response = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) })

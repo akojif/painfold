@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const port = 4173
+// The static server's port; PAINFOLD_E2E_PORT lets two checkouts run their tests side by side without reusing each other's server.
+const port = Number(process.env.PAINFOLD_E2E_PORT ?? 4173)
 // PAINFOLD_URL runs the tests against a deployed site instead, such as a
 // Cloudflare preview (see docs/development.md); no local server is started.
 const deployed = process.env.PAINFOLD_URL || undefined

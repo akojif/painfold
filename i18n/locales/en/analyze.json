@@ -5,8 +5,13 @@
     "lead": "Painfold sends the cleaned feedback to an AI, which finds what your customers are trying to do, what gets in their way and what they wish for. You choose the AI, and you see exactly what is sent before anything goes.",
     "where": {
       "label": "Where the analysis runs",
-      "key": "With your API key",
-      "local": "On this computer (Ollama)"
+      "withKey": "With your API key",
+      "anthropic": "Anthropic",
+      "openai": "OpenAI",
+      "xai": "xAI",
+      "mistral": "Mistral",
+      "azure": "Azure OpenAI",
+      "ollama": "On this computer (Ollama)"
     },
     "model": "Model",
     "modelNote": {
@@ -18,7 +23,7 @@
       "show": "Show",
       "hide": "Hide",
       "remember": "Remember on this device",
-      "get": "Get an API key from Anthropic",
+      "get": "Get an API key from {provider}",
       "newTab": "(opens in a new tab)"
     },
     "test": {
@@ -26,15 +31,16 @@
       "testing": "Testing…",
       "ok": "Connected to {model}.",
       "okLocal": "Connected to {model} on this computer.",
-      "needKey": "Enter your API key first."
+      "needKey": "Enter your API key first.",
+      "needModel": "Choose a model first."
     },
     "problem": {
-      "unreachable": "Anthropic could not be reached. Check your internet connection and try again.",
+      "unreachable": "{provider} could not be reached. Check your internet connection and try again.",
       "browserBlocked": "Your Anthropic organization does not allow calls from browsers. An admin can allow them in the Anthropic Console.",
-      "invalidKey": "Anthropic did not accept this key. Check it and try again.",
+      "invalidKey": "{provider} did not accept this key. Check it and try again.",
       "noAccess": "This key has no access to {model}.",
       "rateLimited": "Too many requests right now. Wait a minute and try again.",
-      "overloaded": "Anthropic is busy right now. Try again in a minute.",
+      "overloaded": "{provider} is busy right now. Try again in a minute.",
       "modelMissing": "{model} is not available for this key.",
       "other": "Something went wrong. Try again in a moment."
     },
@@ -85,7 +91,8 @@
       "jobs": "1 job | {n} jobs",
       "pains": "1 pain | {n} pains",
       "gains": "1 gain | {n} gains",
-      "showReport": "Show the report"
+      "showReport": "Show the report",
+      "needMistral": "Confirm the Mistral training setting first."
     },
     "demo": {
       "offer": "No API key? See a demo analysis of this sample: a real run on these made-up tickets, stored in Painfold. Showing it sends nothing.",
@@ -98,15 +105,40 @@
       "title": "Connected",
       "ai": "AI",
       "how": "How",
-      "anthropic": "Anthropic, {model}",
       "ollama": "Ollama, {model}",
-      "direct": "Straight from this browser to Anthropic",
+      "direct": "Straight from this browser to {host}",
       "local": "On this computer, nothing leaves it",
       "keyEnding": "Ending in {last}",
       "remembered": ", remembered on this device",
       "forgotten": ", forgotten when you close the tab",
       "change": "Change",
-      "disconnect": "Disconnect"
-    }
+      "disconnect": "Disconnect",
+      "provider": "{provider}, {model}"
+    },
+    "access": {
+      "supported": "{provider} documents calls from browsers: your key goes straight from this browser to {host}.",
+      "undocumented": "Worked from this browser when checked on {date}, but {provider} does not document it, so a request may be blocked one day. Your key goes straight from this browser to {host}.",
+      "terms": "Its terms on training and retention: {link}."
+    },
+    "notEvaluated": "Not evaluated: Painfold's published accuracy belongs to Claude Haiku 5.5 with prompt version 1.",
+    "models": {
+      "load": "Load the models",
+      "loading": "Loading…",
+      "label": "Model",
+      "pick": "Choose a model",
+      "none": "No models came back for this key.",
+      "note": "The models this key can use, as the provider lists them."
+    },
+    "azure": {
+      "resource": "Resource name",
+      "resourceNote": "The first part of <name>.openai.azure.com, your own resource. Nothing else is called.",
+      "resourceInvalid": "A resource name has only letters, digits and dashes.",
+      "deployment": "Deployment name",
+      "deploymentNote": "The deployment in that resource that Painfold calls; sent as the model.",
+      "model": "Model it runs",
+      "modelNote": "Painfold cannot read it from the deployment; it only names it in the report."
+    },
+    "keyGet": "Get an API key from {provider}",
+    "blocked": "{provider} could not be reached. Either the request was blocked for browsers, which {provider} does not document, or your connection is down."
   }
 }

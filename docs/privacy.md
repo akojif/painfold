@@ -6,6 +6,19 @@
 - No cookies, no analytics, no tracking.
 - Analysis: nothing is sent to an AI until you have reviewed what was removed, only the cleaned text is sent, and the AI is your choice (your own API key, sent straight from your browser to the provider, or a local model with Ollama). See [ai-providers.md](ai-providers.md).
 
+## Where the cleaned text can go
+
+Only to the AI you choose on Analyze, after you have seen every text that will be sent and pressed Send. Painfold calls these, and nothing else (its content security policy names exactly their hosts):
+
+- **Anthropic** (api.anthropic.com), with your own key. Anthropic documents calls from browsers. Terms: [how long data is stored](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data).
+- **OpenAI** (api.openai.com), with your own key. OpenAI does not document calls from browsers; they worked when checked on 19 November 2026. Terms: [data controls in the API](https://developers.openai.com/api/docs/guides/your-data).
+- **xAI** (api.x.ai), with your own key. xAI does not document calls from browsers; they worked when checked on 19 November 2026. Terms: [API security FAQ](https://docs.x.ai/developers/faq/security).
+- **Mistral** (api.mistral.ai), with your own key. Mistral does not document calls from browsers; they worked when checked on 19 November 2026. Mistral may use API data for training unless the account's "Anonymous improvement data" setting is off, so Painfold asks you to confirm that before the first send. Terms: [training opt-out](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training).
+- **Azure OpenAI**, your own resource (<name>.openai.azure.com), with your own key. Microsoft does not document calls from browsers; they worked when checked on 19 November 2026. Terms: [data, privacy and security](https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy).
+- **Ollama** on your computer (localhost:11434): nothing leaves it.
+
+Painfold's published accuracy belongs to Claude Haiku 5.5 with prompt version 1; other providers and models are not evaluated. Custom endpoints are not offered on painfold.com; they come with the self-hosted image. Details of what was checked: [ai-providers.md](ai-providers.md).
+
 ## What is stored in your browser
 
 - **Your theme choice** (Light or Dark), in `localStorage` under `painfold-theme`. Choosing System removes it.

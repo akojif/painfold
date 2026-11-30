@@ -3,20 +3,20 @@
 // page still needs; the page is where the analysis runs (AnalyzeSetup, and
 // the demo for the sample), then the consent step, the only way to send,
 // which shows exactly what is sent.
-import { ANTHROPIC_MODELS } from '~~/core/ai/providers'
 
 const { t } = useI18n()
 const { number } = useFormat()
 const { review, revision } = useSession()
-const { where, model, key, ollamaModel, tested } = useAiSettings()
+const settings = useAiSettings()
+const { tested } = settings
 const nameScan = useNameScan()
 const tagging = useTagging()
 // Two steps: where it runs, then, once the connection test works (or an
 // analysis has started), what is sent and the button that sends it.
 const sendShown = computed(() => tested.value || tagging.state.value !== 'idle')
 
-const connected = computed(() => (where.value === 'key' ? Boolean(key.value.trim()) : Boolean(ollamaModel.value)))
-const modelName = computed(() => (where.value === 'key' ? ANTHROPIC_MODELS.find(choice => choice.id === model.value)?.name ?? model.value : ollamaModel.value ?? ''))
+const connected = computed(() => (settings.provider.value === 'ollama' ? Boolean(settings.ollamaModel.value) : Boolean(settings.key.value.trim())))
+const modelName = computed(() => settings.activeModelName.value)
 const left = computed(() => (revision.value, review.value?.counts().left ?? 0))
 const sections = computed(() => [
   {

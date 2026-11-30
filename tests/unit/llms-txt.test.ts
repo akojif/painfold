@@ -78,6 +78,7 @@ describe('llms.txt', () => {
   it('has the privacy sections of docs/privacy.md word for word', () => {
     const doc = readFileSync('docs/privacy.md', 'utf8')
     expect(text).toContain(privacySection(doc, 'Privacy'))
+    expect(text).toContain(privacySection(doc, 'Where the cleaned text can go'))
     expect(text).toContain(privacySection(doc, 'What is stored in your browser'))
     expect(text).toContain(privacySection(doc, "What Painfold doesn't protect against"))
     // Only links are rewritten: relative links become links to the repository.

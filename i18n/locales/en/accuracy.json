@@ -115,6 +115,7 @@
       "classmate": "a German-speaking classmate",
       "sample": "That is a small sample: {n} texts per language, so a single text moves a percentage by {points} points or more.",
       "source": "The texts were written by a Claude model (Claude Opus 5.5) during development, in the same working session that wrote the first version of the instructions, prompt version 1. The labels were made by people, as described above. The instructions were tuned on the texts set aside for tuning only, and both tuning rounds were reverted, so prompt version 1 is what is measured.",
+      "scope": "These numbers belong to Claude Haiku 5.5 with prompt version 1. Other providers and models that Painfold can use are not evaluated.",
       "tags": "Under the right theme",
       "presence": "In the right texts",
       "kind": "Kind",

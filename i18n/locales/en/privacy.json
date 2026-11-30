@@ -189,7 +189,7 @@
     "unsupported-format": "That file type isn't supported. Painfold reads CSV, TSV and Excel (.xlsx) files."
   },
   "aiPrivacy": {
-    "keyNote": "Your key is sent only to Anthropic, straight from this browser. Painfold has no server and never sees it.",
+    "keyNote": "Your key is sent only to {provider}, straight from this browser. Painfold has no server and never sees it.",
     "rememberNote": "Stored in this browser only, until you untick this. Otherwise it is forgotten when you close the tab or start over.",
     "localNote": "Nothing leaves this computer: Ollama runs the model here.",
     "testNote": "The test sends only the word “Hello”, never your feedback."
@@ -199,13 +199,17 @@
     "count": "1 cleaned text from {file} | {n} cleaned texts from {file}",
     "to": "To",
     "toValue": {
-      "anthropic": "Anthropic, {model}, straight from this browser to api.anthropic.com",
+      "key": "{provider}, {model}, straight from this browser to {host}",
       "ollama": "{model} in Ollama on this computer"
     },
     "terms": "Terms",
     "termsValue": {
       "anthropic": "Anthropic keeps requests for up to 30 days and does not use them for training (its terms, checked on 13 November 2026).",
-      "ollama": "Nothing leaves this computer."
+      "ollama": "Nothing leaves this computer.",
+      "openai": "OpenAI says data sent to its API is not used to train its models and is kept for abuse monitoring for up to 30 days (its data controls, checked on 19 November 2026).",
+      "xai": "xAI says it never trains on API inputs or outputs without permission and keeps them for 30 days (its security FAQ, checked on 19 November 2026).",
+      "mistral": "Mistral may use API data for training unless the account's \"Anonymous improvement data\" setting is off (its help article, checked on 13 November 2026). Confirm below that it is off.",
+      "azure": "Microsoft says prompts and completions are not used to train the base models and are not available to OpenAI; it publishes no default retention period, so check your Azure agreement (its data-privacy page, checked on 19 November 2026)."
     },
     "notSent": "Not sent",
     "notSentValue": "Your file, the personal data you removed, the column names, short values such as a channel or a plan, and the columns you kept as they are.",
@@ -229,6 +233,7 @@
     "nothing": "There is no text to analyze in the checked columns.",
     "after": "Afterwards",
     "afterValue": "The short labels the AI found, such as “Export takes too long”, go back to it once more, to group similar ones. Never the texts or quotes.",
-    "mergeInstructions": "Painfold’s instructions for grouping, sent with the labels"
+    "mergeInstructions": "Painfold’s instructions for grouping, sent with the labels",
+    "mistralConfirm": "I have switched off \"Anonymous improvement data\" for this Mistral account (Admin panel, Privacy)."
   }
 }
