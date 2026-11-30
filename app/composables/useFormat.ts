@@ -11,5 +11,7 @@ export function useFormat() {
   const decimal = (value: number, digits: number) => new Intl.NumberFormat(tag(), { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)
   /** A date as people write it: 16 November 2026, 16. November 2026. */
   const date = (iso: string) => new Intl.DateTimeFormat(tag(), { dateStyle: 'long' }).format(new Date(iso))
-  return { number, list, percent, decimal, date }
+  /** A month with its year ("March 2026"), from any date in it. */
+  const month = (iso: string) => new Intl.DateTimeFormat(tag(), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso))
+  return { number, list, percent, decimal, date, month }
 }
