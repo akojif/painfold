@@ -51,8 +51,9 @@ export const COLUMN_CAP = 4
 export const RELEASES_SHOWN = 3
 
 /** Released versions, newest first. */
+/** The released items, newest first: by date, then by version for two releases on one day. */
 export const releasesOf = (items: readonly RoadmapItem[]) =>
-  items.filter(item => item.status === 'released').sort((a, b) => (b.released ?? '').localeCompare(a.released ?? ''))
+  items.filter(item => item.status === 'released').sort((a, b) => (b.released ?? '').localeCompare(a.released ?? '') || (b.version ?? '').localeCompare(a.version ?? '', undefined, { numeric: true }))
 
 /** One column's items, in the order of the list: most important first. */
 export const columnOf = (items: readonly RoadmapItem[], column: Column) => items.filter(item => item.horizon === column)

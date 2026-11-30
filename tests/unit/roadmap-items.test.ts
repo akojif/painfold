@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { capped, COLUMN_CAP, COLUMNS, columnOf, RELEASES_SHOWN, releasesOf, ROADMAP_ITEMS, statusCounts } from '../../app/utils/roadmap-items'
+import { capped, COLUMN_CAP, COLUMNS, columnOf, RELEASES_SHOWN, releasesOf, ROADMAP_ITEMS, statusCounts, type RoadmapItem } from '../../app/utils/roadmap-items'
 import { readMessages } from '../../i18n/messages'
 import { items as large } from '../fixtures/roadmap-large'
 
@@ -27,6 +27,15 @@ describe('a long roadmap (fixture)', () => {
     expect(capped(releases, RELEASES_SHOWN, false)).toMatchObject({ more: 7 })
     expect(capped(releases, RELEASES_SHOWN, false).shown.map(item => item.version)).toEqual(['v0.10.0', 'v0.9.0', 'v0.8.0'])
     expect(capped(releases, RELEASES_SHOWN, true)).toMatchObject({ more: 0 })
+  })
+
+  it('orders two releases of one day by version, the higher first (v0.4.0 and v0.4.1 on 2026-11-30)', () => {
+    const sameDay = releasesOf(ROADMAP_ITEMS).filter(item => item.released === '2026-11-30').map(item => item.version)
+    expect(sameDay).toEqual(['v0.4.1', 'v0.4.0'])
+    // Invented items, listed oldest first on purpose; versions compare as numbers, so v0.10.0 is above v0.9.0.
+    const released = (id: string, version: string, date: string): RoadmapItem => ({ id, status: 'released', horizon: 'released', version, released: date, link: { kind: 'release', label: version, url: `https://example.com/${version}` } })
+    const order = releasesOf([released('a', 'v0.9.0', '2027-01-05'), released('b', 'v0.10.0', '2027-01-05'), released('c', 'v0.8.0', '2027-01-04'), released('d', 'v0.11.0', '2027-01-09')]).map(item => item.version)
+    expect(order).toEqual(['v0.11.0', 'v0.10.0', 'v0.9.0', 'v0.8.0'])
   })
 
   it('caps every column at four cards, keeps the list order, and leaves an empty column empty', () => {

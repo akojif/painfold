@@ -58,7 +58,8 @@ test('the German roadmap reads in German', async ({ page }) => {
   await page.goto('/de/roadmap/')
   await expect(page.getByText('Aktuelle Version: v0.4.1. 1 in Arbeit, 5 geplant und 2 Ideen.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Veröffentlicht/, /^Jetzt/, /^Als Nächstes/, /^Später/, /^Ideen/])
-  await expect(page.getByRole('button', { name: '1 weitere zeigen' })).toBeVisible()
+  await expect(page.getByRole('region', { name: /^Als Nächstes/ }).getByRole('heading', { level: 3 })).toHaveText(['Neue Startseite'])
+  await expect(page.getByRole('button', { name: /weitere zeigen/ })).toHaveCount(0)
 })
 
 test('the download page leads on to Analyze, and going back keeps the cleaned file', async ({ page }) => {
