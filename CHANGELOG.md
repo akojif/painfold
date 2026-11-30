@@ -2,15 +2,24 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
-## Unreleased
+## 0.3.2 (2026-11-30)
+
+Small follow-ups to the workspace redesign, the evaluation-text disclosures, and housekeeping. Nothing about what is found, sent or counted has changed.
 
 ### Changed
 
 - **Review at 768 px:** below 1,024 px the filters start collapsed to one row, with Show filters, so the table starts higher; the heading says how many filters are on, and Clear filters stays at hand (#189).
+- **The roadmap page's "Current version"** now reads the app's own version, so a patch release shows there too.
 
 ### Fixed
 
 - **Who wrote the evaluation texts is now stated, on the Accuracy page, in the docs and in llms.txt.** The analysis texts and the personal-data test texts (hard cases, names, long texts and warnings) were written by a Claude model (Claude Opus 5.5) during development, in the same working session that wrote the prompts and the detection rules; before, the page said they were written by "the same person" or "hand-written". The labels were made by people. Both are listed as known weaknesses: the texts are synthetic, so the scores are likely optimistic. Version 0.4 measures the analysis on a separately sourced test set, and an independently written name test set is planned (#82). (#190 for the analysis texts, #191 for the personal-data test texts)
+
+### Housekeeping
+
+- The dependency audit's picomatch exception is extended to 1 January 2027, with the same reasoning: no fixed release exists yet (#188, #167).
+- Playwright 1.65.1, with the matching browser image in CI (#193), and dependency updates (#195).
+- The v0.4 analysis test set is pre-registered before any test text exists: sources, split, handling, measures and targets (#192).
 
 ## 0.3.1: Workspace redesign (2026-11-20)
 

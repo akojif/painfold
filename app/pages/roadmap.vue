@@ -24,7 +24,8 @@ if (import.meta.dev) {
 const summary = computed(() => {
   const counts = statusCounts(items.value)
   return t('roadmap.summary', {
-    version: releasesOf(items.value)[0]?.version ?? '',
+    // The app's own version, so a patch release shows here too, not only the versions on the roadmap.
+    version: `v${useRuntimeConfig().public.version}`,
     counts: list([
       t('roadmap.counts.inProgress', { n: number(counts.inProgress) }, counts.inProgress),
       t('roadmap.counts.planned', { n: number(counts.planned) }, counts.planned),
