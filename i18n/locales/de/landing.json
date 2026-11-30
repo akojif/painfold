@@ -1,0 +1,91 @@
+{
+  "landing": {
+    "boundary": {
+      "label": "Dieser Browser",
+      "note": "Alles innerhalb dieser Linie passiert auf Ihrem Computer: die Datei, die gefundenen Werte und die Platzhalter, die sie ersetzen. Die Linie wird durch Tests geprüft, nicht nur versprochen: siehe unten."
+    },
+    "proof": {
+      "heading": "Nichts verlässt Ihren Browser",
+      "lead": "Jede Zeile verweist auf die Prüfung, die sie belegt. Die Prüfungen laufen bei jeder Änderung am Code.",
+      "items": {
+        "noRequest": {
+          "text": "Beim Importieren, Prüfen und Herunterladen verlässt keine Anfrage den Browser. Ein Test bereinigt eine Datei vom Import bis zum Download und schlägt bei jeder Anfrage fehl, die nicht den eigenen Dateien dieser Website gilt.",
+          "link": "Der Test"
+        },
+        "hosts": {
+          "text": "Der Browser darf nur diese Website und die von Ihnen gewählte KI aufrufen. Die Content-Security-Policy nennt keinen anderen Host, und ein Test prüft die Liste.",
+          "link": "Die Richtlinie"
+        },
+        "open": {
+          "text": "Der Code ist offen unter der MIT-Lizenz, und jede Datenschutz-Zusage ist zusammen mit dem Test aufgeführt, der sie prüft.",
+          "link": "Die Zusagen und ihre Tests"
+        }
+      }
+    },
+    "before": {
+      "heading": "Vor Painfold",
+      "items": {
+        "exports": "Kundenfeedback liegt in Exporten aus dem Helpdesk, dem Umfragetool und dem App Store, mit Namen, E-Mail-Adressen und Telefonnummern im Text.",
+        "pasting": "Das in eine KI einzufügen ist nicht erlaubt, und tausend Tickets von Hand zu lesen findet die lautesten Beschwerden, nicht die häufigsten.",
+        "skimmed": "Also wird das Feedback überflogen, aus dem Gedächtnis zusammengefasst, und über die Roadmap wird mit Anekdoten gestritten."
+      }
+    },
+    "principles": {
+      "heading": "Grundsätze",
+      "items": {
+        "file": {
+          "title": "Ihre Datei verlässt nie den Browser.",
+          "body": "Es gibt keinen Server, der sie empfängt. Das Bereinigen braucht kein Konto und keinen Schlüssel."
+        },
+        "seen": {
+          "title": "Nur bereinigter Text, den Sie gesehen haben, geht hinaus.",
+          "body": "Bevor etwas gesendet wird, sehen Sie jeden Text, wohin er geht und was es kostet."
+        },
+        "key": {
+          "title": "Ihre KI, Ihr Schlüssel.",
+          "body": "Anthropic, OpenAI, xAI, Mistral oder Ihre eigene Azure-Ressource, direkt aus dem Browser. Oder Ollama auf Ihrem Computer, dann verlässt ihn nichts."
+        },
+        "counted": {
+          "title": "Im Code gezählt, wörtlich zitiert.",
+          "body": "Die KI markiert jeden Text. Jede Zahl wird vom Code gezählt, und jedes Zitat wird gegen den bereinigten Text geprüft."
+        }
+      }
+    },
+    "faq": {
+      "heading": "Fragen",
+      "items": {
+        "free": {
+          "q": "Ist es kostenlos?",
+          "a": "Ja. Painfold ist Open Source und kostenlos. Das Bereinigen kostet nichts. Die Analyse läuft mit Ihrem eigenen API-Schlüssel, den Ihr Anbieter abrechnet, oder kostenlos mit Ollama auf Ihrem Computer."
+        },
+        "which": {
+          "q": "Welche KI macht die Analyse?",
+          "a": "Die, die Sie wählen: Anthropic, OpenAI, xAI, Mistral oder Ihre eigene Azure-OpenAI-Ressource mit Ihrem Schlüssel, oder Ollama auf Ihrem Computer. Die veröffentlichten Genauigkeitswerte gelten für Claude Haiku 5.5."
+        },
+        "german": {
+          "q": "Kommt es mit deutschen und österreichischen Daten zurecht?",
+          "a": "Ja. Es findet österreichische Sozialversicherungsnummern und UID-Nummern, IBANs mit Prüfsumme, deutsche und österreichische Telefonnummern, Postleitzahlen und Straßenadressen, Geburtsdaten und Namen in deutschem und englischem Text, mit einem Modell, das im Browser läuft."
+        },
+        "accurate": {
+          "q": "Wie genau ist es?",
+          "a": "Gemessen an einem beschrifteten Satz erfundenen Feedbacks und je Datentyp veröffentlicht. Ein übersehener Name ist schlimmer als ein Platzhalter zu viel, deshalb finden die Erkenner lieber mehr.",
+          "link": "Genauigkeit"
+        },
+        "missed": {
+          "q": "Was, wenn ein Name übersehen wird?",
+          "a": "Der Prüfschritt zeigt jeden Fund in seiner Zeile. Markieren Sie einen übersehenen Wert selbst; er bekommt einen Platzhalter wie alle anderen. Kombinationen, die jemanden erkennbar machen könnten, etwa Berufsbezeichnung und Kleinstadt, werden zur Entscheidung angezeigt."
+        },
+        "selfHost": {
+          "q": "Kann mein Unternehmen es selbst hosten?",
+          "a": "Painfold ist eine statische Website und läuft überall, wo Dateien ausgeliefert werden. Ein Docker-Image für das Selbsthosten mit einem lokalen Modell steht auf der Roadmap.",
+          "link": "Roadmap"
+        }
+      }
+    },
+    "closing": {
+      "body": "Beginnen Sie mit einem CSV- oder Excel-Export, oder probieren Sie das Beispiel.",
+      "choose": "Eigene Datei öffnen",
+      "example": "Mit dem Beispiel starten"
+    }
+  }
+}
