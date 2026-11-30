@@ -93,6 +93,8 @@ export function useTagging() {
     return providerOf(payload.provider)
   }
   const keyFor = (payload: AnalysisPayload) => settings.keys[payload.provider].trim()
+  /** Where the last payload went: the report and its export name it. */
+  const sentTo = computed(() => (sent.value ? providerFor(sent.value) : undefined))
 
   async function reply(target: Provider, request: AiRequest): Promise<BatchReply> {
     const answer = await sendAiRequest(target, request)
@@ -151,5 +153,5 @@ export function useTagging() {
     progress.value = { done: 0, total: 0 }
   }
 
-  return { state: readonly(state), progress: readonly(progress), result, merge, themes, itemOf, sent, sentText, demo: readonly(demo), loadDemo, start, resume, cancel, reset }
+  return { state: readonly(state), progress: readonly(progress), result, merge, themes, itemOf, sent, sentTo, sentText, demo: readonly(demo), loadDemo, start, resume, cancel, reset }
 }

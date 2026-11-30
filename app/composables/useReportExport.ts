@@ -49,7 +49,14 @@ export function useReportExport() {
     }
     if (demo) lines.push(t('results.export.privacy.demo', { date: date(demo.createdAt) }))
     const sent = tagging.sent.value
-    if (sent) lines.push(t('results.export.privacy.sent', { to: t(`consent.toValue.${sent.provider}`, { model: modelName(sent.model) }) }))
+    const target = tagging.sentTo.value
+    if (sent && target) {
+      // The same words as the consent step: the provider, the model and the host, or Ollama on this computer.
+      const to = target.id === 'ollama'
+        ? t('consent.toValue.ollama', { model: modelName(sent.model) })
+        : t('consent.toValue.key', { provider: target.name, model: modelName(sent.model), host: new URL(target.endpoint).host })
+      lines.push(t('results.export.privacy.sent', { to }))
+    }
     return lines
   }
 
