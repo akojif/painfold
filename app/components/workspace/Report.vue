@@ -44,6 +44,9 @@ const model = computed(() => {
 })
 const total = (section: { main: unknown[], few: unknown[] }) => section.main.length + section.few.length
 const level = (theme: Theme) => intensityLevel(theme.intensity)
+// The drawer's counts of sentiment and type, as text: the non-zero ones, the most texts first.
+const typeKey = (type: string) => (type === 'feature request' ? 'featureRequest' : type)
+const counted = (record: Readonly<Record<string, number>>) => Object.entries(record).filter(([, count]) => count > 0).sort((a, b) => b[1] - a[1])
 
 // The drawer: one theme at a time. Escape or Close returns focus to its row.
 const keyOf = (kind: Kind, theme: Theme) => `${kind}:${theme.labels[0]}`
@@ -387,6 +390,30 @@ function close() {
                 </dd>
               </div>
             </template>
+          </dl>
+          <dl class="mt-4 space-y-1 text-sm">
+            <div class="flex flex-wrap gap-x-2 gap-y-0.5">
+              <dt class="text-fg-muted">
+                {{ $t('results.sentiments.label') }}
+              </dt>
+              <dd
+                v-for="[sentiment, count] in counted(openTheme.theme.sentiment)"
+                :key="sentiment"
+              >
+                {{ $t(`results.sentiments.${sentiment}`) }} <span class="font-mono text-fg-muted tabular-nums">{{ number(count) }}</span>
+              </dd>
+            </div>
+            <div class="flex flex-wrap gap-x-2 gap-y-0.5">
+              <dt class="text-fg-muted">
+                {{ $t('results.types.label') }}
+              </dt>
+              <dd
+                v-for="[type, count] in counted(openTheme.theme.types)"
+                :key="type"
+              >
+                {{ $t(`results.types.${typeKey(type)}`) }} <span class="font-mono text-fg-muted tabular-nums">{{ number(count) }}</span>
+              </dd>
+            </div>
           </dl>
           <h3 class="mt-6 border-b border-line pb-2 text-sm font-medium">
             {{ $t('workspace.report.quotes') }}
