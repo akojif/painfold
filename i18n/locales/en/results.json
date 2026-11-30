@@ -2,7 +2,7 @@
   "results": {
     "title": "Report",
     "heading": "What customers said",
-    "lead": "1 text analyzed with {model}. Every number is counted in this browser, and every quote appears word for word in the cleaned text. | {n} texts analyzed with {model}. Every number is counted in this browser, and every quote appears word for word in the cleaned text.",
+    "lead": "1 text analyzed with {model}. Every number counted in this browser, every quote verified word for word. | {n} texts analyzed with {model}. Every number counted in this browser, every quote verified word for word.",
     "several": "A text can appear under several themes.",
     "sections": "Sections",
     "kinds": {
@@ -42,7 +42,7 @@
     "noQuote": "No quote was found word for word for this theme.",
     "empty": {
       "heading": "No report yet",
-      "body": "The report is made from an analysis in this visit. Results stay only in this tab's memory, so they are gone after reloading or closing it.",
+      "body": "Results live in this tab only and are gone after reloading. Analyze a file to see its report.",
       "analyze": "Go to Analyze"
     },
     "download": {
@@ -58,7 +58,7 @@
     },
     "segments": {
       "title": "Segments",
-      "lead": "The strongest themes by one column of your file at a time, counted in this browser from {n} texts. A group with fewer than {group} texts is merged into Other, and a theme's count within a group is shown from {cell} texts.",
+      "lead": "The strongest themes by one column of your file, counted in this browser from {n} texts. A group needs {group} texts; a count is shown from {cell}.",
       "summary": "Segments by {column}: {groups} groups and {themes} themes, with counts and shares in the table below.",
       "by": "By",
       "caption": "Themes by {column}: one row per theme, one column per group, with the count and the share of the group's texts.",
@@ -91,7 +91,7 @@
     },
     "export": {
       "title": "Export",
-      "body": "The themes per text as a CSV, and this report as Markdown. Both hold only the cleaned text as it was sent, the values you kept, and the counts. Never the original values.",
+      "body": "The themes per text as a CSV, and this report as Markdown, from the cleaned text and the counts only. Never the original values.",
       "themes": "Download the themes as CSV",
       "report": "Download the report as Markdown",
       "csv": {
