@@ -139,16 +139,7 @@
         "table": "Tabelle",
         "cards": "Karten"
       },
-      "noQuote": "Kein Zitat wortwörtlich gefunden.",
-      "sidebar": {
-        "steps": "Schritte",
-        "report": "Bericht",
-        "downloads": "Downloads",
-        "demoFile": "Demo, {n} Tickets",
-        "sent": "haben diesen Browser verlassen",
-        "nothingSent": "Keine Anfrage hat Daten hinausgetragen.",
-        "done": "erledigt"
-      }
+      "noQuote": "Kein Zitat wortwörtlich gefunden."
     }
   }
 }

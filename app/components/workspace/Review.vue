@@ -183,106 +183,108 @@ const bulk = computed(() => {
 <template>
   <WorkspaceBody :sidebar-label="$t('workspace.review.sidebar')">
     <template #sidebar>
-      <section
-        v-if="ws.view === 'value'"
-        aria-labelledby="review-filters"
-        class="space-y-5"
-      >
-        <div class="flex items-baseline justify-between gap-2">
+      <WorkspaceSidebar current="review">
+        <section
+          v-if="ws.view === 'value'"
+          aria-labelledby="review-filters"
+          class="space-y-5"
+        >
+          <div class="flex items-baseline justify-between gap-2">
+            <h2
+              id="review-filters"
+              class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
+            >
+              {{ $t('workspace.review.filters') }}<span
+                v-if="filtered"
+                class="font-normal text-fg-muted lg:sr-only"
+              >, {{ $t('workspace.review.activeFilters', { n: number(activeFilters) }, activeFilters) }}</span>
+            </h2>
+            <div class="flex items-baseline gap-3">
+              <button
+                v-if="filtered"
+                type="button"
+                class="focus-ring press rounded-sm text-sm text-accent underline-offset-4 hover:underline"
+                @click="clearFilters"
+              >
+                {{ $t('workspace.review.clearFilters') }}
+              </button>
+              <button
+                type="button"
+                class="focus-ring press rounded-sm text-sm text-accent underline-offset-4 hover:underline lg:hidden"
+                aria-controls="review-filter-options"
+                :aria-expanded="filtersOpen"
+                @click="filtersOpen = !filtersOpen"
+              >
+                {{ filtersOpen ? $t('workspace.review.hideFilters') : $t('workspace.review.showFilters') }}
+              </button>
+            </div>
+          </div>
+          <div
+            id="review-filter-options"
+            class="space-y-5"
+            :class="filtersOpen ? '' : 'max-lg:hidden'"
+          >
+            <WorkspaceFacet
+              v-model="filters.type"
+              :legend="$t('workspace.review.type')"
+              :options="typeOptions"
+            />
+            <WorkspaceFacet
+              v-model="filters.status"
+              :legend="$t('workspace.review.statusLegend')"
+              :options="statusOptions"
+            />
+            <WorkspaceFacet
+              v-if="ws.warnings.length > 0"
+              v-model="filters.warning"
+              :legend="$t('workspace.review.warnings')"
+              :options="warningOptions"
+            />
+          </div>
+        </section>
+        <section
+          v-else
+          aria-labelledby="review-filters"
+          class="space-y-2"
+        >
           <h2
             id="review-filters"
-            class="text-sm font-medium"
+            class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
           >
-            {{ $t('workspace.review.filters') }}<span
-              v-if="filtered"
-              class="font-normal text-fg-muted lg:sr-only"
-            >, {{ $t('workspace.review.activeFilters', { n: number(activeFilters) }, activeFilters) }}</span>
+            {{ $t('workspace.review.filters') }}
           </h2>
-          <div class="flex items-baseline gap-3">
-            <button
-              v-if="filtered"
-              type="button"
-              class="focus-ring press rounded-sm text-sm text-accent underline-offset-4 hover:underline"
-              @click="clearFilters"
+          <label class="flex min-h-7 items-center gap-2 text-sm">
+            <input
+              v-model="ws.onlyWithFindings"
+              type="checkbox"
+              class="focus-ring size-4 accent-fg"
             >
-              {{ $t('workspace.review.clearFilters') }}
-            </button>
-            <button
-              type="button"
-              class="focus-ring press rounded-sm text-sm text-accent underline-offset-4 hover:underline lg:hidden"
-              aria-controls="review-filter-options"
-              :aria-expanded="filtersOpen"
-              @click="filtersOpen = !filtersOpen"
-            >
-              {{ filtersOpen ? $t('workspace.review.hideFilters') : $t('workspace.review.showFilters') }}
-            </button>
-          </div>
-        </div>
-        <div
-          id="review-filter-options"
-          class="space-y-5"
-          :class="filtersOpen ? '' : 'max-lg:hidden'"
+            {{ $t('review.onlyWithFindings') }}
+          </label>
+        </section>
+
+        <section
+          aria-labelledby="review-names"
+          class="space-y-2"
         >
-          <WorkspaceFacet
-            v-model="filters.type"
-            :legend="$t('workspace.review.type')"
-            :options="typeOptions"
-          />
-          <WorkspaceFacet
-            v-model="filters.status"
-            :legend="$t('workspace.review.statusLegend')"
-            :options="statusOptions"
-          />
-          <WorkspaceFacet
-            v-if="ws.warnings.length > 0"
-            v-model="filters.warning"
-            :legend="$t('workspace.review.warnings')"
-            :options="warningOptions"
-          />
-        </div>
-      </section>
-      <section
-        v-else
-        aria-labelledby="review-filters"
-        class="space-y-2"
-      >
-        <h2
-          id="review-filters"
-          class="text-sm font-medium"
-        >
-          {{ $t('workspace.review.filters') }}
-        </h2>
-        <label class="flex min-h-7 items-center gap-2 text-sm">
-          <input
-            v-model="ws.onlyWithFindings"
-            type="checkbox"
-            class="focus-ring size-4 accent-fg"
+          <h2
+            id="review-names"
+            class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
           >
-          {{ $t('review.onlyWithFindings') }}
-        </label>
-      </section>
+            {{ $t('workspace.review.names') }}
+          </h2>
+          <NameModelDownload compact />
+          <NameScanStatus />
+        </section>
 
-      <section
-        aria-labelledby="review-names"
-        class="space-y-2"
-      >
-        <h2
-          id="review-names"
-          class="text-sm font-medium"
-        >
-          {{ $t('workspace.review.names') }}
-        </h2>
-        <NameModelDownload compact />
-        <NameScanStatus />
-      </section>
-
-      <!-- The privacy notice where people choose what leaves: the cleaned file or the analysis (#147). -->
-      <div class="space-y-3 border-line text-sm md:col-span-2 lg:mt-auto lg:border-t lg:pt-4">
-        <PrivacyNotice />
-        <p class="text-fg-muted">
-          {{ $t('review.limits') }}
-        </p>
-      </div>
+        <!-- The privacy notice where people choose what leaves: the cleaned file or the analysis (#147). -->
+        <div class="space-y-3 text-sm md:col-span-2">
+          <PrivacyNotice />
+          <p class="text-fg-muted">
+            {{ $t('review.limits') }}
+          </p>
+        </div>
+      </WorkspaceSidebar>
     </template>
 
     <div

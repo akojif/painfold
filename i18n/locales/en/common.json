@@ -219,6 +219,13 @@
       "theme": "Theme",
       "caption": "{kind}: one row per theme, the most texts first. Select a theme for its quotes and texts.",
       "quotes": "Quotes and texts"
+    },
+    "sidebar": {
+      "steps": "Steps",
+      "downloads": "Downloads",
+      "demoFile": "Demo, {n} tickets",
+      "sent": "Only cleaned text you approved, to the AI you chose.",
+      "nothingSent": "No request has carried data out."
     }
   }
 }
