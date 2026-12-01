@@ -39,10 +39,12 @@ const hardCases = share(both(data.sets['hard-cases'].any))
 const analysis = publishedAnalysis(analysisResults as AnalysisResults)
 const painsRate = addRates(ANALYSIS_LANGS.flatMap(lang => (analysis.runs[lang] ? [analysis.runs[lang]!.scores.tags.pains.recall] : [])))
 /** The three figures at the top, both languages added up; pains only once a test run is published. */
-const figures = [
-  { key: 'names', share: removedOverall, tone: 'text-fg', params: { min: percent(weakest), groups: number(names.groups.length) } },
-  { key: 'hard', share: hardCases, tone: 'text-fg', params: {} },
-  ...(painsRate.of > 0 ? [{ key: 'pains', share: painsRate.hits / painsRate.of, tone: 'text-pains', params: {} }] : []),
+// Each figure is a tile in the dashboard's style (#235): cleaning on the accent fill, the analysis on the pains fill, ink text on both.
+type Figure = { key: 'names' | 'hard' | 'pains', share: number, fill: string, tone: 'accent' | 'pains', params: Record<string, string> }
+const figures: Figure[] = [
+  { key: 'names', share: removedOverall, fill: 'bg-accent-soft', tone: 'accent', params: { min: percent(weakest), groups: number(names.groups.length) } },
+  { key: 'hard', share: hardCases, fill: 'bg-accent-soft', tone: 'accent', params: {} },
+  ...(painsRate.of > 0 ? [{ key: 'pains' as const, share: painsRate.hits / painsRate.of, fill: 'bg-pains-soft', tone: 'pains' as const, params: {} }] : []),
 ]
 
 const namesTotal = computed(() => ({
@@ -93,24 +95,22 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
         class="mt-8 border-t border-line pt-6"
         :aria-label="$t('accuracy.findingsLabel')"
       >
-        <dl class="grid gap-6 sm:grid-cols-3">
+        <dl class="grid gap-3 sm:grid-cols-3">
           <div
             v-for="figure in figures"
             :key="figure.key"
-            class="min-w-0"
+            class="flex min-w-0 flex-col rounded-lg p-5 text-on-soft"
+            :class="figure.fill"
           >
-            <dd
-              class="font-display text-3xl font-semibold tabular-nums"
-              :class="figure.tone"
-            >
+            <dd class="font-display text-3xl leading-none font-semibold tabular-nums">
               {{ percent(figure.share) }}
             </dd>
-            <dt class="mt-1 max-w-[28ch] text-sm text-fg-muted">
+            <dt class="mt-2 max-w-[28ch] flex-1 text-sm">
               {{ $t(`accuracy.figures.${figure.key}`, figure.params) }}
             </dt>
             <ChartBar
-              class="mt-2"
-              :tone="figure.key === 'pains' ? 'pains' : 'accent'"
+              class="mt-4"
+              :tone="figure.tone"
               :value="figure.share"
               :target="figure.key === 'names' ? data.target : undefined"
             />
@@ -179,7 +179,7 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
     </div>
 
     <section
-      class="mt-8"
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
       aria-labelledby="names"
     >
       <h2
@@ -219,7 +219,7 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
     </section>
 
     <section
-      class="mt-10"
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
       aria-labelledby="groups"
     >
       <div class="flex flex-wrap items-baseline justify-between gap-x-4">
@@ -267,7 +267,7 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
     </section>
 
     <section
-      class="mt-10"
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
       aria-labelledby="long"
     >
       <h2
@@ -300,7 +300,7 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
     </section>
 
     <section
-      class="mt-10"
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
       aria-labelledby="rules"
     >
       <h2
@@ -344,7 +344,7 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
     </section>
 
     <section
-      class="mt-10"
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
       aria-labelledby="warnings"
     >
       <h2
@@ -366,7 +366,7 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
     </section>
 
     <section
-      class="mt-10"
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
       aria-labelledby="gaps"
     >
       <h2
@@ -409,7 +409,7 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
     </section>
 
     <section
-      class="mt-10"
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
       aria-labelledby="speed"
     >
       <h2
@@ -424,7 +424,7 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
     </section>
 
     <section
-      class="mt-10"
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
       aria-labelledby="model"
     >
       <h2
