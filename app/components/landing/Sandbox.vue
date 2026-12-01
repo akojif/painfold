@@ -41,11 +41,13 @@ const segments = computed(() => {
   return parts
 })
 // Each value is amber for a moment after it appears, then a placeholder; the
-// change is the review's wipe. With reduced motion it is a placeholder at once.
+// change is the review's wipe. With reduced motion it is a placeholder at
+// once. The first pass runs after mount, never during hydration: the server
+// rendered the values amber, and the client must start from the same markup.
 const cleaned = ref(new Set<string>())
 let timer: ReturnType<typeof setTimeout> | undefined
-const reduced = () => import.meta.client && matchMedia('(prefers-reduced-motion: reduce)').matches
-watch(detections, (now) => {
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+function clean(now: Detection[]) {
   clearTimeout(timer)
   const pending = now.map(found => found.value).filter(value => !cleaned.value.has(value))
   if (pending.length === 0) return
@@ -54,7 +56,9 @@ watch(detections, (now) => {
     return
   }
   timer = setTimeout(() => (cleaned.value = new Set([...cleaned.value, ...pending])), 700)
-}, { immediate: true })
+}
+watch(detections, clean)
+onMounted(() => clean(detections.value))
 onBeforeUnmount(() => clearTimeout(timer))
 const allCleaned = computed(() => detections.value.every(found => cleaned.value.has(found.value)))
 const editor = useTemplateRef<HTMLTextAreaElement>('editor')
