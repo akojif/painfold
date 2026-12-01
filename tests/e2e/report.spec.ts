@@ -83,7 +83,7 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   // The summary and the opportunities (#215) come from the same counts: the most frequent pain and job with their numbers, the pain as a question with its next step.
   const findings = page.getByRole('region', { name: 'Three findings' }).getByRole('listitem')
   await expect(findings.first()).toContainText(`The most frequent pain: “Slow exports”, in ${pains} of ${total} texts`)
-  await expect(findings.nth(1)).toContainText(`What most customers are trying to do: “Export reports”, in ${total} texts (100%)`)
+  await expect(findings.nth(1)).toContainText(`The most frequent job: “Export reports”, in ${total} texts (100%)`)
   const opportunities = page.getByRole('region', { name: 'Opportunities' }).getByRole('listitem')
   await expect(opportunities).toHaveCount(1)
   await expect(opportunities.first()).toContainText('How might we take away “Slow exports”?')
@@ -231,7 +231,7 @@ test('segments: the strongest themes by one kept column at a time, with counts f
   await expect(section.getByRole('columnheader')).toHaveCount(2 + plans.size)
   await expect(section.getByRole('columnheader').nth(1)).toHaveText(`All texts ${total}`)
   // The sidebar leads to both sections.
-  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Segments', 'Over time'])
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time'])
 })
 
 test('trends: by month from the date column, the texts per period, cells from 5 texts, and what grew since the period before', async ({ page }) => {

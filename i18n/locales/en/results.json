@@ -93,7 +93,7 @@
       "title": "Three findings",
       "lead": "Chosen by the counts, not written by the AI.",
       "topPain": "The most frequent pain: “{name}”, in {n} of {total} texts ({share}).",
-      "topJob": "What most customers are trying to do: “{name}”, in {n} texts ({share}).",
+      "topJob": "The most frequent job: “{name}”, in {n} texts ({share}).",
       "topGain": "The most wished-for gain: “{name}”, in {n} texts ({share}).",
       "growing": "Growing: “{name}” went from {before} to {after} texts between the last two periods.",
       "isNew": "New: “{name}” appears in {after} texts in the last period and in none before.",

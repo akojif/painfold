@@ -35,7 +35,9 @@ export function summaryOf(report: Report, growing: readonly Growing[]): Finding[
   const gain = top('gains')
   if (pain) findings.push({ key: 'topPain', theme: pain })
   if (job) findings.push({ key: 'topJob', theme: job })
-  const grown = [...growing].sort((a, b) => Number(b.isNew) - Number(a.isNew) || (b.after - b.before) - (a.after - a.before))[0]
+  // What grew, unless it is already named above: the same theme twice says nothing new.
+  const named = new Set(findings.map(finding => `${finding.theme.kind}:${finding.theme.name}`))
+  const grown = [...growing].filter(entry => !named.has(`${entry.kind}:${entry.name}`)).sort((a, b) => Number(b.isNew) - Number(a.isNew) || (b.after - b.before) - (a.after - a.before))[0]
   if (grown) findings.push({ key: grown.isNew ? 'isNew' : 'growing', entry: grown })
   else if (gain) findings.push({ key: 'topGain', theme: gain })
   return findings.slice(0, FINDINGS)
@@ -46,26 +48,28 @@ export type Opportunity = { kind: 'pains' | 'gains', theme: Theme, step: Step }
 
 /** How many of the strongest pains and gains become questions. */
 export const OPPORTUNITIES = { pains: 3, gains: 2 } as const
-/** A share from which a theme is widespread; with a strong intensity it is a roadmap candidate. */
-export const WIDESPREAD = 0.1
+/** A theme is widespread from this share of the largest pain's or gain's share, narrow below this share of it. */
+export const WIDESPREAD = 0.5
+export const NARROW = 0.25
 const STRONG = 2.5
 const MILD = 1.5
 
 /**
- * The suggested next step, from the counts alone: widespread and strongly
- * felt is a roadmap candidate; narrow and mildly felt is a quick fix; the
- * rest asks for a closer look first.
+ * The suggested next step, from the counts alone: widespread (at least half
+ * the share of the largest pain or gain) and strongly felt is a roadmap
+ * candidate; narrow (under a quarter of it) and mildly felt is a quick fix;
+ * the rest asks for a closer look first.
  */
-export function stepOf(theme: Theme): Step {
-  if (theme.share >= WIDESPREAD && theme.intensity >= STRONG) return 'roadmap'
-  if (theme.share < WIDESPREAD && theme.intensity < MILD) return 'quickFix'
+export function stepOf(theme: Theme, largestShare: number): Step {
+  const relative = largestShare > 0 ? theme.share / largestShare : 0
+  if (relative >= WIDESPREAD && theme.intensity >= STRONG) return 'roadmap'
+  if (relative < NARROW && theme.intensity < MILD) return 'quickFix'
   return 'investigate'
 }
 
 /** The strongest pains and gains with enough texts, each framed for the team's value map. */
 export function opportunitiesOf(report: Report): Opportunity[] {
-  return (['pains', 'gains'] as const).flatMap((kind) => {
-    const main = report.sections.find(section => section.kind === kind)?.main ?? []
-    return main.slice(0, OPPORTUNITIES[kind]).map(theme => ({ kind, theme, step: stepOf(theme) }))
-  })
+  const mainOf = (kind: 'pains' | 'gains') => report.sections.find(section => section.kind === kind)?.main ?? []
+  const largest = Math.max(0, ...(['pains', 'gains'] as const).flatMap(kind => mainOf(kind).map(theme => theme.share)))
+  return (['pains', 'gains'] as const).flatMap(kind => mainOf(kind).slice(0, OPPORTUNITIES[kind]).map(theme => ({ kind, theme, step: stepOf(theme, largest) })))
 }

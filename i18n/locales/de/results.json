@@ -93,7 +93,7 @@
       "title": "Drei Erkenntnisse",
       "lead": "Aus den Zahlen gewählt, nicht von der KI geschrieben.",
       "topPain": "Der häufigste Schmerz: „{name}“, in {n} von {total} Texten ({share}).",
-      "topJob": "Was die meisten Kunden erledigen wollen: „{name}“, in {n} Texten ({share}).",
+      "topJob": "Die häufigste Aufgabe: „{name}“, in {n} Texten ({share}).",
       "topGain": "Der meistgewünschte Gewinn: „{name}“, in {n} Texten ({share}).",
       "growing": "Wächst: „{name}“ ging zwischen den letzten beiden Zeiträumen von {before} auf {after} Texte.",
       "isNew": "Neu: „{name}“ kommt im letzten Zeitraum in {after} Texten vor und davor in keinem.",

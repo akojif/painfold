@@ -12,7 +12,7 @@ const theme = (kind: Theme['kind'], name: string, count: number, intensity: numb
 })
 const themes = {
   jobs: [theme('jobs', 'Export reports', 40, 2), theme('jobs', 'Pay by card', 12, 1.2)],
-  pains: [theme('pains', 'Slow exports', 30, 2.8), theme('pains', 'Login keeps failing', 9, 1.4), theme('pains', 'Odd totals', 6, 2), theme('pains', 'Typo', 2, 1)],
+  pains: [theme('pains', 'Slow exports', 30, 2.8), theme('pains', 'Login keeps failing', 9, 1.4), theme('pains', 'Odd totals', 6, 1.2), theme('pains', 'Typo', 2, 1)],
   gains: [theme('gains', 'A dark theme', 15, 1.3), theme('gains', 'Faster support', 5, 2.6)],
 }
 const report = reportOf(themes)
@@ -30,6 +30,9 @@ describe('the summary', () => {
     const third = summaryOf(report, grown)[2]
     expect(third).toEqual({ key: 'isNew', entry: grown[1] })
     expect(summaryOf(report, [grown[0]!])[2]).toEqual({ key: 'growing', entry: grown[0] })
+    // A theme already named stays out of the third place.
+    const same: Growing = { theme: 'pains:Slow exports', kind: 'pains', name: 'Slow exports', before: 10, after: 20, isNew: false }
+    expect(summaryOf(report, [same])[2]).toEqual({ key: 'topGain', theme: themes.gains[0] })
   })
 
   it('skips what has too few texts, and has fewer findings when a kind is empty', () => {
@@ -41,15 +44,16 @@ describe('the summary', () => {
 describe('the opportunities', () => {
   it('take the three strongest pains and two strongest gains with enough texts, each with a next step', () => {
     expect(opportunitiesOf(report).map(entry => `${entry.kind}:${entry.theme.name}:${entry.step}`)).toEqual([
-      'pains:Slow exports:roadmap', 'pains:Login keeps failing:quickFix', 'pains:Odd totals:investigate', 'gains:A dark theme:investigate', 'gains:Faster support:investigate',
+      'pains:Slow exports:roadmap', 'pains:Login keeps failing:investigate', 'pains:Odd totals:quickFix', 'gains:A dark theme:investigate', 'gains:Faster support:investigate',
     ])
   })
 
-  it('suggest a roadmap candidate only when widespread and strongly felt, a quick fix only when narrow and mild', () => {
-    expect(stepOf(theme('pains', 'a', 10, 2.5))).toBe('roadmap')
-    expect(stepOf(theme('pains', 'a', 9, 3))).toBe('investigate')
-    expect(stepOf(theme('pains', 'a', 9, 1.4))).toBe('quickFix')
-    expect(stepOf(theme('pains', 'a', 10, 1))).toBe('investigate')
+  it('suggest a roadmap candidate only when widespread (half the largest share) and strongly felt, a quick fix only when narrow (under a quarter) and mild', () => {
+    expect(stepOf(theme('pains', 'a', 10, 2.5), 0.2)).toBe('roadmap')
+    expect(stepOf(theme('pains', 'a', 9, 3), 0.2)).toBe('investigate')
+    expect(stepOf(theme('pains', 'a', 4, 1.4), 0.2)).toBe('quickFix')
+    expect(stepOf(theme('pains', 'a', 5, 1.4), 0.2)).toBe('investigate')
+    expect(stepOf(theme('pains', 'a', 10, 1), 0.2)).toBe('investigate')
   })
 })
 
