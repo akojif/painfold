@@ -303,6 +303,9 @@ async function reportBeforeAnalysis(page: Page, start = '/') {
 test('reviewed but not analyzed yet, the report says why and leads to Analyze', async ({ page }) => {
   await reportBeforeAnalysis(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('No report yet')
+  // The empty page keeps the workspace around it: the steps stay in view, with Analyze reachable from the sidebar too.
+  const sidebar = page.getByRole('complementary', { name: 'Sections and the cleaned file' })
+  await expect(sidebar.getByRole('link', { name: 'Analyze' })).toBeVisible()
   await page.getByRole('link', { name: 'Go to Analyze' }).click()
   await expect(page).toHaveURL(/\/analyze\/$/)
 })

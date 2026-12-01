@@ -18,8 +18,8 @@ type Directives = Record<string, string[]>
 
 /**
  * The AI endpoints a page may call (Stage 3, #181), and nothing else: the
- * preset providers (Anthropic, OpenAI, xAI, Mistral, Azure OpenAI's resource
- * hosts) and Ollama on its default port on this computer (docs/ai-providers.md).
+ * preset providers (Anthropic, OpenAI, xAI, Mistral) and Ollama on its default
+ * port on this computer (docs/ai-providers.md).
  * Only pages get them; app files and workers stay limited to this site. No
  * custom endpoint on painfold.com: that comes only with the self-hosted image
  * (#75). The tests check this exact list.
@@ -31,7 +31,6 @@ export const AI_ENDPOINTS: readonly string[] = [
   'https://api.openai.com',
   'https://api.x.ai',
   'https://api.mistral.ai',
-  'https://*.openai.azure.com',
 ]
 
 // The app's own files, and, for pages, the AI endpoints above.
