@@ -555,21 +555,29 @@ function close() {
     </div>
   </WorkspaceBody>
 
-  <div
+  <!-- No report yet: the same workspace, so the steps and the file stay in view, and one card with the next step. -->
+  <WorkspaceBody
     v-else
-    class="px-4 pt-6 pb-16 sm:px-6 lg:pt-8"
+    :sidebar-label="$t('workspace.report.sidebar')"
   >
-    <h1 class="text-xl font-semibold">
-      {{ $t('results.empty.heading') }}
-    </h1>
-    <p class="mt-2 max-w-measure text-md text-fg-muted">
-      {{ $t('results.empty.body') }}
-    </p>
-    <NuxtLink
-      :to="localePath('/analyze')"
-      class="focus-ring press mt-6 inline-flex h-9 items-center rounded-md bg-fg px-3.5 font-medium text-canvas"
-    >
-      {{ $t('results.empty.analyze') }}
-    </NuxtLink>
-  </div>
+    <template #sidebar>
+      <WorkspaceSidebar current="report" />
+    </template>
+    <div class="min-w-0 px-4 pt-6 pb-16 sm:px-6 lg:pt-8">
+      <div class="max-w-measure rounded-lg border border-line bg-surface p-5 sm:p-6">
+        <h1 class="text-xl font-semibold">
+          {{ $t('results.empty.heading') }}
+        </h1>
+        <p class="mt-2 text-md text-fg-muted">
+          {{ $t('results.empty.body') }}
+        </p>
+        <NuxtLink
+          :to="localePath('/analyze')"
+          class="focus-ring press mt-5 inline-flex h-9 items-center rounded-md bg-fg px-3.5 font-medium text-canvas"
+        >
+          {{ $t('results.empty.analyze') }}
+        </NuxtLink>
+      </div>
+    </div>
+  </WorkspaceBody>
 </template>
