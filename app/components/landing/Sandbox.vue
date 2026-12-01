@@ -56,6 +56,7 @@ watch(detections, (now) => {
   timer = setTimeout(() => (cleaned.value = new Set([...cleaned.value, ...pending])), 700)
 }, { immediate: true })
 onBeforeUnmount(() => clearTimeout(timer))
+const allCleaned = computed(() => detections.value.every(found => cleaned.value.has(found.value)))
 const editor = useTemplateRef<HTMLTextAreaElement>('editor')
 const id = useId()
 const status = computed(() => t('landing.app.sandbox.status', { values: number(placeholders.value.size), bytes: number(sentBytes.value) }, placeholders.value.size))
@@ -89,19 +90,23 @@ const status = computed(() => t('landing.app.sandbox.status', { values: number(p
         spellcheck="false"
         class="focus-ring mt-2 w-full resize-y rounded-md border border-line bg-canvas px-3 py-2.5 text-base leading-7 text-fg"
       />
-      <!-- The same text, read out as the cleaned file will hold it: values found become placeholders. -->
-      <p
+      <!-- The same text as the cleaned file will hold it: values found become placeholders, each revealing what it replaced. -->
+      <figure
         class="mt-3 rounded-md bg-surface px-3 py-2.5 text-base leading-7"
-        :aria-label="$t('landing.app.sandbox.cleanedLabel')"
+        :data-cleaned="allCleaned ? '' : undefined"
       >
+        <figcaption class="sr-only">
+          {{ $t('landing.app.sandbox.cleanedLabel') }}
+        </figcaption>
         <template
           v-for="(part, index) in segments"
           :key="index"
         >
-          <RedactionToken
+          <RevealToken
             v-if="part.found && cleaned.has(part.found.value)"
             :placeholder="placeholders.get(part.found.value) ?? ''"
-            motion="wipe"
+            :type="part.found.type"
+            :original="part.found.value"
           />
           <mark
             v-else-if="part.found"
@@ -111,7 +116,7 @@ const status = computed(() => t('landing.app.sandbox.status', { values: number(p
             {{ part.text }}
           </template>
         </template>
-      </p>
+      </figure>
     </div>
 
     <div class="flex min-w-0 flex-col gap-3">
@@ -131,7 +136,7 @@ const status = computed(() => t('landing.app.sandbox.status', { values: number(p
             </p>
             <template #fallback>
               <p class="font-display text-3xl leading-none font-semibold tabular-nums">
-                0
+                {{ number(0) }}
               </p>
             </template>
           </ClientOnly>
@@ -146,28 +151,6 @@ const status = computed(() => t('landing.app.sandbox.status', { values: number(p
       >
         {{ status }}
       </p>
-      <table
-        v-if="placeholders.size > 0"
-        class="w-full text-sm"
-      >
-        <caption class="sr-only">
-          {{ $t('landing.app.sandbox.tableLabel') }}
-        </caption>
-        <tbody>
-          <tr
-            v-for="[value, placeholder] in placeholders"
-            :key="value"
-            class="border-t border-line"
-          >
-            <td class="max-w-0 truncate py-1.5 pr-3 font-mono text-xs text-fg-muted">
-              {{ value }}
-            </td>
-            <td class="py-1.5 text-right">
-              <RedactionToken :placeholder="placeholder" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
       <p class="text-xs text-fg-muted">
         {{ $t('landing.app.sandbox.namesNote') }}
       </p>

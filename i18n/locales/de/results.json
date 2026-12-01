@@ -131,7 +131,7 @@
       "other": "Sonstiges"
     },
     "dashboard": {
-      "analyzed": "Texte analysiert",
+      "analyzedWith": "Text analysiert mit {model} | Texte analysiert mit {model}",
       "themes": "Themen gefunden",
       "ofThemes": "von {n} Themen",
       "view": {

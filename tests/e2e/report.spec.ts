@@ -74,9 +74,10 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   const pains = texts.filter(({ id }) => number(id) % 3 === 0).length
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What customers said')
-  await expect(page.getByText(`${total} texts analyzed with Claude Haiku 5.5.`)).toBeVisible()
+  await expect(page.getByText(`${total}`, { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('texts analyzed with Claude Haiku 5.5')).toBeVisible()
   await expect(page.getByText('A text can appear under several themes.')).toBeVisible()
-  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Export', 'The cleaned file', 'Jobs', 'Pains', 'Gains', 'Segments', 'Over time'])
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Downloads', 'Jobs', 'Pains', 'Gains', 'Segments', 'Over time'])
   await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Segments', 'Over time'])
 
   // Each kind is a table, one row per theme, with the numbers counted in code.
@@ -133,10 +134,14 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
 test('every bar uses one scale across jobs, pains and gains', async ({ page }) => {
   const { texts } = await analyzeSample(page)
   const pains = texts.filter(({ id }) => number(id) % 3 === 0).length
-  const bars = page.getByRole('main').locator('svg[data-value]')
+  const bars = page.getByRole('main').locator('table svg[data-value]')
   // The job is in every text: the largest share, a full bar. The pain's bar is its share of that.
   await expect(bars.first()).toHaveAttribute('data-value', '1')
   expect(Number(await bars.nth(1).getAttribute('data-value'))).toBeCloseTo(pains / texts.length, 5)
+  // The tiles above: each kind's share of the three themes found (#235).
+  const tiles = page.getByRole('main').locator('a[href^="#"] svg[data-value]')
+  await expect(tiles).toHaveCount(3)
+  for (const tile of await tiles.all()) expect(Number(await tile.getAttribute('data-value'))).toBeCloseTo(1 / 3, 5)
 })
 
 /** The WCAG contrast ratio of two rgb() colours, as computed by the browser. */
@@ -153,7 +158,7 @@ for (const scheme of ['light', 'dark'] as const) {
   test(`in ${scheme} mode the bars stand out from the page and their track, and every bar has its number beside it`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme })
     await analyzeSample(page)
-    const bars = page.getByRole('main').locator('svg[data-value]')
+    const bars = page.getByRole('main').locator('table svg[data-value]')
     await expect(bars.first()).toBeVisible()
     const colours = await bars.first().evaluate((svg) => {
       const [track, bar] = [...svg.querySelectorAll('rect')].map(rect => getComputedStyle(rect).fill)

@@ -50,10 +50,11 @@ test('the cleaning report follows the interface language', async ({ page }) => {
 
 test('the start page below the hero reads in German', async ({ page }) => {
   await page.goto('/de/')
-  await expect(page.getByRole('group', { name: 'Dieser Browser' })).toBeVisible()
-  await expect(page.getByRole('heading', { level: 2 })).toContainText(['Nichts verlässt Ihren Browser', 'So funktioniert es', 'Vor Painfold', 'Grundsätze', 'Fragen'])
+  await expect(page.getByRole('group', { name: 'Painfold, läuft in diesem Browser' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2 })).toContainText(['So funktioniert es', 'Nichts verlässt Ihren Browser', 'Fragen'])
   await expect(page.getByRole('region', { name: 'So funktioniert es' }).getByRole('heading', { level: 3 })).toHaveText(['Bereinigen', 'Finden', 'Lesen'])
-  await expect(page.getByRole('link', { name: 'Der Test (öffnet in neuem Tab)' })).toHaveAttribute('href', /download\.spec\.ts$/)
+  const proof = page.getByRole('region', { name: 'Nichts verlässt Ihren Browser' })
+  await expect(proof.getByRole('link', { name: 'Durch einen Test geprüft (öffnet in neuem Tab)' }).nth(1)).toHaveAttribute('href', /download\.spec\.ts$/)
 })
 
 test('the Analyze step names each provider\'s terms in German, with the same links', async ({ page }) => {

@@ -149,15 +149,14 @@
       },
       "sandbox": {
         "label": "Live cleaning sandbox",
-        "hint": "Edit the ticket; the real cleaning code runs as you type.",
+        "hint": "Edit the ticket. The cleaning runs as you type.",
         "reset": "Reset example",
-        "sample": "Hi, this is Olivia Hartley from Leeds. Please call me on +44 20 7946 0958 or email olivia.hartley{'@'}example.com. My IBAN is DE89 3704 0044 0532 0130 00.",
+        "sample": "Hi, this is Olivia Hartley from Leeds. Please call me on +44 20 7946 0958 or email olivia.hartley{'@'}example.com. IBAN: DE89 3704 0044 0532 0130 00.",
         "cleanedLabel": "The cleaned text",
         "found": "value found | values found",
         "sent": "byte sent | bytes sent",
         "status": "{values} values found, {bytes} bytes sent",
-        "tableLabel": "Values found and their placeholders",
-        "namesNote": "Names and places need the name model, loaded on request."
+        "namesNote": "Names and places need the optional name model."
       },
       "facts": {
         "heading": "Measured, not promised",
@@ -169,6 +168,7 @@
       },
       "steps": {
         "heading": "How it works",
+        "note": "On invented data.",
         "clean": {
           "title": "Clean",
           "caption": "Personal data becomes placeholders, here in the browser."
@@ -185,15 +185,10 @@
       "proof": {
         "heading": "Nothing leaves your browser",
         "hosts": "Hosts the browser may call",
-        "test": "The test that cleans a file and fails on any other request",
-        "tests": "Every end-to-end test fails if the page contacts another origin",
+        "test": "The test that fails on any other request",
         "network": "Requests to another origin from this tab",
-        "requestsNone": "none",
         "open": "Open source",
         "checked": "Checked by a test"
-      },
-      "cta": {
-        "body": ""
       }
     }
   }

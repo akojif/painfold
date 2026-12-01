@@ -58,6 +58,7 @@ const requests = computed(() => foreign.value.length)
             {{ $t('start.example.button') }}
           </button>
         </div>
+        <PrivacyNotice class="mt-6 max-w-[52ch]" />
       </div>
 
       <!-- The app window: the dashed boundary is the browser; inside, the sidebar and the sandbox, real code on invented data. -->
@@ -139,6 +140,9 @@ const requests = computed(() => foreign.value.length)
       <h2 class="text-heading font-semibold">
         {{ $t('landing.app.steps.heading') }}
       </h2>
+      <p class="mt-2 text-sm text-fg-muted">
+        {{ $t('landing.app.steps.note') }}
+      </p>
       <ol class="mt-8 grid gap-4 lg:grid-cols-3">
         <li
           v-for="(step, index) in STEPS"
@@ -214,13 +218,10 @@ const requests = computed(() => foreign.value.length)
               </p>
               <template #fallback>
                 <p class="mt-2 font-display text-3xl leading-none font-semibold tabular-nums">
-                  0
+                  {{ number(0) }}
                 </p>
               </template>
             </ClientOnly>
-            <p class="mt-2 text-sm text-teal-band-muted">
-              {{ $t('landing.app.proof.requestsNone') }}
-            </p>
           </li>
           <li class="rounded-lg bg-on-teal-band/10 p-5">
             <p class="text-sm text-teal-band-muted">

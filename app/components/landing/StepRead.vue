@@ -7,7 +7,7 @@ const ROWS = [
   { key: 'b', kind: 'pains', cells: { email: [6, 90], chat: [16, 60], phone: [5, 50] } },
   { key: 'c', kind: 'gains', cells: { email: [12, 90], chat: [7, 60], phone: [4, 50] } },
 ] as const
-const { number, percent } = useFormat()
+const { number } = useFormat()
 </script>
 
 <template>
@@ -58,7 +58,6 @@ const { number, percent } = useFormat()
             class="py-3 pl-4 align-top"
           >
             <span class="font-mono text-sm tabular-nums">{{ number(row.cells[column][0]) }}</span>
-            <span class="ml-1 text-xs text-fg-muted tabular-nums">{{ percent(row.cells[column][0] / row.cells[column][1]) }}</span>
             <ChartBar
               class="mt-1.5"
               :value="row.cells[column][0] / row.cells[column][1]"
@@ -68,8 +67,5 @@ const { number, percent } = useFormat()
         </tr>
       </tbody>
     </table>
-    <p class="mt-3 text-sm text-fg-muted">
-      {{ $t('landing.how.example') }}
-    </p>
   </div>
 </template>

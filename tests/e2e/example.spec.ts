@@ -6,11 +6,9 @@ const phone = (page: Page) => page.getByRole('figure').getByRole('button', { nam
 
 test('the example follows the interface language', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('figure')).toContainText(/Hi, this is .+ from .+\. Please call me back on/)
-  await expect(page.getByText('Works with German and English feedback')).toBeVisible()
+  await expect(page.getByRole('figure')).toContainText(/Hi, this is .+ from .+\. Please call me on/)
   await page.goto('/de/')
-  await expect(page.getByRole('figure')).toContainText(/Hallo, hier ist .+ aus .+\. Bitte rufen Sie mich unter/)
-  await expect(page.getByText('Funktioniert mit deutschem und englischem Feedback')).toBeVisible()
+  await expect(page.getByRole('figure')).toContainText(/Hallo, hier ist .+ aus .+\. Rufen Sie mich unter/)
 })
 
 test('hovering a placeholder shows what it replaced and replays the redaction', async ({ page }) => {
@@ -40,7 +38,7 @@ test('the German page explains in German', async ({ page }) => {
   await page.goto('/de/')
   await cleaned(page)
   await phone(page).focus()
-  await expect(page.getByRole('tooltip')).toHaveText('Telefonnummer entfernt:+49 30 23125 417')
+  await expect(page.getByRole('tooltip')).toHaveText('Telefonnummer entfernt:+43 660 1234567')
 })
 
 test.describe('on a touch screen at 390px', () => {

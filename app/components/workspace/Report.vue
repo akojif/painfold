@@ -93,9 +93,9 @@ function close() {
           :aria-label="$t('results.sections')"
           class="space-y-1"
         >
-          <p class="px-2 text-[11px] font-medium tracking-wide text-fg-muted">
-            {{ $t('nav.steps.report') }}
-          </p>
+          <h2 class="px-2 text-[11px] font-medium tracking-wide text-fg-muted">
+            {{ $t('workspace.report.onThisPage') }}
+          </h2>
           <ul class="space-y-0.5">
             <li
               v-for="section in report.sections"
@@ -105,13 +105,12 @@ function close() {
                 :href="`#${section.kind}`"
                 class="focus-ring flex h-9 items-center gap-2.5 rounded-md px-2 text-sm text-fg-muted hover:bg-tint hover:text-fg"
               ><span
-                 aria-hidden="true"
-                 class="flex size-4 items-center justify-center"
-               ><span
-                 class="size-2 rounded-full"
-                 :class="DOT[section.kind]"
-               /></span><span class="flex-1 truncate">{{ $t(`results.kinds.${section.kind}.title`) }}</span>
-                <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs tabular-nums">{{ number(total(section)) }}</span></a>
+                aria-hidden="true"
+                class="flex size-4 items-center justify-center"
+              ><span
+                class="size-2 rounded-full"
+                :class="DOT[section.kind]"
+              /></span><span class="flex-1 truncate">{{ $t(`results.kinds.${section.kind}.title`) }}</span> <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs tabular-nums">{{ number(total(section)) }}</span></a>
             </li>
             <li v-if="hasSegments">
               <a
@@ -238,7 +237,7 @@ function close() {
               {{ number(analyzed) }}
             </p>
             <p class="mt-2 text-sm">
-              {{ $t('results.dashboard.analyzed') }} · {{ model }}
+              {{ $t('results.dashboard.analyzedWith', { model }, analyzed) }}
             </p>
             <p class="mt-4 max-w-[36ch] text-xs text-on-soft/80">
               {{ $t('results.lead', { n: number(analyzed), model }, analyzed).split('. ').slice(1).join('. ') }} {{ $t('results.several') }}
@@ -280,8 +279,8 @@ function close() {
                   class="size-2 rounded-full"
                   :class="DOT[section.kind]"
                 />{{ $t(`results.kinds.${section.kind}.title`) }}
-                <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs font-normal text-fg-muted tabular-nums">{{ number(total(section)) }}</span>
               </h2>
+              <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs text-fg-muted tabular-nums">{{ number(total(section)) }}</span>
               <p class="mt-1 text-sm text-fg-muted">
                 {{ $t(`results.kinds.${section.kind}.lead`) }}
               </p>

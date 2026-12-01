@@ -41,8 +41,5 @@ const { number } = useFormat()
         />
       </div>
     </dl>
-    <p class="text-sm text-fg-muted sm:col-span-2">
-      {{ $t('landing.how.example') }}
-    </p>
   </div>
 </template>

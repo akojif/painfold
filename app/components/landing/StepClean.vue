@@ -34,8 +34,5 @@ const VALUES = [
         >{{ $t(`example.values.${item.key}`) }}</span>
       </template>
     </i18n-t>
-    <p class="mt-4 text-sm text-fg-muted">
-      {{ $t('landing.how.clean.found') }}. {{ $t('landing.how.example') }}
-    </p>
   </div>
 </template>
