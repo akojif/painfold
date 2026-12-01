@@ -225,113 +225,115 @@ async function findPersonalData() {
       :sidebar-label="$t('workspace.importSidebar')"
     >
       <template #sidebar>
-        <section aria-labelledby="sidebar-file">
-          <h2
-            id="sidebar-file"
-            class="text-sm font-medium"
-          >
-            {{ $t('file.heading') }}
-          </h2>
-          <p class="mt-1.5 flex min-w-0 text-sm">
-            <MiddleTruncate :text="table.fileName" />
-          </p>
-          <dl class="mt-2 space-y-1 text-sm">
-            <div class="flex justify-between gap-2">
-              <dt class="text-fg-muted">
-                {{ $t('file.rowsLabel') }}
-              </dt>
-              <dd class="font-mono tabular-nums">
-                {{ number(table.rows.length) }}
-              </dd>
-            </div>
-            <div class="flex justify-between gap-2">
-              <dt class="text-fg-muted">
-                {{ $t('file.columnsLabel') }}
-              </dt>
-              <dd class="font-mono tabular-nums">
-                {{ number(table.columns.length) }}
-              </dd>
-            </div>
-          </dl>
-          <p
-            v-if="isSample"
-            class="mt-2 text-sm text-fg-muted"
-          >
-            {{ $t('file.sample') }}
-          </p>
-          <p
-            v-if="table.raggedRows > 0"
-            class="mt-2 text-sm text-fg-muted"
-          >
-            {{ $t('file.ragged', { n: number(table.raggedRows) }, table.raggedRows) }}
-          </p>
-          <label
-            v-if="(table.sheetNames?.length ?? 0) > 1"
-            class="mt-2 flex items-center gap-2 text-sm"
-          >
-            <span class="text-fg-muted">{{ $t('file.sheet') }}</span>
-            <select
-              class="focus-ring h-8 min-w-0 flex-1 rounded-md border border-line-strong bg-canvas px-2 text-fg"
-              :value="table.sheetName"
-              @change="onSheet"
+        <WorkspaceSidebar current="import">
+          <section aria-labelledby="sidebar-file">
+            <h2
+              id="sidebar-file"
+              class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
             >
-              <option
-                v-for="sheet in table.sheetNames"
-                :key="sheet"
-                :value="sheet"
+              {{ $t('file.heading') }}
+            </h2>
+            <p class="mt-1.5 flex min-w-0 text-sm">
+              <MiddleTruncate :text="table.fileName" />
+            </p>
+            <dl class="mt-2 space-y-1 text-sm">
+              <div class="flex justify-between gap-2">
+                <dt class="text-fg-muted">
+                  {{ $t('file.rowsLabel') }}
+                </dt>
+                <dd class="font-mono tabular-nums">
+                  {{ number(table.rows.length) }}
+                </dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-fg-muted">
+                  {{ $t('file.columnsLabel') }}
+                </dt>
+                <dd class="font-mono tabular-nums">
+                  {{ number(table.columns.length) }}
+                </dd>
+              </div>
+            </dl>
+            <p
+              v-if="isSample"
+              class="mt-2 text-sm text-fg-muted"
+            >
+              {{ $t('file.sample') }}
+            </p>
+            <p
+              v-if="table.raggedRows > 0"
+              class="mt-2 text-sm text-fg-muted"
+            >
+              {{ $t('file.ragged', { n: number(table.raggedRows) }, table.raggedRows) }}
+            </p>
+            <label
+              v-if="(table.sheetNames?.length ?? 0) > 1"
+              class="mt-2 flex items-center gap-2 text-sm"
+            >
+              <span class="text-fg-muted">{{ $t('file.sheet') }}</span>
+              <select
+                class="focus-ring h-8 min-w-0 flex-1 rounded-md border border-line-strong bg-canvas px-2 text-fg"
+                :value="table.sheetName"
+                @change="onSheet"
               >
-                {{ sheet }}
-              </option>
-            </select>
-          </label>
-          <button
-            type="button"
-            class="press focus-ring mt-2 rounded-sm text-sm text-accent underline-offset-4 hover:underline"
-            @click="chooseAnother"
-          >
-            {{ $t('file.chooseAnother') }}
-          </button>
-        </section>
-
-        <section aria-labelledby="sidebar-personal">
-          <h2
-            id="sidebar-personal"
-            class="text-sm font-medium"
-          >
-            {{ $t('columns.byColumn.heading') }}
-          </h2>
-          <p
-            v-if="!columnCounts"
-            class="mt-1.5 text-sm text-fg-muted"
-          >
-            {{ $t('columns.byColumn.counting') }}
-          </p>
-          <p
-            v-else-if="personalColumns.length === 0"
-            class="mt-1.5 text-sm text-fg-muted"
-          >
-            {{ $t('columns.byColumn.none') }}
-          </p>
-          <ul
-            v-else
-            class="mt-1.5 space-y-1 text-sm"
-          >
-            <li
-              v-for="entry in personalColumns"
-              :key="entry.column"
-              class="flex items-baseline justify-between gap-2"
+                <option
+                  v-for="sheet in table.sheetNames"
+                  :key="sheet"
+                  :value="sheet"
+                >
+                  {{ sheet }}
+                </option>
+              </select>
+            </label>
+            <button
+              type="button"
+              class="press focus-ring mt-2 rounded-sm text-sm text-accent underline-offset-4 hover:underline"
+              @click="chooseAnother"
             >
-              <span class="min-w-0 truncate">{{ entry.name }}</span>
-              <span class="shrink-0 text-xs text-fg-muted">
-                <span
-                  v-if="entry.role !== 'scan'"
-                  :class="entry.role === 'keep' ? 'text-danger' : ''"
-                >{{ $t(`columns.roles.${entry.role}`) }}</span>
-                <span class="ml-1.5 font-mono tabular-nums">{{ number(entry.total) }}</span>
-              </span>
-            </li>
-          </ul>
-        </section>
+              {{ $t('file.chooseAnother') }}
+            </button>
+          </section>
+
+          <section aria-labelledby="sidebar-personal">
+            <h2
+              id="sidebar-personal"
+              class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
+            >
+              {{ $t('columns.byColumn.heading') }}
+            </h2>
+            <p
+              v-if="!columnCounts"
+              class="mt-1.5 text-sm text-fg-muted"
+            >
+              {{ $t('columns.byColumn.counting') }}
+            </p>
+            <p
+              v-else-if="personalColumns.length === 0"
+              class="mt-1.5 text-sm text-fg-muted"
+            >
+              {{ $t('columns.byColumn.none') }}
+            </p>
+            <ul
+              v-else
+              class="mt-1.5 space-y-1 text-sm"
+            >
+              <li
+                v-for="entry in personalColumns"
+                :key="entry.column"
+                class="flex items-baseline justify-between gap-2"
+              >
+                <span class="min-w-0 truncate">{{ entry.name }}</span>
+                <span class="shrink-0 text-xs text-fg-muted">
+                  <span
+                    v-if="entry.role !== 'scan'"
+                    :class="entry.role === 'keep' ? 'text-danger' : ''"
+                  >{{ $t(`columns.roles.${entry.role}`) }}</span>
+                  <span class="ml-1.5 font-mono tabular-nums">{{ number(entry.total) }}</span>
+                </span>
+              </li>
+            </ul>
+          </section>
+        </WorkspaceSidebar>
       </template>
 
       <div class="flex flex-1 flex-col px-4 pt-6 sm:px-6 lg:pt-8">

@@ -43,7 +43,7 @@ async function cleanFile(page: Page, file: { name: string, mimeType: string, buf
   await page.keyboard.press('r') // the email: removed
   await expect(page.locator('[data-finding][aria-current="true"]')).toContainText('192.0.2.7')
   await page.keyboard.press('k') // the IP: kept
-  await page.locator('main ol > li').first().locator('[data-offset]').filter({ hasText: 'Anna Huber' }).evaluate((element) => {
+  await page.getByRole('tabpanel', { name: 'By row' }).locator('ol > li').first().locator('[data-offset]').filter({ hasText: 'Anna Huber' }).evaluate((element) => {
     const node = element.firstChild!
     const at = node.textContent!.indexOf('Anna Huber')
     const range = document.createRange()
