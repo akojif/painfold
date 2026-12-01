@@ -21,11 +21,11 @@ How Painfold's interface is designed and written, so that every page looks and r
 
 ## Word budget
 
-Visible words in the page's main content, with disclosures collapsed, in English and German, checked by an end-to-end test:
+Visible words in the page's main content, with disclosures collapsed, in English and German, checked by an end-to-end test (`tests/e2e/word-budget.spec.ts`; today it checks the Accuracy page, the other rows are not checked yet):
 
 | Page | Budget |
 |---|---|
-| Start page (Principles and FAQ included) | 372 (half of the 745 of 2026-11-30) |
+| Start page (Principles and FAQ included) | Not in force. The budget of 372 (half of the 745 of 2026-11-30) belonged to a new start page that was not adopted; the start page keeps its content until a direction is chosen (#97, parked on 2026-12-01). |
 | Roadmap, above the columns | 150 |
 | Accuracy page, above the tables | 150 |
 | 404 | 60 |
