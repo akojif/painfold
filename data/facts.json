@@ -1,0 +1,12 @@
+{
+  "kinds": 13,
+  "kindsByRules": 11,
+  "languages": 2,
+  "aiHosts": 7,
+  "serversReceivingTheFile": 0,
+  "e2eTests": 258,
+  "unitTests": 448,
+  "areas": 12,
+  "license": "MIT",
+  "version": "0.4.1"
+}
