@@ -129,6 +129,17 @@
       "praise": "praise",
       "complaint": "complaint",
       "other": "other"
+    },
+    "dashboard": {
+      "analyzedWith": "text analyzed with {model} | texts analyzed with {model}",
+      "themes": "themes found",
+      "ofThemes": "of {n} themes",
+      "view": {
+        "label": "View",
+        "table": "Table",
+        "cards": "Cards"
+      },
+      "noQuote": "No quote found word for word."
     }
   }
 }
