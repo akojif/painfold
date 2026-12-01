@@ -10,7 +10,7 @@ Painfold cleans the file first, in your browser. It finds the personal data (nam
 
 Then, if you want, it reads the cleaned feedback with your own AI key or a local model and sorts it into what your customers are trying to get done, what frustrates them, and what they wish for: the customer side of the value proposition canvas. Every number is counted in code, every quote is verified word for word, and the report shows which channel, plan or country a theme comes from and how it changes over time.
 
-How well it works is measured on a labelled test set and published, with the known gaps: on 2026-11-30, 97 of 100 names were removed. (Check painfold.com/accuracy for the current numbers before posting.)
+How well it works is measured on a labelled test set and published, with the known gaps: on 2026-11-30, 97 % of 325 test names were removed. (Check painfold.com/accuracy for the current numbers before posting.)
 
 It is open source and free to use; the analysis costs what your AI provider charges. Try it with the built-in example, no account needed: painfold.com
 
@@ -24,7 +24,7 @@ Painfold bereinigt die Datei zuerst, im Browser. Es findet die personenbezogenen
 
 Danach kann es, wenn Sie wollen, das bereinigte Feedback mit Ihrem eigenen KI-Schlüssel oder einem lokalen Modell lesen und sortieren: Was will die Kundschaft erledigen, was stört sie, was wünscht sie sich. Jede Zahl wird im Code gezählt, jedes Zitat wörtlich geprüft, und der Bericht zeigt, aus welchem Kanal, Tarif oder Land ein Thema kommt und wie es sich über die Zeit verändert.
 
-Wie gut das funktioniert, ist an einem beschrifteten Testsatz gemessen und veröffentlicht, mit den bekannten Lücken: Am 30. November 2026 wurden 97 von 100 Namen entfernt. (Vor dem Posten die aktuellen Zahlen auf painfold.com/accuracy prüfen.)
+Wie gut das funktioniert, ist an einem beschrifteten Testsatz gemessen und veröffentlicht, mit den bekannten Lücken: Am 30. November 2026 wurden 97 % von 325 Testnamen entfernt. (Vor dem Posten die aktuellen Zahlen auf painfold.com/accuracy prüfen.)
 
 Painfold ist Open Source und kostenlos; die Analyse kostet, was Ihr KI-Anbieter verrechnet. Probieren Sie es mit dem eingebauten Beispiel, ohne Konto: painfold.com/de/
 

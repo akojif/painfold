@@ -32,7 +32,7 @@ onBeforeUnmount(() => observer?.disconnect())
       </h3>
       <span
         v-if="item.version"
-        class="mt-0.5 shrink-0 font-mono text-xs text-fg-muted"
+        class="shrink-0 rounded-full bg-tint px-2 py-0.5 font-mono text-xs text-fg-muted tabular-nums"
       >{{ item.version }}</span>
     </div>
     <p

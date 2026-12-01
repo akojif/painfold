@@ -19,7 +19,7 @@ test('the roadmap page is prerendered and shows what is released, what is being 
   await page.locator('footer').getByRole('link', { name: 'Roadmap' }).click()
   await expect(page).toHaveURL(/\/roadmap\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
-  await expect(page.getByText('Current version: v0.4.1. 1 in progress, 5 planned, and 2 ideas.')).toBeVisible()
+  await expect(page.getByText('Current version: v0.4.1. 1 in progress, 4 planned, and 3 ideas.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Released/, /^Now/, /^Next/, /^Later/, /^Ideas/])
 
   // The releases, newest first: three shown, the fourth on request.
@@ -31,11 +31,14 @@ test('the roadmap page is prerendered and shows what is released, what is being 
   await expect(page.locator('#roadmap-releases > li h3')).toHaveCount(6)
   await page.getByRole('button', { name: 'Show fewer releases' }).click()
 
-  // Now carries the current work, Next the stage after it; Later shows its four cards.
+  // Now carries the current work; Next is empty since the start page was parked (2026-12-01); Later shows its four cards.
   const now = page.getByRole('region', { name: /^Now/ })
   await expect(now.getByRole('heading', { level: 3 })).toHaveText(['Report'])
   await expect(now.getByRole('link', { name: 'Issue #215 (opens in a new tab)' })).toHaveAttribute('target', '_blank')
-  await expect(page.getByRole('region', { name: /^Next/ }).getByRole('heading', { level: 3 })).toHaveText(['New start page'])
+  const next = page.getByRole('region', { name: /^Next/ })
+  await expect(next.getByRole('heading', { level: 3 })).toHaveCount(0)
+  await expect(next.getByText('Nothing here yet')).toBeVisible()
+  await expect(page.getByRole('region', { name: /^Ideas/ }).getByRole('heading', { level: 3 })).toHaveText(['Painfold Engine', 'MCP server', 'New start page'])
   // Later holds exactly four cards now, so there is nothing to show on request.
   const later = page.getByRole('region', { name: /^Later/ })
   await expect(later.getByRole('listitem')).toHaveCount(4)
@@ -56,9 +59,10 @@ test('the roadmap page is prerendered and shows what is released, what is being 
 
 test('the German roadmap reads in German', async ({ page }) => {
   await page.goto('/de/roadmap/')
-  await expect(page.getByText('Aktuelle Version: v0.4.1. 1 in Arbeit, 5 geplant und 2 Ideen.')).toBeVisible()
+  await expect(page.getByText('Aktuelle Version: v0.4.1. 1 in Arbeit, 4 geplant und 3 Ideen.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Veröffentlicht/, /^Jetzt/, /^Als Nächstes/, /^Später/, /^Ideen/])
-  await expect(page.getByRole('region', { name: /^Als Nächstes/ }).getByRole('heading', { level: 3 })).toHaveText(['Neue Startseite'])
+  await expect(page.getByRole('region', { name: /^Als Nächstes/ }).getByText('Hier ist noch nichts')).toBeVisible()
+  await expect(page.getByRole('region', { name: /^Ideen/ }).getByRole('heading', { level: 3 })).toHaveText(['Painfold Engine', 'MCP-Server', 'Neue Startseite'])
   await expect(page.getByRole('button', { name: /weitere zeigen/ })).toHaveCount(0)
 })
 

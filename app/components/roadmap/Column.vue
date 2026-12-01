@@ -22,7 +22,7 @@ const border: Record<Column, string> = { now: 'border-accent', next: 'border-lin
         class="flex items-baseline justify-between gap-2 font-display text-md font-semibold"
       >
         {{ $t(`roadmap.horizons.${column}.name`) }}
-        <span class="font-mono text-xs font-normal text-fg-muted tabular-nums">{{ number(items.length) }}</span>
+        <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs font-normal text-fg-muted tabular-nums">{{ number(items.length) }}</span>
       </h2>
       <p class="text-sm text-fg-muted">
         {{ $t(`roadmap.horizons.${column}.hint`) }}
