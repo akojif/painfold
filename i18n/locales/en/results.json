@@ -139,7 +139,16 @@
         "table": "Table",
         "cards": "Cards"
       },
-      "noQuote": "No quote found word for word."
+      "noQuote": "No quote found word for word.",
+      "sidebar": {
+        "steps": "Steps",
+        "report": "Report",
+        "downloads": "Downloads",
+        "demoFile": "Demo, {n} tickets",
+        "sent": "left this browser",
+        "nothingSent": "No request has carried data out.",
+        "done": "done"
+      }
     }
   }
 }

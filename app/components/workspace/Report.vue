@@ -12,7 +12,7 @@ import { LOW_CONFIDENCE_BELOW } from '~~/core/ai/themes'
 import type { Theme } from '~~/core/ai/themes'
 import { ANTHROPIC_MODELS } from '~~/core/ai/providers'
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const { number, percent, decimal, date } = useFormat()
 const tagging = useTagging()
@@ -47,6 +47,27 @@ const total = (section: { main: unknown[], few: unknown[] }) => section.main.len
 const themeCount = computed(() => report.value?.sections.reduce((sum, section) => sum + total(section), 0) ?? 0)
 /** The themes as a table or as cards with their strongest quote (the dashboard prototype, #235). */
 const view = ref<'table' | 'cards'>('table')
+// The sidebar (dashboard prototype, #235): the brand block, the steps, this page's sections, the downloads, and the bytes that left the browser.
+const { sentBytes } = useNetworkLog()
+const left = computed(() => (session.revision.value, session.review.value?.counts().left ?? 0))
+const fileLabel = computed(() => session.table.value?.fileName ?? (demo.value ? t('results.dashboard.sidebar.demoFile', { n: number(Object.keys(demo.value.items).length) }) : ''))
+const STEPS = computed(() => [
+  { id: 'import', to: session.table.value ? localePath('/') : undefined, done: Boolean(session.table.value), meta: undefined as string | undefined },
+  { id: 'review', to: session.review.value ? localePath('/review') : undefined, done: Boolean(session.review.value) && left.value === 0, meta: session.review.value && left.value > 0 ? number(left.value) : undefined },
+  { id: 'analyze', to: session.review.value ? localePath('/analyze') : undefined, done: Boolean(tagging.themes.value), meta: undefined as string | undefined },
+  { id: 'report', to: localePath('/report'), done: false, meta: number(themeCount.value) },
+] as const)
+const ICONS: Record<string, string> = {
+  import: 'M8 2v8m0 0 3-3M8 10 5 7M3 11v2h10v-2',
+  review: 'M3 4.5h3M3 8h3M3 11.5h3M8 4.5h5M8 8h5M8 11.5h5',
+  analyze: 'M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM10.5 10.5 14 14',
+  report: 'M3 13V9M7 13V5M11 13V7M15 13H1',
+  segments: 'M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z',
+  trends: 'M2 11l4-4 3 3 5-6',
+  csv: 'M4 2h5l4 4v8H4zM9 2v4h4M6 10h4',
+  markdown: 'M2 12V4h2l2 3 2-3h2v8M12 4v8m0 0 2-2m-2 2-2-2',
+  file: 'M4 2h5l4 4v8H4zM9 2v4h4',
+}
 const SOFT: Record<Kind, string> = { jobs: 'bg-jobs-soft', pains: 'bg-pains-soft', gains: 'bg-gains-soft' }
 const DOT: Record<Kind, string> = { jobs: 'bg-jobs', pains: 'bg-pains', gains: 'bg-gains' }
 const level = (theme: Theme) => intensityLevel(theme.intensity)
@@ -81,13 +102,73 @@ function close() {
     :sidebar-label="$t('workspace.report.sidebar')"
   >
     <template #sidebar>
+      <!-- Brand block: the product and what is open. -->
+      <div class="flex items-center gap-2.5 px-2 pt-1">
+        <span
+          aria-hidden="true"
+          class="relative size-7 shrink-0 rounded-md bg-fg after:absolute after:inset-x-1.5 after:top-[11px] after:h-[3px] after:rounded-[1px] after:bg-canvas"
+        />
+        <span class="min-w-0">
+          <span class="block text-sm font-semibold">{{ $t('app.name') }}</span>
+          <MiddleTruncate
+            class="block text-xs text-fg-muted"
+            :text="fileLabel"
+          />
+        </span>
+      </div>
+
+      <nav
+        :aria-label="$t('nav.label')"
+        class="space-y-1"
+      >
+        <p class="px-2 text-[11px] font-medium tracking-wide text-fg-muted">
+          {{ $t('results.dashboard.sidebar.steps') }}
+        </p>
+        <ol class="space-y-0.5">
+          <li
+            v-for="step in STEPS"
+            :key="step.id"
+            :aria-current="step.id === 'report' ? 'step' : undefined"
+          >
+            <component
+              :is="step.to && step.id !== 'report' ? 'a' : 'span'"
+              :href="step.id !== 'report' ? step.to : undefined"
+              class="flex h-9 items-center gap-2.5 rounded-md px-2 text-sm"
+              :class="step.id === 'report' ? 'bg-raised font-medium text-fg shadow-raised' : step.to ? 'focus-ring text-fg-muted hover:bg-tint hover:text-fg' : 'text-fg-muted/60'"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ><path :d="ICONS[step.id]" /></svg>
+              <span class="flex-1 truncate">{{ $t(`nav.steps.${step.id}`) }}<span
+                v-if="step.done"
+                class="sr-only"
+              >, {{ $t('results.dashboard.sidebar.done') }}</span></span>
+              <svg
+                v-if="step.done"
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="size-3.5 shrink-0 fill-none stroke-current stroke-2 text-accent"
+              ><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+              <span
+                v-else-if="step.meta"
+                class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs text-fg-muted tabular-nums"
+              >{{ step.meta }}</span>
+            </component>
+          </li>
+        </ol>
+      </nav>
+
       <nav
         :aria-label="$t('results.sections')"
-        class="space-y-2"
+        class="space-y-1"
       >
-        <h2 class="text-sm font-medium">
-          {{ $t('workspace.report.onThisPage') }}
-        </h2>
+        <p class="px-2 text-[11px] font-medium tracking-wide text-fg-muted">
+          {{ $t('results.dashboard.sidebar.report') }}
+        </p>
         <ul class="space-y-0.5">
           <li
             v-for="section in report.sections"
@@ -95,89 +176,119 @@ function close() {
           >
             <a
               :href="`#${section.kind}`"
-              class="focus-ring flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-tint"
-            ><span class="flex items-center gap-2"><span
+              class="focus-ring flex h-9 items-center gap-2.5 rounded-md px-2 text-sm text-fg-muted hover:bg-tint hover:text-fg"
+            ><span
                aria-hidden="true"
-               class="size-1.5 rounded-full"
+               class="flex size-4 items-center justify-center"
+             ><span
+               class="size-2 rounded-full"
                :class="DOT[section.kind]"
-             />{{ $t(`results.kinds.${section.kind}.title`) }}</span>
-              <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs text-fg-muted tabular-nums">{{ number(total(section)) }}</span></a>
+             /></span><span class="flex-1 truncate">{{ $t(`results.kinds.${section.kind}.title`) }}</span>
+              <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs tabular-nums">{{ number(total(section)) }}</span></a>
           </li>
           <li v-if="hasSegments">
             <a
               href="#segments"
-              class="focus-ring flex items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-tint"
-            >{{ $t('results.segments.title') }}</a>
+              class="focus-ring flex h-9 items-center gap-2.5 rounded-md px-2 text-sm text-fg-muted hover:bg-tint hover:text-fg"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
+            ><path :d="ICONS.segments" /></svg>{{ $t('results.segments.title') }}</a>
           </li>
           <li v-if="hasTrends">
             <a
               href="#trends"
-              class="focus-ring flex items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-tint"
-            >{{ $t('results.trends.title') }}</a>
+              class="focus-ring flex h-9 items-center gap-2.5 rounded-md px-2 text-sm text-fg-muted hover:bg-tint hover:text-fg"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ><path :d="ICONS.trends" /></svg>{{ $t('results.trends.title') }}</a>
           </li>
         </ul>
       </nav>
 
       <section
-        class="space-y-2 text-sm"
+        class="space-y-1"
         aria-labelledby="report-export"
       >
         <h2
           id="report-export"
-          class="font-medium"
+          class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
         >
-          {{ $t('results.export.title') }}
+          {{ $t('results.dashboard.sidebar.downloads') }}
         </h2>
-        <p class="text-fg-muted">
-          {{ $t('results.export.body') }}
-        </p>
-        <div class="flex flex-col items-start gap-2">
-          <button
-            type="button"
-            class="focus-ring press inline-flex h-9 items-center rounded-md border border-line-strong bg-canvas px-3.5 font-medium hover:border-fg"
-            @click="reportExport.downloadThemes()"
-          >
-            {{ $t('results.export.themes') }}
-          </button>
-          <button
-            type="button"
-            class="focus-ring press inline-flex h-9 items-center rounded-md border border-line-strong bg-canvas px-3.5 font-medium hover:border-fg"
-            @click="reportExport.downloadReport()"
-          >
-            {{ $t('results.export.report') }}
-          </button>
-        </div>
+        <ul class="space-y-0.5">
+          <li>
+            <button
+              type="button"
+              class="focus-ring press flex h-9 w-full items-center gap-2.5 rounded-md px-2 text-left text-sm text-fg-muted hover:bg-tint hover:text-fg"
+              @click="reportExport.downloadThemes()"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
+                stroke-linejoin="round"
+              ><path :d="ICONS.csv" /></svg>{{ $t('results.export.themes') }}
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="focus-ring press flex h-9 w-full items-center gap-2.5 rounded-md px-2 text-left text-sm text-fg-muted hover:bg-tint hover:text-fg"
+              @click="reportExport.downloadReport()"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ><path :d="ICONS.markdown" /></svg>{{ $t('results.export.report') }}
+            </button>
+          </li>
+          <li v-if="session.review.value">
+            <button
+              type="button"
+              class="focus-ring press flex h-9 w-full items-center gap-2.5 rounded-md px-2 text-left text-sm text-fg-muted hover:bg-tint hover:text-fg"
+              @click="cleanedFile.download()"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
+                stroke-linejoin="round"
+              ><path :d="ICONS.file" /></svg>{{ $t('review.downloadFile') }}
+            </button>
+          </li>
+        </ul>
       </section>
 
-      <!-- Many people also want the cleaned file itself; the report offers it too (#142). -->
-      <section
-        v-if="session.review.value"
-        class="space-y-2 text-sm lg:mt-auto lg:border-t lg:border-line lg:pt-4"
-        aria-labelledby="cleaned-file"
-      >
-        <h2
-          id="cleaned-file"
-          class="font-medium"
-        >
-          {{ $t('results.download.title') }}
-        </h2>
-        <p class="text-fg-muted">
-          {{ $t('results.download.body') }}
+      <!-- The bytes that left the browser, mirrored from the header: the one figure this product is about. -->
+      <div class="rounded-md border border-line bg-canvas p-3 lg:mt-auto">
+        <p class="flex items-center justify-between text-xs text-fg-muted">
+          <span>{{ $t('header.outbound') }}</span>
+          <span
+            aria-hidden="true"
+            class="size-1.5 rounded-full bg-accent"
+          />
         </p>
-        <button
-          type="button"
-          class="focus-ring press inline-flex h-9 items-center rounded-md border border-line-strong bg-canvas px-3.5 font-medium hover:border-fg"
-          aria-describedby="cleaned-file-name"
-          @click="cleanedFile.download()"
-        >
-          {{ $t('review.downloadFile') }}
-        </button>
-        <MiddleTruncate
-          id="cleaned-file-name"
-          class="font-mono text-xs text-fg-muted"
-          :text="cleanedFile.fileName.value"
+        <p class="mt-1.5 font-mono text-lg font-medium tabular-nums">
+          {{ $t('header.bytes', { n: number(sentBytes) }, sentBytes) }}
+        </p>
+        <ChartBar
+          class="mt-2"
+          tone="accent"
+          :value="0"
         />
-      </section>
+        <p class="mt-2 text-xs text-fg-muted">
+          {{ sentBytes === 0 ? $t('results.dashboard.sidebar.nothingSent') : '' }}
+        </p>
+      </div>
     </template>
 
     <div
