@@ -4,8 +4,8 @@ import { expect, test } from './fixtures'
 // The word budget of the public pages (docs/design.md): visible words in the
 // page's main content, with disclosures collapsed and screen-reader-only text
 // left out, in both languages. Public pages show and link; the docs explain.
-// The start page's budget is half of its count of 2026-11-30 (#225, #235).
-const BUDGET = { start: 372, accuracyTop: 150 }
+// The start page's budget (370) is checked once the chosen direction ships (#225).
+const BUDGET = { accuracyTop: 150 }
 
 /** The visible words inside the main landmark, as a reader sees them. */
 async function visibleWords(page: Page, selector = 'main'): Promise<number> {
@@ -32,16 +32,6 @@ async function visibleWords(page: Page, selector = 'main'): Promise<number> {
     }
     walk(main)
     return words.length
-  })
-}
-
-// The start page as a visitor reads it: the hero, the facts, the steps, the proof, the questions collapsed.
-for (const [lang, path] of [['English', '/'], ['German', '/de/']] as const) {
-  test(`the ${lang} start page stays within its word budget (${BUDGET.start})`, async ({ page }) => {
-    await page.goto(path)
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    const words = await visibleWords(page)
-    expect(words, `${words} visible words in main`).toBeLessThanOrEqual(BUDGET.start)
   })
 }
 

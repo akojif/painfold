@@ -144,24 +144,82 @@ async function findPersonalData() {
 
     <!-- One grid: on small screens headline, actions, example, then the rest; from lg two columns, the example on the right. -->
     <template v-if="!table">
-      <LandingStart
+      <section
+        class="grid flex-1 content-center gap-y-10 bg-[radial-gradient(55%_60%_at_78%_8%,var(--color-hero-light),transparent_70%)] bg-no-repeat lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0"
+      >
+        <div class="max-w-xl lg:col-start-1 lg:row-start-1 lg:self-end">
+          <h1 class="text-2xl font-semibold text-balance sm:text-3xl">
+            {{ $t('start.headline') }}
+          </h1>
+          <p class="mt-4 max-w-[52ch] text-md text-fg-muted">
+            {{ $t('start.subline') }}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              class="press focus-ring h-10 rounded-md bg-fg px-4 font-medium text-canvas hover:opacity-90"
+              @click="onChoose"
+            >
+              {{ $t('start.choose') }}
+            </button>
+            <button
+              type="button"
+              class="press focus-ring h-10 rounded-md border border-line-strong px-4 font-medium hover:border-fg"
+              @click="onExample"
+            >
+              {{ $t('start.example.button') }}
+            </button>
+          </div>
+
+          <p
+            v-if="reading"
+            class="mt-5 text-sm text-fg-muted"
+            aria-live="polite"
+          >
+            {{ $t('start.reading', { name: reading }) }}
+          </p>
+        </div>
+
+        <!-- The promise drawn: a dashed boundary that nothing crosses, with the live example inside (#97). -->
+        <div
+          role="group"
+          class="rounded-md border border-dashed border-line-strong p-3 sm:p-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
+          aria-labelledby="boundary-label"
+        >
+          <p
+            id="boundary-label"
+            class="mb-3 flex items-center gap-2 text-sm font-medium"
+          >
+            <span
+              aria-hidden="true"
+              class="size-1.5 rounded-full bg-accent"
+            />
+            {{ $t('landing.boundary.label') }}
+          </p>
+          <ExamplePanel />
+          <p class="mt-3 text-sm text-fg-muted">
+            {{ $t('landing.boundary.note') }}
+          </p>
+        </div>
+
+        <div class="max-w-xl lg:col-start-1 lg:row-start-2 lg:self-start">
+          <PrivacyNotice class="lg:mt-6" />
+        </div>
+
+        <SmallScreenSheet ref="smallScreenSheet" />
+        <ExampleDialog
+          ref="exampleDialog"
+          @sample="onSample"
+          @demo="onDemo"
+        />
+      </section>
+      <LandingSections
         @choose="onChoose"
         @example="onExample"
       />
-      <p
-        v-if="reading"
-        class="mt-5 text-sm text-fg-muted"
-        aria-live="polite"
-      >
-        {{ $t('start.reading', { name: reading }) }}
-      </p>
-      <SmallScreenSheet ref="smallScreenSheet" />
-      <ExampleDialog
-        ref="exampleDialog"
-        @sample="onSample"
-        @demo="onDemo"
-      />
     </template>
+
     <WorkspaceBody
       v-else
       :sidebar-label="$t('workspace.importSidebar')"
