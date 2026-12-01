@@ -89,6 +89,37 @@
       "new": "new",
       "noForecast": "A change between two periods, never a forecast."
     },
+    "summary": {
+      "title": "Three findings",
+      "lead": "Chosen by the counts, not written by the AI.",
+      "topPain": "The most frequent pain: “{name}”, in {n} of {total} texts ({share}).",
+      "topJob": "The most frequent job: “{name}”, in {n} texts ({share}).",
+      "topGain": "The most wished-for gain: “{name}”, in {n} texts ({share}).",
+      "growing": "Growing: “{name}” went from {before} to {after} texts between the last two periods.",
+      "isNew": "New: “{name}” appears in {after} texts in the last period and in none before.",
+      "open": "Open “{name}”"
+    },
+    "opportunities": {
+      "title": "Opportunities",
+      "lead": "The strongest pains and gains as questions for your value map, with a suggested next step. Suggestions from the counts: what to build stays with your team.",
+      "question": {
+        "pains": "How might we take away “{name}”?",
+        "gains": "How might we give customers “{name}”?"
+      },
+      "basis": "{n} texts ({share}), {intensity}",
+      "next": "Suggested next step",
+      "step": {
+        "investigate": "Investigate",
+        "quickFix": "Quick fix",
+        "roadmap": "Roadmap candidate"
+      },
+      "why": {
+        "investigate": "Talk to a few of these customers before deciding.",
+        "quickFix": "Few texts, mildly felt: a small change may close it.",
+        "roadmap": "Widespread and strongly felt: worth a place on the roadmap."
+      },
+      "none": "No pain or gain has enough texts for a question yet."
+    },
     "export": {
       "title": "Export",
       "body": "The themes per text as a CSV, and this report as Markdown, from the cleaned text and the counts only. Never the original values.",
