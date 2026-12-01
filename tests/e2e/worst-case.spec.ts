@@ -98,7 +98,7 @@ test('long file names and links keep their end visible, with the full text as a 
 test.describe('at 768px', () => {
   test.use({ viewport: { width: 768, height: 900 } })
 
-  test('the workspace top bar keeps the steps on one row, in English and German, without scrolling sideways', async ({ page }) => {
+  test('the workspace keeps the steps on one row above the page, in English and German, without scrolling sideways', async ({ page }) => {
     await open(page, FILES.worst)
     for (const [language, steps] of [['EN', 'Steps'], ['DE', 'Schritte']] as const) {
       if (language === 'DE') await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()

@@ -87,39 +87,41 @@ function downloadReport() {
     :sidebar-label="$t('workspace.download.sidebar')"
   >
     <template #sidebar>
-      <section aria-labelledby="download-file">
-        <h2
-          id="download-file"
-          class="text-sm font-medium"
-        >
-          {{ $t('file.heading') }}
-        </h2>
-        <p class="mt-1.5 flex min-w-0 text-sm">
-          <MiddleTruncate :text="table.fileName" />
-        </p>
-        <dl class="mt-2 space-y-1 text-sm">
-          <div class="flex justify-between gap-2">
-            <dt class="text-fg-muted">
-              {{ $t('file.rowsLabel') }}
-            </dt>
-            <dd class="font-mono tabular-nums">
-              {{ number(table.rows.length) }}
-            </dd>
-          </div>
-        </dl>
-        <NuxtLink
-          :to="localePath('/review')"
-          class="focus-ring mt-2 inline-block rounded-sm text-sm text-accent underline-offset-4 hover:underline"
-        >
-          {{ $t('download.back') }}
-        </NuxtLink>
-      </section>
+      <WorkspaceSidebar current="review">
+        <section aria-labelledby="download-file">
+          <h2
+            id="download-file"
+            class="text-sm font-medium"
+          >
+            {{ $t('file.heading') }}
+          </h2>
+          <p class="mt-1.5 flex min-w-0 text-sm">
+            <MiddleTruncate :text="table.fileName" />
+          </p>
+          <dl class="mt-2 space-y-1 text-sm">
+            <div class="flex justify-between gap-2">
+              <dt class="text-fg-muted">
+                {{ $t('file.rowsLabel') }}
+              </dt>
+              <dd class="font-mono tabular-nums">
+                {{ number(table.rows.length) }}
+              </dd>
+            </div>
+          </dl>
+          <NuxtLink
+            :to="localePath('/review')"
+            class="focus-ring mt-2 inline-block rounded-sm text-sm text-accent underline-offset-4 hover:underline"
+          >
+            {{ $t('download.back') }}
+          </NuxtLink>
+        </section>
 
-      <div class="space-y-2 border-line text-sm text-fg-muted md:col-span-2 lg:mt-auto lg:border-t lg:pt-4">
-        <p>{{ $t('download.reportExplain') }}</p>
-        <p>{{ $t('download.mapStays') }}</p>
-        <p>{{ $t('review.limits') }}</p>
-      </div>
+        <div class="space-y-2 border-line text-sm text-fg-muted md:col-span-2 lg:mt-auto lg:border-t lg:pt-4">
+          <p>{{ $t('download.reportExplain') }}</p>
+          <p>{{ $t('download.mapStays') }}</p>
+          <p>{{ $t('review.limits') }}</p>
+        </div>
+      </WorkspaceSidebar>
     </template>
 
     <div class="max-w-2xl px-4 pt-6 pb-16 sm:px-6 lg:pt-8">

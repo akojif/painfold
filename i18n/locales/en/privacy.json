@@ -208,8 +208,7 @@
       "ollama": "Nothing leaves this computer.",
       "openai": "OpenAI says data sent to its API is not used to train its models and is kept for abuse monitoring for up to 30 days (its data controls, checked on 19 November 2026).",
       "xai": "xAI says it never trains on API inputs or outputs without permission and keeps them for 30 days (its security FAQ, checked on 19 November 2026).",
-      "mistral": "Mistral may use API data for training unless the account's \"Anonymous improvement data\" setting is off (its help article, checked on 13 November 2026). Confirm below that it is off.",
-      "azure": "Microsoft says prompts and completions are not used to train the base models and are not available to OpenAI; it publishes no default retention period, so check your Azure agreement (its data-privacy page, checked on 19 November 2026)."
+      "mistral": "Mistral may use API data for training unless the account's \"Anonymous improvement data\" setting is off (its help article, checked on 13 November 2026). Confirm below that it is off."
     },
     "notSent": "Not sent",
     "notSentValue": "Your file, the personal data you removed, the column names, short values such as a channel or a plan, and the columns you kept as they are.",

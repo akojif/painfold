@@ -10,7 +10,6 @@
       "openai": "OpenAI",
       "xai": "xAI",
       "mistral": "Mistral",
-      "azure": "Azure OpenAI",
       "ollama": "Auf diesem Computer (Ollama)"
     },
     "model": "Modell",
@@ -125,8 +124,7 @@
       "ollama": "Ollama-FAQ",
       "openai": "OpenAI, Datenkontrollen in der API",
       "xai": "xAI, FAQ zur API-Sicherheit",
-      "mistral": "Mistral, Widerspruch gegen Training",
-      "azure": "Microsoft, Daten, Datenschutz und Sicherheit für Azure OpenAI"
+      "mistral": "Mistral, Widerspruch gegen Training"
     },
     "notEvaluated": "Nicht bewertet: Die veröffentlichte Genauigkeit von Painfold gilt für Claude Haiku 5.5 mit Prompt-Version 1.",
     "models": {
@@ -136,15 +134,6 @@
       "pick": "Modell wählen",
       "none": "Für diesen Schlüssel kamen keine Modelle zurück.",
       "note": "Die Modelle, die dieser Schlüssel nutzen kann, wie der Anbieter sie auflistet."
-    },
-    "azure": {
-      "resource": "Ressourcenname",
-      "resourceNote": "Der erste Teil von {host}, Ihre eigene Ressource. Nichts anderes wird aufgerufen.",
-      "resourceInvalid": "Ein Ressourcenname enthält nur Buchstaben, Ziffern und Bindestriche.",
-      "deployment": "Name des Deployments",
-      "deploymentNote": "Das Deployment in dieser Ressource, das Painfold aufruft; wird als Modell gesendet.",
-      "model": "Modell dahinter",
-      "modelNote": "Painfold kann es nicht aus dem Deployment lesen; es nennt es nur im Bericht."
     },
     "keyGet": "API-Schlüssel bei {provider} holen",
     "blocked": "{provider} war nicht erreichbar. Entweder wurde die Anfrage für Browser blockiert, was {provider} nicht dokumentiert, oder Ihre Verbindung ist unterbrochen."
