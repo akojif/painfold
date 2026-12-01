@@ -439,7 +439,7 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
     </section>
 
     <AccuracyAnalysis
-      class="mt-10"
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
       :published="analysis"
       :language="language"
     />
