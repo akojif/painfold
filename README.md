@@ -2,7 +2,7 @@
 
 Find what hurts your customers, without exposing who they are. **[painfold.com](https://painfold.com)**
 
-**Cleaning runs entirely in your browser and needs no key.** Painfold finds and removes personal data from customer feedback without uploading the file anywhere. **Analysis needs your own API key for Anthropic, OpenAI, xAI, Mistral or your own Azure OpenAI resource, or a local Ollama model.** With a key, only the cleaned text you approve is sent, straight from your browser to that provider. With Ollama, nothing leaves your computer. ([How we prove it](docs/privacy.md#how-we-prove-it))
+**Cleaning runs entirely in your browser and needs no key.** Painfold finds and removes personal data from customer feedback without uploading the file anywhere. **Analysis needs your own API key for Anthropic, OpenAI, xAI or Mistral, or a local Ollama model.** With a key, only the cleaned text you approve is sent, straight from your browser to that provider. With Ollama, nothing leaves your computer. ([How we prove it](docs/privacy.md#how-we-prove-it))
 
 ![Painfold cleaning the sample file: the column step, downloading the name model once, finding personal data and names, reviewing values by value and by row, and the download step](docs/media/demo.gif)
 
@@ -26,7 +26,7 @@ More in [docs/how-it-works.md](docs/how-it-works.md).
 
 - Your file never leaves your browser. There is no server that receives it. An end-to-end test checks it, and every end-to-end test fails if the page contacts another site ([How we prove it](docs/privacy.md#how-we-prove-it)).
 - No cookies, no analytics, no tracking.
-- Only cleaned text is sent to an AI, after you have reviewed it, and only to the one you choose: your own API key (Anthropic, OpenAI, xAI, Mistral or your Azure OpenAI resource) or a local model with Ollama.
+- Only cleaned text is sent to an AI, after you have reviewed it, and only to the one you choose: your own API key (Anthropic, OpenAI, xAI or Mistral) or a local model with Ollama.
 - Painfold keeps your theme and language choice in this browser. If you tick "Remember on this device", it also keeps your API key there, and nowhere else. The name model, if you download it, is kept there too, and the browser keeps each page's scroll position for the current tab. Never your file or findings.
 
 Details, including a data-flow diagram, what you download, the tests behind each claim and what Painfold doesn't protect against: [docs/privacy.md](docs/privacy.md). To report a privacy or security problem privately, see [SECURITY.md](SECURITY.md).

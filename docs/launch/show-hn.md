@@ -14,7 +14,7 @@ URL: https://painfold.com
 
 Painfold takes a CSV or Excel export of customer feedback (support tickets, survey comments, reviews), finds the personal data in it (names, emails, phone numbers, IBANs, Austrian social security numbers, addresses, dates of birth, and more) and replaces each value with a placeholder like [NAME_1]. You review every finding, then download the cleaned file. All of that runs in the browser: there is no server that receives the file, and the site's content security policy allows requests to no host but the site itself and, if you choose one, your own AI provider.
 
-The analysis is optional. With your own API key (Anthropic, OpenAI, xAI, Mistral, or an Azure OpenAI resource you own) or Ollama on your machine, the cleaned text goes straight from the browser to that provider, which tags each text with the customer's jobs, pains and gains. Every count in the report is made in code, and every quote is checked word for word against the cleaned text before it is shown.
+The analysis is optional. With your own API key (Anthropic, OpenAI, xAI or Mistral) or Ollama on your machine, the cleaned text goes straight from the browser to that provider, which tags each text with the customer's jobs, pains and gains. Every count in the report is made in code, and every quote is checked word for word against the cleaned text before it is shown.
 
 Some details that may interest this crowd:
 
