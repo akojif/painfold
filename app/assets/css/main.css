@@ -6,7 +6,7 @@
  */
 @import "tailwindcss";
 
-/* Fonts: Geist for text, Sora for page and section headings, Geist Mono for tokens; self-hosted, SIL Open Font License (see OFL.txt next to each file). */
+/* Fonts: Geist for text, Bricolage Grotesque for headings and big figures, Geist Mono for tokens, counts and bytes; self-hosted, SIL Open Font License (see OFL.txt next to each file). */
 
 @font-face {
   font-family: "Geist";
@@ -26,20 +26,20 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Sora";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
   font-display: swap;
-  font-weight: 100 800;
-  src: url("../fonts/sora/sora-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  src: url("../fonts/bricolage/bricolage-latin-wght-normal.woff2") format("woff2-variations");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Sora";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
   font-display: swap;
-  font-weight: 100 800;
-  src: url("../fonts/sora/sora-latin-ext-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  src: url("../fonts/bricolage/bricolage-latin-ext-wght-normal.woff2") format("woff2-variations");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -67,55 +67,71 @@
  * one `--pf-light-*` / `--pf-dark-*: #rrggbb;` per line.
  */
 :root {
-  --pf-light-canvas: #FFFFFF;        /* page */
-  --pf-light-surface: #F7F8FA;       /* panels, lists, the side of a split view */
-  --pf-light-tint: #EEF1F5;          /* a fill that groups or selects: a selected row, a filter on hover, a track */
-  --pf-light-raised: #FFFFFF;        /* things that float above the page: toasts (the page is already white) */
-  --pf-light-raised-line: #CDD3DC;   /* their border, stronger than a hairline */
-  --pf-light-line: #E4E7EC;          /* hairline borders and dividers */
-  --pf-light-line-strong: #7D8796;   /* borders of inputs and controls (3:1) */
-  --pf-light-fg: #111827;            /* text */
-  --pf-light-fg-muted: #5B6472;      /* secondary text */
-  --pf-light-accent: #0F766E;        /* the one accent: links, focus, progress, the current stage */
+  --pf-light-canvas: #F6F5F0;          /* the page: warm paper in light, ink in dark */
+  --pf-light-surface: #FFFFFF;         /* cards, lists, mockup windows */
+  --pf-light-tint: #ECEAE3;            /* a fill that groups or selects: a selected row, a filter on hover, a track */
+  --pf-light-raised: #FFFFFF;          /* things that float above the page: toasts, popovers */
+  --pf-light-raised-line: #CFCBC0;     /* their border, stronger than a hairline */
+  --pf-light-line: #E3E0D7;            /* hairline borders and dividers */
+  --pf-light-line-strong: #767C86;     /* borders of inputs and controls (3:1) */
+  --pf-light-fg: #10161F;              /* text */
+  --pf-light-fg-muted: #5B6472;        /* secondary text */
+  --pf-light-accent: #0F766E;          /* teal, the one accent: links, focus, progress, "cleaned" */
   --pf-light-on-accent: #FFFFFF;
-  --pf-light-danger: #B91C1C;        /* errors and risks only */
-  --pf-light-chart-bar: #5B6472;    /* charts: a magnitude bar (one neutral hue; accent and danger stay for status), 3:1 on every surface and its track */
-  --pf-light-chart-track: #E4E7EC;  /* charts: the track behind a bar */
+  --pf-light-danger: #B91C1C;          /* errors and risks only */
   --pf-light-on-danger: #FFFFFF;
-  --pf-light-pending: #FEF3C7;       /* personal data waiting for review (soft amber) */
-  --pf-light-pending-line: #B45309;  /* its underline, so colour is not the only cue */
-  --pf-light-on-pending: #111827;
-  --pf-light-token: #111827;         /* placeholder tokens such as [EMAIL_1] */
-  --pf-light-on-token: #F7F8FA;
-  --pf-light-jobs: #1D3FC9;          /* category colours (docs/design.md): jobs, pains and gains in every chart, bar, dot and tag */
-  --pf-light-pains: #7A2E5B;
-  --pf-light-gains: #7E9240;
-  --pf-light-hero-light: #E9F3F2;    /* the one atmospheric light: the hero of the start page only (accent at 9 % on the canvas) */
+  --pf-light-chart-bar: #5B6472;       /* charts: a magnitude bar in one neutral hue */
+  --pf-light-chart-track: #E3E0D7;     /* charts: the track behind a bar */
+  --pf-light-pending: #FCE7B0;         /* amber: personal data found, waiting for review */
+  --pf-light-pending-line: #B45309;    /* its underline and mark, so colour is not the only cue */
+  --pf-light-on-pending: #10161F;
+  --pf-light-token: #0F9B8A;           /* placeholder chips such as [EMAIL_1]: teal means cleaned, in both themes (darker on paper for 3:1) */
+  --pf-light-on-token: #0C1117;
+  --pf-light-jobs: #2F5FD0;            /* category colours (docs/design.md): jobs, pains and gains, always with a label */
+  --pf-light-pains: #A02479;
+  --pf-light-gains: #17552E;
+  --pf-light-band: #0C1117;            /* the contrasting band of the public pages: ink on paper, paper on ink */
+  --pf-light-on-band: #E8EDF3;         /* text on the band */
+  --pf-light-band-muted: #9AA6B6;      /* secondary text on the band */
+  --pf-light-band-line: #263140;       /* hairlines on the band */
+  --pf-light-band-surface: #151C26;    /* cards on the band */
+  --pf-light-teal-band: #0F5F58;       /* the one teal band: the proof section */
+  --pf-light-on-teal-band: #FFFFFF;    /* text on the teal band */
+  --pf-light-teal-band-muted: #BFE9E3; /* secondary text on the teal band */
+  --pf-light-hero-light: #E4F1EE;      /* the one atmospheric light: the hero of the start page only */
 
-  --pf-dark-canvas: #11161F;
-  --pf-dark-surface: #161C27;
-  --pf-dark-tint: #1C2330;
-  --pf-dark-raised: #222A37;
-  --pf-dark-raised-line: #3A4556;
-  --pf-dark-line: #232B38;
-  --pf-dark-line-strong: #6B7789;
-  --pf-dark-fg: #E6EAF0;
-  --pf-dark-fg-muted: #94A0B0;
+  --pf-dark-canvas: #0C1117;
+  --pf-dark-surface: #151C26;
+  --pf-dark-tint: #1C2532;
+  --pf-dark-raised: #1A2230;
+  --pf-dark-raised-line: #34404F;
+  --pf-dark-line: #263140;
+  --pf-dark-line-strong: #6F7D90;
+  --pf-dark-fg: #E8EDF3;
+  --pf-dark-fg-muted: #9AA6B6;
   --pf-dark-accent: #2DD4BF;
-  --pf-dark-on-accent: #11161F;
+  --pf-dark-on-accent: #0C1117;
   --pf-dark-danger: #F87171;
-  --pf-dark-chart-bar: #94A0B0;
-  --pf-dark-chart-track: #2A3341;
-  --pf-dark-on-danger: #11161F;
-  --pf-dark-pending: #3B2F12;
-  --pf-dark-pending-line: #F59E0B;
-  --pf-dark-on-pending: #E6EAF0;
-  --pf-dark-token: #E6EAF0;
-  --pf-dark-on-token: #11161F;
-  --pf-dark-jobs: #4076F5;
-  --pf-dark-pains: #F2A6F6;
-  --pf-dark-gains: #CFE57A;
-  --pf-dark-hero-light: #142B31;
+  --pf-dark-on-danger: #0C1117;
+  --pf-dark-chart-bar: #9AA6B6;
+  --pf-dark-chart-track: #263140;
+  --pf-dark-pending: #4A3A14;
+  --pf-dark-pending-line: #F5B841;
+  --pf-dark-on-pending: #E8EDF3;
+  --pf-dark-token: #2DD4BF;
+  --pf-dark-on-token: #0C1117;
+  --pf-dark-jobs: #8AB4FF;
+  --pf-dark-pains: #E0629F;
+  --pf-dark-gains: #64A33A;
+  --pf-dark-band: #F6F5F0;
+  --pf-dark-on-band: #10161F;
+  --pf-dark-band-muted: #5B6472;
+  --pf-dark-band-line: #E3E0D7;
+  --pf-dark-band-surface: #FFFFFF;
+  --pf-dark-teal-band: #0F5F58;
+  --pf-dark-on-teal-band: #FFFFFF;
+  --pf-dark-teal-band-muted: #BFE9E3;
+  --pf-dark-hero-light: #12302E;
 }
 
 /* Light is the default; "System" follows the OS; data-theme on <html> overrides both. */
@@ -132,20 +148,28 @@
   --pf-fg: var(--pf-light-fg);
   --pf-fg-muted: var(--pf-light-fg-muted);
   --pf-accent: var(--pf-light-accent);
-  --pf-jobs: var(--pf-light-jobs);
-  --pf-pains: var(--pf-light-pains);
-  --pf-gains: var(--pf-light-gains);
-  --pf-hero-light: var(--pf-light-hero-light);
   --pf-on-accent: var(--pf-light-on-accent);
   --pf-danger: var(--pf-light-danger);
+  --pf-on-danger: var(--pf-light-on-danger);
   --pf-chart-bar: var(--pf-light-chart-bar);
   --pf-chart-track: var(--pf-light-chart-track);
-  --pf-on-danger: var(--pf-light-on-danger);
   --pf-pending: var(--pf-light-pending);
   --pf-pending-line: var(--pf-light-pending-line);
   --pf-on-pending: var(--pf-light-on-pending);
   --pf-token: var(--pf-light-token);
   --pf-on-token: var(--pf-light-on-token);
+  --pf-jobs: var(--pf-light-jobs);
+  --pf-pains: var(--pf-light-pains);
+  --pf-gains: var(--pf-light-gains);
+  --pf-band: var(--pf-light-band);
+  --pf-on-band: var(--pf-light-on-band);
+  --pf-band-muted: var(--pf-light-band-muted);
+  --pf-band-line: var(--pf-light-band-line);
+  --pf-band-surface: var(--pf-light-band-surface);
+  --pf-teal-band: var(--pf-light-teal-band);
+  --pf-on-teal-band: var(--pf-light-on-teal-band);
+  --pf-teal-band-muted: var(--pf-light-teal-band-muted);
+  --pf-hero-light: var(--pf-light-hero-light);
   --pf-shadow-color: 17 24 39;
 }
 
@@ -162,20 +186,28 @@
     --pf-fg: var(--pf-dark-fg);
     --pf-fg-muted: var(--pf-dark-fg-muted);
     --pf-accent: var(--pf-dark-accent);
-    --pf-jobs: var(--pf-dark-jobs);
-    --pf-pains: var(--pf-dark-pains);
-    --pf-gains: var(--pf-dark-gains);
-    --pf-hero-light: var(--pf-dark-hero-light);
     --pf-on-accent: var(--pf-dark-on-accent);
     --pf-danger: var(--pf-dark-danger);
+    --pf-on-danger: var(--pf-dark-on-danger);
     --pf-chart-bar: var(--pf-dark-chart-bar);
     --pf-chart-track: var(--pf-dark-chart-track);
-    --pf-on-danger: var(--pf-dark-on-danger);
     --pf-pending: var(--pf-dark-pending);
     --pf-pending-line: var(--pf-dark-pending-line);
     --pf-on-pending: var(--pf-dark-on-pending);
     --pf-token: var(--pf-dark-token);
     --pf-on-token: var(--pf-dark-on-token);
+    --pf-jobs: var(--pf-dark-jobs);
+    --pf-pains: var(--pf-dark-pains);
+    --pf-gains: var(--pf-dark-gains);
+    --pf-band: var(--pf-dark-band);
+    --pf-on-band: var(--pf-dark-on-band);
+    --pf-band-muted: var(--pf-dark-band-muted);
+    --pf-band-line: var(--pf-dark-band-line);
+    --pf-band-surface: var(--pf-dark-band-surface);
+    --pf-teal-band: var(--pf-dark-teal-band);
+    --pf-on-teal-band: var(--pf-dark-on-teal-band);
+    --pf-teal-band-muted: var(--pf-dark-teal-band-muted);
+    --pf-hero-light: var(--pf-dark-hero-light);
     --pf-shadow-color: 0 0 0;
   }
 }
@@ -192,20 +224,28 @@
   --pf-fg: var(--pf-dark-fg);
   --pf-fg-muted: var(--pf-dark-fg-muted);
   --pf-accent: var(--pf-dark-accent);
-  --pf-jobs: var(--pf-dark-jobs);
-  --pf-pains: var(--pf-dark-pains);
-  --pf-gains: var(--pf-dark-gains);
-  --pf-hero-light: var(--pf-dark-hero-light);
   --pf-on-accent: var(--pf-dark-on-accent);
   --pf-danger: var(--pf-dark-danger);
+  --pf-on-danger: var(--pf-dark-on-danger);
   --pf-chart-bar: var(--pf-dark-chart-bar);
   --pf-chart-track: var(--pf-dark-chart-track);
-  --pf-on-danger: var(--pf-dark-on-danger);
   --pf-pending: var(--pf-dark-pending);
   --pf-pending-line: var(--pf-dark-pending-line);
   --pf-on-pending: var(--pf-dark-on-pending);
   --pf-token: var(--pf-dark-token);
   --pf-on-token: var(--pf-dark-on-token);
+  --pf-jobs: var(--pf-dark-jobs);
+  --pf-pains: var(--pf-dark-pains);
+  --pf-gains: var(--pf-dark-gains);
+  --pf-band: var(--pf-dark-band);
+  --pf-on-band: var(--pf-dark-on-band);
+  --pf-band-muted: var(--pf-dark-band-muted);
+  --pf-band-line: var(--pf-dark-band-line);
+  --pf-band-surface: var(--pf-dark-band-surface);
+  --pf-teal-band: var(--pf-dark-teal-band);
+  --pf-on-teal-band: var(--pf-dark-on-teal-band);
+  --pf-teal-band-muted: var(--pf-dark-teal-band-muted);
+  --pf-hero-light: var(--pf-dark-hero-light);
   --pf-shadow-color: 0 0 0;
 }
 
@@ -232,10 +272,6 @@
   --color-fg: var(--pf-fg);
   --color-fg-muted: var(--pf-fg-muted);
   --color-accent: var(--pf-accent);
-  --color-jobs: var(--pf-jobs);
-  --color-pains: var(--pf-pains);
-  --color-gains: var(--pf-gains);
-  --color-hero-light: var(--pf-hero-light);
   --color-on-accent: var(--pf-on-accent);
   --color-danger: var(--pf-danger);
   --color-on-danger: var(--pf-on-danger);
@@ -246,11 +282,23 @@
   --color-on-pending: var(--pf-on-pending);
   --color-token: var(--pf-token);
   --color-on-token: var(--pf-on-token);
+  --color-jobs: var(--pf-jobs);
+  --color-pains: var(--pf-pains);
+  --color-gains: var(--pf-gains);
+  --color-band: var(--pf-band);
+  --color-on-band: var(--pf-on-band);
+  --color-band-muted: var(--pf-band-muted);
+  --color-band-line: var(--pf-band-line);
+  --color-band-surface: var(--pf-band-surface);
+  --color-teal-band: var(--pf-teal-band);
+  --color-on-teal-band: var(--pf-on-teal-band);
+  --color-teal-band-muted: var(--pf-teal-band-muted);
+  --color-hero-light: var(--pf-hero-light);
   --color-transparent: transparent;
   --color-current: currentcolor;
 
   --font-sans: "Geist", system-ui, sans-serif;
-  --font-display: "Sora", "Geist", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 
   /* Type scale: 12, 13, 14, 16, 20, 24, 32, 48. Large sizes tighten their tracking. */
@@ -274,10 +322,38 @@
   --text-3xl: 3rem;
   --text-3xl--line-height: 3.25rem;
   --text-3xl--letter-spacing: -0.035em;
+  --text-4xl: 4.5rem;
+  --text-4xl--line-height: 1.02;
+  --text-4xl--letter-spacing: -0.03em;
+  --text-display: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-heading: clamp(2rem, 1.25rem + 2.5vw, 3rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.025em;
+  --text-4xl: 4.5rem;
+  --text-4xl--line-height: 1.02;
+  --text-4xl--letter-spacing: -0.03em;
+  --text-display: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-heading: clamp(2rem, 1.25rem + 2.5vw, 3rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.025em;
+  --text-4xl: 4.5rem;
+  --text-4xl--line-height: 1.02;
+  --text-4xl--letter-spacing: -0.03em;
+  --text-display: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-heading: clamp(2rem, 1.25rem + 2.5vw, 3rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.025em;
 
-  --radius-sm: 4px;      /* tokens, key caps */
-  --radius-md: 6px;      /* controls and panels */
-  --radius-full: 9999px; /* status dots and step markers */
+  --radius-sm: 6px;      /* chips, tokens, key caps */
+  --radius-md: 12px;     /* controls and inner cards */
+  --radius-lg: 20px;     /* section cards and mockup windows */
+  --radius-full: 9999px; /* buttons, pills, status dots */
 
   /* Depth only where something is raised: a selected item, a dialog, the drop overlay. */
   --shadow-raised: 0 0 0 1px rgb(var(--pf-shadow-color) / 0.06), 0 1px 2px rgb(var(--pf-shadow-color) / 0.06);
@@ -317,7 +393,7 @@
 }
 
 /* Every control: the same focus ring, and a small press on :active. */
-/* Page and section headings in Sora; everything else, smaller headings in lists included, in Geist. */
+/* Page and section headings in Bricolage Grotesque; everything else, smaller headings in lists included, in Geist. */
 @layer base {
   h1,
   h2 {

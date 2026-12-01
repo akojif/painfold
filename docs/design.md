@@ -15,7 +15,9 @@ How Painfold's interface is designed and written, so that every page looks and r
 - Every visual has a text alternative: the numbers in a table or a one-sentence description for screen readers.
 - Invented data says so ("An invented example"). Real numbers link to where they are measured.
 - **Category colours** for jobs, pains and gains are tokens (`--color-jobs`, `--color-pains`, `--color-gains`), the same in every chart, bar, dot and tag, with light and dark values that keep 3:1 against the canvas and the surface and stay apart from each other for colour-blind readers (checked in `tests/unit/design-tokens.test.ts`). Colour never carries meaning alone: a label or a heading always names the category.
-- The other colours keep their one meaning each: the accent for actions and focus, red for errors and risk, amber only for personal data waiting for review, near-black for placeholders.
+- The other colours keep their one meaning each: teal for actions, focus and "cleaned" (the placeholder chips are teal in both themes), red for errors and risk, amber only for personal data found and waiting for review. Teal means safe, amber means found: every visual on the public pages acts out that change.
+- The public pages are built from bands: the page colour (paper in the light theme, ink in the dark), the contrasting band (`band`, `on-band`), and one teal band for the proof section. The workspace has no bands.
+- The category colours are chosen by a search over OKLCH and checked by `tests/unit/design-tokens.test.ts`: AA on their band, at least 15 OKLab units apart with normal vision and 6 under protanopia and deuteranopia among themselves and from the cleaned and found marks (every category colour carries a label), visibly apart from the danger red. The current values and their measurements are in docs/design/redesign-brief.md, section 4.
 
 ## Word budget
 
@@ -23,7 +25,7 @@ Visible words in the page's main content, with disclosures collapsed, in English
 
 | Page | Budget |
 |---|---|
-| Start page | 370 |
+| Start page (Principles and FAQ included) | 372 (half of the 745 of 2026-11-30) |
 | Roadmap, above the columns | 150 |
 | Accuracy page, above the tables | 150 |
 | 404 | 60 |
@@ -36,8 +38,8 @@ Visible words in the page's main content, with disclosures collapsed, in English
 
 ## Type, space and edges
 
-- Geist for the interface, Geist Mono for placeholders, key caps, counts in tables and other tokens, Sora for page and section headings. All self-hosted. Sizes from the scale in `app/assets/css/main.css`; line length under 80 characters; sentence case; tabular numbers wherever numbers line up.
-- Hairline borders over shadows; depth only for something genuinely raised. Radii: 6 px for controls and panels, 4 px for small elements, full only for status dots.
+- Geist for the interface and body, Geist Mono for placeholders, key caps, counts, bytes and other tokens (the "machine" voice), Bricolage Grotesque (SIL OFL 1.1) for page and section headings and big figures. All self-hosted; a build test fails on any resource from another origin. Sizes from the scale in `app/assets/css/main.css` (`--text-display` 40 to 72 px and `--text-heading` 32 to 48 px for the public pages, body 16 px there, 14 px in the workspace); line length under 80 characters; sentence case; tabular numbers wherever numbers line up.
+- Hairline borders over shadows; depth only for something genuinely raised. Radii are layered: 6 px for chips and tokens, 12 px for controls and inner cards, 20 px for section cards and mockup windows, full for buttons, pills and status dots.
 - Every interactive element responds: hover (behind `(hover: hover) and (pointer: fine)`), a visible focus ring, `scale(0.97)` on press.
 
 ## Writing
