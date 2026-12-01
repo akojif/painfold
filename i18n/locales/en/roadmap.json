@@ -127,7 +127,7 @@
       },
       "providers": {
         "name": "More AI providers",
-        "summary": "Analyze with OpenAI, xAI, Mistral or your own Azure OpenAI resource, straight from your browser with your own key."
+        "summary": "Analyze with OpenAI, xAI or Mistral, straight from your browser with your own key. Azure OpenAI waits for a resource to test it with."
       },
       "transcripts": {
         "name": "Interview transcripts",
