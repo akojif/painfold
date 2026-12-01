@@ -28,7 +28,7 @@ What Painfold does:
 2. Find. With your own API key (Anthropic, OpenAI, xAI, Mistral, your Azure OpenAI resource) or Ollama on your computer, the cleaned text is tagged with jobs, pains and gains. You see exactly what is sent before anything leaves.
 3. Read. The report ranks the themes with quotes, shows where they come from (a channel, a plan, a country) and how they change over time, and exports as CSV and Markdown. Every number is counted in code.
 
-How well it works is measured and published: on 2026-11-30, 97 of 100 names removed, 96 of 100 values in the hard cases, 77 of 100 pains found (numbers from the Accuracy page; check the page on the day of posting). The known gaps are listed next to the numbers.
+How well it works is measured and published: on 2026-11-30, 97 % of test names removed, 96 % of the values in the hard cases, 77 % of pains found (numbers from the Accuracy page; check the page on the day of posting). The known gaps are listed next to the numbers.
 
 Open source (MIT), no analytics, no cookies. The cleaning is free and needs no account; the analysis costs what your provider charges you.
 
