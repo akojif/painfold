@@ -60,7 +60,7 @@ test('shows how many cleaned texts go where, the terms, what is not sent, and th
   await expect(section).toContainText('Anthropic, Claude Haiku 5.5, straight from this browser to api.anthropic.com')
   await expect(section).toContainText('does not use them for training')
   await expect(section).toContainText('Your file, the personal data you removed, the column names, short values such as a channel or a plan, and the columns you kept as they are.')
-  await expect(section).toContainText(/About [\d,]+ tokens, roughly \$[\d.]+ to \$[\d.]+\./)
+  await expect(section).toContainText(/About [\d,]+ tokens, roughly \$[\d.]+ to \$[\d.]+ \(Anthropic's price list, checked on 13 November 2026\)\./)
   // The texts themselves are one click away, in the panel on the right (#141).
   await expect(section.getByRole('listitem')).toHaveCount(0)
   const texts = await openSentTexts(page)

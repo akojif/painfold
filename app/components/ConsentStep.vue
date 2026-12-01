@@ -15,7 +15,7 @@ const PREVIEW = 20
 const MORE = 100
 const localePath = useLocalePath()
 const { locale } = useI18n()
-const { number } = useFormat()
+const { number, date } = useFormat()
 const { table, review, items, revision } = useSession()
 const settings = useAiSettings()
 const nameScan = useNameScan()
@@ -162,7 +162,7 @@ function download() {
         <dd class="tabular-nums">
           <!-- Three cases: a stored price, Ollama on this computer, or a model Painfold has no price for (never "free"). -->
           {{ cost.cost
-            ? $t('consent.costValue', { tokens: number(cost.inputTokens + cost.outputTokens), low: money(cost.cost.low), high: money(cost.cost.high) })
+            ? $t('consent.costValue', { tokens: number(cost.inputTokens + cost.outputTokens), low: money(cost.cost.low), high: money(cost.cost.high), provider: providerName, date: date(cost.cost.checked) })
             : provider === 'ollama'
               ? $t('consent.costFree', { tokens: number(cost.inputTokens + cost.outputTokens) })
               : $t('consent.costUnknown', { tokens: number(cost.inputTokens + cost.outputTokens), provider: providerName }) }}
