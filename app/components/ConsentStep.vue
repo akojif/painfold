@@ -51,7 +51,6 @@ const tagging = useTagging()
 const missing = computed(() => {
   if (provider.value !== 'ollama' && !settings.key.value.trim()) return 'needKey'
   if (provider.value === 'ollama' && !settings.ollamaModel.value) return 'needOllama'
-  if (provider.value === 'azure' && !settings.activeProvider.value) return 'needKey'
   if (provider.value === 'mistral' && !mistralConfirmed.value) return 'needMistral'
   if (!namesChecked.value && !namesConfirmed.value) return 'needNames'
   if (leaks.value.length > 0) return 'leak'
