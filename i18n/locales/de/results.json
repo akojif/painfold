@@ -129,6 +129,17 @@
       "praise": "Lob",
       "complaint": "Beschwerde",
       "other": "Sonstiges"
+    },
+    "dashboard": {
+      "analyzedWith": "Text analysiert mit {model} | Texte analysiert mit {model}",
+      "themes": "Themen gefunden",
+      "ofThemes": "von {n} Themen",
+      "view": {
+        "label": "Ansicht",
+        "table": "Tabelle",
+        "cards": "Karten"
+      },
+      "noQuote": "Kein Zitat wortwörtlich gefunden."
     }
   }
 }
