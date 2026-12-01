@@ -99,6 +99,11 @@
   --pf-light-on-teal-band: #FFFFFF;    /* text on the teal band */
   --pf-light-teal-band-muted: #BFE9E3; /* secondary text on the teal band */
   --pf-light-hero-light: #E4F1EE;      /* the one atmospheric light: the hero of the start page only */
+  --pf-light-accent-soft: #BFEDE6;     /* pastel fills with ink text: the hero figure and the category tiles of a dashboard */
+  --pf-light-jobs-soft: #D6E2FA;
+  --pf-light-pains-soft: #F6D3E6;
+  --pf-light-gains-soft: #D5E8C3;
+  --pf-light-on-soft: #0C1117;         /* text on the pastel fills */
 
   --pf-dark-canvas: #0C1117;
   --pf-dark-surface: #151C26;
@@ -132,6 +137,11 @@
   --pf-dark-on-teal-band: #FFFFFF;
   --pf-dark-teal-band-muted: #BFE9E3;
   --pf-dark-hero-light: #12302E;
+  --pf-dark-accent-soft: #BFEDE6;
+  --pf-dark-jobs-soft: #C9D9FA;
+  --pf-dark-pains-soft: #F5C7E1;
+  --pf-dark-gains-soft: #CFE6B6;
+  --pf-dark-on-soft: #0C1117;
 }
 
 /* Light is the default; "System" follows the OS; data-theme on <html> overrides both. */
@@ -170,6 +180,11 @@
   --pf-on-teal-band: var(--pf-light-on-teal-band);
   --pf-teal-band-muted: var(--pf-light-teal-band-muted);
   --pf-hero-light: var(--pf-light-hero-light);
+  --pf-accent-soft: var(--pf-light-accent-soft);
+  --pf-jobs-soft: var(--pf-light-jobs-soft);
+  --pf-pains-soft: var(--pf-light-pains-soft);
+  --pf-gains-soft: var(--pf-light-gains-soft);
+  --pf-on-soft: var(--pf-light-on-soft);
   --pf-shadow-color: 17 24 39;
 }
 
@@ -208,6 +223,11 @@
     --pf-on-teal-band: var(--pf-dark-on-teal-band);
     --pf-teal-band-muted: var(--pf-dark-teal-band-muted);
     --pf-hero-light: var(--pf-dark-hero-light);
+    --pf-accent-soft: var(--pf-dark-accent-soft);
+    --pf-jobs-soft: var(--pf-dark-jobs-soft);
+    --pf-pains-soft: var(--pf-dark-pains-soft);
+    --pf-gains-soft: var(--pf-dark-gains-soft);
+    --pf-on-soft: var(--pf-dark-on-soft);
     --pf-shadow-color: 0 0 0;
   }
 }
@@ -246,6 +266,11 @@
   --pf-on-teal-band: var(--pf-dark-on-teal-band);
   --pf-teal-band-muted: var(--pf-dark-teal-band-muted);
   --pf-hero-light: var(--pf-dark-hero-light);
+  --pf-accent-soft: var(--pf-dark-accent-soft);
+  --pf-jobs-soft: var(--pf-dark-jobs-soft);
+  --pf-pains-soft: var(--pf-dark-pains-soft);
+  --pf-gains-soft: var(--pf-dark-gains-soft);
+  --pf-on-soft: var(--pf-dark-on-soft);
   --pf-shadow-color: 0 0 0;
 }
 
@@ -294,6 +319,11 @@
   --color-on-teal-band: var(--pf-on-teal-band);
   --color-teal-band-muted: var(--pf-teal-band-muted);
   --color-hero-light: var(--pf-hero-light);
+  --color-accent-soft: var(--pf-accent-soft);
+  --color-jobs-soft: var(--pf-jobs-soft);
+  --color-pains-soft: var(--pf-pains-soft);
+  --color-gains-soft: var(--pf-gains-soft);
+  --color-on-soft: var(--pf-on-soft);
   --color-transparent: transparent;
   --color-current: currentcolor;
 
@@ -322,6 +352,15 @@
   --text-3xl: 3rem;
   --text-3xl--line-height: 3.25rem;
   --text-3xl--letter-spacing: -0.035em;
+  --text-4xl: 4.5rem;
+  --text-4xl--line-height: 1.02;
+  --text-4xl--letter-spacing: -0.03em;
+  --text-display: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-heading: clamp(2rem, 1.25rem + 2.5vw, 3rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.025em;
   --text-4xl: 4.5rem;
   --text-4xl--line-height: 1.02;
   --text-4xl--letter-spacing: -0.03em;

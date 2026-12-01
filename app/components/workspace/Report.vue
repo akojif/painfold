@@ -43,6 +43,12 @@ const model = computed(() => {
   return ANTHROPIC_MODELS.find(choice => choice.id === id)?.name ?? id
 })
 const total = (section: { main: unknown[], few: unknown[] }) => section.main.length + section.few.length
+/** Every theme across the three kinds: the second figure of the hero card. */
+const themeCount = computed(() => report.value?.sections.reduce((sum, section) => sum + total(section), 0) ?? 0)
+/** The themes as a table or as cards with their strongest quote (the dashboard prototype, #235). */
+const view = ref<'table' | 'cards'>('table')
+const SOFT: Record<Kind, string> = { jobs: 'bg-jobs-soft', pains: 'bg-pains-soft', gains: 'bg-gains-soft' }
+const DOT: Record<Kind, string> = { jobs: 'bg-jobs', pains: 'bg-pains', gains: 'bg-gains' }
 const level = (theme: Theme) => intensityLevel(theme.intensity)
 // The drawer's counts of sentiment and type, as text: the non-zero ones, the most texts first.
 const typeKey = (type: string) => (type === 'feature request' ? 'featureRequest' : type)
@@ -89,9 +95,13 @@ function close() {
           >
             <a
               :href="`#${section.kind}`"
-              class="focus-ring flex items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-tint"
-            >{{ $t(`results.kinds.${section.kind}.title`) }}
-              <span class="font-mono text-xs text-fg-muted tabular-nums">{{ number(total(section)) }}</span></a>
+              class="focus-ring flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-tint"
+            ><span class="flex items-center gap-2"><span
+               aria-hidden="true"
+               class="size-1.5 rounded-full"
+               :class="DOT[section.kind]"
+             />{{ $t(`results.kinds.${section.kind}.title`) }}</span>
+              <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs text-fg-muted tabular-nums">{{ number(total(section)) }}</span></a>
           </li>
           <li v-if="hasSegments">
             <a
@@ -204,29 +214,129 @@ function close() {
             {{ $t('results.demo.leave') }}
           </button>
         </div>
-        <p class="mt-3 max-w-measure text-fg-muted">
-          {{ $t('results.lead', { n: number(analyzed), model }, analyzed) }}
-        </p>
-        <p class="mt-1 max-w-measure text-sm text-fg-muted">
-          {{ $t('results.several') }}
-        </p>
+        <!-- The dashboard's top (#235): one pastel hero card with the two figures, then one tile per kind in its colour. -->
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
+          <div class="rounded-lg bg-accent-soft p-5 text-on-soft sm:col-span-2 xl:col-span-1 xl:row-span-1">
+            <p class="font-display text-4xl leading-none font-semibold tabular-nums">
+              {{ number(analyzed) }}
+            </p>
+            <p class="mt-2 text-sm">
+              {{ $t('results.dashboard.analyzed') }} · {{ model }}
+            </p>
+            <p class="mt-4 max-w-[36ch] text-xs text-on-soft/80">
+              {{ $t('results.lead', { n: number(analyzed), model }, analyzed).split('. ').slice(1).join('. ') }} {{ $t('results.several') }}
+            </p>
+          </div>
+          <a
+            v-for="section in report.sections"
+            :key="section.kind"
+            :href="`#${section.kind}`"
+            class="focus-ring press flex flex-col rounded-lg p-5 text-on-soft"
+            :class="SOFT[section.kind]"
+          >
+            <span class="text-sm font-medium">{{ $t(`results.kinds.${section.kind}.title`) }}</span>
+            <span class="mt-3 font-display text-3xl leading-none font-semibold tabular-nums">{{ number(total(section)) }}</span>
+            <span class="mt-2 text-xs text-on-soft/80">{{ $t('results.dashboard.ofThemes', { n: number(themeCount) }) }}</span>
+            <ChartBar
+              class="mt-4"
+              :value="themeCount ? total(section) / themeCount : 0"
+              :tone="section.kind"
+            />
+          </a>
+        </div>
 
         <section
           v-for="section in report.sections"
           :id="section.kind"
           :key="section.kind"
-          class="mt-10 scroll-mt-20"
+          class="mt-6 scroll-mt-20 rounded-lg border border-line bg-surface p-4 sm:p-5"
           :aria-labelledby="`${section.kind}-heading`"
         >
-          <h2
-            :id="`${section.kind}-heading`"
-            class="text-lg font-semibold"
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2
+                :id="`${section.kind}-heading`"
+                class="flex items-center gap-2 text-lg font-semibold"
+              >
+                <span
+                  aria-hidden="true"
+                  class="size-2 rounded-full"
+                  :class="DOT[section.kind]"
+                />{{ $t(`results.kinds.${section.kind}.title`) }}
+                <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs font-normal text-fg-muted tabular-nums">{{ number(total(section)) }}</span>
+              </h2>
+              <p class="mt-1 text-sm text-fg-muted">
+                {{ $t(`results.kinds.${section.kind}.lead`) }}
+              </p>
+            </div>
+            <fieldset
+              v-if="section.main.length > 0"
+              class="inline-flex rounded-full border border-line bg-canvas p-0.5"
+            >
+              <legend class="sr-only">
+                {{ $t('results.dashboard.view.label') }}
+              </legend>
+              <label
+                v-for="option in ['table', 'cards'] as const"
+                :key="option"
+                class="press cursor-pointer rounded-full px-3 py-1 text-xs font-medium has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-accent"
+                :class="view === option ? 'bg-fg text-canvas' : 'text-fg-muted hover:text-fg'"
+              >
+                <input
+                  v-model="view"
+                  type="radio"
+                  :name="`view-${section.kind}`"
+                  :value="option"
+                  class="sr-only"
+                >
+                {{ $t(`results.dashboard.view.${option}`) }}
+              </label>
+            </fieldset>
+          </div>
+
+          <ul
+            v-if="section.main.length > 0 && view === 'cards'"
+            class="mt-4 grid gap-3 md:grid-cols-2 2xl:grid-cols-3"
           >
-            {{ $t(`results.kinds.${section.kind}.title`) }}
-          </h2>
-          <p class="mt-1 text-sm text-fg-muted">
-            {{ $t(`results.kinds.${section.kind}.lead`) }}
-          </p>
+            <li
+              v-for="theme in section.main"
+              :key="theme.labels[0]"
+            >
+              <button
+                type="button"
+                :data-theme-key="keyOf(section.kind, theme)"
+                :aria-expanded="openKey === keyOf(section.kind, theme)"
+                class="focus-ring press flex h-full w-full flex-col rounded-md border p-4 text-left"
+                :class="openKey === keyOf(section.kind, theme) ? 'border-accent bg-tint' : 'border-line bg-canvas hover:border-line-strong'"
+                @click="open(section.kind, theme)"
+              >
+                <span class="flex w-full items-start justify-between gap-3">
+                  <span class="font-medium text-pretty wrap-anywhere">{{ theme.name }}</span>
+                  <span
+                    class="shrink-0 rounded-full px-2 py-0.5 font-mono text-xs text-on-soft tabular-nums"
+                    :class="SOFT[section.kind]"
+                  >{{ number(theme.count) }}</span>
+                </span>
+                <span class="mt-3 flex w-full items-center gap-3 text-xs text-fg-muted">
+                  <span class="w-9 shrink-0 font-mono tabular-nums">{{ percent(theme.share) }}</span>
+                  <ChartBar
+                    class="min-w-0 flex-1"
+                    :value="barLength(theme.share, report.largestShare)"
+                    :tone="section.kind"
+                  />
+                  <span class="shrink-0 rounded-full bg-tint px-2 py-0.5">{{ $t(`results.intensity.${level(theme)}`) }} <span class="font-mono tabular-nums">{{ decimal(theme.intensity, 1) }}</span></span>
+                </span>
+                <q
+                  v-if="theme.quotes[0]"
+                  class="mt-3 line-clamp-2 text-sm text-fg-muted"
+                ><PlaceholderText :text="theme.quotes[0].quote" /></q>
+                <span
+                  v-else
+                  class="mt-3 text-sm text-fg-muted"
+                >{{ $t('results.dashboard.noQuote') }}</span>
+              </button>
+            </li>
+          </ul>
 
           <p
             v-if="total(section) === 0"
@@ -236,7 +346,7 @@ function close() {
           </p>
 
           <table
-            v-if="section.main.length > 0"
+            v-if="section.main.length > 0 && view === 'table'"
             class="mt-4 w-full table-fixed border-separate border-spacing-0 text-sm"
           >
             <caption class="sr-only">
@@ -252,25 +362,25 @@ function close() {
               <tr>
                 <th
                   scope="col"
-                  class="sticky top-14 z-10 h-9 border-b border-line bg-canvas px-3 text-left text-xs font-medium text-fg-muted"
+                  class="sticky top-14 z-10 h-9 border-b border-line bg-surface px-3 text-left text-xs font-medium text-fg-muted"
                 >
                   {{ $t('workspace.report.theme') }}
                 </th>
                 <th
                   scope="col"
-                  class="sticky top-14 z-10 border-b border-line bg-canvas px-3 text-right text-xs font-medium text-fg-muted"
+                  class="sticky top-14 z-10 border-b border-line bg-surface px-3 text-right text-xs font-medium text-fg-muted"
                 >
                   {{ $t('results.column.texts') }}
                 </th>
                 <th
                   scope="col"
-                  class="sticky top-14 z-10 border-b border-line bg-canvas px-3 text-left text-xs font-medium text-fg-muted"
+                  class="sticky top-14 z-10 border-b border-line bg-surface px-3 text-left text-xs font-medium text-fg-muted"
                 >
                   {{ $t('results.column.share') }}
                 </th>
                 <th
                   scope="col"
-                  class="sticky top-14 z-10 border-b border-line bg-canvas px-3 text-left text-xs font-medium text-fg-muted"
+                  class="sticky top-14 z-10 border-b border-line bg-surface px-3 text-left text-xs font-medium text-fg-muted"
                 >
                   {{ $t('results.column.intensity') }}
                 </th>
@@ -309,6 +419,7 @@ function close() {
                     <ChartBar
                       class="min-w-0 flex-1"
                       :value="barLength(theme.share, report.largestShare)"
+                      :tone="section.kind"
                     />
                   </span>
                 </td>
@@ -336,7 +447,7 @@ function close() {
                   type="button"
                   :data-theme-key="keyOf(section.kind, theme)"
                   :aria-expanded="openKey === keyOf(section.kind, theme)"
-                  class="focus-ring press flex items-baseline gap-2 rounded-md border px-2.5 py-1 text-left text-sm"
+                  class="focus-ring press flex items-baseline gap-2 rounded-full border px-3 py-1 text-left text-sm"
                   :class="openKey === keyOf(section.kind, theme) ? 'border-accent bg-tint' : 'border-line hover:bg-tint'"
                   @click="open(section.kind, theme)"
                 >
