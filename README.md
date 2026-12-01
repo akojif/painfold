@@ -4,13 +4,15 @@ Find what hurts your customers, without exposing who they are. **[painfold.com](
 
 **Cleaning runs entirely in your browser and needs no key.** Painfold finds and removes personal data from customer feedback without uploading the file anywhere. **Analysis needs your own API key for Anthropic, OpenAI, xAI or Mistral, or a local Ollama model.** With a key, only the cleaned text you approve is sent, straight from your browser to that provider. With Ollama, nothing leaves your computer. ([How we prove it](docs/privacy.md#how-we-prove-it))
 
-![Painfold cleaning the sample file: the column step, downloading the name model once, finding personal data and names, reviewing values by value and by row, and the download step](docs/media/demo.gif)
+![The sample flow in 35 seconds: the start page, the sample file opened, personal data found, one value removed in the review (it turns into its placeholder), the cleaned file downloaded, the Analyze step with the stored demo run, the report with its jobs, pains and gains, segments and trends, and the report downloaded as Markdown. The sidebar's "What leaves your browser" counter stays at 0 bytes throughout.](docs/media/demo.gif)
+
+The same walkthrough as a video, in English and German, is attached to each [release](https://github.com/akojif/painfold/releases) (`demo-en.mp4`, `demo-de.mp4`). The assets are made by `scripts/demo-media.ts` from the sample file and the stored demo run: no key, and the script fails if any request leaves the page.
 
 ## What it does
 
 - Removes personal data from a CSV or XLSX file in your browser, in German and English: emails, phone numbers, IBANs, names, places and more.
-- You review every finding, by value or by row, and download the cleaned file.
-- Analysis: finds your customers' jobs, pains and gains, with an AI you choose. Counts come from code, and every quote is checked word for word.
+- You review every finding, by value or by row, and download the cleaned file with its cleaning report.
+- Analysis: finds your customers' jobs, pains and gains, with an AI you choose, and shows them by segment (a channel, a plan, a country) and over time. Counts come from code, and every quote is checked word for word. Export as CSV or Markdown.
 
 More in [docs/how-it-works.md](docs/how-it-works.md).
 

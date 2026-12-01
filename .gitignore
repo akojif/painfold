@@ -30,3 +30,6 @@ coverage/
 
 # v0.4 test texts before review (scripts/eval-v04-*.ts): never committed from here
 data/eval/analysis/v04/private/
+
+# The walkthrough videos are release assets (scripts/demo-media.ts), not committed
+docs/media/*.mp4
