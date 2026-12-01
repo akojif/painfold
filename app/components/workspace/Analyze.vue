@@ -41,37 +41,41 @@ const sections = computed(() => [
 <template>
   <WorkspaceBody :sidebar-label="$t('workspace.analyze.sidebar')">
     <template #sidebar>
-      <nav aria-labelledby="analyze-on-page">
-        <h2
-          id="analyze-on-page"
-          class="text-sm font-medium"
-        >
-          {{ $t('workspace.analyze.onThisPage') }}
-        </h2>
-        <ol class="mt-2 space-y-1">
-          <li
-            v-for="section in sections"
-            :key="section.id"
+      <WorkspaceSidebar current="analyze">
+        <nav aria-labelledby="analyze-on-page">
+          <h2
+            id="analyze-on-page"
+            class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
           >
-            <a
-              :href="`#${section.id}`"
-              class="focus-ring flex gap-2.5 rounded-md px-2 py-1.5 hover:bg-tint"
+            {{ $t('workspace.analyze.onThisPage') }}
+          </h2>
+          <ol class="mt-1 space-y-0.5">
+            <li
+              v-for="section in sections"
+              :key="section.id"
             >
-              <span
-                aria-hidden="true"
-                class="mt-1.5 size-1.5 shrink-0 rounded-full"
-                :class="section.done ? 'bg-accent' : 'border border-line-strong'"
-              />
-              <span class="min-w-0">
-                <span class="block text-sm font-medium">{{ section.label }}</span>
-                <span class="block text-sm text-fg-muted">{{ section.state }}</span>
-              </span>
-            </a>
-          </li>
-        </ol>
-      </nav>
-      <!-- The privacy notice where people choose what leaves (#147): in view in both steps. -->
-      <PrivacyNotice class="text-sm md:col-span-2 lg:mt-auto lg:border-t lg:border-line lg:pt-4" />
+              <a
+                :href="`#${section.id}`"
+                class="focus-ring flex items-center gap-2.5 rounded-md px-2 py-1.5 hover:bg-tint"
+              >
+                <span
+                  aria-hidden="true"
+                  class="flex size-4 shrink-0 items-center justify-center"
+                ><span
+                  class="size-2 rounded-full"
+                  :class="section.done ? 'bg-accent' : 'border border-line-strong'"
+                /></span>
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium">{{ section.label }}</span>
+                  <span class="block text-xs text-fg-muted">{{ section.state }}</span>
+                </span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+        <!-- The privacy notice where people choose what leaves (#147): in view in both steps. -->
+        <PrivacyNotice class="text-sm md:col-span-2" />
+      </WorkspaceSidebar>
     </template>
 
     <div class="max-w-2xl px-4 pt-6 pb-16 sm:px-6 lg:pt-8">

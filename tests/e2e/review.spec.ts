@@ -53,7 +53,7 @@ test.describe('review step', () => {
     await expect(values(page).locator('[data-value]')).toHaveCount(2)
     await expect(currentValue(page)).toHaveAccessibleName('Email address, not reviewed: anna@example.com')
     await expect(page.getByText('Appears in 2 rows. Removing it replaces every copy with [EMAIL_1].')).toBeVisible()
-    await expect(page.locator('main ol > li')).toHaveCount(2)
+    await expect(page.locator('main :not(nav) > ol > li')).toHaveCount(2)
     await expect(page.getByText('Automatic detection can miss personal data.', { exact: false })).toBeVisible()
     await expect(page.getByText('3 not reviewed will be removed.')).toBeVisible()
   })
@@ -160,10 +160,10 @@ test.describe('review step', () => {
     test('shows every row, and only rows with findings on request', async ({ page }) => {
       await openReview(page)
       await byRow(page)
-      await expect(page.locator('main ol > li')).toHaveCount(4)
+      await expect(page.getByRole('tabpanel', { name: 'By row' }).locator('ol > li')).toHaveCount(4)
       await expect(row(page, 3)).toContainText('Nothing found in this row')
       await page.getByLabel('Only rows with findings').check()
-      await expect(page.locator('main ol > li')).toHaveCount(3)
+      await expect(page.getByRole('tabpanel', { name: 'By row' }).locator('ol > li')).toHaveCount(3)
     })
 
     test('Remove (R) replaces every copy and advances', async ({ page }) => {
