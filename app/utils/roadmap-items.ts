@@ -35,13 +35,14 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   { id: 'segments', status: 'released', horizon: 'released', version: 'v0.4.0', released: '2026-11-30', link: release('v0.4.0') },
   { id: 'providers', status: 'released', horizon: 'released', version: 'v0.4.1', released: '2026-11-30', link: release('v0.4.1') },
   { id: 'report', status: 'inProgress', horizon: 'now', link: issue(215) },
-  { id: 'landing', status: 'planned', horizon: 'next', link: issue(97) },
   { id: 'namesMore', status: 'planned', horizon: 'later', link: issue(82) },
   { id: 'transcripts', status: 'planned', horizon: 'later', version: 'v0.5', link: issue(87) },
   { id: 'documents', status: 'planned', horizon: 'later', version: 'v0.5', link: issue(88) },
   { id: 'docker', status: 'planned', horizon: 'later', version: 'v1.0', link: issue(75) },
   { id: 'engine', status: 'idea', horizon: 'idea', link: issue(69) },
   { id: 'mcp', status: 'idea', horizon: 'idea', link: issue(157) },
+  // Parked on 2026-12-01: no direction chosen for a new start page; the work so far is on the branch proto/start-page.
+  { id: 'landing', status: 'idea', horizon: 'idea', link: issue(97) },
 ]
 
 /** The columns after the released strip, in the order they are shown. */
