@@ -36,7 +36,7 @@ export function summaryOf(report: Report, growing: readonly Growing[]): Finding[
   if (pain) findings.push({ key: 'topPain', theme: pain })
   if (job) findings.push({ key: 'topJob', theme: job })
   // What grew, unless it is already named above: the same theme twice says nothing new.
-  const named = new Set(findings.map(finding => `${finding.theme.kind}:${finding.theme.name}`))
+  const named = new Set(findings.flatMap(finding => ('theme' in finding ? [`${finding.theme.kind}:${finding.theme.name}`] : [])))
   const grown = [...growing].filter(entry => !named.has(`${entry.kind}:${entry.name}`)).sort((a, b) => Number(b.isNew) - Number(a.isNew) || (b.after - b.before) - (a.after - a.before))[0]
   if (grown) findings.push({ key: grown.isNew ? 'isNew' : 'growing', entry: grown })
   else if (gain) findings.push({ key: 'topGain', theme: gain })
