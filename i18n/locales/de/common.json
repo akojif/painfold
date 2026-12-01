@@ -194,7 +194,12 @@
       "whereItAppears": "Wo er vorkommt",
       "activeFilters": "1 aktiv | {n} aktiv",
       "showFilters": "Filter anzeigen",
-      "hideFilters": "Filter ausblenden"
+      "hideFilters": "Filter ausblenden",
+      "tiles": {
+        "found": "Treffer",
+        "reviewed": "geprüft",
+        "left": "noch zu prüfen"
+      }
     },
     "download": {
       "sidebar": "Die Datei und was sie enthält"

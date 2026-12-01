@@ -194,7 +194,12 @@
       "whereItAppears": "Where it appears",
       "activeFilters": "1 active | {n} active",
       "showFilters": "Show filters",
-      "hideFilters": "Hide filters"
+      "hideFilters": "Hide filters",
+      "tiles": {
+        "found": "findings",
+        "reviewed": "reviewed",
+        "left": "left to review"
+      }
     },
     "download": {
       "sidebar": "The file and what it contains"
