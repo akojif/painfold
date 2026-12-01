@@ -443,7 +443,7 @@ const bulk = computed(() => {
 
         <p
           v-if="ws.counts.total === 0 && ws.warnings.length === 0"
-          class="mt-6 text-fg-muted"
+          class="mt-6 max-w-measure rounded-lg border border-line bg-surface p-5 text-fg-muted"
         >
           {{ $t('review.noFindings') }}
         </p>
