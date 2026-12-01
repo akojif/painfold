@@ -6,7 +6,8 @@
 // memory and sends nothing. It also shows the demo (#130), a stored run on the
 // sample file, with a note saying so.
 import { barLength, intensityLevel, reportOf } from '~~/core/ai/results'
-import { dateColumn, segmentColumns } from '~~/core/ai/segments'
+import { dateColumn, growing, segmentColumns, trend } from '~~/core/ai/segments'
+import { opportunitiesOf, strongThemes, summaryOf, TREND_THEMES, type Finding } from '~~/core/ai/summary'
 import type { Kind } from '~~/core/ai/merge'
 import { LOW_CONFIDENCE_BELOW } from '~~/core/ai/themes'
 import type { Theme } from '~~/core/ai/themes'
@@ -37,6 +38,24 @@ const report = computed(() => (tagging.themes.value ? reportOf(tagging.themes.va
 const contexts = useReportContexts()
 const hasSegments = computed(() => segmentColumns(contexts.value).length > 0)
 const hasTrends = computed(() => dateColumn(contexts.value) !== undefined)
+// The summary and the opportunities (#215), chosen by the counts; what grew comes from the same trend as the Over time section.
+const grown = computed(() => {
+  const dated = dateColumn(contexts.value)
+  if (!dated || !tagging.themes.value) return []
+  const items = strongThemes(tagging.themes.value).map(theme => ({ kind: theme.kind, name: theme.name, items: theme.items }))
+  return growing(items, trend(contexts.value, dated.column, items.slice(0, TREND_THEMES)).periods)
+})
+const findings = computed(() => (report.value ? summaryOf(report.value, grown.value) : []))
+const opportunities = computed(() => (report.value ? opportunitiesOf(report.value) : []))
+/** The theme a finding points at, for its Open button; a grown theme by its kind and name. */
+function themeOfFinding(finding: Finding): { kind: Kind, theme: Theme } | undefined {
+  if ('theme' in finding) return { kind: finding.theme.kind, theme: finding.theme }
+  const theme = tagging.themes.value?.[finding.entry.kind as Kind]?.find(candidate => candidate.name === finding.entry.name)
+  return theme ? { kind: finding.entry.kind as Kind, theme } : undefined
+}
+const findingParams = (finding: Finding) => ('entry' in finding
+  ? { name: finding.entry.name, before: number(finding.entry.before), after: number(finding.entry.after) }
+  : { name: finding.theme.name, n: number(finding.theme.count), total: number(analyzed.value), share: percent(finding.theme.share) })
 const analyzed = computed(() => tagging.result.value?.tagged.size ?? 0)
 const model = computed(() => {
   const id = tagging.sent.value?.model ?? ''
@@ -50,6 +69,7 @@ const view = ref<'table' | 'cards'>('table')
 const ICONS: Record<string, string> = {
   segments: 'M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z',
   trends: 'M2 11l4-4 3 3 5-6',
+  opportunities: 'M8 2v2M3.5 3.5l1.5 1.5M12.5 3.5 11 5M2 8h2M12 8h2M6 12h4v2H6zM5.5 8a2.5 2.5 0 1 1 5 0c0 1.5-1 2-1 3H6.5c0-1-1-1.5-1-3Z',
   csv: 'M4 2h5l4 4v8H4zM9 2v4h4M6 10h4',
   markdown: 'M2 12V4h2l2 3 2-3h2v8M12 4v8m0 0 2-2m-2 2-2-2',
   file: 'M4 2h5l4 4v8H4zM9 2v4h4',
@@ -111,6 +131,18 @@ function close() {
                 class="size-2 rounded-full"
                 :class="DOT[section.kind]"
               /></span><span class="flex-1 truncate">{{ $t(`results.kinds.${section.kind}.title`) }}</span> <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs tabular-nums">{{ number(total(section)) }}</span></a>
+            </li>
+            <li v-if="opportunities.length > 0">
+              <a
+                href="#opportunities"
+                class="focus-ring flex h-9 items-center gap-2.5 rounded-md px-2 text-sm text-fg-muted hover:bg-tint hover:text-fg"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ><path :d="ICONS.opportunities" /></svg>{{ $t('results.opportunities.title') }}</a>
             </li>
             <li v-if="hasSegments">
               <a
@@ -260,6 +292,41 @@ function close() {
             />
           </a>
         </div>
+
+        <!-- Three findings (#215): chosen by the counts, the sentences are templates with the counted numbers. -->
+        <section
+          v-if="findings.length > 0"
+          class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
+          aria-labelledby="summary-heading"
+        >
+          <h2
+            id="summary-heading"
+            class="text-lg font-semibold"
+          >
+            {{ $t('results.summary.title') }}
+          </h2>
+          <p class="mt-1 text-sm text-fg-muted">
+            {{ $t('results.summary.lead') }}
+          </p>
+          <ol class="mt-4 space-y-3">
+            <li
+              v-for="(finding, index) in findings"
+              :key="finding.key"
+              class="flex gap-3"
+            >
+              <span class="mt-0.5 shrink-0 rounded-full bg-tint px-2 py-0.5 font-mono text-xs tabular-nums">{{ number(index + 1) }}</span>
+              <span class="min-w-0">
+                <span class="text-pretty">{{ $t(`results.summary.${finding.key}`, findingParams(finding)) }}</span>
+                <button
+                  v-if="themeOfFinding(finding)"
+                  type="button"
+                  class="focus-ring press ml-2 rounded-sm text-sm text-accent underline-offset-4 hover:underline"
+                  @click="open(themeOfFinding(finding)!.kind, themeOfFinding(finding)!.theme)"
+                >{{ $t('results.summary.open', { name: themeOfFinding(finding)!.theme.name }) }}</button>
+              </span>
+            </li>
+          </ol>
+        </section>
 
         <section
           v-for="section in report.sections"
@@ -473,6 +540,55 @@ function close() {
               </li>
             </ul>
           </div>
+        </section>
+
+        <!-- Opportunities (#215): the strongest pains and gains as questions for the value map; suggestions from the counts, labelled as such. -->
+        <section
+          id="opportunities"
+          class="mt-6 scroll-mt-20 rounded-lg border border-line bg-surface p-4 sm:p-5"
+          aria-labelledby="opportunities-heading"
+        >
+          <h2
+            id="opportunities-heading"
+            class="text-lg font-semibold"
+          >
+            {{ $t('results.opportunities.title') }}
+          </h2>
+          <p class="mt-1 max-w-measure text-sm text-fg-muted">
+            {{ $t('results.opportunities.lead') }}
+          </p>
+          <p
+            v-if="opportunities.length === 0"
+            class="mt-4 text-sm text-fg-muted"
+          >
+            {{ $t('results.opportunities.none') }}
+          </p>
+          <ul
+            v-else
+            class="mt-4 grid gap-3 lg:grid-cols-2"
+          >
+            <li
+              v-for="entry in opportunities"
+              :key="`${entry.kind}:${entry.theme.name}`"
+              class="rounded-md border border-line bg-canvas p-4"
+            >
+              <p class="flex items-start gap-2 font-medium text-pretty">
+                <span
+                  aria-hidden="true"
+                  class="mt-2 size-2 shrink-0 rounded-full"
+                  :class="DOT[entry.kind]"
+                /><span>{{ $t(`results.opportunities.question.${entry.kind}`, { name: entry.theme.name }) }}</span>
+              </p>
+              <p class="mt-2 text-sm text-fg-muted">
+                {{ $t('results.opportunities.basis', { n: number(entry.theme.count), share: percent(entry.theme.share), intensity: `${$t(`results.intensity.${level(entry.theme)}`)} ${decimal(entry.theme.intensity, 1)}` }) }}
+              </p>
+              <p class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+                <span class="text-fg-muted">{{ $t('results.opportunities.next') }}</span>
+                <span class="rounded-full bg-tint px-2 py-0.5 text-xs font-medium">{{ $t(`results.opportunities.step.${entry.step}`) }}</span>
+                <span class="text-fg-muted">{{ $t(`results.opportunities.why.${entry.step}`) }}</span>
+              </p>
+            </li>
+          </ul>
         </section>
 
         <WorkspaceReportSegments

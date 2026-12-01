@@ -89,6 +89,37 @@
       "new": "neu",
       "noForecast": "Eine Veränderung zwischen zwei Zeiträumen, nie eine Vorhersage."
     },
+    "summary": {
+      "title": "Drei Erkenntnisse",
+      "lead": "Aus den Zahlen gewählt, nicht von der KI geschrieben.",
+      "topPain": "Der häufigste Schmerz: „{name}“, in {n} von {total} Texten ({share}).",
+      "topJob": "Was die meisten Kunden erledigen wollen: „{name}“, in {n} Texten ({share}).",
+      "topGain": "Der meistgewünschte Gewinn: „{name}“, in {n} Texten ({share}).",
+      "growing": "Wächst: „{name}“ ging zwischen den letzten beiden Zeiträumen von {before} auf {after} Texte.",
+      "isNew": "Neu: „{name}“ kommt im letzten Zeitraum in {after} Texten vor und davor in keinem.",
+      "open": "„{name}“ öffnen"
+    },
+    "opportunities": {
+      "title": "Chancen",
+      "lead": "Die stärksten Schmerzen und Gewinne als Fragen für Ihre Value Map, mit einem vorgeschlagenen nächsten Schritt. Vorschläge aus den Zahlen: Was gebaut wird, entscheidet Ihr Team.",
+      "question": {
+        "pains": "Wie könnten wir „{name}“ beseitigen?",
+        "gains": "Wie könnten wir Kunden „{name}“ ermöglichen?"
+      },
+      "basis": "{n} Texte ({share}), {intensity}",
+      "next": "Vorgeschlagener nächster Schritt",
+      "step": {
+        "investigate": "Nachforschen",
+        "quickFix": "Schnelle Lösung",
+        "roadmap": "Roadmap-Kandidat"
+      },
+      "why": {
+        "investigate": "Sprechen Sie mit einigen dieser Kunden, bevor Sie entscheiden.",
+        "quickFix": "Wenige Texte, mild empfunden: Eine kleine Änderung kann es erledigen.",
+        "roadmap": "Verbreitet und stark empfunden: einen Platz auf der Roadmap wert."
+      },
+      "none": "Noch hat kein Schmerz oder Gewinn genug Texte für eine Frage."
+    },
     "export": {
       "title": "Export",
       "body": "Die Themen je Text als CSV und dieser Bericht als Markdown, nur aus dem bereinigten Text und den Zahlen. Nie die Originalwerte.",

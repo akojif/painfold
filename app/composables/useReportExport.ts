@@ -2,6 +2,8 @@ import { exportFileNames, markdownReport, themesCsv, type ExportItem, type Markd
 import { KINDS } from '~~/core/ai/merge'
 import { ANTHROPIC_MODELS } from '~~/core/ai/providers'
 import { dateColumn, growing, MIN_CELL, segment, segmentColumns, trend, type ThemeItems } from '~~/core/ai/segments'
+import { opportunitiesOf, summaryOf, TREND_THEMES } from '~~/core/ai/summary'
+import { reportOf } from '~~/core/ai/results'
 import type { Theme } from '~~/core/ai/themes'
 import { removedByType } from '~~/core/export/csv'
 import { useReportContexts } from './useReportContexts'
@@ -20,7 +22,6 @@ export function useReportExport() {
   const contexts = useReportContexts()
   const cleanedFile = useCleanedFile()
 
-  const TREND_THEMES = 6
   const fileNames = computed(() => exportFileNames(session.table.value ? cleanedFile.fileName.value : tagging.demo.value ? 'painfold-demo_cleaned.csv' : 'painfold_cleaned.csv'))
 
   function items(): ExportItem[] {
@@ -94,6 +95,17 @@ export function useReportExport() {
         isNew: t('results.trends.new'),
         noForecast: t('results.trends.noForecast'),
       },
+      summary: { title: t('results.summary.title'), lead: t('results.summary.lead'), ...Object.fromEntries((['topPain', 'topJob', 'topGain', 'growing', 'isNew'] as const).map(key => [key, t(`results.summary.${key}`, { name: '{name}', n: '{n}', total: '{total}', share: '{share}', before: '{before}', after: '{after}' })])) as Record<'topPain' | 'topJob' | 'topGain' | 'growing' | 'isNew', string> },
+      opportunities: {
+        title: t('results.opportunities.title'),
+        lead: t('results.opportunities.lead'),
+        question: { pains: t('results.opportunities.question.pains', { name: '{name}' }), gains: t('results.opportunities.question.gains', { name: '{name}' }) },
+        basis: t('results.opportunities.basis', { n: '{n}', share: '{share}', intensity: '{intensity}' }),
+        next: t('results.opportunities.next'),
+        step: { investigate: t('results.opportunities.step.investigate'), quickFix: t('results.opportunities.step.quickFix'), roadmap: t('results.opportunities.step.roadmap') },
+        why: { investigate: t('results.opportunities.why.investigate'), quickFix: t('results.opportunities.why.quickFix'), roadmap: t('results.opportunities.why.roadmap') },
+        none: t('results.opportunities.none'),
+      },
       privacy: { title: t('results.export.privacy.title'), lines: privacyLines() },
       accuracy: { title: t('results.export.accuracy.title'), lines: [t('results.export.accuracy.line', { url: 'https://painfold.com/accuracy/' })] },
     }
@@ -125,6 +137,8 @@ export function useReportExport() {
     const segments = segmentColumns(list).map(column => segment(list, column, themeItems))
     const dated = dateColumn(list)
     const trendData = dated ? trend(list, dated.column, themeItems.slice(0, TREND_THEMES)) : undefined
+    const grown = trendData ? growing(themeItems, trendData.periods) : []
+    const report = reportOf(themes)
     const exported = items()
     const rowOf = new Map(exported.map(item => [item.item, item.row]))
     const markdown = markdownReport({
@@ -133,7 +147,9 @@ export function useReportExport() {
       themes,
       segments,
       trend: trendData,
-      growing: trendData ? growing(themeItems, trendData.periods) : [],
+      findings: summaryOf(report, grown),
+      opportunities: opportunitiesOf(report),
+      growing: grown,
       trendThemes: strong.slice(0, TREND_THEMES),
       rowOf: item => rowOf.get(item),
       format: { number, percent, decimal: value => decimal(value, 1), date },

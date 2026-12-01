@@ -4,18 +4,17 @@
 // when a date column exists. Every number comes from core/ai/segments.ts, with
 // one rule stated here: groups and periods show from 10 texts, a theme's cell
 // from 5. The tables are the text alternative; the bars are decoration.
-import { KINDS, type Kind } from '~~/core/ai/merge'
+import type { Kind } from '~~/core/ai/merge'
 import { dateColumn, growing, MIN_CELL, MIN_GROUP, OTHER, segment, segmentColumns, themeKey, trend, type ItemContext, type ThemeItems } from '~~/core/ai/segments'
+import { strongThemes, TREND_THEMES } from '~~/core/ai/summary'
 import type { Theme } from '~~/core/ai/themes'
 
 const props = defineProps<{ themes: Readonly<Record<Kind, readonly Theme[]>>, contexts: readonly ItemContext[] }>()
 const { number, percent, date, month } = useFormat()
 const localePath = useLocalePath()
 
-/** The themes worth a row: at least MIN_CELL texts overall, the most texts first, up to this many per kind. */
-const ROWS_PER_KIND = 4
-const TREND_THEMES = 6
-const strong = computed<Array<Theme & ThemeItems>>(() => KINDS.flatMap(kind => [...props.themes[kind]].filter(theme => theme.count >= MIN_CELL).sort((a, b) => b.count - a.count).slice(0, ROWS_PER_KIND)))
+// The themes worth a row (strongThemes): at least MIN_CELL texts overall, the most texts first, up to ROWS_PER_KIND per kind.
+const strong = computed<Array<Theme & ThemeItems>>(() => strongThemes(props.themes))
 const themeItems = computed<ThemeItems[]>(() => strong.value.map(theme => ({ kind: theme.kind, name: theme.name, items: theme.items })))
 
 // Segments: one column at a time.
