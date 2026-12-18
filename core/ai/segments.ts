@@ -63,7 +63,8 @@ export function segmentColumns(contexts: readonly ItemContext[]): string[] {
   return [...values].filter(([, set]) => set.size >= SEGMENT_VALUES.min && set.size <= SEGMENT_VALUES.max).map(([name]) => name).sort((a, b) => a.localeCompare(b))
 }
 
-function cellsFor(items: ReadonlySet<string>, themes: readonly ThemeItems[]): Map<string, Cell> {
+/** Each theme's cell within a set of texts: the count and share from MIN_CELL texts, else "fewer than 5". */
+export function cellsFor(items: ReadonlySet<string>, themes: readonly ThemeItems[]): Map<string, Cell> {
   const cells = new Map<string, Cell>()
   for (const theme of themes) {
     const count = theme.items.filter(item => items.has(item)).length
@@ -72,8 +73,8 @@ function cellsFor(items: ReadonlySet<string>, themes: readonly ThemeItems[]): Ma
   return cells
 }
 
-/** The segmentation of the analysed texts by one column. */
-export function segment(contexts: readonly ItemContext[], column: string, themes: readonly ThemeItems[]): Segmentation {
+/** The texts by value of a column; values with a placeholder go to OTHER. */
+function groupedItems(contexts: readonly ItemContext[], column: string): { byValue: Map<string, Set<string>>, withoutValue: number } {
   const byValue = new Map<string, Set<string>>()
   let withoutValue = 0
   for (const context of contexts) {
@@ -86,6 +87,23 @@ export function segment(contexts: readonly ItemContext[], column: string, themes
     if (!byValue.has(key)) byValue.set(key, new Set())
     byValue.get(key)!.add(context.item)
   }
+  return { byValue, withoutValue }
+}
+
+/** The texts of one group of a column, by its key: a value, or OTHER for the placeholder values and every group under MIN_GROUP. */
+export function itemsOfGroup(contexts: readonly ItemContext[], column: string, key: string): Set<string> {
+  const { byValue } = groupedItems(contexts, column)
+  if (key !== OTHER) return new Set(byValue.get(key) ?? [])
+  const other = new Set<string>(byValue.get(OTHER) ?? [])
+  for (const [value, items] of byValue) {
+    if (value !== OTHER && items.size < MIN_GROUP) for (const item of items) other.add(item)
+  }
+  return other
+}
+
+/** The segmentation of the analysed texts by one column. */
+export function segment(contexts: readonly ItemContext[], column: string, themes: readonly ThemeItems[]): Segmentation {
+  const { byValue, withoutValue } = groupedItems(contexts, column)
   const otherItems = new Set<string>(byValue.get(OTHER) ?? [])
   let otherValues = byValue.has(OTHER) ? 1 : 0
   const groups: Group[] = []
