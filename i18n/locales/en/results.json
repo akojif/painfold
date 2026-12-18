@@ -185,7 +185,8 @@
       "difference": "Difference in share",
       "noDifference": "no share on one side",
       "note": "The difference is B's share minus A's. A theme with fewer than {cell} texts on one side has no share there, so no difference. Differences smaller than the analysis' own error are not findings.",
-      "same": "Choose two different groups to compare."
+      "same": "Choose two different groups to compare.",
+      "hiddenThemes": "{n} theme has fewer than {cell} texts on both sides and is not shown. | {n} themes have fewer than {cell} texts on both sides and are not shown."
     }
   }
 }
