@@ -47,6 +47,8 @@ npm install
 npm run dev
 ```
 
+**Self-hosting:** `docker build -t painfold . && docker run --rm -p 8080:8080 painfold` serves the site with the same security headers as painfold.com, with the name model inside the image, so it works offline. The image holds only the static build, never `node_modules` ([docs/development.md](docs/development.md#self-hosting-with-docker)).
+
 ## Links
 
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md)
