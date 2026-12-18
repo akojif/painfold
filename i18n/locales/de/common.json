@@ -55,7 +55,8 @@
     "turns": "keine Beiträge | 1 Beitrag | {n} Beiträge",
     "turnsLabel": "Beiträge",
     "speakersLabel": "Sprechende",
-    "durationLabel": "Dauer"
+    "durationLabel": "Dauer",
+    "speakerLabel": "Sprechende Person"
   },
   "header": {
     "outbound": "Was Ihren Browser verlässt",
@@ -187,7 +188,8 @@
       "columns": {
         "value": "Wert",
         "rows": "Zeilen",
-        "decision": "Entscheidung"
+        "decision": "Entscheidung",
+        "turns": "Beiträge"
       },
       "warningType": "Hinweis, {reason}",
       "noMatch": "Keine Werte passen zu diesen Filtern.",
@@ -203,7 +205,8 @@
         "found": "Treffer",
         "reviewed": "geprüft",
         "left": "noch zu prüfen"
-      }
+      },
+      "inTurns": "In 1 Beitrag | In {n} Beiträgen"
     },
     "download": {
       "sidebar": "Die Datei und was sie enthält"
