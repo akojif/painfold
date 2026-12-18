@@ -45,6 +45,11 @@ Interviewer: And the invoice?
     expect(speakersOf({ format: 'vtt', turns })).toEqual(['Interviewer', 'Anna Berger'])
   })
 
+  it('drops only WebVTT tags and keeps other angle brackets, such as an address, as text', () => {
+    const turns = parseVtt('WEBVTT\n\n00:00:01.000 --> 00:00:02.000\n<v Anna>Write to <anna@example.com>, <b>today</b> <00:00:01.500>please <c.red>now</c>')
+    expect(turns[0]).toMatchObject({ speaker: 'Anna', text: 'Write to <anna@example.com>, today please now' })
+  })
+
   it('reads SRT blocks the same way, with comma fractions and CRLF', () => {
     const srt = '1\r\n00:00:00,000 --> 00:00:02,500\r\nModeratorin: Wie war der Anruf?\r\n\r\n2\r\n00:00:02,500 --> 00:00:06,000\r\nHerr Huber: Lang. Meine Nummer ist +43 660 1234567.\r\n'
     expect(parseSrt(srt).map(turn => [turn.speaker, turn.text, turn.start, turn.end])).toEqual([
