@@ -22,7 +22,7 @@ Some details that may interest this crowd:
 - The rule-based detectors validate what they find: IBAN mod-97, Luhn for card numbers, the checksum of Austrian social security numbers. Order numbers that look like phone numbers are the kind of false positive the tests cover.
 - Accuracy is measured on a labelled set of invented feedback and published per type on the Accuracy page, with the confusion tables and the known gaps. On 2026-11-30: 97 % of 325 test names removed, at least 92 % in each of 13 name-origin groups; 96 % of the values removed in the hard cases; 77 % of pains found by the analysis (Claude Haiku 5.5, prompt version 1). The evaluation texts were written by a Claude model during development, which the page says, and which likely makes the scores optimistic; a test set labelled by other people is in progress.
 - Every privacy claim has a test: an end-to-end test cleans a file from import to download and fails on any request that is not for the site's own files; every end-to-end test fails if the page contacts any other origin. docs/privacy.md lists each claim with its test.
-- Static site (Nuxt, Tailwind), MIT, no analytics, no cookies, self-hosted fonts. A Docker image for self-hosting with a local model is on the roadmap.
+- Static site (Nuxt, Tailwind), MIT, no analytics, no cookies, self-hosted fonts. A Docker image for self-hosting: the static build and a small static server with the same headers, the name model inside, no node_modules.
 
 I built it because the feedback that would answer "what should we build next" usually sits in exports full of names, and pasting that into an AI is not allowed. I'd like to hear where the detection misses on your data (invented data, please) and what you'd want the report to answer.
 
