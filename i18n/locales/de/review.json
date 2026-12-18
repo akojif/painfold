@@ -20,7 +20,9 @@
       "removed": "In jedem Vorkommen entfernt.",
       "kept": "In jedem Vorkommen behalten.",
       "nothingSelected": "Wählen Sie einen Treffer aus, um ihn zu prüfen.",
-      "formOf": "Sieht aus wie eine Form von „{marked}“, das Sie markiert haben. Beim Entfernen wird es durch {placeholder} ersetzt."
+      "formOf": "Sieht aus wie eine Form von „{marked}“, das Sie markiert haben. Beim Entfernen wird es durch {placeholder} ersetzt.",
+      "titleTurn": "{type}, Beitrag {n}",
+      "copiesTurns": "Kommt in 1 Beitrag vor. Entfernen ersetzt ihn durch {placeholder}. | Kommt in {n} Beiträgen vor. Entfernen ersetzt jede Kopie durch {placeholder}."
     },
     "remove": "Entfernen",
     "keep": "Behalten",
@@ -75,6 +77,8 @@
     "showMoreOfType": "{n} weitere anzeigen",
     "downloadFile": "Bereinigte Datei herunterladen",
     "choice": "Sie brauchen nur eine bereinigte Datei? Laden Sie sie hier herunter. Um herauszufinden, was Ihren Kunden wehtut, geht es weiter zur Analyse.",
-    "turn": "Beitrag {n}"
+    "turn": "Beitrag {n}",
+    "onlyTurnsWithFindings": "Nur Beiträge mit Treffern",
+    "noTurns": "Keine Beiträge mit Treffern."
   }
 }

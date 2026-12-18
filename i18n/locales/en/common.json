@@ -55,7 +55,8 @@
     "turns": "no turns | 1 turn | {n} turns",
     "turnsLabel": "Turns",
     "speakersLabel": "Speakers",
-    "durationLabel": "Length"
+    "durationLabel": "Length",
+    "speakerLabel": "Speaker"
   },
   "header": {
     "outbound": "What leaves your browser",
@@ -187,7 +188,8 @@
       "columns": {
         "value": "Value",
         "rows": "Rows",
-        "decision": "Decision"
+        "decision": "Decision",
+        "turns": "Turns"
       },
       "warningType": "Warning, {reason}",
       "noMatch": "No values match these filters.",
@@ -203,7 +205,8 @@
         "found": "findings",
         "reviewed": "reviewed",
         "left": "left to review"
-      }
+      },
+      "inTurns": "In 1 turn | In {n} turns"
     },
     "download": {
       "sidebar": "The file and what it contains"

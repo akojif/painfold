@@ -1,6 +1,7 @@
 // The review step's state and actions (selection, N/P/R/K/M/Z, bulk
 // removal, marking), kept apart from the layout that shows them. Call it once per page,
 // from setup: it adds the keyboard listener.
+import { SPEAKER_LABEL } from '~~/core/items/transcript'
 import { PII_TYPES, type PiiType } from '~~/core/pii-types'
 import { OverlapError, type Decision, type Finding, type Warning } from '~~/core/review/review'
 import type { ItemSelection } from '~/utils/selection'
@@ -162,7 +163,7 @@ export function useReviewWorkspace() {
       text: item.text,
       findings,
       warnings,
-      label: shown.length > 1 || item.display !== 'main' ? item.label : undefined,
+      label: shown.length > 1 || item.display !== 'main' ? (item.label === SPEAKER_LABEL ? t('file.speakerLabel') : item.label) : undefined,
     }))
   }
 
