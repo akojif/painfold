@@ -189,3 +189,18 @@ test.describe('on a phone', () => {
     await expect(page.getByRole('dialog', { name: 'Painfold likes a bigger screen' })).toBeVisible()
   })
 })
+
+test('all themes on the demo: the first 25 rows, then all of them on request (#211)', async ({ page }) => {
+  await page.goto('/')
+  await openDemo(page)
+  const section = page.getByRole('region', { name: 'All themes' })
+  const rows = section.getByRole('rowgroup').last().getByRole('row')
+  await expect(rows).toHaveCount(25)
+  const count = await section.getByText(/^\d+ of \d+ themes$/).innerText()
+  const total = Number(/of (\d+) themes/.exec(count)![1])
+  expect(total).toBeGreaterThan(25)
+  await section.getByRole('button', { name: `Show all ${total} themes` }).click()
+  await expect(rows).toHaveCount(total)
+  await section.getByRole('button', { name: 'Show the first 25 only' }).click()
+  await expect(rows).toHaveCount(25)
+})

@@ -200,6 +200,24 @@
       "note": "The difference is B's share minus A's. A theme with fewer than {cell} texts on one side has no share there, so no difference. Differences smaller than the analysis' own error are not findings.",
       "same": "Choose two different groups to compare.",
       "hiddenThemes": "{n} theme has fewer than {cell} texts on both sides and is not shown. | {n} themes have fewer than {cell} texts on both sides and are not shown."
+    },
+    "explorer": {
+      "title": "All themes",
+      "lead": "Every theme with at least {min} texts in one table. Sort by any column; the filters narrow the rows. A row opens the theme.",
+      "kind": "Kind",
+      "all": "All",
+      "any": "Any",
+      "confidence": "Confidence",
+      "confidenceEnough": "Enough texts",
+      "confidenceLow": "Few texts",
+      "mostlyNegative": "Mostly negative",
+      "negative": "Negative",
+      "quote": "Strongest quote",
+      "count": "{shown} of {total} theme | {shown} of {total} themes",
+      "caption": "All themes: one row per theme, with its kind, the texts, the share, the intensity, the share of negative texts and the strongest quote.",
+      "none": "No theme matches these filters.",
+      "showAll": "Show all {n} themes",
+      "showFewer": "Show the first {n} only"
     }
   }
 }

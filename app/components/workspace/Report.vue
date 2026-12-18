@@ -38,6 +38,8 @@ const report = computed(() => (tagging.themes.value ? reportOf(tagging.themes.va
 const contexts = useReportContexts()
 const hasSegments = computed(() => segmentColumns(contexts.value).length > 0)
 const hasTrends = computed(() => dateColumn(contexts.value) !== undefined)
+// All themes (#211): the explorer shows when at least one theme has a count.
+const hasExplorer = computed(() => (report.value?.sections ?? []).some(section => section.main.length > 0))
 // Compare (#293): two periods, or two groups of a segment column.
 const hasCompare = computed(() => (hasTrends.value && trend(contexts.value, dateColumn(contexts.value)!.column, []).periods.filter(period => !period.tooFew).length >= 2) || segmentColumns(contexts.value).some(column => segment(contexts.value, column, []).groups.length >= 2))
 // The summary and the opportunities (#215), chosen by the counts; what grew comes from the same trend as the Over time section.
@@ -72,6 +74,7 @@ const ICONS: Record<string, string> = {
   segments: 'M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z',
   trends: 'M2 11l4-4 3 3 5-6',
   compare: 'M2 3h5v10H2zM9 3h5v10H9z',
+  explorer: 'M2 4h12M2 8h12M2 12h12',
   opportunities: 'M8 2v2M3.5 3.5l1.5 1.5M12.5 3.5 11 5M2 8h2M12 8h2M6 12h4v2H6zM5.5 8a2.5 2.5 0 1 1 5 0c0 1.5-1 2-1 3H6.5c0-1-1-1.5-1-3Z',
   csv: 'M4 2h5l4 4v8H4zM9 2v4h4M6 10h4',
   markdown: 'M2 12V4h2l2 3 2-3h2v8M12 4v8m0 0 2-2m-2 2-2-2',
@@ -178,6 +181,17 @@ function close() {
                 viewBox="0 0 16 16"
                 class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
               ><path :d="ICONS.compare" /></svg>{{ $t('results.compare.title') }}</a>
+            </li>
+            <li v-if="hasExplorer">
+              <a
+                href="#explorer"
+                class="focus-ring flex h-9 items-center gap-2.5 rounded-md px-2 text-sm text-fg-muted hover:bg-tint hover:text-fg"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
+                stroke-linecap="round"
+              ><path :d="ICONS.explorer" /></svg>{{ $t('results.explorer.title') }}</a>
             </li>
           </ul>
         </nav>
@@ -628,6 +642,10 @@ function close() {
         <WorkspaceReportCompare
           :themes="tagging.themes.value!"
           :contexts="contexts"
+        />
+        <WorkspaceReportExplorer
+          :themes="tagging.themes.value!"
+          @open="open"
         />
       </div>
 
