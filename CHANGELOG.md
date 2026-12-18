@@ -2,6 +2,16 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 0.4.4: Maintenance (2026-12-18)
+
+Dependencies and tests only; nothing changes for people using Painfold.
+
+### Changed
+
+- Playwright 1.65.2 with its CI image pinned by digest, actions/setup-node 7.2.0, Nuxt 4.7.1, Nuxt i18n 10.8.0, Vue 3.5.47, vue-router 5.7.1, ESLint 10.16, Vitest 5.1.2, vue-tsc 3.4.1 (the open Dependabot PRs, taken through the release branch).
+- The audit's picomatch exception is removed: npm no longer reports the advisory for the versions in use ([#167](https://github.com/akojif/painfold/issues/167)).
+- The 5,000-row review-warnings test compares its time with a 1,000-row run instead of the clock, so a busy machine cannot fail it ([#219](https://github.com/akojif/painfold/issues/219)).
+
 ## 0.4.3: The new look, findings and opportunities (2026-12-18)
 
 Painfold's own visual language and the workspace as a dashboard; the report opens with three findings chosen by the counts and ends its customer profile with the strongest pains and gains as questions for the team's value map; dated prices for every offered provider; the README shows the product as it is, from a recording made by a script. Releases 0.4.2 and 0.4.3 were prepared on 1 December and ship together here. The start page keeps its content and structure. Azure OpenAI leaves the provider list until there is a resource to test it with.
