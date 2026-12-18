@@ -2,6 +2,20 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 1.4.0: All themes (2026-12-19)
+
+The report's explorer: every theme with a count in one table, sorted and filtered the way the reader wants. From the dashboard prototype's list in [#211](https://github.com/akojif/painfold/issues/211).
+
+### Added
+
+- **All themes** ([#211](https://github.com/akojif/painfold/issues/211)): a section at the end of the report with one table of every theme that has at least 5 texts, sortable by any column (theme, kind, texts, share, intensity, negative share), narrowed by kind, intensity, confidence and "mostly negative", with the count of matching themes. Each row shows the kind with its colour mark and name, the numbers the report already counted, the share of negative texts with a bar, and the strongest verified quote; a row opens the theme's drawer. The first 25 rows by default, the rest on request.
+
+### Known limits
+
+- The table shows what the report counted; it adds no new numbers. Differences smaller than the analysis' own error are not findings.
+- PDF documents are recognised but not read; they need a text-extraction library ([#88](https://github.com/akojif/painfold/issues/88)).
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
 ## 1.3.0: Exports for Jira and Notion (2026-12-19)
 
 The report's themes as files a team can import where it tracks its work. The third item of the roadmap's "Later" list.

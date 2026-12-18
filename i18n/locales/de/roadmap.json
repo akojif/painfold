@@ -153,6 +153,10 @@
         "name": "Exporte für Jira und Notion",
         "summary": "Die Themen des Berichts als Dateien, die ein Team dort importiert, wo es seine Arbeit verfolgt: eine Zeile pro Thema mit Zahlen, Zitaten, Frage und nächstem Schritt, mit den Spalten, die Jiras Import zuordnet, und als Notion-Datenbank."
       },
+      "explorer": {
+        "name": "Alle Themen",
+        "summary": "Jedes Thema des Berichts in einer sortier- und filterbaren Tabelle, mit den Zahlen, die der Bericht schon gezählt hat, und dem stärksten Zitat."
+      },
       "engine": {
         "name": "Painfold Engine",
         "summary": "Ein optionaler, selbst betriebener Dienst, der die Analyse mit einem lokalen Modell ausführt, für Teams, die Painfold selbst hosten."
