@@ -200,6 +200,24 @@
       "note": "Die Differenz ist der Anteil von B minus dem von A. Ein Thema mit weniger als {cell} Texten auf einer Seite hat dort keinen Anteil, also keine Differenz. Differenzen, die kleiner sind als der Fehler der Analyse selbst, sind keine Erkenntnisse.",
       "same": "Wählen Sie zwei verschiedene Gruppen zum Vergleichen.",
       "hiddenThemes": "{n} Thema hat auf beiden Seiten weniger als {cell} Texte und wird nicht gezeigt. | {n} Themen haben auf beiden Seiten weniger als {cell} Texte und werden nicht gezeigt."
+    },
+    "explorer": {
+      "title": "Alle Themen",
+      "lead": "Jedes Thema mit mindestens {min} Texten in einer Tabelle. Sortieren Sie nach jeder Spalte; die Filter grenzen die Zeilen ein. Eine Zeile öffnet das Thema.",
+      "kind": "Art",
+      "all": "Alle",
+      "any": "Beliebig",
+      "confidence": "Verlässlichkeit",
+      "confidenceEnough": "Genug Texte",
+      "confidenceLow": "Wenige Texte",
+      "mostlyNegative": "Überwiegend negativ",
+      "negative": "Negativ",
+      "quote": "Stärkstes Zitat",
+      "count": "{shown} von {total} Thema | {shown} von {total} Themen",
+      "caption": "Alle Themen: eine Zeile pro Thema, mit Art, Texten, Anteil, Intensität, dem Anteil negativer Texte und dem stärksten Zitat.",
+      "none": "Kein Thema passt zu diesen Filtern.",
+      "showAll": "Alle {n} Themen zeigen",
+      "showFewer": "Nur die ersten {n} zeigen"
     }
   }
 }

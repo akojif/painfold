@@ -153,6 +153,10 @@
         "name": "Exports for Jira and Notion",
         "summary": "The report's themes as files a team can import where it tracks its work: one row per theme with its numbers, quotes, question and next step, with the columns Jira's importer maps and as a Notion database."
       },
+      "explorer": {
+        "name": "All themes",
+        "summary": "Every theme of the report in one sortable, filterable table, with the numbers the report already counted and the strongest quote."
+      },
       "engine": {
         "name": "Painfold Engine",
         "summary": "An optional self-hosted service that runs the analysis with a local model, for teams that host Painfold themselves."
