@@ -40,6 +40,12 @@ test('a VTT transcript opens as turns, its speakers become one placeholder each,
   await expect(first).toContainText('Turn 1')
   await expect(first).toContainText('00:01')
   await expect(first).toContainText('Interviewer')
+  await expect(first).toContainText('Speaker')
+  await expect(page.getByLabel('Only turns with findings')).toBeVisible()
+  // The drawer speaks of turns too.
+  await first.getByRole('button', { name: 'Interviewer' }).click()
+  await expect(page.getByText('Name, turn 1')).toBeVisible()
+  await expect(page.getByText('Appears in 2 turns.', { exact: false })).toBeVisible()
   await page.getByRole('button', { name: 'Remove all 5 left' }).click()
   await expect(page.getByRole('main')).toContainText(/0\s*left to review/)
 
