@@ -81,7 +81,8 @@ export function covers(ranges: ReadonlyArray<{ start: number, end: number }>, st
 const overlaps = (a: { start: number, end: number }, b: { start: number, end: number }) => a.start < b.end && b.start < a.end
 
 export function evaluate(items: readonly EvalItem[], find: (text: string) => Detection[] = detect, mistakes: Mistake[] = []): SetScores {
-  const byType = new Map(PII_TYPES.map(type => [type, perLang()]))
+  // Keyed by every type a detector can return; a custom pattern's type never appears in an evaluation (the user writes those).
+  const byType = new Map<PiiType, ReturnType<typeof perLang>>(PII_TYPES.map(type => [type, perLang()]))
   const anyType = perLang()
   for (const item of items) {
     const detections = find(item.text)
