@@ -204,6 +204,17 @@ The site runs on Cloudflare (Workers with static assets); until v0.2.0 it ran on
 - Rollback: Cloudflare keeps every deployed version. To go back, open painfold in the dashboard (Workers & Pages, Deployments) and roll back to an earlier version, or run `npx wrangler rollback <version-id>` (`npx wrangler deployments list` shows them). Static files, headers and the Worker go back together; model files in R2 are never replaced (each revision has its own path), so an older version still finds its model. If a redirect rule is the problem, switch it off under Rules, Redirect Rules; that takes effect at once.
 - Any static host works the same way: serve `.output/public` with the headers from `headersFor()`, and the model from the same origin.
 
+## Self-hosting with Docker
+
+`Dockerfile` builds the site in one stage and copies only `.output/public`, `scripts/serve-static.ts` and `deploy/headers.ts` into a `node:24-alpine` image: no `node_modules`, no sharp or libvips. The name model and the ONNX runtime are fetched and hash-checked at build time, so the container works offline. The server sends the same headers as painfold.com (`headersFor()`), and the content security policy allows requests only to the preset AI providers and Ollama on the visitor's computer.
+
+```sh
+docker build -t painfold .
+docker run --rm -p 8080:8080 painfold
+```
+
+`scripts/docker-check.sh` builds the image and checks it the way CI does: nothing from `node_modules`, sharp or libvips inside; the headers of `/` against `deploy/headers.ts`; the security end-to-end test against the running container. An existing image is checked with `IMAGE=<tag> scripts/docker-check.sh`. `HF_TOKEN` is an optional build argument for the model download's fallback.
+
 ## Dependency updates
 
 Dependabot opens one weekly pull request with grouped minor and patch updates, a separate pull request for each major update, and weekly updates for the pinned GitHub Actions.
