@@ -89,7 +89,7 @@ export type MarkdownText = {
   segments: { title: string, lead: string, by: string, overall: string, other: string, fewer: string, withoutValue: string, hidden: string, disclosure: string }
   trends: { title: string, lead: string, period: string, tooFew: string, growing: string, growingNone: string, change: string, isNew: string, noForecast: string }
   /** Compare (#293): "{a}", "{na}", "{b}", "{nb}" and "{cell}" are filled from the comparison. */
-  compare: { title: string, lead: string, sides: string, difference: string, noDifference: string, note: string }
+  compare: { title: string, lead: string, sides: string, difference: string, noDifference: string, hiddenThemes: string, note: string }
   /** The summary (#215): "{name}", "{n}", "{total}", "{share}", "{before}" and "{after}" are filled from the counts. */
   summary: { title: string, lead: string, topPain: string, topJob: string, topGain: string, growing: string, isNew: string }
   opportunities: { title: string, lead: string, question: Record<'pains' | 'gains', string>, basis: string, next: string, step: Record<Step, string>, why: Record<Step, string>, none: string }
@@ -205,7 +205,9 @@ export function markdownReport(input: MarkdownInput, text: MarkdownText): string
     lines.push(...table(
       [text.columns.theme, `${nameA} (${number(comparison.a.count)})`, `${nameB} (${number(comparison.b.count)})`, text.compare.difference],
       comparison.themes.map(entry => [entry.name, cellText(entry.a), cellText(entry.b), entry.difference === undefined ? text.compare.noDifference : signed(entry.difference)]),
-    ), '', fill(text.compare.note, { cell: number(MIN_CELL) }), '')
+    ), '')
+    if (comparison.hiddenThemes > 0) lines.push(fill(text.compare.hiddenThemes, { n: number(comparison.hiddenThemes), cell: number(MIN_CELL) }), '')
+    lines.push(fill(text.compare.note, { cell: number(MIN_CELL) }), '')
   }
   lines.push(`## ${text.privacy.title}`, '', ...text.privacy.lines.map(line => `- ${line}`), '', `## ${text.accuracy.title}`, '', ...text.accuracy.lines, '')
   return `${lines.join('\n').trimEnd()}\n`

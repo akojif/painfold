@@ -174,10 +174,11 @@ const signed = (difference: number) => `${difference > 0 ? '+' : difference < 0 
                   class="text-fg-muted whitespace-nowrap"
                 >{{ $t('results.segments.fewer', { n: number(MIN_CELL) }) }}</span>
               </td>
-              <td class="border-b border-line px-3 font-mono tabular-nums">
-                <template v-if="entry.difference !== undefined">
-                  {{ signed(entry.difference) }}
-                </template>
+              <td class="border-b border-line px-3">
+                <span
+                  v-if="entry.difference !== undefined"
+                  class="font-mono tabular-nums"
+                >{{ signed(entry.difference) }}</span>
                 <span
                   v-else
                   class="text-fg-muted"
@@ -187,9 +188,12 @@ const signed = (difference: number) => `${difference > 0 ? '+' : difference < 0 
           </tbody>
         </table>
       </div>
-      <p class="mt-3 max-w-measure text-sm text-fg-muted">
-        {{ $t('results.compare.note', { cell: number(MIN_CELL) }) }}
-      </p>
+      <div class="mt-3 max-w-measure space-y-1 text-sm text-fg-muted">
+        <p v-if="result.hiddenThemes > 0">
+          {{ $t('results.compare.hiddenThemes', { n: number(result.hiddenThemes), cell: number(MIN_CELL) }, result.hiddenThemes) }}
+        </p>
+        <p>{{ $t('results.compare.note', { cell: number(MIN_CELL) }) }}</p>
+      </div>
     </template>
     <p
       v-else

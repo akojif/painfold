@@ -94,6 +94,7 @@ export function useReportExport() {
         sides: t('results.compare.sides', { a: '{a}', na: '{na}', b: '{b}', nb: '{nb}' }),
         difference: t('results.compare.difference'),
         noDifference: t('results.compare.noDifference'),
+        hiddenThemes: t('results.compare.hiddenThemes', { n: '{n}', cell: '{cell}' }, 2),
         note: t('results.compare.note', { cell: '{cell}' }),
       },
       trends: {

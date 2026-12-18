@@ -145,6 +145,10 @@
         "name": "Firmeneigene Kennungen",
         "summary": "Kundennummern, Vertragsnummern und andere Kennungen, die nur Ihr Unternehmen kennt, gefunden durch Muster, die Sie schreiben, als Beispiel oder regulärer Ausdruck, und unter dem Namen des Musters ersetzt."
       },
+      "compare": {
+        "name": "Vergleichen",
+        "summary": "Zwei beliebige Gruppen der analysierten Texte nebeneinander im Bericht, zwei Zeiträume oder zwei Werte einer Spalte, mit Anzahl und Anteil jedes Themas auf beiden Seiten und der Differenz, im Code gezählt."
+      },
       "engine": {
         "name": "Painfold Engine",
         "summary": "Ein optionaler, selbst betriebener Dienst, der die Analyse mit einem lokalen Modell ausführt, für Teams, die Painfold selbst hosten."

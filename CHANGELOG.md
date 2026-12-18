@@ -2,7 +2,25 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
-## 1.1.0: Custom patterns (2026-12-19)
+## 1.2.0: Compare (2026-12-19)
+
+Any two groups of the analysed texts side by side in the report: two periods, two values of a column kept as is, or one of each. The second item of the roadmap's "Later" list; comparing two files follows once a saved analysis exists.
+
+### Added
+
+- **Compare** ([#293](https://github.com/akojif/painfold/issues/293)): a section in the report with two pickers, A and B, each a period of the trend or a group of a segment column. One table, themes as rows, with the count and share on both sides, a bar in the category colour next to each, and the difference in share, sorted by the largest difference; a theme with fewer than 5 texts on one side has no share there and no difference. The same rules as the rest of the report: a group needs 10 texts, a count is shown from 5. The last two periods are chosen to start with, else the two largest groups of the first column. The Markdown export carries the comparison as chosen.
+
+### Fixed
+
+- The changelog and the roadmap dated release 1.1.0 to 2026-12-19; it was released on 2026-12-18.
+
+### Known limits
+
+- Two files cannot be compared yet; that needs a saved analysis and a way to line up themes between runs.
+- PDF documents are recognised but not read; they need a text-extraction library ([#88](https://github.com/akojif/painfold/issues/88)).
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
+## 1.1.0: Custom patterns (2026-12-18)
 
 Identifiers only your company knows (customer numbers, contract IDs, ticket numbers) can now be found by patterns you write, in the browser like everything else. The first item of the roadmap's "Later" list.
 
