@@ -34,7 +34,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   { id: 'workspace', status: 'released', horizon: 'released', version: 'v0.3.1', released: '2026-11-20', link: release('v0.3.1') },
   { id: 'segments', status: 'released', horizon: 'released', version: 'v0.4.0', released: '2026-11-30', link: release('v0.4.0') },
   { id: 'providers', status: 'released', horizon: 'released', version: 'v0.4.1', released: '2026-11-30', link: release('v0.4.1') },
-  { id: 'report', status: 'inProgress', horizon: 'now', link: issue(215) },
+  { id: 'report', status: 'released', horizon: 'released', version: 'v0.4.3', released: '2026-12-18', link: release('v0.4.3') },
   { id: 'namesMore', status: 'planned', horizon: 'later', link: issue(82) },
   { id: 'transcripts', status: 'planned', horizon: 'later', version: 'v0.5', link: issue(87) },
   { id: 'documents', status: 'planned', horizon: 'later', version: 'v0.5', link: issue(88) },
