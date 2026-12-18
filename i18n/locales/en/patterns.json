@@ -1,0 +1,30 @@
+{
+  "patterns": {
+    "heading": "Company identifiers",
+    "count": "no patterns | 1 pattern | {n} patterns",
+    "intro": "Customer numbers, contract IDs and other identifiers only your company knows. Write their shape; matches are reviewed and replaced like everything else, in this browser.",
+    "name": "Name",
+    "namePlaceholder": "Customer number",
+    "pattern": "Pattern",
+    "patternPlaceholder": "KD-#####",
+    "form": "Form",
+    "forms": {
+      "simple": "Example",
+      "regex": "Regular expression"
+    },
+    "found": "In the first {n} texts: none | In the first {n} texts: 1 match | In the first {n} texts: {count} matches",
+    "remove": "Remove",
+    "removeNamed": "Remove the pattern {name}",
+    "hint": "In an example, # stands for a digit, ? for a letter and * for anything up to a space; the rest is matched as written, capitals or not.",
+    "add": "Add a pattern",
+    "remember": "Remember on this device",
+    "rememberNote": "Stored in this browser only, never sent anywhere.",
+    "problems": {
+      "name-missing": "Give the pattern a name; it becomes the placeholder, such as [CUSTOMER_NUMBER_1].",
+      "empty": "Write the pattern.",
+      "too-long": "The pattern is too long (200 characters at most).",
+      "invalid": "This is not a valid regular expression.",
+      "matches-anything": "The pattern would match everything; make it more specific."
+    }
+  }
+}

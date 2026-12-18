@@ -5,7 +5,7 @@ import { dateColumn, growing, MIN_CELL, segment, segmentColumns, trend, type The
 import { opportunitiesOf, summaryOf, TREND_THEMES } from '~~/core/ai/summary'
 import { reportOf } from '~~/core/ai/results'
 import type { Theme } from '~~/core/ai/themes'
-import { removedByType } from '~~/core/export/csv'
+import { removedByKind } from '~~/core/export/csv'
 import { useReportContexts } from './useReportContexts'
 
 /**
@@ -43,8 +43,8 @@ export function useReportExport() {
     const lines: string[] = []
     const review = (session.revision.value, session.review.value)
     if (review) {
-      const removed = [...removedByType(review)].sort((a, b) => b[1] - a[1])
-      lines.push(...(removed.length > 0 ? removed.map(([type, count]) => t('results.export.privacy.removed', { type: t(`typeMany.${type}`), n: number(count) })) : [t('results.export.privacy.nothingRemoved')]))
+      const removed = removedByKind(review)
+      lines.push(...(removed.length > 0 ? removed.map(kind => t('results.export.privacy.removed', { type: kind.label ?? t(`typeMany.${kind.type}`), n: number(kind.count) })) : [t('results.export.privacy.nothingRemoved')]))
       const warnings = review.warningCounts()
       if (warnings.total > 0) lines.push(t('results.export.privacy.warnings', { n: number(warnings.total) }, warnings.total))
     }

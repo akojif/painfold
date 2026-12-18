@@ -10,6 +10,7 @@ const emit = defineEmits<{ remove: [event: MouseEvent], keep: [], undo: [], star
 const session = useSession()
 const { review, revision, placeOfUnit } = session
 const { t } = useI18n()
+const { name: typeName } = useTypeName()
 
 // Names are the most likely miss in Stage 1, so they come first and are preselected.
 const markTypes: PiiType[] = ['NAME', ...PII_TYPES.filter(type => type !== 'NAME')]
@@ -153,7 +154,7 @@ const copiesText = computed(() => {
           id="margin-note-title"
           class="text-sm text-fg-muted"
         >
-          {{ $t(`review.note.titleBy.${placeOfUnit(finding.unit).kind}`, { type: $t(`typeOne.${finding.type}`), n: placeOfUnit(finding.unit).number }) }}
+          {{ $t(`review.note.titleBy.${placeOfUnit(finding.unit).kind}`, { type: typeName(finding), n: placeOfUnit(finding.unit).number }) }}
         </p>
         <p class="mt-1 font-mono text-md wrap-anywhere max-lg:line-clamp-2">
           {{ finding.value }}

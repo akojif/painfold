@@ -141,6 +141,10 @@
         "name": "Docker image",
         "summary": "Run Painfold on your own servers: a Docker image with the static build, the name model and the site's security headers, no node_modules, working offline."
       },
+      "patterns": {
+        "name": "Company identifiers",
+        "summary": "Customer numbers, contract IDs and other identifiers only your company knows, found by patterns you write, as a plain example or a regular expression, and replaced under the pattern's own name."
+      },
       "engine": {
         "name": "Painfold Engine",
         "summary": "An optional self-hosted service that runs the analysis with a local model, for teams that host Painfold themselves."

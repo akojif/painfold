@@ -13,6 +13,7 @@ const { table, transcript, document, open, unitCount, unitKind, isSample, roles,
 const mayDiscard = useDiscardGuard()
 const { confirm } = useConfirm()
 const detection = useDetection()
+const patterns = usePatterns()
 // Set up here, before the review starts, so names are checked as soon as it does.
 useNameScan()
 
@@ -122,7 +123,7 @@ async function findPersonalData() {
   try {
     const set = session.itemsToCheck()!
     // The detectors read the texts; a transcript's speaker labels are findings by definition (#87).
-    session.startReview(set, [...await detection.run(textItems(detectableItems(set))), ...speakerDetections(set)])
+    session.startReview(set, [...await detection.run(textItems(detectableItems(set)), patterns.valid.value), ...speakerDetections(set)])
     await navigateTo(localePath('/review'))
   }
   catch {
@@ -381,6 +382,7 @@ async function findPersonalData() {
           :counts="columnCounts"
         />
         <PreviewTable class="mt-8" />
+        <PatternsPanel class="mt-10" />
         <NameModelDownload class="mt-10" />
 
         <div

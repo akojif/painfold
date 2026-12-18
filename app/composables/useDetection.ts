@@ -1,3 +1,4 @@
+import type { CustomPattern } from '../../core/detect/custom'
 import type { ItemCounts, ItemDetections, TextItem } from '../../core/detect/items'
 import type { DetectRequest, DetectResponse } from '../../core/detect/worker-protocol'
 
@@ -10,7 +11,7 @@ export function useDetection() {
   let worker: Worker | undefined
   let lastId = 0
 
-  function request(kind: DetectRequest['kind'], items: TextItem[]): Promise<DetectResponse> {
+  function request(kind: DetectRequest['kind'], items: TextItem[], patterns: readonly CustomPattern[]): Promise<DetectResponse> {
     worker ??= new Worker(new URL('../workers/detect.worker.ts', import.meta.url), { type: 'module' })
     const active = worker
     const id = ++lastId
@@ -28,20 +29,21 @@ export function useDetection() {
         else resolve(data)
       }
       active.addEventListener('message', onMessage)
-      active.postMessage({ kind, id, items } satisfies DetectRequest)
+      // Patterns are plain data (core/detect/custom.ts), copied to the worker with the request.
+      active.postMessage({ kind, id, items, patterns: patterns.map(pattern => ({ ...pattern })) } satisfies DetectRequest)
     })
   }
 
-  /** Every finding in the items, for review. Progress counts units (rows). */
-  async function run(items: TextItem[]): Promise<ItemDetections[]> {
+  /** Every finding in the items, for review, by the built-in rules and the user's patterns. Progress counts units. */
+  async function run(items: TextItem[], patterns: readonly CustomPattern[] = []): Promise<ItemDetections[]> {
     progress.value = { done: 0, total: new Set(items.map(item => item.unit ?? item.id)).size }
-    const response = await request('detect', items)
+    const response = await request('detect', items, patterns)
     return response.kind === 'result' ? response.items : []
   }
 
   /** How much personal data each item holds, as counts per type; the column step adds them up per column. */
   async function survey(items: TextItem[]): Promise<ItemCounts[]> {
-    const response = await request('survey', items)
+    const response = await request('survey', items, [])
     return response.kind === 'survey' ? response.counts : []
   }
 

@@ -2,7 +2,7 @@
 // removal, marking), kept apart from the layout that shows them. Call it once per page,
 // from setup: it adds the keyboard listener.
 import { SPEAKER_LABEL } from '~~/core/items/transcript'
-import { PII_TYPES, type PiiType } from '~~/core/pii-types'
+import { type PiiType, typeOrder } from '~~/core/pii-types'
 import { OverlapError, type Decision, type Finding, type Warning } from '~~/core/review/review'
 import type { ItemSelection } from '~/utils/selection'
 import type { ValueEntry, ValueGroup } from '~/utils/value-list'
@@ -59,7 +59,7 @@ export function useReviewWorkspace() {
     }
     return [...byKey.values()]
       .map(({ finding, units }) => ({ key: finding.key, type: finding.type, finding, units: units.size }))
-      .sort((a, b) => PII_TYPES.indexOf(a.type) - PII_TYPES.indexOf(b.type))
+      .sort((a, b) => typeOrder(a.type) - typeOrder(b.type))
   })
   const valuesByType = computed(() => {
     const byType = new Map<PiiType, ValueEntry[]>()

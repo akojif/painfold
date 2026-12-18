@@ -41,7 +41,8 @@
     "ADDRESS": "Adressen",
     "POSTCODE": "Postleitzahlen",
     "NAME": "Namen",
-    "PLACE": "Orte"
+    "PLACE": "Orte",
+    "CUSTOM": "eigene Muster"
   },
   "file": {
     "rows": "keine Zeilen | 1 Zeile | {n} Zeilen",
@@ -78,7 +79,8 @@
     "ADDRESS": "Adresse",
     "POSTCODE": "Postleitzahl",
     "NAME": "Name",
-    "PLACE": "Ort"
+    "PLACE": "Ort",
+    "CUSTOM": "Eigenes Muster"
   },
   "typeShort": {
     "EMAIL": "E-Mail",
@@ -93,7 +95,8 @@
     "ADDRESS": "Adresse",
     "POSTCODE": "PLZ",
     "NAME": "Name",
-    "PLACE": "Ort"
+    "PLACE": "Ort",
+    "CUSTOM": "Muster"
   },
   "typeMany": {
     "EMAIL": "E-Mail-Adressen",
@@ -108,7 +111,8 @@
     "ADDRESS": "Adressen",
     "POSTCODE": "Postleitzahlen",
     "NAME": "Namen",
-    "PLACE": "Orte"
+    "PLACE": "Orte",
+    "CUSTOM": "Eigene Muster"
   },
   "theme": {
     "label": "Darstellung",
@@ -129,7 +133,8 @@
     "ADDRESS": "Adressen",
     "POSTCODE": "Postleitzahlen",
     "NAME": "Namen",
-    "PLACE": "Orte"
+    "PLACE": "Orte",
+    "CUSTOM": "eigene Muster"
   },
   "typeOneLower": {
     "EMAIL": "E-Mail-Adresse",
