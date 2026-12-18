@@ -40,6 +40,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   { id: 'docker', status: 'released', horizon: 'released', version: 'v1.0.0', released: '2026-12-18', link: release('v1.0.0') },
   { id: 'patterns', status: 'released', horizon: 'released', version: 'v1.1.0', released: '2026-12-18', link: release('v1.1.0') },
   { id: 'compare', status: 'released', horizon: 'released', version: 'v1.2.0', released: '2026-12-19', link: release('v1.2.0') },
+  { id: 'exports', status: 'released', horizon: 'released', version: 'v1.3.0', released: '2026-12-19', link: release('v1.3.0') },
   // PDF stays planned (#88): it needs a text-extraction library, asked for in the Factory log.
   { id: 'namesMore', status: 'planned', horizon: 'later', link: issue(82) },
   { id: 'pdf', status: 'planned', horizon: 'later', version: 'v0.5', link: issue(88) },

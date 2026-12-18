@@ -149,6 +149,10 @@
         "name": "Compare",
         "summary": "Any two groups of the analyzed texts side by side in the report, two periods or two values of a column, with each theme's count and share on both sides and the difference, counted in code."
       },
+      "exports": {
+        "name": "Exports for Jira and Notion",
+        "summary": "The report's themes as files a team can import where it tracks its work: one row per theme with its numbers, quotes, question and next step, with the columns Jira's importer maps and as a Notion database."
+      },
       "engine": {
         "name": "Painfold Engine",
         "summary": "An optional self-hosted service that runs the analysis with a local model, for teams that host Painfold themselves."
