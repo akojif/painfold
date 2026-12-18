@@ -2,22 +2,27 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
-## 0.4.2: The new look (2026-12-01)
+## 0.4.3: The new look, findings and opportunities (2026-12-18)
 
-Painfold's own visual language: ink and paper as the two page colours, teal for what is cleaned, amber for personal data waiting for review, three colours for jobs, pains and gains that always carry a label, Bricolage Grotesque for headings, and the workspace as a dashboard with one sidebar for every step. The start page keeps its content and structure. Azure OpenAI leaves the provider list until there is a resource to test it with.
+Painfold's own visual language and the workspace as a dashboard; the report opens with three findings chosen by the counts and ends its customer profile with the strongest pains and gains as questions for the team's value map; dated prices for every offered provider; the README shows the product as it is, from a recording made by a script. Releases 0.4.2 and 0.4.3 were prepared on 1 December and ship together here. The start page keeps its content and structure. Azure OpenAI leaves the provider list until there is a resource to test it with.
 
 ### Added
 
+- **Three findings** at the top of the report: the most frequent pain, the most frequent job, and the theme that grew most between the last two periods (or, without dates, the most frequent gain), as sentences with the counted numbers. Chosen in code, never written by the AI ([core/ai/summary.ts](core/ai/summary.ts)).
+- **Opportunities:** the three strongest pains and two strongest gains as "How might we…" questions, each with the theme's texts, share and intensity and a suggested next step (investigate, quick fix, roadmap candidate) from a rule over the counts. Labelled as suggestions: what to build stays with the team. Both sections are in the Markdown export.
+- **Dated prices** for the OpenAI, xAI and Mistral models, typed from their price lists on 2026-12-01, so the consent step estimates their cost too and names the list and its date ([#210](https://github.com/akojif/painfold/issues/210), the measured overheads still open).
+- **Demo assets** ([#223](https://github.com/akojif/painfold/issues/223)): `scripts/demo-media.ts` records the sample walkthrough in English and German (35 seconds each, attached to this release as `demo-en.mp4` and `demo-de.mp4`) and takes the README screenshots, from the sample file and the stored demo run; the script fails if any request leaves the page.
 - **Design rules** ([docs/design.md](docs/design.md), [docs/design/redesign-brief.md](docs/design/redesign-brief.md)): the palette in both themes with every role designed for dark, not inverted; the type scale with Bricolage Grotesque (SIL OFL 1.1, self-hosted) for headings and figures; layered radii; the category colours checked by a unit test for contrast and for distance under protanopia and deuteranopia. A build test fails on any request to another origin.
 - **The workspace as a dashboard:** one sidebar for Import, Review, Analyze, Download and Report, with the open file, the steps as rows with done ticks and counts, the page's own groups and the bytes that left the browser. Review shows its findings, reviewed and left as figure tiles; the report opens with the analyzed count and the model, one tile per kind in its colour, and sections as cards with a table or cards view. Below 1,024 px the steps are a row above the page.
 - **Start page below the hero** (from 2026-11-30, unreleased until now): the dashed boundary around the live example, the proof lines each linked to the test that checks them, Before Painfold, the principles, the questions, and "How it works" as three steps that stick and stack while scrolling (with reduced motion they scroll normally).
-- **Accuracy page:** the figures first as tiles in the dashboard's colours, the sections on cards, the explanations one click away; the roadmap with a one-line intro and its counts and versions as pills; shorter leads on Analyze, Download and the report; the report without an analysis keeps the workspace around it, with the next step on a card.
+- **Accuracy page:** the figures first, the explanations one click away; the roadmap with a one-line intro; shorter leads on Analyze, Download and the report.
 - **Launch kit** in [docs/launch/](docs/launch/): drafts for Show HN, Product Hunt, LinkedIn, Reddit, short posts and the answers to expected questions. Published by nobody but Francis.
 
 ### Changed
 
-- **Roadmap:** the new start page is parked (an idea, not the next stage) until a direction is chosen ([#97](https://github.com/akojif/painfold/issues/97)); the start page itself keeps its content and structure and takes only the new colours and type.
 - **Evaluation plan for prompt v2:** English only for now; GermEval is dropped and German is a follow-up, recorded with the reason in the plan's history ([data/eval/analysis/runs-log.md](data/eval/analysis/runs-log.md)). Prompt v1 stays the default.
+- The roadmap's Report item is released with this version.
+- The audit's December advisories are fixed: node-tar 8 (by override, for the build tools that pin 7), wrangler 4.176 (ws), vue-i18n 11.5, cross-spawn 7.1.2.
 
 ### Removed
 
@@ -30,8 +35,8 @@ Painfold's own visual language: ink and paper as the two page colours, teal for 
 
 ### Known limits
 
+- The estimate for the OpenAI-compatible providers counts the JSON answer alone; a model that reasons before answering costs more than it says.
 - The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
-- No stored prices for the OpenAI, xAI and Mistral models yet, so no cost estimate for them ([#210](https://github.com/akojif/painfold/issues/210)).
 
 ## 0.4.1: More AI providers (2026-11-30)
 
