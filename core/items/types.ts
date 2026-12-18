@@ -48,7 +48,7 @@ export type Unit = {
 }
 
 /** Where a unit is, for the interface ("Row 17"); numbers count from 1. */
-export type Place = { kind: 'row', number: number } | { kind: 'turn', number: number } | { kind: 'paragraph', number: number, page?: number }
+export type Place = { kind: 'row', number: number } | { kind: 'turn', number: number, speaker?: string, start?: number } | { kind: 'paragraph', number: number, page?: number }
 
 export function placeOf(source: Source): Place {
   switch (source.kind) {
@@ -56,7 +56,7 @@ export function placeOf(source: Source): Place {
     case 'row':
       return { kind: 'row', number: source.row + 1 }
     case 'turn':
-      return { kind: 'turn', number: source.index + 1 }
+      return { kind: 'turn', number: source.index + 1, ...(source.speaker === undefined ? {} : { speaker: source.speaker }), ...(source.start === undefined ? {} : { start: source.start }) }
     case 'paragraph':
       return { kind: 'paragraph', number: source.index + 1, ...(source.page === undefined ? {} : { page: source.page }) }
   }

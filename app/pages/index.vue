@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { countsByColumn, itemsForColumns, textItems, type ColumnCounts } from '~~/core/items/table'
+import { detectableItems, speakerDetections } from '~~/core/items/transcript'
 
 // Once a file is open, the column step is the first page of the workspace (#141).
 definePageMeta({ step: 1, workspace: true })
@@ -8,7 +9,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { number } = useFormat()
 const session = useSession()
-const { table, isSample, roles, review, columnsChanged } = session
+const { table, transcript, open, unitCount, isSample, roles, review, columnsChanged } = session
 const mayDiscard = useDiscardGuard()
 const { confirm } = useConfirm()
 const detection = useDetection()
@@ -49,7 +50,7 @@ watch(table, async (current) => {
   }
 })
 
-const rowCount = computed(() => t('file.rows', { n: number(table.value?.rows.length ?? 0) }, table.value?.rows.length ?? 0))
+const rowCount = computed(() => t(transcript.value ? 'file.turns' : 'file.rows', { n: number(unitCount.value) }, unitCount.value))
 
 /** Columns where the rules found personal data, most first, with what happens to each. */
 const personalColumns = computed(() => (columnCounts.value ?? [])
@@ -105,7 +106,7 @@ async function chooseAnother() {
 const backToReview = computed(() => Boolean(review.value) && !columnsChanged.value)
 
 async function findPersonalData() {
-  if (!table.value) return
+  if (!open.value) return
   if (backToReview.value) {
     await navigateTo(localePath('/review'))
     return
@@ -119,7 +120,8 @@ async function findPersonalData() {
   detectionFailed.value = false
   try {
     const set = session.itemsToCheck()!
-    session.startReview(set, await detection.run(textItems(set.items)))
+    // The detectors read the texts; a transcript's speaker labels are findings by definition (#87).
+    session.startReview(set, [...await detection.run(textItems(detectableItems(set))), ...speakerDetections(set)])
     await navigateTo(localePath('/review'))
   }
   catch {
@@ -136,14 +138,14 @@ async function findPersonalData() {
     <input
       ref="input"
       type="file"
-      accept=".csv,.tsv,.txt,.xlsx,text/csv,text/tab-separated-values,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      accept=".csv,.tsv,.txt,.xlsx,.vtt,.srt,text/csv,text/tab-separated-values,text/plain,text/vtt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
       class="hidden"
       data-testid="file-input"
       @change="onInputChange"
     >
 
     <!-- One grid: on small screens headline, actions, example, then the rest; from lg two columns, the example on the right. -->
-    <template v-if="!table">
+    <template v-if="!open">
       <section
         class="grid flex-1 content-center gap-y-10 bg-[radial-gradient(55%_60%_at_78%_8%,var(--color-hero-light),transparent_70%)] bg-no-repeat lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0"
       >
@@ -220,8 +222,20 @@ async function findPersonalData() {
       />
     </template>
 
+    <!-- A transcript (#87): no columns to choose, only what happens to the speaker labels. -->
+    <TranscriptSetup
+      v-else-if="transcript"
+      :detecting="detecting"
+      :failed="detectionFailed"
+      :back-to-review="backToReview"
+      :changed="columnsChanged"
+      :progress="detecting ? detection.progress.value : undefined"
+      @find="findPersonalData"
+      @choose-another="chooseAnother"
+    />
+
     <WorkspaceBody
-      v-else
+      v-else-if="table"
       :sidebar-label="$t('workspace.importSidebar')"
     >
       <template #sidebar>

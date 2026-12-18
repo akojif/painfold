@@ -20,9 +20,11 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const { number } = useFormat()
 const session = useSession()
-const { table, roles, review, revision } = session
+const { table, transcript, speakers, open, fileName: originalName, unitCount, roles, review, revision } = session
 
 const { fileName, download } = useCleanedFile()
+// A transcript's replaced speaker labels, by distinct label, for the summary and the report (#87).
+const speakersReplaced = computed(() => (revision.value, transcript.value && speakers.value === 'replace' && review.value ? new Set(review.value.findings.filter(finding => finding.item.startsWith('speaker:') && review.value!.decisionFor(finding.key) !== 'keep').map(finding => finding.value)).size : 0))
 // Largest first, in the summary and in the cleaning report.
 const removed = computed(() => (revision.value, review.value ? [...removedByType(review.value)].sort((a, b) => b[1] - a[1]) : []))
 const notReviewed = computed(() => (revision.value, review.value?.counts().left ?? 0))
@@ -51,21 +53,22 @@ const namesNote = computed(() => {
 })
 
 function downloadReport() {
-  if (!table.value) return
+  if (!open.value) return
   const notes = [
     namesNote.value,
     ...(notReviewed.value > 0 ? [t('download.notReviewed', { n: number(notReviewed.value) }, notReviewed.value)] : []),
     ...(kept.value > 0 ? [t('download.kept', { n: number(kept.value) }, kept.value)] : []),
     ...(warningsNote.value ? [warningsNote.value] : []),
+    ...(speakersReplaced.value > 0 ? [t('download.speakers', { n: number(speakersReplaced.value) }, speakersReplaced.value)] : []),
     ...(dropped.value.length > 0 ? [t('download.dropped', { columns: dropped.value.join(', ') })] : []),
     ...(unchecked.value.length > 0 ? [t('download.unchecked', { columns: unchecked.value.join(', ') })] : []),
   ]
   const report = cleaningReport({
     title: t('report.title'),
     details: [
-      [t('report.original'), table.value.fileName],
+      [t('report.original'), originalName.value],
       [t('report.cleaned'), fileName.value],
-      [t('report.rows'), number(table.value.rows.length)],
+      [t(transcript.value ? 'report.turns' : 'report.rows'), number(unitCount.value)],
       [t('report.date'), reportTimestamp(new Date())],
       [t('report.version'), String(version)],
       ...(namesChecked.value ? [[t('report.nameModel'), `${NAME_MODEL.original} (${NAME_MODEL.license})`] as [string, string]] : []),
@@ -77,13 +80,13 @@ function downloadReport() {
     limitsHeading: t('report.limitsHeading'),
     limits: t('review.limits'),
   })
-  saveTextFile(reportFileName(table.value.fileName), report, 'text/plain;charset=utf-8')
+  saveTextFile(reportFileName(originalName.value), report, 'text/plain;charset=utf-8')
 }
 </script>
 
 <template>
   <WorkspaceBody
-    v-if="table && review"
+    v-if="open && review"
     :sidebar-label="$t('workspace.download.sidebar')"
   >
     <template #sidebar>
@@ -96,15 +99,15 @@ function downloadReport() {
             {{ $t('file.heading') }}
           </h2>
           <p class="mt-1.5 flex min-w-0 text-sm">
-            <MiddleTruncate :text="table.fileName" />
+            <MiddleTruncate :text="originalName" />
           </p>
           <dl class="mt-2 space-y-1 text-sm">
             <div class="flex justify-between gap-2">
               <dt class="text-fg-muted">
-                {{ $t('file.rowsLabel') }}
+                {{ $t(transcript ? 'file.turnsLabel' : 'file.rowsLabel') }}
               </dt>
               <dd class="font-mono tabular-nums">
-                {{ number(table.rows.length) }}
+                {{ number(unitCount) }}
               </dd>
             </div>
           </dl>
@@ -149,7 +152,7 @@ function downloadReport() {
           :aria-label="$t('download.button', { name: fileName })"
           :aria-describedby="checkingNames ? 'download-waits' : undefined"
           :disabled="checkingNames"
-          @click="download"
+          @click="download()"
         >
           <i18n-t
             keypath="download.button"
@@ -159,6 +162,15 @@ function downloadReport() {
               <MiddleTruncate :text="fileName" />
             </template>
           </i18n-t>
+        </button>
+        <button
+          v-if="transcript"
+          type="button"
+          class="focus-ring press h-10 rounded-md border border-line px-4 hover:border-line-strong disabled:pointer-events-none disabled:opacity-50"
+          :disabled="checkingNames"
+          @click="download('md')"
+        >
+          {{ $t('download.markdown') }}
         </button>
         <button
           type="button"
@@ -210,6 +222,9 @@ function downloadReport() {
           </li>
           <li v-if="kept > 0">
             {{ $t('download.kept', { n: number(kept) }, kept) }}
+          </li>
+          <li v-if="speakersReplaced > 0">
+            {{ $t('download.speakers', { n: number(speakersReplaced) }, speakersReplaced) }}
           </li>
           <li v-if="warningsNote">
             {{ warningsNote }}

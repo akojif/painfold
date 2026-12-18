@@ -51,7 +51,11 @@
     "ragged": "1 Zeile hatte eine andere Anzahl an Zellen als die Kopfzeile und wurde aufgefüllt. | {n} Zeilen hatten eine andere Anzahl an Zellen als die Kopfzeile und wurden aufgefüllt.",
     "heading": "Datei",
     "rowsLabel": "Zeilen",
-    "columnsLabel": "Spalten"
+    "columnsLabel": "Spalten",
+    "turns": "keine Beiträge | 1 Beitrag | {n} Beiträge",
+    "turnsLabel": "Beiträge",
+    "speakersLabel": "Sprechende",
+    "durationLabel": "Dauer"
   },
   "header": {
     "outbound": "Was Ihren Browser verlässt",

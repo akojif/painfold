@@ -51,7 +51,11 @@
     "ragged": "1 row had a different number of cells than the header and was filled in. | {n} rows had a different number of cells than the header and were filled in.",
     "heading": "File",
     "rowsLabel": "Rows",
-    "columnsLabel": "Columns"
+    "columnsLabel": "Columns",
+    "turns": "no turns | 1 turn | {n} turns",
+    "turnsLabel": "Turns",
+    "speakersLabel": "Speakers",
+    "durationLabel": "Length"
   },
   "header": {
     "outbound": "What leaves your browser",

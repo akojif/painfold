@@ -15,14 +15,14 @@ const route = useRoute()
 const author = { name: 'Francis Akoji', url: 'https://francisakoji.com' }
 const session = useSession()
 const tagging = useTagging()
-const { table, hasWork } = session
+const { open, hasWork } = session
 // Pages outside the cleaning flow (the roadmap) have no step.
 const step = computed(() => route.meta.step as number | undefined)
 // The empty start screen explains the product instead; steps appear once a file
 // is open. Without one, a later step is only reached on a small screen from a
 // direct link (#139), where the steps would claim an import that never happened.
 // The demo report has them with no file open too (#141); then no step is done.
-const showSteps = computed(() => step.value !== undefined && (Boolean(table.value) || (step.value === 4 && Boolean(tagging.demo.value))))
+const showSteps = computed(() => step.value !== undefined && (open.value || (step.value === 4 && Boolean(tagging.demo.value))))
 // A file can be dropped anywhere, on every step. Without this a browser would
 // open a dropped file itself and leave the app, losing everything in memory.
 // Below 768 px a dropped file is caught but ignored (#139).
@@ -38,10 +38,10 @@ const { dragging } = useFileDrop(file => void openPicked(file, { dropped: true }
 // The router's route, not useRoute(): in a layout that one only moves on once
 // the next page has rendered, and the guard decides whether it renders.
 const current = useRouter().currentRoute
-const working = computed(() => Boolean(current.value.meta.working) || (current.value.meta.step === 1 && Boolean(table.value)))
+const working = computed(() => Boolean(current.value.meta.working) || (current.value.meta.step === 1 && open.value))
 const mounted = ref(false)
 // With no file open (a direct link), a small screen never renders a working page at all.
-const renderPage = computed(() => !(mounted.value && narrow.value && working.value && !table.value))
+const renderPage = computed(() => !(mounted.value && narrow.value && working.value && !open.value))
 // Review, Download, Analyze and Report need a checked file (Report also opens
 // for the demo). Their prerendered pages, and the first render while the app
 // takes over, show nothing, so a direct visit or a reload never shows a step it
@@ -64,7 +64,7 @@ const startOver = useStartOver()
 function onLogo(event: MouseEvent) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
   event.preventDefault()
-  if (table.value) void startOver()
+  if (open.value) void startOver()
   else void navigateTo(localePath('/'))
 }
 
@@ -126,7 +126,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', onBeforeUnload)
         <SmallScreenNotice
           v-if="working"
           class="md:hidden"
-          :file-open="Boolean(table)"
+          :file-open="Boolean(open)"
         />
         <div
           v-if="showPage"

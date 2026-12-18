@@ -14,9 +14,9 @@ definePageMeta({
   },
 })
 
-const { review, table } = useSession()
+const { review, open } = useSession()
 </script>
 
 <template>
-  <WorkspaceReview v-if="review && table" />
+  <WorkspaceReview v-if="review && open" />
 </template>

@@ -40,7 +40,8 @@
     "removedHeading": "Durch Platzhalter ersetzt",
     "nothingRemoved": "Es wurde nichts gefunden oder markiert.",
     "limitsHeading": "Grenzen",
-    "nameModel": "Namensmodell"
+    "nameModel": "Namensmodell",
+    "turns": "Beiträge"
   },
   "nameModel": {
     "heading": "Namen und Orte",

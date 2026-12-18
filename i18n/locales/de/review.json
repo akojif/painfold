@@ -57,7 +57,8 @@
     "views": {
       "label": "Ansicht",
       "byValue": "Nach Wert",
-      "byRow": "Nach Zeile"
+      "byRow": "Nach Zeile",
+      "byTurn": "Nach Beitrag"
     },
     "valuesLabel": "Gefundene Werte",
     "removeAllOfType": "1 {one} entfernen | Alle {n} {many} entfernen",
@@ -73,6 +74,7 @@
     "noRows": "Keine Zeilen mit Treffern.",
     "showMoreOfType": "{n} weitere anzeigen",
     "downloadFile": "Bereinigte Datei herunterladen",
-    "choice": "Sie brauchen nur eine bereinigte Datei? Laden Sie sie hier herunter. Um herauszufinden, was Ihren Kunden wehtut, geht es weiter zur Analyse."
+    "choice": "Sie brauchen nur eine bereinigte Datei? Laden Sie sie hier herunter. Um herauszufinden, was Ihren Kunden wehtut, geht es weiter zur Analyse.",
+    "turn": "Beitrag {n}"
   }
 }

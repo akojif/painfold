@@ -1,4 +1,5 @@
 import { textItems } from '~~/core/items/table'
+import { SPEAKER_LABEL } from '~~/core/items/transcript'
 import { NameModelStopped } from './useNameModel'
 
 // Finding names and places in the background while the rule findings are
@@ -39,7 +40,8 @@ export function useNameScan() {
     found.value = { names: 0, places: 0 }
     // The items in batches of BATCH units (rows), so progress counts rows as before.
     const byUnit = new Map<string, typeof set.items>()
-    for (const item of set.items) byUnit.set(item.unit, [...(byUnit.get(item.unit) ?? []), item])
+    // Speaker labels (#87) are findings already, never text for the model.
+    for (const item of set.items) if (item.label !== SPEAKER_LABEL) byUnit.set(item.unit, [...(byUnit.get(item.unit) ?? []), item])
     try {
       for (let start = 0; start < set.units.length; start += BATCH) {
         const batch = set.units.slice(start, start + BATCH).flatMap(unit => byUnit.get(unit.id) ?? [])
