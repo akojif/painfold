@@ -43,8 +43,6 @@ test.describe('on the start screen', () => {
   for (const [name, content] of [
     ['interview.docx', docx()],
     ['report.pdf', Buffer.from('%PDF-1.7 ...')],
-    ['interview.txt', Buffer.from('Interviewer: Wie war es?\nAnna: Gut, danke.\nInterviewer: Und sonst?')],
-    ['call.vtt', Buffer.from('WEBVTT\n\n00:00.000 --> 00:02.000\nHallo')],
   ] as const) {
     test(`${name} gets a friendly note about documents, with a link to the roadmap`, async ({ page }) => {
       await page.goto('/')
@@ -53,6 +51,18 @@ test.describe('on the start screen', () => {
       await expect(page.getByRole('status').filter({ has: toast(page) })).toHaveCount(1)
       await toast(page).getByRole('link', { name: 'See the roadmap' }).click()
       await expect(page).toHaveURL(/\/roadmap\/$/)
+    })
+  }
+
+  // Transcripts open since v0.5 (#87): a spoken .txt and a .vtt go to the transcript step.
+  for (const [name, content] of [
+    ['interview.txt', Buffer.from('Interviewer: Wie war es?\nAnna: Gut, danke.\nInterviewer: Und sonst?')],
+    ['call.vtt', Buffer.from('WEBVTT\n\n00:00.000 --> 00:02.000\nHallo')],
+  ] as const) {
+    test(`${name} opens as a transcript`, async ({ page }) => {
+      await page.goto('/')
+      await drop(page, name, content)
+      await expect(heading(page)).toHaveText('Your transcript')
     })
   }
 

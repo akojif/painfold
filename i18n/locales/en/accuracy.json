@@ -156,6 +156,14 @@
         "next": "The targets for version 0.4 are set from these results.",
         "more": "Show {n} more"
       }
+    },
+    "transcripts": {
+      "heading": "Interview transcripts",
+      "note": "{transcripts} invented interviews with {turns} turns, composed from the labeled hard cases and test names above: each text is one turn with a speaker label from a fixed list, so no new evaluation text was written. Read as VTT through the same parser and adapter as in the app.",
+      "speakers": "Speaker labels replaced",
+      "intactVtt": "Turns read intact from VTT",
+      "intactText": "Turns read intact from plain text",
+      "explain": "A labeled value is found when a finding of its kind holds it. A speaker label counts when the whole label becomes one placeholder. Plain text has no cue markers, so a line inside a turn that looks like \"Name:\" can split it; VTT and SRT carry their structure."
     }
   }
 }

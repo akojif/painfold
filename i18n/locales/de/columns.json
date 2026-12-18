@@ -36,6 +36,22 @@
     "progressLabel": "Fortschritt",
     "failed": "Beim Prüfen der Datei ist etwas schiefgelaufen. Versuchen Sie es noch einmal oder laden Sie die Seite neu.",
     "continue": "Weiter zur Prüfung",
-    "columnsChanged": "Ihre Spaltenauswahl hat sich geändert. Wenn Sie erneut suchen, werden Ihre Prüfentscheidungen zurückgesetzt."
+    "columnsChanged": "Ihre Spaltenauswahl hat sich geändert. Wenn Sie erneut suchen, werden Ihre Prüfentscheidungen zurückgesetzt.",
+    "turnsButton": "Personenbezogene Daten in {n} Beitrag finden | Personenbezogene Daten in {n} Beiträgen finden"
+  },
+  "transcript": {
+    "heading": "Ihr Transkript",
+    "help": "{turns}, jeder mit Sprechenden und Zeit getrennt vom Text. Painfold prüft den Text jedes Beitrags; die Zeiten werden nie geprüft.",
+    "speakers": {
+      "label": "Namen der Sprechenden",
+      "none": "Keine Sprecherbezeichnungen gefunden, daher wird jeder Beitrag als Text geprüft.",
+      "found": "{n} Sprecherbezeichnung gefunden. | {n} Sprecherbezeichnungen gefunden.",
+      "replace": "Durch Platzhalter ersetzen",
+      "replaceNote": "Jede sprechende Person wird in jedem Beitrag derselbe Platzhalter, etwa [NAME_1]. Sie prüfen sie mit den anderen Funden.",
+      "keep": "So lassen",
+      "keepNote": "Die Bezeichnungen bleiben im Transkript, und der Bericht kann die Themen nach Sprechenden gruppieren."
+    },
+    "summary": "{turns} zu prüfen, {speakers} sprechende Person. | {turns} zu prüfen, {speakers} Sprechende.",
+    "changed": "Die Wahl zu den Sprechenden unterscheidet sich von der, mit der die Prüfung begann: Personenbezogene Daten erneut zu finden startet eine neue Prüfung."
   }
 }

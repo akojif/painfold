@@ -156,6 +156,14 @@
         "next": "Die Ziele für Version 0.4 werden aus diesen Ergebnissen festgelegt.",
         "more": "{n} weitere zeigen"
       }
+    },
+    "transcripts": {
+      "heading": "Interview-Transkripte",
+      "note": "{transcripts} erfundene Interviews mit {turns} Beiträgen, zusammengesetzt aus den beschrifteten schwierigen Fällen und Testnamen oben: Jeder Text ist ein Beitrag mit einer Sprecherbezeichnung aus einer festen Liste, es wurde also kein neuer Testtext geschrieben. Als VTT gelesen, durch denselben Parser und Adapter wie in der App.",
+      "speakers": "Ersetzte Sprecherbezeichnungen",
+      "intactVtt": "Aus VTT unverändert gelesene Beiträge",
+      "intactText": "Aus reinem Text unverändert gelesene Beiträge",
+      "explain": "Ein beschrifteter Wert gilt als gefunden, wenn ein Fund seiner Art ihn enthält. Eine Sprecherbezeichnung zählt, wenn die ganze Bezeichnung ein Platzhalter wird. Reiner Text hat keine Cue-Marken, daher kann eine Zeile in einem Beitrag, die wie „Name:“ aussieht, ihn aufteilen; VTT und SRT tragen ihre Struktur."
     }
   }
 }

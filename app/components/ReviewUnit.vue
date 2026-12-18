@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatTime } from '~~/core/export/transcript'
 import type { Place } from '~~/core/items/types'
 import type { Finding, Warning } from '~~/core/review/review'
 
@@ -55,7 +56,10 @@ const warningDecisionFor = (warning: Warning) => (revision.value, review.value?.
     <span
       class="pt-px font-mono text-xs tabular-nums"
       :class="isCurrent ? 'text-fg' : 'text-fg-muted'"
-    >{{ $t('review.row', { n: place.number }) }}</span>
+    >{{ $t(place.kind === 'turn' ? 'review.turn' : 'review.row', { n: place.number }) }}<span
+      v-if="place.kind === 'turn' && place.start !== undefined"
+      class="block text-fg-muted"
+    >{{ formatTime(place.start) }}</span></span>
     <div class="max-w-measure space-y-2">
       <div
         v-for="item in items"

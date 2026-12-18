@@ -38,7 +38,8 @@ function splitSpeaker(line: string): { speaker?: string, text: string } {
   return { speaker, text: line.slice(match[0].length).trim() }
 }
 
-const stripTags = (text: string) => text.replace(/<\/?[^>]+>/g, '')
+// Only WebVTT's own tags are dropped (voice, class, bold, italic, underline, ruby, language, timestamps); anything else in angle brackets, such as an address, is text.
+const stripTags = (text: string) => text.replace(/<\/?(?:v|c|b|i|u|ruby|rt|lang)(?:[.\s][^>]*)?>|<\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?>/g, '')
 
 /** The text of a VTT or SRT cue: a voice tag or a "Name:" prefix gives the speaker; other tags are dropped. */
 function cueText(lines: readonly string[]): { speaker?: string, text: string } {

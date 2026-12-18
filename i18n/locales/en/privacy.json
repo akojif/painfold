@@ -40,7 +40,8 @@
     "removedHeading": "Replaced with placeholders",
     "nothingRemoved": "Nothing was found or marked.",
     "limitsHeading": "Limits",
-    "nameModel": "Name model"
+    "nameModel": "Name model",
+    "turns": "Turns"
   },
   "nameModel": {
     "heading": "Names and places",

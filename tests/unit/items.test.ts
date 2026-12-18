@@ -102,7 +102,8 @@ describe('labels, display and places', () => {
   it('gives every unit a place counted from 1, as people read it', () => {
     const { units } = itemsFromTable(table, roles)
     expect(units.map(unit => placeOf(unit.source))).toEqual([{ kind: 'row', number: 1 }, { kind: 'row', number: 2 }, { kind: 'row', number: 3 }])
-    expect(placeOf({ kind: 'turn', index: 4, speaker: 'A' })).toEqual({ kind: 'turn', number: 5 })
+    expect(placeOf({ kind: 'turn', index: 4, speaker: 'A' })).toEqual({ kind: 'turn', number: 5, speaker: 'A' })
+    expect(placeOf({ kind: 'turn', index: 0, start: 12.5 })).toEqual({ kind: 'turn', number: 1, start: 12.5 })
   })
 })
 

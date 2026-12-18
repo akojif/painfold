@@ -23,6 +23,7 @@ import { PII_TYPES, type PiiType } from '../core/pii-types.ts'
 import { asDetections, readStoredDetections, STORED_SETS, type StoredDetections, type StoredSet } from './name-detections.ts'
 import { NAME_MODEL } from '../deploy/model.ts'
 import { readMessages, type Messages } from '../i18n/messages.ts'
+import { composeTranscripts, evaluateTranscripts, transcriptLines, type TranscriptScores } from './eval-transcripts.ts'
 import type { IndirectReason } from '../core/detect/indirect/index.ts'
 
 export type Lang = 'de' | 'en'
@@ -264,7 +265,9 @@ export function currentTables(stored: StoredDetections | undefined = readStoredD
   const test = itemsOf('names-test')
   const long = itemsOf('long-texts')
   const kindNames = (readMessages('en').warning as Messages).kind as Record<IndirectReason, string>
-  return `${sets}\n\n${nameTables(test, finderFor('names-test', test, stored), finderFor('names-test-without-list', test, stored))}\n\n${positionTable(long, finderFor('long-texts', long, stored))}\n\n${indirectTable(evaluateIndirect(readIndirect('test')), kindNames)}`
+  const transcripts = transcriptResults(stored)
+  const transcriptTable = `${toMarkdown([{ name: 'Transcripts', scores: transcripts.vtt.scores }], typeNames)}\n\n${transcriptLines(transcripts.vtt, transcripts.text, transcripts.count, transcripts.turns)}`
+  return `${sets}\n\n${nameTables(test, finderFor('names-test', test, stored), finderFor('names-test-without-list', test, stored))}\n\n${positionTable(long, finderFor('long-texts', long, stored))}\n\n${transcriptTable}\n\n${indirectTable(evaluateIndirect(readIndirect('test')), kindNames)}`
 }
 
 /**
@@ -273,9 +276,29 @@ export function currentTables(stored: StoredDetections | undefined = readStoredD
  * ratios, so the page can show both languages together and format numbers
  * for its language.
  */
+/** Interviews composed from the hard cases and the names test split (scripts/eval-transcripts.ts), read as VTT and as plain text. */
+export function transcriptResults(stored: StoredDetections | undefined = readStoredDetections()): { vtt: TranscriptScores, text: TranscriptScores, count: number, turns: number } {
+  const hard = itemsOf('hard-cases')
+  const names = itemsOf('names-test')
+  const findHard = finderFor('hard-cases', hard, stored)
+  const findNames = finderFor('names-test', names, stored)
+  // The stored detections are keyed by the original text; a parser may join lines or collapse spaces, so look the text up by its words.
+  const normal = (text: string) => text.replace(/\s+/g, ' ').trim()
+  const original = new Map([...hard, ...names].map(item => [normal(item.text), item.text]))
+  const find = (text: string) => {
+    const source = original.get(normal(text)) ?? text
+    const found = findHard(source)
+    return found.length > 0 ? found : findNames(source)
+  }
+  const cases = composeTranscripts([...hard, ...names])
+  return { vtt: evaluateTranscripts(cases, find, 'vtt'), text: evaluateTranscripts(cases, find, 'text'), count: cases.length, turns: cases.reduce((sum, item) => sum + item.turns.length, 0) }
+}
+
 export type AccuracyData = {
   target: number
-  sets: Record<'generated' | 'hard-cases' | 'names-test' | 'long-texts', { types: Partial<Record<PiiType, Record<Lang, Score>>>, any: Record<Lang, Score> }>
+  sets: Record<'generated' | 'hard-cases' | 'names-test' | 'long-texts' | 'transcripts', { types: Partial<Record<PiiType, Record<Lang, Score>>>, any: Record<Lang, Score> }>
+  /** Transcripts (#87): speaker labels and turn integrity per format, beside sets.transcripts. */
+  transcripts: { count: number, turns: number, speakers: Record<Lang, Score>, intact: Record<'vtt' | 'text', Record<Lang, Score>> }
   names: { groups: string[], removal: Record<string, Record<Lang, Counts>>, typeCorrect: Record<string, Record<Lang, Counts>>, withoutList: Record<string, Record<Lang, Counts>>, onList: number, total: number }
   positions: Array<Record<Lang, Counts>>
   /** Warnings for indirect identifiers, per kind, on the test split of data/eval/indirect.jsonl. */
@@ -298,9 +321,12 @@ export function accuracyData(stored: StoredDetections | undefined = readStoredDe
   const removal = byGroup(nameRecallByGroup(test, find, { anyType: true }))
   const names = test.flatMap(item => item.spans.filter(span => span.type === 'NAME'))
   const long = itemsOf('long-texts')
+  const transcripts = transcriptResults(stored)
+  const transcriptTypes = Object.fromEntries([...transcripts.vtt.scores.byType].filter(([, score]) => LANGS.some(lang => score[lang].labelled + score[lang].detected > 0)))
   return {
     target: NAME_RECALL_TARGET,
-    sets: { 'generated': setCounts('generated'), 'hard-cases': setCounts('hard-cases'), 'names-test': setCounts('names-test'), 'long-texts': setCounts('long-texts') },
+    sets: { 'generated': setCounts('generated'), 'hard-cases': setCounts('hard-cases'), 'names-test': setCounts('names-test'), 'long-texts': setCounts('long-texts'), 'transcripts': { types: transcriptTypes, any: transcripts.vtt.scores.anyType } },
+    transcripts: { count: transcripts.count, turns: transcripts.turns, speakers: transcripts.vtt.speakers, intact: { vtt: transcripts.vtt.intact, text: transcripts.text.intact } },
     names: {
       groups: Object.keys(removal),
       removal,

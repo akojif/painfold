@@ -57,7 +57,8 @@
     "views": {
       "label": "View",
       "byValue": "By value",
-      "byRow": "By row"
+      "byRow": "By row",
+      "byTurn": "By turn"
     },
     "valuesLabel": "Values found",
     "removeAllOfType": "Remove 1 {one} | Remove all {n} {many}",
@@ -73,6 +74,7 @@
     "noRows": "No rows with findings.",
     "showMoreOfType": "Show {n} more",
     "downloadFile": "Download the cleaned file",
-    "choice": "Only need a clean file? Download it here. To find what hurts your customers, continue to analyze."
+    "choice": "Only need a clean file? Download it here. To find what hurts your customers, continue to analyze.",
+    "turn": "Turn {n}"
   }
 }

@@ -50,12 +50,12 @@ export function useOpenFile() {
     reading.value = file.name
     try {
       const opened = await openFile(file, { sheetName: options.sheetName })
-      if (opened.kind !== 'table') {
-        // Transcripts are read (#87) but the workspace takes them in the next step; documents are still planned.
+      if (opened.kind === 'document') {
         planned()
         return false
       }
-      session.load(opened.table, options.sample)
+      if (opened.kind === 'transcript') session.loadTranscript(file.name, opened.transcript)
+      else session.load(opened.table, options.sample)
       lastFile = file
       if (route.meta.step !== 1) await navigateTo(localePath('/'))
       return true

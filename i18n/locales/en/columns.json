@@ -36,6 +36,22 @@
     "progressLabel": "Progress",
     "failed": "Something went wrong while checking the file. Try again, or reload the page.",
     "continue": "Continue to review",
-    "columnsChanged": "Your column choices changed. Finding personal data again resets your review decisions."
+    "columnsChanged": "Your column choices changed. Finding personal data again resets your review decisions.",
+    "turnsButton": "Find personal data in {n} turn | Find personal data in {n} turns"
+  },
+  "transcript": {
+    "heading": "Your transcript",
+    "help": "{turns}, each with its speaker and time kept apart from the text. Painfold checks the text of every turn; the times are never checked.",
+    "speakers": {
+      "label": "Speaker names",
+      "none": "No speaker labels were found, so every turn is checked as text.",
+      "found": "{n} speaker label found. | {n} speaker labels found.",
+      "replace": "Replace with placeholders",
+      "replaceNote": "Each speaker becomes the same placeholder in every turn, such as [NAME_1]. You review them with the other findings.",
+      "keep": "Keep as they are",
+      "keepNote": "The labels stay in the transcript, and the report can group the themes by speaker."
+    },
+    "summary": "{turns} to check, {speakers} speaker. | {turns} to check, {speakers} speakers.",
+    "changed": "The speaker choice differs from the one the review was made with: finding personal data again starts a new review."
   }
 }

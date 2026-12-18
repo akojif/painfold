@@ -13,6 +13,8 @@
       "title": "Your file is clean.",
       "body": "Next: find what your customers want to get done, what hurts, and what they wish for. Nothing is sent before you have seen it.",
       "link": "Continue to analyze"
-    }
+    },
+    "markdown": "Download as Markdown",
+    "speakers": "{n} speaker label replaced with a placeholder. | {n} speaker labels replaced with placeholders."
   }
 }

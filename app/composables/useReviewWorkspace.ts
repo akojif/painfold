@@ -168,7 +168,7 @@ export function useReviewWorkspace() {
 
   const heading = computed(() => t('review.heading', {
     findings: t('review.findings', { n: number(counts.value.total) }, counts.value.total),
-    units: t('file.rows', { n: number(items.value?.units.length ?? 0) }, items.value?.units.length ?? 0),
+    units: t(session.transcript.value ? 'file.turns' : 'file.rows', { n: number(items.value?.units.length ?? 0) }, items.value?.units.length ?? 0),
   }))
   const progress = computed(() => (counts.value.total === 0 ? 1 : counts.value.reviewed / counts.value.total))
 

@@ -299,7 +299,7 @@ const bulk = computed(() => {
         </h1>
         <MiddleTruncate
           class="mt-1 text-sm text-fg-muted"
-          :text="ws.table!.fileName"
+          :text="ws.session.fileName"
         />
         <!-- The figures as tiles (#235): what was found, what is done, what is left; the actions beside them. -->
         <div class="mt-5 grid gap-3 sm:grid-cols-3">
@@ -424,7 +424,7 @@ const bulk = computed(() => {
               @click="ws.view = option"
               @keydown="ws.onTabKey"
             >
-              {{ $t(option === 'value' ? 'review.views.byValue' : 'review.views.byRow') }}
+              {{ $t(option === 'value' ? 'review.views.byValue' : ws.session.transcript ? 'review.views.byTurn' : 'review.views.byRow') }}
             </button>
           </div>
           <p
@@ -437,7 +437,7 @@ const bulk = computed(() => {
             v-else-if="ws.view === 'row'"
             class="mb-2.5 text-sm text-fg-muted tabular-nums"
           >
-            {{ $t('file.rows', { n: number(ws.unitIds.length) }, ws.unitIds.length) }}
+            {{ $t(ws.session.transcript ? 'file.turns' : 'file.rows', { n: number(ws.unitIds.length) }, ws.unitIds.length) }}
           </p>
         </div>
 
