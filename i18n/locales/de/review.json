@@ -6,7 +6,6 @@
     "progressLabel": "Geprüft",
     "onlyWithFindings": "Nur Zeilen mit Treffern",
     "row": "Zeile {n}",
-    "nothingFound": "In dieser Zeile wurde nichts gefunden",
     "noFindings": "Keine Treffer. Markieren Sie Text, der entfernt werden soll, und drücken Sie M, oder fahren Sie fort.",
     "state": {
       "pending": "nicht geprüft",
@@ -87,9 +86,14 @@
     "turn": "Beitrag {n}",
     "onlyTurnsWithFindings": "Nur Beiträge mit Treffern",
     "noTurns": "Keine Beiträge mit Treffern.",
-    "paragraph": "Absatz {n}",
+    "paragraph": "¶ {n}",
     "page": "Seite {n}",
     "onlyParagraphsWithFindings": "Nur Absätze mit Treffern",
-    "noParagraphs": "Keine Absätze mit Treffern."
+    "noParagraphs": "Keine Absätze mit Treffern.",
+    "nothingFoundBy": {
+      "row": "In dieser Zeile wurde nichts gefunden",
+      "turn": "In diesem Beitrag wurde nichts gefunden",
+      "paragraph": "In diesem Absatz wurde nichts gefunden"
+    }
   }
 }
