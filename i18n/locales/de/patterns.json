@@ -1,0 +1,30 @@
+{
+  "patterns": {
+    "heading": "Firmeneigene Kennungen",
+    "count": "keine Muster | 1 Muster | {n} Muster",
+    "intro": "Kundennummern, Vertragsnummern und andere Kennungen, die nur Ihr Unternehmen kennt. Beschreiben Sie ihre Form; Treffer werden wie alles andere geprüft und ersetzt, in diesem Browser.",
+    "name": "Name",
+    "namePlaceholder": "Kundennummer",
+    "pattern": "Muster",
+    "patternPlaceholder": "KD-#####",
+    "form": "Form",
+    "forms": {
+      "simple": "Beispiel",
+      "regex": "Regulärer Ausdruck"
+    },
+    "found": "In den ersten {n} Texten: keine | In den ersten {n} Texten: 1 Treffer | In den ersten {n} Texten: {count} Treffer",
+    "remove": "Entfernen",
+    "removeNamed": "Das Muster {name} entfernen",
+    "hint": "In einem Beispiel steht # für eine Ziffer, ? für einen Buchstaben und * für alles bis zum nächsten Leerzeichen; der Rest wird wie geschrieben gesucht, Groß- oder Kleinschreibung egal.",
+    "add": "Muster hinzufügen",
+    "remember": "Auf diesem Gerät merken",
+    "rememberNote": "Nur in diesem Browser gespeichert, nie gesendet.",
+    "problems": {
+      "name-missing": "Geben Sie dem Muster einen Namen; er wird zum Platzhalter, etwa [KUNDENNUMMER_1].",
+      "empty": "Schreiben Sie das Muster.",
+      "too-long": "Das Muster ist zu lang (höchstens 200 Zeichen).",
+      "invalid": "Das ist kein gültiger regulärer Ausdruck.",
+      "matches-anything": "Das Muster würde auf alles passen; machen Sie es genauer."
+    }
+  }
+}

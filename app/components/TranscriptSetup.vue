@@ -126,6 +126,7 @@ onMounted(() => heading.value?.focus())
         </template>
       </fieldset>
 
+      <PatternsPanel class="mt-10" />
       <NameModelDownload class="mt-10" />
 
       <div
