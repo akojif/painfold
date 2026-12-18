@@ -35,8 +35,8 @@ describe('identify', () => {
     expect(id('note.txt', text('Nur eine Zeile, mit Komma.'))).toBe('text')
   })
 
-  it('knows transcripts and Markdown as documents, and nothing else', () => {
-    expect(identify({ name: 'call.vtt', bytes: text('WEBVTT\n\n00:00.000 --> 00:02.000\nHallo') })).toMatchObject({ id: 'transcript', kind: 'document', status: 'planned' })
+  it('reads transcripts, knows Markdown as a document, and nothing else', () => {
+    expect(identify({ name: 'call.vtt', bytes: text('WEBVTT\n\n00:00.000 --> 00:02.000\nHallo') })).toMatchObject({ id: 'transcript', kind: 'transcript', status: 'supported' })
     expect(id('call.srt', text('1\n00:00:00,000 --> 00:00:02,000\nHallo'))).toBe('transcript')
     expect(id('notes.md', text('# Notizen'))).toBe('markdown')
     expect(id('photo.png', new Uint8Array([0x89, 0x50, 0x4E, 0x47]))).toBeUndefined()

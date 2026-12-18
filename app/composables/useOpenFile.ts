@@ -50,7 +50,8 @@ export function useOpenFile() {
     reading.value = file.name
     try {
       const opened = await openFile(file, { sheetName: options.sheetName })
-      if (opened.kind === 'document') {
+      if (opened.kind !== 'table') {
+        // Transcripts are read (#87) but the workspace takes them in the next step; documents are still planned.
         planned()
         return false
       }
