@@ -109,7 +109,7 @@ const warningDecisionFor = (warning: Warning) => (revision.value, review.value?.
         v-if="!hasFindings"
         class="text-xs text-fg-muted"
       >
-        {{ $t('review.nothingFound') }}
+        {{ $t(`review.nothingFoundBy.${place.kind}`) }}
       </p>
     </div>
   </li>

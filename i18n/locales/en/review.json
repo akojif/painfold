@@ -6,7 +6,6 @@
     "progressLabel": "Reviewed",
     "onlyWithFindings": "Only rows with findings",
     "row": "Row {n}",
-    "nothingFound": "Nothing found in this row",
     "noFindings": "No findings. Select any text that should be removed and press M, or continue.",
     "state": {
       "pending": "not reviewed",
@@ -87,9 +86,14 @@
     "turn": "Turn {n}",
     "onlyTurnsWithFindings": "Only turns with findings",
     "noTurns": "No turns with findings.",
-    "paragraph": "Paragraph {n}",
+    "paragraph": "¶ {n}",
     "page": "Page {n}",
     "onlyParagraphsWithFindings": "Only paragraphs with findings",
-    "noParagraphs": "No paragraphs with findings."
+    "noParagraphs": "No paragraphs with findings.",
+    "nothingFoundBy": {
+      "row": "Nothing found in this row",
+      "turn": "Nothing found in this turn",
+      "paragraph": "Nothing found in this paragraph"
+    }
   }
 }
