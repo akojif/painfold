@@ -65,7 +65,7 @@ const groupRows = computed(() => names.groups.map(group => ({
 })))
 
 /** Rows for a set's table: every kind of data it has values for, names and places included. */
-function typeRows(set: 'hard-cases' | 'generated') {
+function typeRows(set: 'hard-cases' | 'generated' | 'transcripts') {
   return Object.entries(data.sets[set].types)
     .map(([type, byLang]) => ({ type, score: pick(byLang as Record<Lang, Score>) }))
     .filter(row => row.score.labelled > 0)
@@ -74,6 +74,9 @@ function typeRows(set: 'hard-cases' | 'generated') {
 const warningRows = computed(() => Object.entries(data.indirect).map(([type, byLang]) => ({ type, score: pick(byLang) })))
 const warningCount = computed(() => warningRows.value.reduce((total, row) => total + row.score.labelled, 0))
 const precision = (score: Score) => (score.detected === 0 ? undefined : score.correct / score.detected)
+// Transcripts (#87): the speaker labels and the turns read intact, for the chosen language.
+const speakerShare = computed(() => share(pick(data.transcripts.speakers)))
+const intactShare = computed(() => ({ vtt: share(pick(data.transcripts.intact.vtt)), text: share(pick(data.transcripts.intact.text)) }))
 
 const gapCount = computed(() => (tm('accuracy.gaps.items') as unknown[]).length)
 
@@ -341,6 +344,50 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
           :share="share"
         />
       </details>
+    </section>
+
+    <section
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
+      aria-labelledby="transcripts"
+    >
+      <h2
+        id="transcripts"
+        class="text-md font-semibold"
+      >
+        {{ $t('accuracy.transcripts.heading') }}
+      </h2>
+      <p class="mt-1 max-w-measure text-sm text-fg-muted">
+        {{ $t('accuracy.transcripts.note', { transcripts: number(data.transcripts.count), turns: number(data.transcripts.turns) }) }}
+      </p>
+      <AccuracyTypeTable
+        class="mt-4"
+        :rows="typeRows('transcripts')"
+        :precision="precision"
+        :share="share"
+      />
+      <dl class="mt-4 space-y-2 text-sm">
+        <div class="flex justify-between gap-4">
+          <dt>{{ $t('accuracy.transcripts.speakers') }}</dt>
+          <dd class="font-mono tabular-nums">
+            {{ percent(speakerShare) }}
+          </dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>{{ $t('accuracy.transcripts.intactVtt') }}</dt>
+          <dd class="font-mono tabular-nums">
+            {{ percent(intactShare.vtt) }}
+          </dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>{{ $t('accuracy.transcripts.intactText') }}</dt>
+          <dd class="font-mono tabular-nums">
+            {{ percent(intactShare.text) }}
+          </dd>
+        </div>
+      </dl>
+      <p class="mt-3 max-w-measure text-xs text-fg-muted">
+        {{ $t('accuracy.transcripts.explain') }}
+      </p>
     </section>
 
     <section
