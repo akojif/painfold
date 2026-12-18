@@ -4,6 +4,7 @@
 // kept as they are or cleaned, and the themes counted in code. Never the
 // original file, never the review's list of removed values. The texts of the
 // interface come in as strings, so the files read in the interface's language.
+import type { Comparison } from './compare.ts'
 import type { Kind } from './merge.ts'
 import { KINDS, labelKey } from './merge.ts'
 import { MIN_CELL, MIN_GROUP, OTHER, themeKey, type Growing, type Segmentation, type Trend } from './segments.ts'
@@ -86,6 +87,8 @@ export type MarkdownText = {
   noQuote: string
   segments: { title: string, lead: string, by: string, overall: string, other: string, fewer: string, withoutValue: string, hidden: string, disclosure: string }
   trends: { title: string, lead: string, period: string, tooFew: string, growing: string, growingNone: string, change: string, isNew: string, noForecast: string }
+  /** Compare (#293): "{a}", "{na}", "{b}", "{nb}" and "{cell}" are filled from the comparison. */
+  compare: { title: string, lead: string, sides: string, difference: string, noDifference: string, note: string }
   /** The summary (#215): "{name}", "{n}", "{total}", "{share}", "{before}" and "{after}" are filled from the counts. */
   summary: { title: string, lead: string, topPain: string, topJob: string, topGain: string, growing: string, isNew: string }
   opportunities: { title: string, lead: string, question: Record<'pains' | 'gains', string>, basis: string, next: string, step: Record<Step, string>, why: Record<Step, string>, none: string }
@@ -98,6 +101,8 @@ export type MarkdownInput = ExportInput & {
   opportunities: readonly Opportunity[]
   segments: readonly Segmentation[]
   trend?: Trend
+  /** The two groups chosen in the report's Compare section, with their names as shown there. */
+  compare?: { comparison: Comparison, names: [string, string] }
   growing: readonly Growing[]
   trendThemes: readonly Theme[]
   rowOf: (item: string) => number | undefined
@@ -188,6 +193,18 @@ export function markdownReport(input: MarkdownInput, text: MarkdownText): string
     if (input.growing.length === 0) lines.push(fill(text.trends.growingNone, { cell: number(MIN_CELL) }), '')
     else lines.push(...input.growing.map(entry => `- ${entry.name}: ${fill(text.trends.change, { before: number(entry.before), after: number(entry.after) })}${entry.isNew ? ` (${text.trends.isNew})` : ''}`), '')
     lines.push(text.trends.noForecast, '')
+  }
+  if (input.compare) {
+    const { comparison, names } = input.compare
+    const [nameA, nameB] = names
+    lines.push(`## ${text.compare.title}`, '', fill(text.compare.lead, { group: number(MIN_GROUP), cell: number(MIN_CELL) }), '')
+    lines.push(fill(text.compare.sides, { a: nameA, na: number(comparison.a.count), b: nameB, nb: number(comparison.b.count) }), '')
+    const cellText = (cell: { count: number | undefined, share: number | undefined }) => (cell.count === undefined ? fill(text.segments.fewer, { n: number(MIN_CELL) }) : `${number(cell.count)} ${percent(cell.share!)}`)
+    const signed = (difference: number) => `${difference > 0 ? '+' : difference < 0 ? '−' : '±'}${percent(Math.abs(difference))}`
+    lines.push(...table(
+      [text.columns.theme, `${nameA} (${number(comparison.a.count)})`, `${nameB} (${number(comparison.b.count)})`, text.compare.difference],
+      comparison.themes.map(entry => [entry.name, cellText(entry.a), cellText(entry.b), entry.difference === undefined ? text.compare.noDifference : signed(entry.difference)]),
+    ), '', fill(text.compare.note, { cell: number(MIN_CELL) }), '')
   }
   lines.push(`## ${text.privacy.title}`, '', ...text.privacy.lines.map(line => `- ${line}`), '', `## ${text.accuracy.title}`, '', ...text.accuracy.lines, '')
   return `${lines.join('\n').trimEnd()}\n`

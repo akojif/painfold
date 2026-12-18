@@ -77,8 +77,8 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   await expect(page.getByText(`${total}`, { exact: true }).first()).toBeVisible()
   await expect(page.getByText('texts analyzed with Claude Haiku 5.5')).toBeVisible()
   await expect(page.getByText('A text can appear under several themes.')).toBeVisible()
-  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Downloads', 'Three findings', 'Jobs', 'Pains', 'Gains', 'Opportunities', 'Segments', 'Over time'])
-  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time'])
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Downloads', 'Three findings', 'Jobs', 'Pains', 'Gains', 'Opportunities', 'Segments', 'Over time', 'Compare'])
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time', 'Compare'])
 
   // The summary and the opportunities (#215) come from the same counts: the most frequent pain and job with their numbers, the pain as a question with its next step.
   const findings = page.getByRole('region', { name: 'Three findings' }).getByRole('listitem')
@@ -231,7 +231,7 @@ test('segments: the strongest themes by one kept column at a time, with counts f
   await expect(section.getByRole('columnheader')).toHaveCount(2 + plans.size)
   await expect(section.getByRole('columnheader').nth(1)).toHaveText(`All texts ${total}`)
   // The sidebar leads to both sections.
-  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time'])
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time', 'Compare'])
 })
 
 test('trends: by month from the date column, the texts per period, cells from 5 texts, and what grew since the period before', async ({ page }) => {
@@ -253,6 +253,40 @@ test('trends: by month from the date column, the texts per period, cells from 5 
   await expect(section.getByRole('heading', { level: 3 })).toHaveText(/^More often than in /)
   await expect(section).toContainText('A change between two periods, never a forecast.')
   expect(texts.length).toBe(sampleRows.length)
+})
+
+test('compare: two periods by default, any period or group on either side, counts per theme under the same rules, and the difference in share', async ({ page }) => {
+  const { texts } = await analyzeSample(page)
+  const total = texts.length
+  const months = new Map<string, number>()
+  for (const row of sampleRows) months.set(row.created_at!.slice(0, 7), (months.get(row.created_at!.slice(0, 7)) ?? 0) + 1)
+  const sorted = [...months].sort(([a], [b]) => a.localeCompare(b))
+  const [[, countA], [, countB]] = sorted.slice(-2) as [[string, number], [string, number]]
+  const section = page.getByRole('region', { name: 'Compare' })
+  await expect(section.getByRole('heading', { level: 2 })).toHaveText('Compare')
+  await expect(section).toContainText('a group needs 10 texts, a count is shown from 5')
+  // The last two months to start with, each with its texts; the job is in every text on both sides, so its difference is nil.
+  const sides = section.getByRole('combobox')
+  await expect(sides).toHaveCount(2)
+  await expect(sides.nth(0)).toHaveValue(`period:${sorted[sorted.length - 2]![0]}`)
+  await expect(sides.nth(1)).toHaveValue(`period:${sorted[sorted.length - 1]![0]}`)
+  await expect(section).toContainText(`, ${countA} texts, against `)
+  await expect(section).toContainText(`, ${countB} texts.`)
+  const job = section.getByRole('row').filter({ hasText: 'Export reports' })
+  await expect(job.getByRole('cell').nth(0)).toContainText(`${countA} 100%`)
+  await expect(job.getByRole('cell').nth(1)).toContainText(`${countB} 100%`)
+  await expect(job.getByRole('cell').nth(2)).toHaveText('±0%')
+  // A group of a column on side B: the sentence and the header follow.
+  const channels = byChannel(() => true)
+  const [channel, channelCount] = [...channels].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]!
+  await sides.nth(1).selectOption(`segment:channel:${channel}`)
+  await expect(section).toContainText(`against ${channel} (channel), ${channelCount} texts.`)
+  await expect(section.getByRole('columnheader').nth(2)).toContainText(`${channel} (channel)`)
+  await expect(job.getByRole('cell').nth(1)).toContainText(`${channelCount} 100%`)
+  // The same side twice compares nothing.
+  await sides.nth(0).selectOption(`segment:channel:${channel}`)
+  await expect(section).toContainText('Choose two different groups to compare.')
+  expect(total).toBe(sampleRows.length)
 })
 
 test('at 768 px the segment tables scroll inside their own box, never the page, in English and German', async ({ page }) => {
