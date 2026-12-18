@@ -65,22 +65,47 @@ const PROPERTIES: Array<[name: string, tag: RegExp]> = [
   ['manager', /<Manager>\s*[^<\s]/],
 ]
 
-/** Reads a .docx: the paragraphs of word/document.xml and the metadata by kind. */
-export async function readDocx(bytes: Uint8Array): Promise<ReadDocument> {
-  const entries = zipEntries(bytes)
-  const documentXml = await zipText(bytes, entries, 'word/document.xml')
+/** The parts of the archive the reader looks at, as text; a missing part is undefined. */
+export type DocxParts = { names: readonly string[], text: (name: string) => string | undefined }
+
+/** The document from its parts: the paragraphs of word/document.xml and the metadata by kind. */
+export function parseDocx(parts: DocxParts): ReadDocument {
+  const documentXml = parts.text('word/document.xml')
   if (documentXml === undefined) throw new ImportError('unreadable')
   const paragraphs = docxParagraphs(documentXml)
-  const core = (await zipText(bytes, entries, 'docProps/core.xml')) ?? ''
-  const app = (await zipText(bytes, entries, 'docProps/app.xml')) ?? ''
+  const core = parts.text('docProps/core.xml') ?? ''
+  const app = parts.text('docProps/app.xml') ?? ''
   const properties = PROPERTIES.filter(([, tag]) => tag.test(core) || tag.test(app)).map(([name]) => name)
-  const comments = ((await zipText(bytes, entries, 'word/comments.xml')) ?? '').match(/<w:comment\b/g)?.length ?? 0
+  const comments = (parts.text('word/comments.xml') ?? '').match(/<w:comment\b/g)?.length ?? 0
   const insertions = (documentXml.match(/<w:ins\b/g) ?? []).length
   const deletions = (documentXml.match(/<w:del\b/g) ?? []).length
-  let headersFooters = 0
-  for (const entry of entries) {
-    if (/^word\/(header|footer)\d*\.xml$/.test(entry.name) && paragraphText((await zipText(bytes, entries, entry.name)) ?? '') !== '') headersFooters++
-  }
-  const images = entries.filter(entry => /^word\/media\//.test(entry.name)).length
+  const headersFooters = parts.names.filter(name => /^word\/(header|footer)\d*\.xml$/.test(name) && paragraphText(parts.text(name) ?? '') !== '').length
+  const images = parts.names.filter(name => /^word\/media\//.test(name)).length
   return { format: 'docx', paragraphs, metadata: { properties, comments, trackedChanges: { insertions, deletions }, headersFooters, images } }
+}
+
+const WANTED = (name: string) => name === 'word/document.xml' || name === 'docProps/core.xml' || name === 'docProps/app.xml' || name === 'word/comments.xml' || /^word\/(header|footer)\d*\.xml$/.test(name)
+
+/** Reads a .docx, inflating the parts it needs. */
+export async function readDocx(bytes: Uint8Array): Promise<ReadDocument> {
+  const entries = zipEntries(bytes)
+  const texts = new Map<string, string>()
+  for (const entry of entries) {
+    if (WANTED(entry.name)) texts.set(entry.name, (await zipText(bytes, entries, entry.name)) ?? '')
+  }
+  return parseDocx({ names: entries.map(entry => entry.name), text: name => texts.get(name) })
+}
+
+/** Reads a .docx whose entries are stored, not deflated, without waiting: for scripts and tests. */
+export function readDocxStored(bytes: Uint8Array): ReadDocument {
+  const entries = zipEntries(bytes)
+  const decoder = new TextDecoder()
+  return parseDocx({ names: entries.map(entry => entry.name), text: (name) => {
+    const entry = entries.find(candidate => candidate.name === name)
+    if (!entry) return undefined
+    if (entry.method !== 0) throw new ImportError('unreadable')
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    const start = entry.offset + 30 + view.getUint16(entry.offset + 26, true) + view.getUint16(entry.offset + 28, true)
+    return decoder.decode(bytes.subarray(start, start + entry.compressedSize))
+  } })
 }

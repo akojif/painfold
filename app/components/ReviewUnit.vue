@@ -56,10 +56,13 @@ const warningDecisionFor = (warning: Warning) => (revision.value, review.value?.
     <span
       class="pt-px font-mono text-xs tabular-nums"
       :class="isCurrent ? 'text-fg' : 'text-fg-muted'"
-    >{{ $t(place.kind === 'turn' ? 'review.turn' : 'review.row', { n: place.number }) }}<span
+    >{{ $t(`review.${place.kind}`, { n: place.number }) }}<span
       v-if="place.kind === 'turn' && place.start !== undefined"
       class="block text-fg-muted"
-    >{{ formatTime(place.start) }}</span></span>
+    >{{ formatTime(place.start) }}</span><span
+      v-else-if="place.kind === 'paragraph' && place.page !== undefined"
+      class="block text-fg-muted"
+    >{{ $t('review.page', { n: place.page }) }}</span></span>
     <div class="max-w-measure space-y-2">
       <div
         v-for="item in items"

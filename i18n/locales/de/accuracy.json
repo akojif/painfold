@@ -164,6 +164,13 @@
       "intactVtt": "Aus VTT unverändert gelesene Beiträge",
       "intactText": "Aus reinem Text unverändert gelesene Beiträge",
       "explain": "Ein beschrifteter Wert gilt als gefunden, wenn ein Fund seiner Art ihn enthält. Eine Sprecherbezeichnung zählt, wenn die ganze Bezeichnung ein Platzhalter wird. Reiner Text hat keine Cue-Marken, daher kann eine Zeile in einem Beitrag, die wie „Name:“ aussieht, ihn aufteilen; VTT und SRT tragen ihre Struktur."
+    },
+    "documents": {
+      "heading": "Word-Dokumente",
+      "note": "{documents} erfundene Dokumente mit {paragraphs} Absätzen, zusammengesetzt aus den beschrifteten schwierigen Fällen und Testnamen oben: Jeder Text ist ein Absatz, mit Überschrift, Seitenumbrüchen sowie erfundenen Eigenschaften, einem Kommentar und einer Kopfzeile. Als echte .docx-Dateien gebaut und durch denselben Leser und Adapter wie in der App gelesen.",
+      "intact": "Unverändert gelesene Absätze",
+      "metadata": "Aus dem exportierten Text ferngehaltene Metadatenwerte",
+      "explain": "Ein beschrifteter Wert gilt als gefunden, wenn ein Fund seiner Art ihn enthält. Die Eigenschaften, der Kommentar und die Kopfzeile tragen erfundene Namen; keiner davon darf im exportierten Text erscheinen."
     }
   }
 }

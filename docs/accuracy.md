@@ -35,6 +35,8 @@ The hard cases have only a few values per type and language, so one miss moves a
 
 **Transcripts (v0.5):** the hard cases and the test names are composed into invented interviews (`scripts/eval-transcripts.ts`, seeded): each text is one turn with a speaker label from a fixed list, so no new evaluation text was written and the labels are the texts' own plus the speaker label. The transcript is written as VTT and as plain text and read back through the same parser and adapter as in the app; values are matched by text, speaker labels count when the whole label becomes one placeholder, and "turns read intact" counts the turns the parser gave back as composed.
 
+**Word documents (v0.5.1):** the same labeled texts are composed into invented `.docx` files (`scripts/eval-documents.ts`, seeded): each text is one paragraph, with a heading, page breaks, and invented properties, a comment and a header. The files are built by a small ZIP writer and read back through the same reader and adapter as in the app; values are matched by text, "paragraphs read intact" counts the paragraphs that came back as composed, and "metadata values kept out" checks that none of the invented property, comment or header values reaches the exported text.
+
 ## Results
 
 <!-- accuracy:start -->
@@ -150,6 +152,29 @@ The hard cases have only a few values per type and language, so one miss moves a
 44 transcripts with 351 turns, composed from the labelled texts above.
 Speaker labels replaced (VTT): DE 183/183, EN 168/168.
 Turns read intact: VTT DE 183/183, EN 168/168; plain text DE 183/183, EN 168/168.
+
+**Word documents**
+
+| Data type | DE recall | DE precision | DE values | EN recall | EN precision | EN values |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Email addresses | 1.00 | 1.00 | 5 | 0.80 | 1.00 | 5 |
+| Phone numbers | 1.00 | 1.00 | 7 | 1.00 | 1.00 | 4 |
+| IBANs | 1.00 | 1.00 | 5 | 1.00 | 1.00 | 2 |
+| Card numbers | 1.00 | 1.00 | 3 | 1.00 | 1.00 | 3 |
+| Social security numbers | 1.00 | 0.86 | 6 | – | – | 0 |
+| VAT IDs | 1.00 | 1.00 | 5 | 1.00 | 1.00 | 2 |
+| Links | 1.00 | 1.00 | 2 | 1.00 | 1.00 | 3 |
+| IP addresses | – | – | 0 | 1.00 | 1.00 | 3 |
+| Dates of birth | 1.00 | 1.00 | 4 | 1.00 | 1.00 | 2 |
+| Street addresses | 1.00 | 1.00 | 5 | 1.00 | 1.00 | 2 |
+| Postcodes | 1.00 | 1.00 | 4 | 1.00 | 1.00 | 2 |
+| Names | 0.98 | 1.00 | 158 | 0.97 | 1.00 | 170 |
+| Places | 1.00 | 1.00 | 15 | 1.00 | 0.80 | 4 |
+| **Removed by any type** | 0.99 | 1.00 | 219 | 0.98 | 1.00 | 202 |
+
+36 Word documents with 351 paragraphs, composed from the labelled texts above, each with invented properties, a comment and a header.
+Paragraphs read intact: DE 183/183, EN 168/168.
+Metadata values kept out of the exported text: DE 76/76, EN 68/68.
 
 **Could identify someone (indirect identifiers, test split)**
 

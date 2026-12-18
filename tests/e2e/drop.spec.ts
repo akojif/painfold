@@ -13,8 +13,9 @@ const xlsx = () => {
   return Buffer.from(write(book, { type: 'buffer', bookType: 'xlsx' }) as Uint8Array)
 }
 // A DOCX as far as identifying it goes: a ZIP whose entries include word/document.xml.
-// A real minimal Word file (#88): the ZIP writer of the unit tests.
+// A real minimal Word file (#88): the ZIP writer of the unit tests. A PDF is still a planned format.
 const docx = () => Buffer.from(realDocx(p('Hallo')))
+const pdf = () => Buffer.from('%PDF-1.7 ...')
 
 /** Drops a file on an element, as a browser does: dragenter, dragover, drop. */
 async function drop(page: Page, name: string, content: Buffer, on = 'main') {
@@ -27,7 +28,7 @@ async function drop(page: Page, name: string, content: Buffer, on = 'main') {
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 })
 const toast = (page: Page) => page.getByTestId('toast')
-const DOCUMENT_NOTE = 'Documents and transcripts are on the roadmap. For now, Painfold reads CSV and Excel files.'
+const DOCUMENT_NOTE = 'PDF and other documents are on the roadmap. For now, Painfold reads CSV, Excel and Word files and transcripts.'
 
 test.describe('on the start screen', () => {
   test('CSV and Excel files open', async ({ page }) => {
@@ -43,8 +44,7 @@ test.describe('on the start screen', () => {
   })
 
   for (const [name, content] of [
-    ['interview.docx', docx()],
-    ['report.pdf', Buffer.from('%PDF-1.7 ...')],
+    ['report.pdf', pdf()],
   ] as const) {
     test(`${name} gets a friendly note about documents, with a link to the roadmap`, async ({ page }) => {
       await page.goto('/')
@@ -56,15 +56,16 @@ test.describe('on the start screen', () => {
     })
   }
 
-  // Transcripts open since v0.5 (#87): a spoken .txt and a .vtt go to the transcript step.
-  for (const [name, content] of [
-    ['interview.txt', Buffer.from('Interviewer: Wie war es?\nAnna: Gut, danke.\nInterviewer: Und sonst?')],
-    ['call.vtt', Buffer.from('WEBVTT\n\n00:00.000 --> 00:02.000\nHallo')],
+  // Transcripts open since v0.5 (#87) and Word documents since v0.5.1 (#88).
+  for (const [name, content, title] of [
+    ['interview.txt', Buffer.from('Interviewer: Wie war es?\nAnna: Gut, danke.\nInterviewer: Und sonst?'), 'Your transcript'],
+    ['call.vtt', Buffer.from('WEBVTT\n\n00:00.000 --> 00:02.000\nHallo'), 'Your transcript'],
+    ['notes.docx', docx(), 'Your document'],
   ] as const) {
-    test(`${name} opens as a transcript`, async ({ page }) => {
+    test(`${name} opens as its own step`, async ({ page }) => {
       await page.goto('/')
       await drop(page, name, content)
-      await expect(heading(page)).toHaveText('Your transcript')
+      await expect(heading(page)).toHaveText(title)
     })
   }
 
@@ -77,12 +78,12 @@ test.describe('on the start screen', () => {
   test('anything else says it is not supported, and which files are', async ({ page }) => {
     await page.goto('/')
     await drop(page, 'photo.png', Buffer.from([0x89, 0x50, 0x4E, 0x47]))
-    await expect(toast(page)).toContainText('That file type isn\'t supported. Painfold reads CSV, TSV and Excel (.xlsx) files, and transcripts as TXT, VTT or SRT.')
+    await expect(toast(page)).toContainText('That file type isn\'t supported. Painfold reads CSV, TSV and Excel (.xlsx) files, Word documents (.docx), and transcripts as TXT, VTT or SRT.')
   })
 
   test('choosing a document in the file picker gives the same note', async ({ page }) => {
     await page.goto('/')
-    await page.getByTestId('file-input').setInputFiles({ name: 'interview.docx', mimeType: 'application/octet-stream', buffer: docx() })
+    await page.getByTestId('file-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: pdf() })
     await expect(toast(page)).toContainText(DOCUMENT_NOTE)
   })
 })
@@ -111,7 +112,7 @@ test.describe('during a review', () => {
 
   test('dropping a document leaves the review alone and says why, in place', async ({ page }) => {
     await startReview(page)
-    await drop(page, 'interview.docx', docx())
+    await drop(page, 'report.pdf', pdf())
     await expect(page.getByRole('dialog', { name: 'Start over?' })).toBeHidden()
     await expect(toast(page)).toContainText(DOCUMENT_NOTE)
     await expect(heading(page)).toHaveText(/findings in 200 rows$/)
@@ -123,7 +124,7 @@ test.describe('during a review', () => {
 test.describe('a dropped file that does not open', () => {
   test('shows its message on the drop sheet first, then the sheet shrinks into the toast', async ({ page }) => {
     await page.goto('/')
-    await drop(page, 'interview.docx', docx())
+    await drop(page, 'report.pdf', pdf())
     const sheet = page.getByTestId('drop-sheet')
     await expect(sheet).toHaveText(DOCUMENT_NOTE)
     await expect(toast(page)).toHaveCount(0)
@@ -143,7 +144,7 @@ test.describe('a dropped file that does not open', () => {
     test.use({ reducedMotion: 'reduce' })
     test('the toast simply appears', async ({ page }) => {
       await page.goto('/')
-      await drop(page, 'interview.docx', docx())
+      await drop(page, 'report.pdf', pdf())
       await expect(toast(page)).toContainText(DOCUMENT_NOTE, { timeout: 1000 })
       await expect(page.getByTestId('drop-sheet')).toHaveCount(0)
     })
@@ -154,7 +155,7 @@ test.describe('the toast', () => {
   test('leaves after about 8 seconds, but not while hovered or focused', async ({ page }) => {
     await page.clock.install()
     await page.goto('/')
-    await page.getByTestId('file-input').setInputFiles({ name: 'interview.docx', mimeType: 'application/octet-stream', buffer: docx() })
+    await page.getByTestId('file-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: pdf() })
     await expect(toast(page)).toBeVisible()
     await toast(page).hover()
     await page.clock.runFor(10_000)
@@ -163,7 +164,7 @@ test.describe('the toast', () => {
     await page.clock.runFor(9_000)
     await expect(toast(page)).toHaveCount(0)
 
-    await page.getByTestId('file-input').setInputFiles({ name: 'interview.docx', mimeType: 'application/octet-stream', buffer: docx() })
+    await page.getByTestId('file-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: pdf() })
     await toast(page).getByRole('link', { name: 'See the roadmap' }).focus()
     await page.clock.runFor(10_000)
     await expect(toast(page)).toBeVisible()
@@ -174,7 +175,7 @@ test.describe('the toast', () => {
     await openSample(page)
     const find = page.getByRole('button', { name: /^Find personal data in/ })
     const before = await find.boundingBox()
-    await drop(page, 'interview.docx', docx())
+    await drop(page, 'report.pdf', pdf())
     await expect(toast(page)).toBeVisible()
     expect(await find.boundingBox()).toEqual(before)
     const bar = (await page.locator('[data-toast-avoid]').first().boundingBox())!
@@ -225,8 +226,8 @@ test.describe('the drop state', () => {
 
 test('the German note reads in German', async ({ page }) => {
   await page.goto('/de/')
-  await drop(page, 'interview.docx', docx())
-  await expect(toast(page)).toContainText('Dokumente und Transkripte stehen auf der Roadmap. Derzeit liest Painfold CSV- und Excel-Dateien.')
+  await drop(page, 'report.pdf', pdf())
+  await expect(toast(page)).toContainText('PDF und andere Dokumente stehen auf der Roadmap. Derzeit liest Painfold CSV-, Excel- und Word-Dateien sowie Transkripte.')
   await expect(toast(page).getByRole('link', { name: 'Zur Roadmap' })).toHaveAttribute('href', '/de/roadmap/')
   await expect(toast(page).getByRole('button', { name: 'Schließen' })).toBeVisible()
 })
