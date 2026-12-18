@@ -6,7 +6,7 @@
 // memory and sends nothing. It also shows the demo (#130), a stored run on the
 // sample file, with a note saying so.
 import { barLength, intensityLevel, reportOf } from '~~/core/ai/results'
-import { dateColumn, growing, segmentColumns, trend } from '~~/core/ai/segments'
+import { dateColumn, growing, segment, segmentColumns, trend } from '~~/core/ai/segments'
 import { opportunitiesOf, strongThemes, summaryOf, TREND_THEMES, type Finding } from '~~/core/ai/summary'
 import type { Kind } from '~~/core/ai/merge'
 import { LOW_CONFIDENCE_BELOW } from '~~/core/ai/themes'
@@ -38,6 +38,8 @@ const report = computed(() => (tagging.themes.value ? reportOf(tagging.themes.va
 const contexts = useReportContexts()
 const hasSegments = computed(() => segmentColumns(contexts.value).length > 0)
 const hasTrends = computed(() => dateColumn(contexts.value) !== undefined)
+// Compare (#293): two periods, or two groups of a segment column.
+const hasCompare = computed(() => (hasTrends.value && trend(contexts.value, dateColumn(contexts.value)!.column, []).periods.filter(period => !period.tooFew).length >= 2) || segmentColumns(contexts.value).some(column => segment(contexts.value, column, []).groups.length >= 2))
 // The summary and the opportunities (#215), chosen by the counts; what grew comes from the same trend as the Over time section.
 const grown = computed(() => {
   const dated = dateColumn(contexts.value)
@@ -69,6 +71,7 @@ const view = ref<'table' | 'cards'>('table')
 const ICONS: Record<string, string> = {
   segments: 'M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z',
   trends: 'M2 11l4-4 3 3 5-6',
+  compare: 'M2 3h5v10H2zM9 3h5v10H9z',
   opportunities: 'M8 2v2M3.5 3.5l1.5 1.5M12.5 3.5 11 5M2 8h2M12 8h2M6 12h4v2H6zM5.5 8a2.5 2.5 0 1 1 5 0c0 1.5-1 2-1 3H6.5c0-1-1-1.5-1-3Z',
   csv: 'M4 2h5l4 4v8H4zM9 2v4h4M6 10h4',
   markdown: 'M2 12V4h2l2 3 2-3h2v8M12 4v8m0 0 2-2m-2 2-2-2',
@@ -165,6 +168,16 @@ function close() {
                 stroke-linecap="round"
                 stroke-linejoin="round"
               ><path :d="ICONS.trends" /></svg>{{ $t('results.trends.title') }}</a>
+            </li>
+            <li v-if="hasCompare">
+              <a
+                href="#compare"
+                class="focus-ring flex h-9 items-center gap-2.5 rounded-md px-2 text-sm text-fg-muted hover:bg-tint hover:text-fg"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
+              ><path :d="ICONS.compare" /></svg>{{ $t('results.compare.title') }}</a>
             </li>
           </ul>
         </nav>
@@ -592,6 +605,10 @@ function close() {
         </section>
 
         <WorkspaceReportSegments
+          :themes="tagging.themes.value!"
+          :contexts="contexts"
+        />
+        <WorkspaceReportCompare
           :themes="tagging.themes.value!"
           :contexts="contexts"
         />
