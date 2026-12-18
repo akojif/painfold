@@ -39,22 +39,23 @@ export function useOpenFile() {
     dropped = options.dropped ?? false
     // What the file is decides what happens; nothing is cleared for a file that will not open.
     const format = file.bytes.length > 0 && file.bytes.length <= MAX_FILE_BYTES ? identify(file) : undefined
-    if (format?.kind === 'document') {
+    if (format?.kind === 'document' && format.status !== 'supported') {
       planned()
       return false
     }
-    // A table: the drop sheet goes, so the question (if any) and the column step are in view.
+    // A table, a transcript or a Word document: the drop sheet goes, so the question (if any) and the column step are in view.
     if (dropFeedback.value?.phase === 'checking') dropFeedback.value = undefined
     if (format?.status === 'supported' && !(await mayDiscard())) return false
 
     reading.value = file.name
     try {
       const opened = await openFile(file, { sheetName: options.sheetName })
-      if (opened.kind === 'document') {
+      if (opened.kind === 'planned') {
         planned()
         return false
       }
       if (opened.kind === 'transcript') session.loadTranscript(file.name, opened.transcript)
+      else if (opened.kind === 'document') session.loadDocument(file.name, opened.document)
       else session.load(opened.table, options.sample)
       lastFile = file
       if (route.meta.step !== 1) await navigateTo(localePath('/'))

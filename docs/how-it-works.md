@@ -6,7 +6,7 @@ Painfold turns customer feedback into an evidence-backed customer profile: the j
 
 ## Cleaning a file
 
-Painfold removes personal data from a CSV or XLSX file, or from an interview transcript (TXT, VTT or SRT), in your browser, and lets you download the cleaned file. A transcript is read as turns: the speaker labels become placeholders (or stay, if you choose), the times are never checked, and the cleaned transcript downloads as text or Markdown.
+Painfold removes personal data from a CSV or XLSX file, an interview transcript (TXT, VTT or SRT) or a Word document (DOCX), in your browser, and lets you download the cleaned file. A Word document is read as paragraphs with their page; its properties, comments, tracked changes, headers, footers and images never reach the cleaned text, and the cleaning report lists them by kind. The cleaned document downloads as text or Markdown. A transcript is read as turns: the speaker labels become placeholders (or stay, if you choose), the times are never checked, and the cleaned transcript downloads as text or Markdown.
 
 - Finds email addresses, phone numbers (Austrian, German and international), IBANs, card numbers, Austrian social security numbers (SV-Nummer), VAT IDs, links, IP addresses, dates of birth, street addresses and postcodes, in German and English.
 - Finds names and places with a name model that runs in your browser. It is downloaded once (152 MB, only when you ask), from this site, and kept in the browser until you remove it. Names are checked in the background while you review the other findings.

@@ -56,7 +56,10 @@
     "turnsLabel": "Beiträge",
     "speakersLabel": "Sprechende",
     "durationLabel": "Dauer",
-    "speakerLabel": "Sprechende Person"
+    "speakerLabel": "Sprechende Person",
+    "paragraphs": "keine Absätze | 1 Absatz | {n} Absätze",
+    "paragraphsLabel": "Absätze",
+    "pagesLabel": "Seiten"
   },
   "header": {
     "outbound": "Was Ihren Browser verlässt",
@@ -189,7 +192,8 @@
         "value": "Wert",
         "rows": "Zeilen",
         "decision": "Entscheidung",
-        "turns": "Beiträge"
+        "turns": "Beiträge",
+        "paragraphs": "Absätze"
       },
       "warningType": "Hinweis, {reason}",
       "noMatch": "Keine Werte passen zu diesen Filtern.",
@@ -206,7 +210,8 @@
         "reviewed": "geprüft",
         "left": "noch zu prüfen"
       },
-      "inTurns": "In 1 Beitrag | In {n} Beiträgen"
+      "inTurns": "In 1 Beitrag | In {n} Beiträgen",
+      "inParagraphs": "In 1 Absatz | In {n} Absätzen"
     },
     "download": {
       "sidebar": "Die Datei und was sie enthält"

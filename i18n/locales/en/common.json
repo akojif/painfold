@@ -56,7 +56,10 @@
     "turnsLabel": "Turns",
     "speakersLabel": "Speakers",
     "durationLabel": "Length",
-    "speakerLabel": "Speaker"
+    "speakerLabel": "Speaker",
+    "paragraphs": "no paragraphs | 1 paragraph | {n} paragraphs",
+    "paragraphsLabel": "Paragraphs",
+    "pagesLabel": "Pages"
   },
   "header": {
     "outbound": "What leaves your browser",
@@ -189,7 +192,8 @@
         "value": "Value",
         "rows": "Rows",
         "decision": "Decision",
-        "turns": "Turns"
+        "turns": "Turns",
+        "paragraphs": "Paragraphs"
       },
       "warningType": "Warning, {reason}",
       "noMatch": "No values match these filters.",
@@ -206,7 +210,8 @@
         "reviewed": "reviewed",
         "left": "left to review"
       },
-      "inTurns": "In 1 turn | In {n} turns"
+      "inTurns": "In 1 turn | In {n} turns",
+      "inParagraphs": "In 1 paragraph | In {n} paragraphs"
     },
     "download": {
       "sidebar": "The file and what it contains"

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { docx, p } from './zip-helpers'
 import { utils, write } from 'xlsx'
 import { identify, ImportError, looksLikeTable, openFile } from '../../core/import'
 
@@ -52,9 +53,10 @@ describe('looksLikeTable', () => {
 })
 
 describe('openFile', () => {
-  it('reads tables and only recognises documents', async () => {
+  it('reads tables and Word documents, and reports a broken one', async () => {
     expect(await openFile({ name: 'tickets.csv', bytes: text('message\nDanke') })).toMatchObject({ kind: 'table', table: { format: 'csv', rows: [['Danke']] } })
-    expect(await openFile({ name: 'interview.docx', bytes: zipWith('word/document.xml') })).toMatchObject({ kind: 'document', format: { id: 'docx' } })
+    expect(await openFile({ name: 'interview.docx', bytes: docx(p('Hallo')) })).toMatchObject({ kind: 'document', format: { id: 'docx' }, document: { paragraphs: [{ text: 'Hallo' }] } })
+    await expect(openFile({ name: 'broken.docx', bytes: zipWith('word/document.xml') })).rejects.toMatchObject({ code: 'unreadable' })
   })
 
   it('explains old Excel files and unknown files with their own errors', async () => {

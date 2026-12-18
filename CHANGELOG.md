@@ -2,6 +2,25 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 0.5.1: Word documents (2026-12-18)
+
+Stage 5, second part: a Word document (`.docx`) is cleaned from import to download in the browser, with everything it carries besides its text left out and listed. PDF follows once a text-extraction library is agreed on.
+
+### Added
+
+- **Word documents** ([#88](https://github.com/akojif/painfold/issues/88)): a `.docx` opens as paragraphs with their page and heading style, read in the browser without a new dependency (a ZIP reader on the browser's own decompression). The import step lists what the document carries besides its text: the properties that have a value (by name, never the value), comments, tracked changes, headers and footers, images. None of it reaches the cleaned file; the cleaning report lists it by kind and count. The review shows "Paragraph 2" with its page; the cleaned document downloads as text (with a mark where the page changes) or Markdown (headings from the styles). Tracked insertions are kept as text, deletions are dropped.
+- **Accuracy on documents:** 36 invented documents composed from the labelled hard cases and test names, built as real `.docx` files with invented properties, a comment and a header, read through the same reader and adapter as in the app: every paragraph read intact and every metadata value kept out of the exported text ([docs/accuracy.md](docs/accuracy.md), the Accuracy page).
+
+### Changed
+
+- The review's words follow the file: rows, turns or paragraphs, in the heading, the drawer, the filter and the table.
+
+### Known limits
+
+- PDF, DOC, ODT and RTF are recognised but not read yet; PDF needs a text-extraction library ([#88](https://github.com/akojif/painfold/issues/88)).
+- Images in a document are left out whole; their own metadata is never read.
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
 ## 0.5.0: Interview transcripts (2026-12-18)
 
 Stage 5, first part: feedback that does not come as a table. Interview transcripts as TXT, VTT and SRT are cleaned from import to download, with the speakers and times kept apart from the text. Documents (DOCX, PDF) follow in the next release.

@@ -6,7 +6,6 @@
     "progressLabel": "Geprüft",
     "onlyWithFindings": "Nur Zeilen mit Treffern",
     "row": "Zeile {n}",
-    "nothingFound": "In dieser Zeile wurde nichts gefunden",
     "noFindings": "Keine Treffer. Markieren Sie Text, der entfernt werden soll, und drücken Sie M, oder fahren Sie fort.",
     "state": {
       "pending": "nicht geprüft",
@@ -15,14 +14,20 @@
     },
     "markLabel": "{type}, {state}: {text}",
     "note": {
-      "title": "{type}, Zeile {n}",
-      "copies": "Kommt in 1 Zeile vor. Beim Entfernen wird der Wert durch {placeholder} ersetzt. | Kommt in {n} Zeilen vor. Beim Entfernen wird jedes Vorkommen durch {placeholder} ersetzt.",
       "removed": "In jedem Vorkommen entfernt.",
       "kept": "In jedem Vorkommen behalten.",
       "nothingSelected": "Wählen Sie einen Treffer aus, um ihn zu prüfen.",
       "formOf": "Sieht aus wie eine Form von „{marked}“, das Sie markiert haben. Beim Entfernen wird es durch {placeholder} ersetzt.",
-      "titleTurn": "{type}, Beitrag {n}",
-      "copiesTurns": "Kommt in 1 Beitrag vor. Entfernen ersetzt ihn durch {placeholder}. | Kommt in {n} Beiträgen vor. Entfernen ersetzt jede Kopie durch {placeholder}."
+      "titleBy": {
+        "row": "{type}, Zeile {n}",
+        "turn": "{type}, Beitrag {n}",
+        "paragraph": "{type}, Absatz {n}"
+      },
+      "copiesBy": {
+        "row": "Kommt in 1 Zeile vor. Beim Entfernen wird der Wert durch {placeholder} ersetzt. | Kommt in {n} Zeilen vor. Beim Entfernen wird jedes Vorkommen durch {placeholder} ersetzt.",
+        "turn": "Kommt in 1 Beitrag vor. Entfernen ersetzt ihn durch {placeholder}. | Kommt in {n} Beiträgen vor. Entfernen ersetzt jede Kopie durch {placeholder}.",
+        "paragraph": "Kommt in 1 Absatz vor. Entfernen ersetzt ihn durch {placeholder}. | Kommt in {n} Absätzen vor. Entfernen ersetzt jede Kopie durch {placeholder}."
+      }
     },
     "remove": "Entfernen",
     "keep": "Behalten",
@@ -60,7 +65,8 @@
       "label": "Ansicht",
       "byValue": "Nach Wert",
       "byRow": "Nach Zeile",
-      "byTurn": "Nach Beitrag"
+      "byTurn": "Nach Beitrag",
+      "byParagraph": "Nach Absatz"
     },
     "valuesLabel": "Gefundene Werte",
     "removeAllOfType": "1 {one} entfernen | Alle {n} {many} entfernen",
@@ -79,6 +85,15 @@
     "choice": "Sie brauchen nur eine bereinigte Datei? Laden Sie sie hier herunter. Um herauszufinden, was Ihren Kunden wehtut, geht es weiter zur Analyse.",
     "turn": "Beitrag {n}",
     "onlyTurnsWithFindings": "Nur Beiträge mit Treffern",
-    "noTurns": "Keine Beiträge mit Treffern."
+    "noTurns": "Keine Beiträge mit Treffern.",
+    "paragraph": "¶ {n}",
+    "page": "Seite {n}",
+    "onlyParagraphsWithFindings": "Nur Absätze mit Treffern",
+    "noParagraphs": "Keine Absätze mit Treffern.",
+    "nothingFoundBy": {
+      "row": "In dieser Zeile wurde nichts gefunden",
+      "turn": "In diesem Beitrag wurde nichts gefunden",
+      "paragraph": "In diesem Absatz wurde nichts gefunden"
+    }
   }
 }

@@ -134,8 +134,8 @@
         "summary": "Transkripte als TXT, VTT oder SRT bereinigen, mit einheitlich ersetzten Sprechenden und getrennt gehaltenen Zeiten; Download als Text oder Markdown."
       },
       "documents": {
-        "name": "DOCX- und PDF-Dokumente",
-        "summary": "Dokumente bereinigen, samt Metadaten, Kommentaren und Änderungsverfolgung."
+        "name": "Word-Dokumente",
+        "summary": "Word-Dokumente (DOCX) bereinigen: der Text nach Absatz und Seite, mit Eigenschaften, Kommentaren, nachverfolgten Änderungen, Kopf- und Fußzeilen und Bildern weggelassen und im Bereinigungsbericht aufgeführt."
       },
       "docker": {
         "name": "Docker-Image",
@@ -148,6 +148,10 @@
       "mcp": {
         "name": "MCP-Server",
         "summary": "Painfold als Datenschutz-Schranke für KI-Assistenten: Dateien werden auf Ihrem Rechner bereinigt, bevor ein Assistent sie sieht."
+      },
+      "pdf": {
+        "name": "PDF-Dokumente",
+        "summary": "PDF-Dokumente mit entfernten Metadaten bereinigen; braucht eine Bibliothek zum Auslesen des Texts."
       }
     },
     "summary": "Aktuelle Version: {version}. {counts}.",

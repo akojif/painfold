@@ -692,6 +692,238 @@
           "correct": 197
         }
       }
+    },
+    "documents": {
+      "types": {
+        "EMAIL": {
+          "de": {
+            "labelled": 5,
+            "found": 5,
+            "detected": 5,
+            "correct": 5
+          },
+          "en": {
+            "labelled": 5,
+            "found": 4,
+            "detected": 4,
+            "correct": 4
+          }
+        },
+        "PHONE": {
+          "de": {
+            "labelled": 7,
+            "found": 7,
+            "detected": 7,
+            "correct": 7
+          },
+          "en": {
+            "labelled": 4,
+            "found": 4,
+            "detected": 4,
+            "correct": 4
+          }
+        },
+        "IBAN": {
+          "de": {
+            "labelled": 5,
+            "found": 5,
+            "detected": 5,
+            "correct": 5
+          },
+          "en": {
+            "labelled": 2,
+            "found": 2,
+            "detected": 2,
+            "correct": 2
+          }
+        },
+        "CARD": {
+          "de": {
+            "labelled": 3,
+            "found": 3,
+            "detected": 3,
+            "correct": 3
+          },
+          "en": {
+            "labelled": 3,
+            "found": 3,
+            "detected": 3,
+            "correct": 3
+          }
+        },
+        "SVNR": {
+          "de": {
+            "labelled": 6,
+            "found": 6,
+            "detected": 7,
+            "correct": 6
+          },
+          "en": {
+            "labelled": 0,
+            "found": 0,
+            "detected": 0,
+            "correct": 0
+          }
+        },
+        "VAT_ID": {
+          "de": {
+            "labelled": 5,
+            "found": 5,
+            "detected": 5,
+            "correct": 5
+          },
+          "en": {
+            "labelled": 2,
+            "found": 2,
+            "detected": 2,
+            "correct": 2
+          }
+        },
+        "URL": {
+          "de": {
+            "labelled": 2,
+            "found": 2,
+            "detected": 2,
+            "correct": 2
+          },
+          "en": {
+            "labelled": 3,
+            "found": 3,
+            "detected": 3,
+            "correct": 3
+          }
+        },
+        "IP": {
+          "de": {
+            "labelled": 0,
+            "found": 0,
+            "detected": 0,
+            "correct": 0
+          },
+          "en": {
+            "labelled": 3,
+            "found": 3,
+            "detected": 3,
+            "correct": 3
+          }
+        },
+        "DATE_OF_BIRTH": {
+          "de": {
+            "labelled": 4,
+            "found": 4,
+            "detected": 4,
+            "correct": 4
+          },
+          "en": {
+            "labelled": 2,
+            "found": 2,
+            "detected": 2,
+            "correct": 2
+          }
+        },
+        "ADDRESS": {
+          "de": {
+            "labelled": 5,
+            "found": 5,
+            "detected": 5,
+            "correct": 5
+          },
+          "en": {
+            "labelled": 2,
+            "found": 2,
+            "detected": 2,
+            "correct": 2
+          }
+        },
+        "POSTCODE": {
+          "de": {
+            "labelled": 4,
+            "found": 4,
+            "detected": 4,
+            "correct": 4
+          },
+          "en": {
+            "labelled": 2,
+            "found": 2,
+            "detected": 2,
+            "correct": 2
+          }
+        },
+        "NAME": {
+          "de": {
+            "labelled": 158,
+            "found": 155,
+            "detected": 155,
+            "correct": 155
+          },
+          "en": {
+            "labelled": 170,
+            "found": 165,
+            "detected": 165,
+            "correct": 165
+          }
+        },
+        "PLACE": {
+          "de": {
+            "labelled": 15,
+            "found": 15,
+            "detected": 15,
+            "correct": 15
+          },
+          "en": {
+            "labelled": 4,
+            "found": 4,
+            "detected": 5,
+            "correct": 4
+          }
+        }
+      },
+      "any": {
+        "de": {
+          "labelled": 219,
+          "found": 216,
+          "detected": 217,
+          "correct": 216
+        },
+        "en": {
+          "labelled": 202,
+          "found": 197,
+          "detected": 197,
+          "correct": 197
+        }
+      }
+    }
+  },
+  "documents": {
+    "count": 36,
+    "paragraphs": 351,
+    "intact": {
+      "de": {
+        "labelled": 183,
+        "found": 183,
+        "detected": 0,
+        "correct": 0
+      },
+      "en": {
+        "labelled": 168,
+        "found": 168,
+        "detected": 0,
+        "correct": 0
+      }
+    },
+    "metadataKept": {
+      "de": {
+        "labelled": 76,
+        "found": 76,
+        "detected": 0,
+        "correct": 0
+      },
+      "en": {
+        "labelled": 68,
+        "found": 68,
+        "detected": 0,
+        "correct": 0
+      }
     }
   },
   "transcripts": {

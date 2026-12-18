@@ -18,7 +18,7 @@ const { sentBytes, foreign } = useNetworkLog()
 const left = computed(() => (session.revision.value, session.review.value?.counts().left ?? 0))
 const themes = computed(() => (tagging.themes.value ? Object.values(tagging.themes.value).reduce((sum, list) => sum + list.length, 0) : 0))
 const fileLabel = computed(() => (session.open.value ? session.fileName.value : undefined) ?? (tagging.demo.value ? t('workspace.sidebar.demoFile', { n: number(Object.keys(tagging.demo.value.items).length) }) : ''))
-const rows = computed(() => (session.transcript.value ? t('file.turns', { n: number(session.unitCount.value) }, session.unitCount.value) : session.table.value ? t('file.rows', { n: number(session.unitCount.value) }, session.unitCount.value) : ''))
+const rows = computed(() => (session.open.value ? t(({ row: 'file.rows', turn: 'file.turns', paragraph: 'file.paragraphs' } as const)[session.unitKind.value], { n: number(session.unitCount.value) }, session.unitCount.value) : ''))
 
 type Meta = { pill: string, tail?: string }
 type Step = { id: 'import' | 'review' | 'analyze' | 'report', to?: string, meta?: Meta }

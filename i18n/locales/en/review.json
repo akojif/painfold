@@ -6,7 +6,6 @@
     "progressLabel": "Reviewed",
     "onlyWithFindings": "Only rows with findings",
     "row": "Row {n}",
-    "nothingFound": "Nothing found in this row",
     "noFindings": "No findings. Select any text that should be removed and press M, or continue.",
     "state": {
       "pending": "not reviewed",
@@ -15,14 +14,20 @@
     },
     "markLabel": "{type}, {state}: {text}",
     "note": {
-      "title": "{type}, row {n}",
-      "copies": "Appears in 1 row. Removing it replaces it with {placeholder}. | Appears in {n} rows. Removing it replaces every copy with {placeholder}.",
       "removed": "Removed in every copy.",
       "kept": "Kept in every copy.",
       "nothingSelected": "Select a finding to review it.",
       "formOf": "Looks like a form of “{marked}”, which you marked. Removing it replaces it with {placeholder}.",
-      "titleTurn": "{type}, turn {n}",
-      "copiesTurns": "Appears in 1 turn. Removing it replaces it with {placeholder}. | Appears in {n} turns. Removing it replaces every copy with {placeholder}."
+      "titleBy": {
+        "row": "{type}, row {n}",
+        "turn": "{type}, turn {n}",
+        "paragraph": "{type}, paragraph {n}"
+      },
+      "copiesBy": {
+        "row": "Appears in 1 row. Removing it replaces it with {placeholder}. | Appears in {n} rows. Removing it replaces every copy with {placeholder}.",
+        "turn": "Appears in 1 turn. Removing it replaces it with {placeholder}. | Appears in {n} turns. Removing it replaces every copy with {placeholder}.",
+        "paragraph": "Appears in 1 paragraph. Removing it replaces it with {placeholder}. | Appears in {n} paragraphs. Removing it replaces every copy with {placeholder}."
+      }
     },
     "remove": "Remove",
     "keep": "Keep",
@@ -60,7 +65,8 @@
       "label": "View",
       "byValue": "By value",
       "byRow": "By row",
-      "byTurn": "By turn"
+      "byTurn": "By turn",
+      "byParagraph": "By paragraph"
     },
     "valuesLabel": "Values found",
     "removeAllOfType": "Remove 1 {one} | Remove all {n} {many}",
@@ -79,6 +85,15 @@
     "choice": "Only need a clean file? Download it here. To find what hurts your customers, continue to analyze.",
     "turn": "Turn {n}",
     "onlyTurnsWithFindings": "Only turns with findings",
-    "noTurns": "No turns with findings."
+    "noTurns": "No turns with findings.",
+    "paragraph": "¶ {n}",
+    "page": "Page {n}",
+    "onlyParagraphsWithFindings": "Only paragraphs with findings",
+    "noParagraphs": "No paragraphs with findings.",
+    "nothingFoundBy": {
+      "row": "Nothing found in this row",
+      "turn": "Nothing found in this turn",
+      "paragraph": "Nothing found in this paragraph"
+    }
   }
 }

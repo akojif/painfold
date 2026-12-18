@@ -15,6 +15,14 @@
       "link": "Continue to analyze"
     },
     "markdown": "Download as Markdown",
-    "speakers": "{n} speaker label replaced with a placeholder. | {n} speaker labels replaced with placeholders."
+    "speakers": "{n} speaker label replaced with a placeholder. | {n} speaker labels replaced with placeholders.",
+    "pageMark": "[Page {n}]",
+    "metadata": {
+      "properties": "Document properties left out of the cleaned file: {names}.",
+      "comments": "{n} comment left out. | {n} comments left out.",
+      "changes": "{n} tracked change: {insertions} insertion kept as text, {deletions} deletion dropped. | {n} tracked changes: {insertions} insertions kept as text, {deletions} deletions dropped.",
+      "headersFooters": "{n} header or footer left out. | {n} headers and footers left out.",
+      "images": "{n} image left out, with any metadata it carried. | {n} images left out, with any metadata they carried."
+    }
   }
 }
