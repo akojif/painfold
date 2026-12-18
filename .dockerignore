@@ -1,0 +1,11 @@
+node_modules
+.output
+.nuxt
+.git
+.factory
+.claude
+tests/results
+playwright-report
+prototypes
+*.log
+.env*

@@ -165,9 +165,30 @@ jobs:
       - run: npm ci
       # Fails on high or critical advisories like npm audit --audit-level=high, except
       # dated exceptions by exact advisory ID, each with its reason, in
-      # scripts/audit-check.ts. Currently GHSA-fc5q-39xc-vjpf (picomatch, build-time
-      # only, no fixed release as of 2026-11-17) until 2026-12-01, tracked in #167.
+      # scripts/audit-check.ts (none at the moment).
       - name: Fail on high or critical vulnerabilities
         run: npm run audit
       - name: Fail on licenses outside the allowlist
         run: npm run licenses
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium
+      # Builds the self-hosting image (#75) and checks it: no node_modules or sharp/libvips
+      # inside, the headers of deploy/headers.ts on every answer, and the security
+      # end-to-end test against the running container.
+      - name: Build the image and check it
+        run: scripts/docker-check.sh
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
