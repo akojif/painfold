@@ -120,6 +120,7 @@ function metadataLines(metadata: DocumentMetadata | undefined, translate: typeof
         </template>
       </section>
 
+      <PatternsPanel class="mt-10" />
       <NameModelDownload class="mt-10" />
 
       <div
