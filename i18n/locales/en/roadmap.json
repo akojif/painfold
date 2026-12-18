@@ -139,7 +139,7 @@
       },
       "docker": {
         "name": "Docker image",
-        "summary": "Run Painfold on your own servers, with a local model, offline."
+        "summary": "Run Painfold on your own servers: a Docker image with the static build, the name model and the site's security headers, no node_modules, working offline."
       },
       "engine": {
         "name": "Painfold Engine",
