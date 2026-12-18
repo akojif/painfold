@@ -2,6 +2,20 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 1.3.0: Exports for Jira and Notion (2026-12-19)
+
+The report's themes as files a team can import where it tracks its work. The third item of the roadmap's "Later" list.
+
+### Added
+
+- **Exports for Jira and Notion** ([#298](https://github.com/akojif/painfold/issues/298)): two more downloads in the report, one row per theme with at least 5 texts, built from the counts, the intensity, up to three verified quotes with their rows, and for pains and gains the "How might we" question and the suggested next step. The Jira file has the columns its CSV importer maps by name (Summary, Issue Type, Description, Labels, Priority from the intensity); the Notion file imports as a database (Name, Kind, Texts, Share, Intensity, Next step, Quotes, Question). Never the original values: both are built from the cleaned text and the counts only. The column mapping is in [docs/how-it-works.md](docs/how-it-works.md).
+
+### Known limits
+
+- The files are downloads; nothing is sent to Jira or Notion, which would need a token and a request to a third party from the browser.
+- PDF documents are recognised but not read; they need a text-extraction library ([#88](https://github.com/akojif/painfold/issues/88)).
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
 ## 1.2.0: Compare (2026-12-19)
 
 Any two groups of the analysed texts side by side in the report: two periods, two values of a column kept as is, or one of each. The second item of the roadmap's "Later" list; comparing two files follows once a saved analysis exists.
