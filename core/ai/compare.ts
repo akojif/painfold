@@ -20,7 +20,8 @@ export type Side = { spec: GroupSpec, label: string, start?: string, end?: strin
 
 export type ComparedTheme = { theme: string, kind: string, name: string, a: Cell, b: Cell, difference: number | undefined }
 
-export type Comparison = { a: Side, b: Side, themes: ComparedTheme[] }
+/** The themes with a share on at least one side, sorted; the others are counted in hiddenThemes, since a row of two "fewer than 5" says nothing. */
+export type Comparison = { a: Side, b: Side, themes: ComparedTheme[], hiddenThemes: number }
 
 export function compareOptions(contexts: readonly ItemContext[], themes: readonly ThemeItems[]): CompareOptions {
   const dated = dateColumn(contexts)
@@ -79,11 +80,12 @@ export function compare(a: GroupSpec, b: GroupSpec, contexts: readonly ItemConte
     const difference = cellA.share !== undefined && cellB.share !== undefined ? cellB.share - cellA.share : undefined
     return { theme: key, kind: theme.kind, name: theme.name, a: cellA, b: cellB, difference }
   })
-  compared.sort((x, y) => {
+  const shown = compared.filter(entry => entry.a.share !== undefined || entry.b.share !== undefined)
+  shown.sort((x, y) => {
     if (x.difference === undefined && y.difference === undefined) return x.name.localeCompare(y.name)
     if (x.difference === undefined) return 1
     if (y.difference === undefined) return -1
     return Math.abs(y.difference) - Math.abs(x.difference) || x.name.localeCompare(y.name)
   })
-  return { a: sideA, b: sideB, themes: compared }
+  return { a: sideA, b: sideB, themes: shown, hiddenThemes: compared.length - shown.length }
 }

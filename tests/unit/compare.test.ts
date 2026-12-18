@@ -18,6 +18,7 @@ const themes = [
   theme('pain', 'Slow replies', ['Chat', 10], ['Email', 8]),
   theme('gain', 'Clear invoices', ['Chat', 2], ['Email', 20]),
   theme('job', 'Reach support', ['Chat', 6], ['Email', 6]),
+  theme('pain', 'Rare complaint', ['Chat', 1], ['Email', 2]),
 ]
 
 describe('compareOptions and defaultSides', () => {
@@ -40,8 +41,9 @@ describe('compare', () => {
   it('puts two segment groups side by side, sorted by the difference in share, with the rules for cells', () => {
     const result = compare({ kind: 'segment', column: 'channel', value: 'Chat' }, { kind: 'segment', column: 'channel', value: 'Email' }, list, themes)!
     expect([result.a.count, result.b.count]).toEqual([20, 40])
-    // Largest difference first; a theme without a share on one side comes last.
+    // Largest difference first; a theme without a share on one side comes last; one under 5 on both sides is left out and counted.
     expect(result.themes.map(entry => entry.name)).toEqual(['Slow replies', 'Reach support', 'Clear invoices'])
+    expect(result.hiddenThemes).toBe(1)
     const invoices = result.themes[2]!
     // Chat has 2 texts on it: under MIN_CELL, so no count, no share, no difference.
     expect(invoices.a).toEqual({ count: undefined, share: undefined })

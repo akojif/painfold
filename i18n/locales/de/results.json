@@ -185,7 +185,8 @@
       "difference": "Differenz der Anteile",
       "noDifference": "auf einer Seite kein Anteil",
       "note": "Die Differenz ist der Anteil von B minus dem von A. Ein Thema mit weniger als {cell} Texten auf einer Seite hat dort keinen Anteil, also keine Differenz. Differenzen, die kleiner sind als der Fehler der Analyse selbst, sind keine Erkenntnisse.",
-      "same": "Wählen Sie zwei verschiedene Gruppen zum Vergleichen."
+      "same": "Wählen Sie zwei verschiedene Gruppen zum Vergleichen.",
+      "hiddenThemes": "{n} Thema hat auf beiden Seiten weniger als {cell} Texte und wird nicht gezeigt. | {n} Themen haben auf beiden Seiten weniger als {cell} Texte und werden nicht gezeigt."
     }
   }
 }
