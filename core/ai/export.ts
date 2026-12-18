@@ -35,7 +35,8 @@ export type CsvText = {
 }
 
 const quote = (cell: string) => (/[",\r\n]/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell)
-const csvLine = (cells: readonly string[]) => cells.map(cell => quote(neutralizeFormula(cell))).join(',')
+/** One CSV line: every cell quoted where needed and kept from reading as a formula in a spreadsheet. */
+export const csvLine = (cells: readonly string[]) => cells.map(cell => quote(neutralizeFormula(cell))).join(',')
 
 /** The kept columns present on any item, in the order they first appear. */
 export function attributeColumns(items: readonly ExportItem[]): string[] {

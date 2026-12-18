@@ -1,6 +1,7 @@
 import { compare, compareOptions } from '~~/core/ai/compare'
 import { decodeSide, useCompareSides } from '~/composables/useCompareSides'
 import { exportFileNames, markdownReport, themesCsv, type ExportItem, type MarkdownText } from '~~/core/ai/export'
+import { JIRA_COLUMNS, jiraCsv, notionCsv, toolFileNames, type ToolExportText } from '~~/core/ai/export-tools'
 import { KINDS } from '~~/core/ai/merge'
 import { ANTHROPIC_MODELS } from '~~/core/ai/providers'
 import { dateColumn, growing, MIN_CELL, segment, segmentColumns, trend, type ThemeItems } from '~~/core/ai/segments'
@@ -139,6 +140,50 @@ export function useReportExport() {
     saveTextFile(fileNames.value.themes, csv)
   }
 
+  /** The words the Jira and Notion files are written with (#298): the kinds, the steps and the questions as the report shows them. */
+  function toolText(): ToolExportText {
+    return {
+      kinds: { jobs: t('results.kinds.jobs.title'), pains: t('results.kinds.pains.title'), gains: t('results.kinds.gains.title') },
+      intensity: { mild: t('results.intensity.mild'), moderate: t('results.intensity.moderate'), strong: t('results.intensity.strong') },
+      step: { investigate: t('results.opportunities.step.investigate'), quickFix: t('results.opportunities.step.quickFix'), roadmap: t('results.opportunities.step.roadmap') },
+      question: { pains: t('results.opportunities.question.pains', { name: '{name}' }), gains: t('results.opportunities.question.gains', { name: '{name}' }) },
+      row: t('results.export.row', { n: '{n}' }),
+      basis: t('results.opportunities.basis', { n: '{n}', share: '{share}', intensity: '{intensity}' }),
+      nextStep: t('results.opportunities.next'),
+      jira: JIRA_COLUMNS,
+      notion: {
+        name: t('results.export.notionColumns.name'),
+        kind: t('results.export.notionColumns.kind'),
+        texts: t('results.export.notionColumns.texts'),
+        share: t('results.export.notionColumns.share'),
+        intensity: t('results.export.notionColumns.intensity'),
+        nextStep: t('results.export.notionColumns.nextStep'),
+        quotes: t('results.export.notionColumns.quotes'),
+        question: t('results.export.notionColumns.question'),
+      },
+    }
+  }
+
+  /** The input the Jira and Notion files share: the themes, the rows of the quotes' texts, the number formats. */
+  function toolInput() {
+    const themes = tagging.themes.value
+    if (!themes) return undefined
+    const rowOf = new Map(items().map(item => [item.item, item.row]))
+    return { themes, rowOf: (item: string) => rowOf.get(item), format: { number, percent, decimal: (value: number) => decimal(value, 1) } }
+  }
+
+  const toolNames = computed(() => toolFileNames(session.open.value ? cleanedFile.fileName.value : tagging.demo.value ? 'painfold-demo_cleaned.csv' : 'painfold_cleaned.csv'))
+
+  function downloadJira() {
+    const input = toolInput()
+    if (input) saveTextFile(toolNames.value.jira, jiraCsv(input, toolText()))
+  }
+
+  function downloadNotion() {
+    const input = toolInput()
+    if (input) saveTextFile(toolNames.value.notion, notionCsv(input, toolText()))
+  }
+
   function downloadReport() {
     const themes = tagging.themes.value
     const tagged = tagging.result.value?.tagged
@@ -176,5 +221,5 @@ export function useReportExport() {
     saveTextFile(fileNames.value.report, markdown, 'text/markdown;charset=utf-8')
   }
 
-  return { fileNames, downloadThemes, downloadReport }
+  return { fileNames, toolNames, downloadThemes, downloadReport, downloadJira, downloadNotion }
 }

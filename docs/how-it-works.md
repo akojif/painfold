@@ -15,6 +15,15 @@ Painfold removes personal data from a CSV or XLSX file, an interview transcript 
 - Needs a screen at least 768 pixels wide (a laptop or desktop). On a phone, Painfold shows what it does: the start screen, roadmap and accuracy page read fine, and the tool itself opens on a bigger screen.
 - The same value always gets the same placeholder, such as `[EMAIL_3]`.
 
+## Exporting the report
+
+The report exports the themes per text as a CSV and the whole report as Markdown, and since v1.3 the themes as files for the tools a team tracks its work in. Both hold one row per theme with at least 5 texts (the report's rule for a count), built from the counts, the intensity, up to three verified quotes with their rows, and for pains and gains the "How might we" question and the suggested next step; never the original values.
+
+- **Jira:** the columns its CSV importer maps by name, in any instance language: `Summary` (the theme), `Issue Type` (Task), `Description` (the kind with its numbers, the question, the next step, the quotes), `Labels` (`painfold`, the kind, the step), `Priority` from the intensity (strong → High, moderate → Medium, mild → Low). If your project uses other field names, map the columns in the importer's second step.
+- **Notion:** imports as a database. The first column, `Name`, is the title; `Kind`, `Texts`, `Share`, `Intensity`, `Next step`, `Quotes` and `Question` become text properties you can retype after the import.
+
+Nothing is sent to Jira or Notion: both are downloads.
+
 Names and places are new in v0.2. Finding customer jobs, pains and gains is new in v0.3. See the [roadmap](../ROADMAP.md) and the [changelog](../CHANGELOG.md).
 
 What you download, and what Painfold stores, is in [privacy.md](privacy.md). The AI providers for the analysis are in [ai-providers.md](ai-providers.md).

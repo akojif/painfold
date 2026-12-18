@@ -334,6 +334,39 @@ test('the report exports the themes as CSV and itself as Markdown, from the clea
   expect(md).not.toMatch(/@example\.(com|org|net)/)
 })
 
+test('the Jira and Notion files hold one row per theme from 5 texts, with the numbers, quotes and next step, and never an original value', async ({ page }) => {
+  const { texts } = await analyzeSample(page)
+  const total = texts.length
+  const read = async (name: string) => {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name }).click()])
+    const chunks: Buffer[] = []
+    for await (const chunk of await download.createReadStream()) chunks.push(chunk as Buffer)
+    return { file: download.suggestedFilename(), rows: Papa.parse<Record<string, string>>(Buffer.concat(chunks).toString('utf8').replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: true }).data }
+  }
+  const jira = await read('Download the themes for Jira (CSV)')
+  expect(jira.file).toBe('support-tickets_themes_jira.csv')
+  expect(Object.keys(jira.rows[0]!)).toEqual(['Summary', 'Issue Type', 'Description', 'Labels', 'Priority'])
+  // The job is in every text (strong theme); the pain in a third; the gain (2 texts) is under 5 and has no row.
+  expect(jira.rows.map(row => row.Summary)).toEqual(['Export reports', 'Slow exports'])
+  expect(jira.rows[0]!.Description).toContain(`Jobs: ${total} texts (100%)`)
+  expect(jira.rows[0]!.Labels).toBe('painfold jobs')
+  expect(jira.rows[1]!.Description).toContain('How might we take away')
+  expect(jira.rows[1]!.Description).toMatch(/Suggested next step: /)
+  expect(jira.rows[1]!.Labels).toMatch(/^painfold pains (investigate|quickFix|roadmap)$/)
+  expect(['Low', 'Medium', 'High']).toContain(jira.rows[1]!.Priority)
+  const notion = await read('Download the themes for Notion (CSV)')
+  expect(notion.file).toBe('support-tickets_themes_notion.csv')
+  expect(Object.keys(notion.rows[0]!)).toEqual(['Name', 'Kind', 'Texts', 'Share', 'Intensity', 'Next step', 'Quotes', 'Question'])
+  expect(notion.rows.map(row => [row.Name, row.Kind, row.Texts])).toEqual([['Export reports', 'Jobs', String(total)], ['Slow exports', 'Pains', String(texts.filter(({ id }) => number(id) % 3 === 0).length)]])
+  expect(notion.rows[1]!.Quotes!.split('\n').length).toBeGreaterThan(0)
+  // Never an original value: the sample's names and emails were cleaned before the analysis.
+  const everything = JSON.stringify([jira.rows, notion.rows])
+  for (const row of sampleRows) {
+    expect(everything).not.toContain(row.customer_email!)
+    expect(everything).not.toContain(row.customer_name!)
+  }
+})
+
 /** Opens the report after the review, before any analysis: reachable only by going back and forth in history. */
 async function reportBeforeAnalysis(page: Page, start = '/') {
   await page.goto(start)
