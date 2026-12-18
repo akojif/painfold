@@ -93,7 +93,7 @@ export function parseTextTranscript(text: string): Turn[] {
     const start = timed ? parseTime(timed[1]!) : undefined
     const rest = timed ? line.slice(timed[0].length) : line
     const { speaker, text: body } = spoken ? splitSpeaker(rest) : { text: rest }
-    if (speaker !== undefined || (!spoken && !current) || (spoken && !current)) {
+    if (speaker !== undefined || current === undefined) {
       current = { index: turns.length, ...(speaker === undefined ? {} : { speaker }), ...(start === undefined ? {} : { start }), text: body }
       turns.push(current)
     }
