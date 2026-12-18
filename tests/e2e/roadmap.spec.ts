@@ -19,16 +19,16 @@ test('the roadmap page is prerendered and shows what is released, what is being 
   await page.locator('footer').getByRole('link', { name: 'Roadmap' }).click()
   await expect(page).toHaveURL(/\/roadmap\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
-  await expect(page.getByText('Current version: v0.4.4. 0 in progress, 4 planned, and 3 ideas.')).toBeVisible()
+  await expect(page.getByText('Current version: v0.5.0. 0 in progress, 3 planned, and 3 ideas.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Released/, /^Now/, /^Next/, /^Later/, /^Ideas/])
 
   // The releases, newest first: three shown, the fourth on request.
-  await expect(page.locator('#roadmap-releases > li h3')).toHaveText([/v0\.4\.3\s*Report/, /v0\.4\.1\s*More AI providers/, /v0\.4\.0\s*Segments, trends and export/])
-  await expect(page.getByRole('link', { name: 'Release v0.4.3 (opens in a new tab)' })).toHaveAttribute('href', 'https://github.com/akojif/painfold/releases/tag/v0.4.3')
-  const allReleases = page.getByRole('button', { name: 'All releases (7)' })
+  await expect(page.locator('#roadmap-releases > li h3')).toHaveText([/v0\.5\.0\s*Interview transcripts/, /v0\.4\.3\s*Report/, /v0\.4\.1\s*More AI providers/])
+  await expect(page.getByRole('link', { name: 'Release v0.5.0 (opens in a new tab)' })).toHaveAttribute('href', 'https://github.com/akojif/painfold/releases/tag/v0.5.0')
+  const allReleases = page.getByRole('button', { name: 'All releases (8)' })
   await expect(allReleases).toHaveAttribute('aria-expanded', 'false')
   await allReleases.click()
-  await expect(page.locator('#roadmap-releases > li h3')).toHaveCount(7)
+  await expect(page.locator('#roadmap-releases > li h3')).toHaveCount(8)
   await page.getByRole('button', { name: 'Show fewer releases' }).click()
 
   // Now carries the current work; Next is empty since the start page was parked (2026-12-01); Later shows its four cards.
@@ -40,9 +40,9 @@ test('the roadmap page is prerendered and shows what is released, what is being 
   await expect(next.getByRole('heading', { level: 3 })).toHaveCount(0)
   await expect(next.getByText('Nothing here yet')).toBeVisible()
   await expect(page.getByRole('region', { name: /^Ideas/ }).getByRole('heading', { level: 3 })).toHaveText(['Painfold Engine', 'MCP server', 'New start page'])
-  // Later holds exactly four cards now, so there is nothing to show on request.
+  // Later holds three cards now, so there is nothing to show on request.
   const later = page.getByRole('region', { name: /^Later/ })
-  await expect(later.getByRole('listitem')).toHaveCount(4)
+  await expect(later.getByRole('listitem')).toHaveCount(3)
   await expect(later.getByRole('button', { name: /^Show/ })).toHaveCount(0)
 
   // Later and Ideas show a first line, and the rest in place.
@@ -60,7 +60,7 @@ test('the roadmap page is prerendered and shows what is released, what is being 
 
 test('the German roadmap reads in German', async ({ page }) => {
   await page.goto('/de/roadmap/')
-  await expect(page.getByText('Aktuelle Version: v0.4.4. 0 in Arbeit, 4 geplant und 3 Ideen.')).toBeVisible()
+  await expect(page.getByText('Aktuelle Version: v0.5.0. 0 in Arbeit, 3 geplant und 3 Ideen.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Veröffentlicht/, /^Jetzt/, /^Als Nächstes/, /^Später/, /^Ideen/])
   await expect(page.getByRole('region', { name: /^Als Nächstes/ }).getByText('Hier ist noch nichts')).toBeVisible()
   await expect(page.getByRole('region', { name: /^Ideen/ }).getByRole('heading', { level: 3 })).toHaveText(['Painfold Engine', 'MCP-Server', 'Neue Startseite'])
