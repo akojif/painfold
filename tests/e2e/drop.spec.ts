@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import type { Page } from '@playwright/test'
 import { utils, write } from 'xlsx'
 import { expect, expectRows, openSample, test } from './fixtures'
+import { docx as realDocx, p } from '../unit/zip-helpers'
 
 // Files dropped anywhere, on every step, and what each kind of file does.
 
@@ -12,7 +13,8 @@ const xlsx = () => {
   return Buffer.from(write(book, { type: 'buffer', bookType: 'xlsx' }) as Uint8Array)
 }
 // A DOCX as far as identifying it goes: a ZIP whose entries include word/document.xml.
-const docx = () => Buffer.concat([Buffer.from([0x50, 0x4B, 0x03, 0x04]), Buffer.from('....[Content_Types].xml....word/document.xml....')])
+// A real minimal Word file (#88): the ZIP writer of the unit tests.
+const docx = () => Buffer.from(realDocx(p('Hallo')))
 
 /** Drops a file on an element, as a browser does: dragenter, dragover, drop. */
 async function drop(page: Page, name: string, content: Buffer, on = 'main') {

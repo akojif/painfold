@@ -1,10 +1,12 @@
 import { readCsv } from './csv.ts'
+import { readDocx, type ReadDocument } from './docx.ts'
 import { identify, type FileFormatInfo } from './formats.ts'
 import { readXlsx } from './xlsx.ts'
 import { readTranscript, type Transcript } from './transcript.ts'
 import { ImportError, MAX_FILE_BYTES, type ImportedTable } from './types.ts'
 
 export * from './types.ts'
+export { docxParagraphs, readDocx, type DocumentMetadata, type Paragraph, type ReadDocument } from './docx.ts'
 export { parseSrt, parseTextTranscript, parseTime, parseVtt, readTranscript, speakersOf, type Transcript, type Turn } from './transcript.ts'
 export { FORMATS, identify, looksLikeTable, SUPPORTED_EXTENSIONS, type FileFormatInfo, type FormatId, type FormatKind } from './formats.ts'
 
@@ -15,7 +17,8 @@ export { FORMATS, identify, looksLikeTable, SUPPORTED_EXTENSIONS, type FileForma
 export type OpenedFile
   = | { kind: 'table', table: ImportedTable }
     | { kind: 'transcript', transcript: Transcript, format: FileFormatInfo }
-    | { kind: 'document', format: FileFormatInfo }
+    | { kind: 'document', document: ReadDocument, format: FileFormatInfo }
+    | { kind: 'planned', format: FileFormatInfo }
 
 /**
  * Opens a file entirely in memory. identify() decides the format (by content
@@ -30,7 +33,8 @@ export async function openFile(file: { name: string, bytes: Uint8Array }, option
   const format = identify(file)
   if (!format) throw new ImportError('unsupported-format', name.toLowerCase().match(/\.([a-z0-9]+)$/)?.[1])
   if (format.status === 'legacy') throw new ImportError('legacy-excel')
-  if (format.kind === 'document') return { kind: 'document', format }
+  if (format.id === 'docx') return { kind: 'document', document: await readDocx(bytes), format }
+  if (format.kind === 'document') return { kind: 'planned', format }
   if (format.kind === 'transcript') return { kind: 'transcript', transcript: readTranscript(name, bytes), format }
   return { kind: 'table', table: format.id === 'xlsx' ? await readXlsx(name, bytes, options.sheetName) : readCsv(name, bytes) }
 }
