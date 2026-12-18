@@ -139,7 +139,7 @@
       },
       "docker": {
         "name": "Docker-Image",
-        "summary": "Painfold auf eigenen Servern betreiben, mit einem lokalen Modell und ohne Internet."
+        "summary": "Painfold auf eigenen Servern betreiben: ein Docker-Image mit dem statischen Build, dem Namensmodell und den Sicherheits-Headern der Website, ohne node_modules, auch ohne Internet."
       },
       "engine": {
         "name": "Painfold Engine",

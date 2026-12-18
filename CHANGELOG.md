@@ -2,6 +2,20 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 1.0.0: Launch (2026-12-18)
+
+Stage 6: anyone can try Painfold in 30 seconds, and teams can run it themselves. The demo mode (a finished analysis of 1,000 invented tickets, no key needed), the README with its recording and accuracy numbers, and now a Docker image for self-hosting complete the stage.
+
+### Added
+
+- **Docker image for self-hosting** ([#75](https://github.com/akojif/painfold/issues/75)): `docker build -t painfold . && docker run --rm -p 8080:8080 painfold` serves the site with the same security headers as painfold.com, with the name model and the ONNX runtime inside, so it works offline. The image holds only the static build and the small static server: no `node_modules`, no npm, no sharp or libvips. CI builds the image on every change and checks it: nothing it must not hold, every header against `deploy/headers.ts`, and the security end-to-end test against the running container ([docs/development.md](docs/development.md#self-hosting-with-docker)).
+
+### Known limits
+
+- PDF documents are recognised but not read; they need a text-extraction library ([#88](https://github.com/akojif/painfold/issues/88)).
+- Painfold's published accuracy belongs to Claude Haiku 5.5 with prompt version 1; prompt version 2 waits for a human-labelled test run ([#178](https://github.com/akojif/painfold/issues/178)).
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
 ## 0.5.1: Word documents (2026-12-18)
 
 Stage 5, second part: a Word document (`.docx`) is cleaned from import to download in the browser, with everything it carries besides its text left out and listed. PDF follows once a text-extraction library is agreed on.
