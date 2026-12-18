@@ -131,7 +131,7 @@
       },
       "transcripts": {
         "name": "Interview transcripts",
-        "summary": "Clean transcripts as TXT, VTT or SRT, with speakers replaced consistently."
+        "summary": "Clean transcripts as TXT, VTT or SRT, with speakers replaced consistently and times kept apart; download as text or Markdown."
       },
       "documents": {
         "name": "DOCX and PDF documents",
