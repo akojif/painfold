@@ -10,7 +10,7 @@ The same walkthrough as a video, in English and German, is attached to each [rel
 
 ## What it does
 
-- Removes personal data from a CSV or XLSX file in your browser, in German and English: emails, phone numbers, IBANs, names, places and more.
+- Removes personal data from a CSV or XLSX file, or an interview transcript (TXT, VTT, SRT), in your browser, in German and English: emails, phone numbers, IBANs, names, places and more. In a transcript, the speakers become placeholders and the times stay as they are.
 - You review every finding, by value or by row, and download the cleaned file with its cleaning report.
 - Analysis: finds your customers' jobs, pains and gains, with an AI you choose, and shows them by segment (a channel, a plan, a country) and over time. Counts come from code, and every quote is checked word for word. Export as CSV or Markdown.
 

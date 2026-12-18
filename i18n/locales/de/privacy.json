@@ -186,7 +186,7 @@
     "notReviewed": "Enthält 1 Treffer, der nicht geprüft wurde. | Enthält {n} Treffer, die nicht geprüft wurden."
   },
   "importErrors": {
-    "unsupported-format": "Dieser Dateityp wird nicht unterstützt. Painfold liest CSV-, TSV- und Excel-Dateien (.xlsx)."
+    "unsupported-format": "Dieser Dateityp wird nicht unterstützt. Painfold liest CSV-, TSV- und Excel-Dateien (.xlsx) sowie Transkripte als TXT, VTT oder SRT."
   },
   "aiPrivacy": {
     "keyNote": "Ihr Schlüssel geht nur an {provider}, direkt aus diesem Browser. Painfold hat keinen Server und sieht ihn nie.",
