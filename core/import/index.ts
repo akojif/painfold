@@ -6,7 +6,7 @@ import { readTranscript, type Transcript } from './transcript.ts'
 import { ImportError, MAX_FILE_BYTES, type ImportedTable } from './types.ts'
 
 export * from './types.ts'
-export { docxParagraphs, readDocx, type DocumentMetadata, type Paragraph, type ReadDocument } from './docx.ts'
+export { docxParagraphs, parseDocx, readDocx, readDocxStored, type DocumentMetadata, type Paragraph, type ReadDocument } from './docx.ts'
 export { parseSrt, parseTextTranscript, parseTime, parseVtt, readTranscript, speakersOf, type Transcript, type Turn } from './transcript.ts'
 export { FORMATS, identify, looksLikeTable, SUPPORTED_EXTENSIONS, type FileFormatInfo, type FormatId, type FormatKind } from './formats.ts'
 

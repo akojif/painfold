@@ -71,3 +71,4 @@ export function docx(bodyXml: string, extras: Record<string, string | Uint8Array
   }, options)
 }
 export const p = (text: string, style?: string) => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ''}<w:r><w:t>${text}</w:t></w:r></w:p>`
+export { docxFile, zipStored } from '../../scripts/zip-write'

@@ -15,6 +15,14 @@
       "link": "Weiter zur Analyse"
     },
     "markdown": "Als Markdown herunterladen",
-    "speakers": "{n} Sprecherbezeichnung durch einen Platzhalter ersetzt. | {n} Sprecherbezeichnungen durch Platzhalter ersetzt."
+    "speakers": "{n} Sprecherbezeichnung durch einen Platzhalter ersetzt. | {n} Sprecherbezeichnungen durch Platzhalter ersetzt.",
+    "pageMark": "[Seite {n}]",
+    "metadata": {
+      "properties": "Aus der bereinigten Datei weggelassene Dokumenteigenschaften: {names}.",
+      "comments": "{n} Kommentar weggelassen. | {n} Kommentare weggelassen.",
+      "changes": "{n} nachverfolgte Änderung: {insertions} Einfügung als Text behalten, {deletions} Löschung verworfen. | {n} nachverfolgte Änderungen: {insertions} Einfügungen als Text behalten, {deletions} Löschungen verworfen.",
+      "headersFooters": "{n} Kopf- oder Fußzeile weggelassen. | {n} Kopf- und Fußzeilen weggelassen.",
+      "images": "{n} Bild weggelassen, samt seiner Metadaten. | {n} Bilder weggelassen, samt ihrer Metadaten."
+    }
   }
 }

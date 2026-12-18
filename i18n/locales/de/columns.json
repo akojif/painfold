@@ -37,7 +37,8 @@
     "failed": "Beim Prüfen der Datei ist etwas schiefgelaufen. Versuchen Sie es noch einmal oder laden Sie die Seite neu.",
     "continue": "Weiter zur Prüfung",
     "columnsChanged": "Ihre Spaltenauswahl hat sich geändert. Wenn Sie erneut suchen, werden Ihre Prüfentscheidungen zurückgesetzt.",
-    "turnsButton": "Personenbezogene Daten in {n} Beitrag finden | Personenbezogene Daten in {n} Beiträgen finden"
+    "turnsButton": "Personenbezogene Daten in {n} Beitrag finden | Personenbezogene Daten in {n} Beiträgen finden",
+    "paragraphsButton": "Personenbezogene Daten in {n} Absatz finden | Personenbezogene Daten in {n} Absätzen finden"
   },
   "transcript": {
     "heading": "Ihr Transkript",
@@ -53,5 +54,31 @@
     },
     "summary": "{turns} zu prüfen, {speakers} sprechende Person. | {turns} zu prüfen, {speakers} Sprechende.",
     "changed": "Die Wahl zu den Sprechenden unterscheidet sich von der, mit der die Prüfung begann: Personenbezogene Daten erneut zu finden startet eine neue Prüfung."
+  },
+  "document": {
+    "heading": "Ihr Dokument",
+    "help": "{paragraphs} auf {pages} Seite. Painfold prüft den Text jedes Absatzes; was das Dokument außer dem Text enthält, wird weggelassen. | {paragraphs} auf {pages} Seiten. Painfold prüft den Text jedes Absatzes; was das Dokument außer dem Text enthält, wird weggelassen.",
+    "carried": {
+      "heading": "Außer dem Text enthält das Dokument",
+      "none": "Nichts außer dem Text: keine Eigenschaften, Kommentare, nachverfolgten Änderungen, Kopf- oder Fußzeilen oder Bilder.",
+      "note": "Nichts davon gelangt in die bereinigte Datei. Der Bereinigungsbericht führt es auf.",
+      "properties": "Dokumenteigenschaften: {names}.",
+      "comments": "{n} Kommentar. | {n} Kommentare.",
+      "changes": "{n} nachverfolgte Änderung ({insertions} Einfügung, {deletions} Löschung). | {n} nachverfolgte Änderungen ({insertions} Einfügungen, {deletions} Löschungen).",
+      "headersFooters": "{n} Kopf- oder Fußzeile mit Text. | {n} Kopf- und Fußzeilen mit Text.",
+      "images": "{n} Bild. | {n} Bilder."
+    },
+    "properties": {
+      "creator": "Autor",
+      "lastModifiedBy": "zuletzt geändert von",
+      "title": "Titel",
+      "subject": "Thema",
+      "description": "Beschreibung",
+      "keywords": "Schlagwörter",
+      "category": "Kategorie",
+      "company": "Firma",
+      "manager": "Manager"
+    },
+    "summary": "{paragraphs} zu prüfen."
   }
 }

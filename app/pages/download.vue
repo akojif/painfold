@@ -20,7 +20,21 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const { number } = useFormat()
 const session = useSession()
-const { table, transcript, speakers, open, fileName: originalName, unitCount, roles, review, revision } = session
+const { table, transcript, document, speakers, open, fileName: originalName, unitCount, unitKind, roles, review, revision } = session
+const { list } = useFormat()
+// A document's metadata (#88), left out of the cleaned file: the kinds and counts for the summary and the report, never the values.
+const metadataLines = computed(() => {
+  const metadata = document.value?.document.metadata
+  if (!metadata) return []
+  const lines: string[] = []
+  if (metadata.properties.length > 0) lines.push(t('download.metadata.properties', { names: list(metadata.properties.map(name => t(`document.properties.${name}`))) }))
+  if (metadata.comments > 0) lines.push(t('download.metadata.comments', { n: number(metadata.comments) }, metadata.comments))
+  const changes = metadata.trackedChanges.insertions + metadata.trackedChanges.deletions
+  if (changes > 0) lines.push(t('download.metadata.changes', { n: number(changes), insertions: number(metadata.trackedChanges.insertions), deletions: number(metadata.trackedChanges.deletions) }, changes))
+  if (metadata.headersFooters > 0) lines.push(t('download.metadata.headersFooters', { n: number(metadata.headersFooters) }, metadata.headersFooters))
+  if (metadata.images > 0) lines.push(t('download.metadata.images', { n: number(metadata.images) }, metadata.images))
+  return lines
+})
 
 const { fileName, download } = useCleanedFile()
 // A transcript's replaced speaker labels, by distinct label, for the summary and the report (#87).
@@ -60,6 +74,7 @@ function downloadReport() {
     ...(kept.value > 0 ? [t('download.kept', { n: number(kept.value) }, kept.value)] : []),
     ...(warningsNote.value ? [warningsNote.value] : []),
     ...(speakersReplaced.value > 0 ? [t('download.speakers', { n: number(speakersReplaced.value) }, speakersReplaced.value)] : []),
+    ...metadataLines.value,
     ...(dropped.value.length > 0 ? [t('download.dropped', { columns: dropped.value.join(', ') })] : []),
     ...(unchecked.value.length > 0 ? [t('download.unchecked', { columns: unchecked.value.join(', ') })] : []),
   ]
@@ -68,7 +83,7 @@ function downloadReport() {
     details: [
       [t('report.original'), originalName.value],
       [t('report.cleaned'), fileName.value],
-      [t(transcript.value ? 'report.turns' : 'report.rows'), number(unitCount.value)],
+      [t(({ row: 'report.rows', turn: 'report.turns', paragraph: 'report.paragraphs' } as const)[unitKind.value]), number(unitCount.value)],
       [t('report.date'), reportTimestamp(new Date())],
       [t('report.version'), String(version)],
       ...(namesChecked.value ? [[t('report.nameModel'), `${NAME_MODEL.original} (${NAME_MODEL.license})`] as [string, string]] : []),
@@ -104,7 +119,7 @@ function downloadReport() {
           <dl class="mt-2 space-y-1 text-sm">
             <div class="flex justify-between gap-2">
               <dt class="text-fg-muted">
-                {{ $t(transcript ? 'file.turnsLabel' : 'file.rowsLabel') }}
+                {{ $t(({ row: 'file.rowsLabel', turn: 'file.turnsLabel', paragraph: 'file.paragraphsLabel' } as const)[unitKind]) }}
               </dt>
               <dd class="font-mono tabular-nums">
                 {{ number(unitCount) }}
@@ -164,7 +179,7 @@ function downloadReport() {
           </i18n-t>
         </button>
         <button
-          v-if="transcript"
+          v-if="transcript || document"
           type="button"
           class="focus-ring press h-10 rounded-md border border-line px-4 hover:border-line-strong disabled:pointer-events-none disabled:opacity-50"
           :disabled="checkingNames"
@@ -225,6 +240,12 @@ function downloadReport() {
           </li>
           <li v-if="speakersReplaced > 0">
             {{ $t('download.speakers', { n: number(speakersReplaced) }, speakersReplaced) }}
+          </li>
+          <li
+            v-for="line in metadataLines"
+            :key="line"
+          >
+            {{ line }}
           </li>
           <li v-if="warningsNote">
             {{ warningsNote }}
