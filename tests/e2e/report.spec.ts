@@ -77,8 +77,8 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   await expect(page.getByText(`${total}`, { exact: true }).first()).toBeVisible()
   await expect(page.getByText('texts analyzed with Claude Haiku 5.5')).toBeVisible()
   await expect(page.getByText('A text can appear under several themes.')).toBeVisible()
-  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Downloads', 'Three findings', 'Jobs', 'Pains', 'Gains', 'Opportunities', 'Segments', 'Over time', 'Compare'])
-  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time', 'Compare'])
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Downloads', 'Three findings', 'Jobs', 'Pains', 'Gains', 'Opportunities', 'Segments', 'Over time', 'Compare', 'All themes'])
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time', 'Compare', 'All themes'])
 
   // The summary and the opportunities (#215) come from the same counts: the most frequent pain and job with their numbers, the pain as a question with its next step.
   const findings = page.getByRole('region', { name: 'Three findings' }).getByRole('listitem')
@@ -231,7 +231,7 @@ test('segments: the strongest themes by one kept column at a time, with counts f
   await expect(section.getByRole('columnheader')).toHaveCount(2 + plans.size)
   await expect(section.getByRole('columnheader').nth(1)).toHaveText(`All texts ${total}`)
   // The sidebar leads to both sections.
-  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time', 'Compare'])
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time', 'Compare', 'All themes'])
 })
 
 test('trends: by month from the date column, the texts per period, cells from 5 texts, and what grew since the period before', async ({ page }) => {
@@ -287,6 +287,36 @@ test('compare: two periods by default, any period or group on either side, count
   await sides.nth(0).selectOption(`segment:channel:${channel}`)
   await expect(section).toContainText('Choose two different groups to compare.')
   expect(total).toBe(sampleRows.length)
+})
+
+test('all themes: one sortable table of every theme from 5 texts, narrowed by filters, a row opening the drawer', async ({ page }) => {
+  const { texts } = await analyzeSample(page)
+  const total = texts.length
+  const pains = texts.filter(({ id }) => number(id) % 3 === 0).length
+  const section = page.getByRole('region', { name: 'All themes' })
+  await expect(section.getByRole('heading', { level: 2 })).toHaveText('All themes')
+  // The job (every text) and the pain (a third); the gain with 2 texts is under 5 and has no row.
+  const rows = section.getByRole('rowgroup').last().getByRole('row')
+  await expect(rows).toHaveCount(2)
+  await expect(section).toContainText('2 of 2 themes')
+  await expect(rows.nth(0).getByRole('rowheader')).toHaveText('Export reports')
+  await expect(rows.nth(0).getByRole('cell').nth(1)).toHaveText(String(total))
+  await expect(rows.nth(0).getByRole('cell').nth(2)).toHaveText('100%')
+  await expect(rows.nth(1).getByRole('rowheader')).toHaveText('Slow exports')
+  await expect(rows.nth(1).getByRole('cell').nth(1)).toHaveText(String(pains))
+  // Sorting by texts ascending puts the pain first; the header says how it is sorted.
+  await section.getByRole('button', { name: 'Texts' }).click()
+  await expect(section.getByRole('columnheader', { name: 'Texts' })).toHaveAttribute('aria-sort', 'ascending')
+  await expect(rows.nth(0).getByRole('rowheader')).toHaveText('Slow exports')
+  // Filters narrow the rows and the count says so.
+  await section.getByLabel('Kind', { exact: true }).selectOption('gains')
+  await expect(section).toContainText('0 of 2 themes')
+  await expect(section).toContainText('No theme matches these filters.')
+  await section.getByLabel('Kind', { exact: true }).selectOption('pains')
+  await expect(rows).toHaveCount(1)
+  // A row opens the same drawer as the ranked sections.
+  await rows.nth(0).getByRole('button', { name: 'Slow exports' }).click()
+  await expect(page.getByRole('region', { name: 'Slow exports' })).toBeVisible()
 })
 
 test('at 768 px the segment tables scroll inside their own box, never the page, in English and German', async ({ page }) => {
