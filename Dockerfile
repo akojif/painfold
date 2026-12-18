@@ -19,6 +19,8 @@ COPY . .
 RUN npm run generate
 
 FROM node:24-alpine
+# Node alone serves the site: npm, npx and corepack (and the node_modules they ship with) leave the image.
+RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn*
 WORKDIR /srv
 ENV NODE_ENV=production PORT=8080
 COPY --from=build /app/.output/public ./.output/public
