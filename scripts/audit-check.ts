@@ -8,17 +8,9 @@
 
 export type AuditException = { id: string, expires: string, reason: string, issue: string }
 
-export const EXCEPTIONS: AuditException[] = [
-  {
-    id: 'GHSA-fc5q-39xc-vjpf',
-    expires: '2027-01-01',
-    reason: 'picomatch ReDoS through repeated extglobs. Build-time only: picomatch comes in through Nuxt '
-      + 'and its build tooling and only matches our own file patterns; the published site is static and '
-      + 'never runs it on visitor input. No fixed release as of 2026-11-20 (every version up to 4.0.7, the newest); '
-      + 'extended from 2026-12-01 with the same reasoning.',
-    issue: 'https://github.com/akojif/painfold/issues/167',
-  },
-]
+// None at the moment. The picomatch exception (GHSA-fc5q-39xc-vjpf, #167) was removed on
+// 2026-12-18: npm audit no longer reports it for the versions in the lockfile (2.3.2 and 4.0.7).
+export const EXCEPTIONS: AuditException[] = []
 
 const FAILING = new Set(['high', 'critical'])
 
