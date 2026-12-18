@@ -18,7 +18,7 @@ To paste from, in replies. Each answer says where its proof is. Numbers are thos
 
 **Is it free?** Cleaning is free, open source (MIT), and needs no account. The analysis uses your own API key, billed by your provider, or Ollama at no cost. Painfold has no pricing and no telemetry.
 
-**Can we self-host it?** It is a static site that runs anywhere that serves files; the CSP and security headers are documented in docs/development.md. A Docker image for self-hosting with a local model is on the roadmap.
+**Can we self-host it?** Yes. It is a static site that runs anywhere that serves files; the CSP and security headers are documented in docs/development.md. There is also a Docker image: `docker build -t painfold . && docker run --rm -p 8080:8080 painfold` serves the site with the same headers as painfold.com, with the name model inside, so it works offline and holds no `node_modules`.
 
 **Why placeholders like [NAME_1] and not just deletion?** Consistent placeholders keep the text readable and keep the same person as the same placeholder within a row, so the analysis and the quotes still make sense.
 
