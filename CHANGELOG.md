@@ -2,6 +2,25 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 1.1.0: Custom patterns (2026-12-19)
+
+Identifiers only your company knows (customer numbers, contract IDs, ticket numbers) can now be found by patterns you write, in the browser like everything else. The first item of the roadmap's "Later" list.
+
+### Added
+
+- **Company identifiers** ([#287](https://github.com/akojif/painfold/issues/287)): a section on the import step where you write patterns for your own identifiers, as a plain example (`KD-#####`: `#` a digit, `?` a letter, `*` anything up to a space) or as a regular expression. Each pattern shows how often it matches the first texts of the file, and what is wrong with it before it runs. Matches are reviewed and replaced like every other finding, under the pattern's own name, with a placeholder made from it (`[CUSTOMER_NUMBER_1]`); the cleaning report and the privacy report count them per pattern. Patterns stay in memory for the visit; "Remember on this device" keeps them in this browser's storage only.
+- The Accuracy page says that patterns you write are not measured: a pattern finds exactly what you wrote.
+
+### Changed
+
+- The launch drafts in docs/launch/ say that the Docker image exists.
+
+### Known limits
+
+- A pattern matches a shape only; check digits are not verified.
+- PDF documents are recognised but not read; they need a text-extraction library ([#88](https://github.com/akojif/painfold/issues/88)).
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
 ## 1.0.0: Launch (2026-12-18)
 
 Stage 6: anyone can try Painfold in 30 seconds, and teams can run it themselves. The demo mode (a finished analysis of 1,000 invented tickets, no key needed), the README with its recording and accuracy numbers, and now a Docker image for self-hosting complete the stage.
