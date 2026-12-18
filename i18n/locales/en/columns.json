@@ -37,7 +37,8 @@
     "failed": "Something went wrong while checking the file. Try again, or reload the page.",
     "continue": "Continue to review",
     "columnsChanged": "Your column choices changed. Finding personal data again resets your review decisions.",
-    "turnsButton": "Find personal data in {n} turn | Find personal data in {n} turns"
+    "turnsButton": "Find personal data in {n} turn | Find personal data in {n} turns",
+    "paragraphsButton": "Find personal data in {n} paragraph | Find personal data in {n} paragraphs"
   },
   "transcript": {
     "heading": "Your transcript",
@@ -53,5 +54,31 @@
     },
     "summary": "{turns} to check, {speakers} speaker. | {turns} to check, {speakers} speakers.",
     "changed": "The speaker choice differs from the one the review was made with: finding personal data again starts a new review."
+  },
+  "document": {
+    "heading": "Your document",
+    "help": "{paragraphs} on {pages} page. Painfold checks the text of every paragraph; what the document carries besides its text is left out. | {paragraphs} on {pages} pages. Painfold checks the text of every paragraph; what the document carries besides its text is left out.",
+    "carried": {
+      "heading": "Besides the text, the document carries",
+      "none": "Nothing besides the text: no properties, comments, tracked changes, headers, footers or images.",
+      "note": "None of this reaches the cleaned file. The cleaning report lists it.",
+      "properties": "Document properties: {names}.",
+      "comments": "{n} comment. | {n} comments.",
+      "changes": "{n} tracked change ({insertions} insertion, {deletions} deletion). | {n} tracked changes ({insertions} insertions, {deletions} deletions).",
+      "headersFooters": "{n} header or footer with text. | {n} headers and footers with text.",
+      "images": "{n} image. | {n} images."
+    },
+    "properties": {
+      "creator": "author",
+      "lastModifiedBy": "last modified by",
+      "title": "title",
+      "subject": "subject",
+      "description": "description",
+      "keywords": "keywords",
+      "category": "category",
+      "company": "company",
+      "manager": "manager"
+    },
+    "summary": "{paragraphs} to check."
   }
 }

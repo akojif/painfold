@@ -8,6 +8,9 @@ import type { ItemSelection } from '~/utils/selection'
 import type { ValueEntry, ValueGroup } from '~/utils/value-list'
 import type { UnwrapNestedRefs } from 'vue'
 
+/** The word for a unit of the file, per kind: rows of a table, turns of a transcript, paragraphs of a document. */
+export const UNIT_WORDS = { row: 'file.rows', turn: 'file.turns', paragraph: 'file.paragraphs' } as const
+
 export function useReviewWorkspace() {
   const BATCH = 100
   // Values shown per type before "Show more", so every type and its bulk removal stay in view.
@@ -169,7 +172,7 @@ export function useReviewWorkspace() {
 
   const heading = computed(() => t('review.heading', {
     findings: t('review.findings', { n: number(counts.value.total) }, counts.value.total),
-    units: t(session.transcript.value ? 'file.turns' : 'file.rows', { n: number(items.value?.units.length ?? 0) }, items.value?.units.length ?? 0),
+    units: t(UNIT_WORDS[session.unitKind.value], { n: number(items.value?.units.length ?? 0) }, items.value?.units.length ?? 0),
   }))
   const progress = computed(() => (counts.value.total === 0 ? 1 : counts.value.reviewed / counts.value.total))
 

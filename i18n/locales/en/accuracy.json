@@ -164,6 +164,13 @@
       "intactVtt": "Turns read intact from VTT",
       "intactText": "Turns read intact from plain text",
       "explain": "A labeled value is found when a finding of its kind holds it. A speaker label counts when the whole label becomes one placeholder. Plain text has no cue markers, so a line inside a turn that looks like \"Name:\" can split it; VTT and SRT carry their structure."
+    },
+    "documents": {
+      "heading": "Word documents",
+      "note": "{documents} invented documents with {paragraphs} paragraphs, composed from the labeled hard cases and test names above: each text is one paragraph, with a heading, page breaks, and invented properties, a comment and a header. Built as real .docx files and read through the same reader and adapter as in the app.",
+      "intact": "Paragraphs read intact",
+      "metadata": "Metadata values kept out of the exported text",
+      "explain": "A labeled value is found when a finding of its kind holds it. The properties, the comment and the header carry invented names; none of them may appear in the exported text."
     }
   }
 }

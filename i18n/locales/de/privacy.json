@@ -41,7 +41,8 @@
     "nothingRemoved": "Es wurde nichts gefunden oder markiert.",
     "limitsHeading": "Grenzen",
     "nameModel": "Namensmodell",
-    "turns": "Beiträge"
+    "turns": "Beiträge",
+    "paragraphs": "Absätze"
   },
   "nameModel": {
     "heading": "Namen und Orte",
@@ -97,7 +98,7 @@
     }
   },
   "importNotes": {
-    "document": "Dokumente und Transkripte stehen auf der Roadmap. Derzeit liest Painfold CSV- und Excel-Dateien.",
+    "document": "PDF und andere Dokumente stehen auf der Roadmap. Derzeit liest Painfold CSV-, Excel- und Word-Dateien sowie Transkripte.",
     "roadmap": "Zur Roadmap"
   },
   "smallScreen": {
@@ -187,7 +188,7 @@
     "notReviewed": "Enthält 1 Treffer, der nicht geprüft wurde. | Enthält {n} Treffer, die nicht geprüft wurden."
   },
   "importErrors": {
-    "unsupported-format": "Dieser Dateityp wird nicht unterstützt. Painfold liest CSV-, TSV- und Excel-Dateien (.xlsx) sowie Transkripte als TXT, VTT oder SRT."
+    "unsupported-format": "Dieser Dateityp wird nicht unterstützt. Painfold liest CSV-, TSV- und Excel-Dateien (.xlsx), Word-Dokumente (.docx) sowie Transkripte als TXT, VTT oder SRT."
   },
   "aiPrivacy": {
     "keyNote": "Ihr Schlüssel geht nur an {provider}, direkt aus diesem Browser. Painfold hat keinen Server und sieht ihn nie.",
