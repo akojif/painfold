@@ -161,7 +161,7 @@ const drawerSub = computed(() => {
   const row = selectedRow.value
   if (!row) return undefined
   if (row.kind === 'warning') return t('workspace.review.warningRow', { n: number(ws.placeOfUnit(row.warning.unit).number) })
-  return t('workspace.review.inRows', { n: number(row.rows) }, row.rows)
+  return t(ws.session.transcript ? 'workspace.review.inTurns' : 'workspace.review.inRows', { n: number(row.rows) }, row.rows)
 })
 
 // Remove all: what is left, or with one type chosen in the filters, what is left of that type.
@@ -260,7 +260,7 @@ const bulk = computed(() => {
               type="checkbox"
               class="focus-ring size-4 accent-fg"
             >
-            {{ $t('review.onlyWithFindings') }}
+            {{ $t(ws.session.transcript ? 'review.onlyTurnsWithFindings' : 'review.onlyWithFindings') }}
           </label>
         </section>
 
@@ -481,7 +481,7 @@ const bulk = computed(() => {
                     @sort="sortBy"
                   />
                   <WorkspaceSortHeader
-                    :label="$t('workspace.review.columns.rows')"
+                    :label="$t(ws.session.transcript ? 'workspace.review.columns.turns' : 'workspace.review.columns.rows')"
                     column="rows"
                     numeric
                     :sort="sort"
@@ -695,7 +695,7 @@ const bulk = computed(() => {
               v-else
               class="py-4 text-fg-muted"
             >
-              {{ $t('review.noRows') }}
+              {{ $t(ws.session.transcript ? 'review.noTurns' : 'review.noRows') }}
             </p>
             <div
               v-if="ws.shownUnits.length < ws.unitIds.length"

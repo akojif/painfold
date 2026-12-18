@@ -7,7 +7,8 @@ import type { ItemSelection } from '~/utils/selection'
 // screens it is always a bar fixed to the bottom.
 const props = defineProps<{ finding?: Finding, warning?: Warning, marking?: ItemSelection & { text: string }, problem?: string, docked?: boolean }>()
 const emit = defineEmits<{ remove: [event: MouseEvent], keep: [], undo: [], startMark: [], confirmMark: [type: PiiType], cancelMark: [] }>()
-const { review, revision, placeOfUnit } = useSession()
+const session = useSession()
+const { review, revision, placeOfUnit } = session
 const { t } = useI18n()
 
 // Names are the most likely miss in Stage 1, so they come first and are preselected.
@@ -50,7 +51,7 @@ const copiesText = computed(() => {
   if (!props.finding || !review.value) return ''
   const placeholder = review.value.placeholderFor(props.finding)
   if (props.finding.formOf) return t('review.note.formOf', { marked: props.finding.formOf, placeholder })
-  return t('review.note.copies', { n: copyRows.value, placeholder }, copyRows.value)
+  return t(session.transcript.value ? 'review.note.copiesTurns' : 'review.note.copies', { n: copyRows.value, placeholder }, copyRows.value)
 })
 </script>
 
@@ -152,7 +153,7 @@ const copiesText = computed(() => {
           id="margin-note-title"
           class="text-sm text-fg-muted"
         >
-          {{ $t('review.note.title', { type: $t(`typeOne.${finding.type}`), n: placeOfUnit(finding.unit).number }) }}
+          {{ $t(placeOfUnit(finding.unit).kind === 'turn' ? 'review.note.titleTurn' : 'review.note.title', { type: $t(`typeOne.${finding.type}`), n: placeOfUnit(finding.unit).number }) }}
         </p>
         <p class="mt-1 font-mono text-md wrap-anywhere max-lg:line-clamp-2">
           {{ finding.value }}
