@@ -93,11 +93,21 @@ describe('Review warnings', () => {
     expect(review.warnings).toEqual([])
   })
 
-  it('checks a 5,000-row file quickly', () => {
-    const big = Array.from({ length: 5000 }, (_, index) => [String(index), rows[index % rows.length]![1]!])
-    const started = performance.now()
-    const review = new Review(itemsFor(big, columns), [])
-    expect(review.warnings.length).toBe(2500)
-    expect(performance.now() - started).toBeLessThan(1500)
+  // The budget protects against work that grows faster than the file (#219). Wall-clock
+  // time alone failed on a busy machine, so the check compares 5,000 rows with 1,000 rows
+  // built the same way: linear work is 5 times slower, quadratic 25 times. The ratio
+  // holds whether the machine is idle or busy, since both runs share its load.
+  it('checks a 5,000-row file in time that grows with the file, not faster', () => {
+    const build = (length: number) => {
+      const table = Array.from({ length }, (_, index) => [String(index), rows[index % rows.length]![1]!])
+      const started = performance.now()
+      const review = new Review(itemsFor(table, columns), [])
+      return { review, ms: performance.now() - started }
+    }
+    build(1000)
+    const small = build(1000)
+    const big = build(5000)
+    expect(big.review.warnings.length).toBe(2500)
+    expect(big.ms).toBeLessThan(Math.max(small.ms, 20) * 12)
   })
 })

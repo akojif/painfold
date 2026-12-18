@@ -37,9 +37,13 @@ describe('checkAudit', () => {
     expect(checkAudit({ vulnerabilities: {} }, '2026-12-02', [exception]).failures).toHaveLength(1)
   })
 
-  it('has one exception, for the picomatch advisory, with a reason and a tracking issue', () => {
-    expect(EXCEPTIONS.map(entry => [entry.id, entry.expires, entry.issue])).toEqual([
-      ['GHSA-fc5q-39xc-vjpf', '2027-01-01', 'https://github.com/akojif/painfold/issues/167'],
-    ])
+  it('has no exception at the moment, and any future one carries an id, an expiry date, a reason and a tracking issue', () => {
+    expect(EXCEPTIONS).toEqual([])
+    for (const entry of EXCEPTIONS) {
+      expect(entry.id).toMatch(/^GHSA-/)
+      expect(entry.expires).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(entry.reason.length).toBeGreaterThan(20)
+      expect(entry.issue).toMatch(/^https:\/\/github\.com\/akojif\/painfold\/issues\/\d+$/)
+    }
   })
 })
