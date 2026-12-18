@@ -56,7 +56,7 @@ const warningDecisionFor = (warning: Warning) => (revision.value, review.value?.
     <span
       class="pt-px font-mono text-xs tabular-nums"
       :class="isCurrent ? 'text-fg' : 'text-fg-muted'"
-    >{{ $t(({ row: 'review.row', turn: 'review.turn', paragraph: 'review.paragraph' } as const)[place.kind], { n: place.number }) }}<span
+    >{{ $t(`review.${place.kind}`, { n: place.number }) }}<span
       v-if="place.kind === 'turn' && place.start !== undefined"
       class="block text-fg-muted"
     >{{ formatTime(place.start) }}</span><span

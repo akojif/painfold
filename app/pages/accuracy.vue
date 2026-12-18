@@ -65,7 +65,7 @@ const groupRows = computed(() => names.groups.map(group => ({
 })))
 
 /** Rows for a set's table: every kind of data it has values for, names and places included. */
-function typeRows(set: 'hard-cases' | 'generated' | 'transcripts') {
+function typeRows(set: 'hard-cases' | 'generated' | 'transcripts' | 'documents') {
   return Object.entries(data.sets[set].types)
     .map(([type, byLang]) => ({ type, score: pick(byLang as Record<Lang, Score>) }))
     .filter(row => row.score.labelled > 0)
@@ -77,6 +77,8 @@ const precision = (score: Score) => (score.detected === 0 ? undefined : score.co
 // Transcripts (#87): the speaker labels and the turns read intact, for the chosen language.
 const speakerShare = computed(() => share(pick(data.transcripts.speakers)))
 const intactShare = computed(() => ({ vtt: share(pick(data.transcripts.intact.vtt)), text: share(pick(data.transcripts.intact.text)) }))
+// Word documents (#88): the paragraphs read intact and the metadata values kept out of the export, for the chosen language.
+const documentShare = computed(() => ({ intact: share(pick(data.documents.intact)), metadata: share(pick(data.documents.metadataKept)) }))
 
 const gapCount = computed(() => (tm('accuracy.gaps.items') as unknown[]).length)
 
@@ -387,6 +389,44 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
       </dl>
       <p class="mt-3 max-w-measure text-xs text-fg-muted">
         {{ $t('accuracy.transcripts.explain') }}
+      </p>
+    </section>
+
+    <section
+      class="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5"
+      aria-labelledby="documents"
+    >
+      <h2
+        id="documents"
+        class="text-md font-semibold"
+      >
+        {{ $t('accuracy.documents.heading') }}
+      </h2>
+      <p class="mt-1 max-w-measure text-sm text-fg-muted">
+        {{ $t('accuracy.documents.note', { documents: number(data.documents.count), paragraphs: number(data.documents.paragraphs) }) }}
+      </p>
+      <AccuracyTypeTable
+        class="mt-4"
+        :rows="typeRows('documents')"
+        :precision="precision"
+        :share="share"
+      />
+      <dl class="mt-4 space-y-2 text-sm">
+        <div class="flex justify-between gap-4">
+          <dt>{{ $t('accuracy.documents.intact') }}</dt>
+          <dd class="font-mono tabular-nums">
+            {{ percent(documentShare.intact) }}
+          </dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>{{ $t('accuracy.documents.metadata') }}</dt>
+          <dd class="font-mono tabular-nums">
+            {{ percent(documentShare.metadata) }}
+          </dd>
+        </div>
+      </dl>
+      <p class="mt-3 max-w-measure text-xs text-fg-muted">
+        {{ $t('accuracy.documents.explain') }}
       </p>
     </section>
 

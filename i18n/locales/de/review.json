@@ -15,16 +15,20 @@
     },
     "markLabel": "{type}, {state}: {text}",
     "note": {
-      "title": "{type}, Zeile {n}",
-      "copies": "Kommt in 1 Zeile vor. Beim Entfernen wird der Wert durch {placeholder} ersetzt. | Kommt in {n} Zeilen vor. Beim Entfernen wird jedes Vorkommen durch {placeholder} ersetzt.",
       "removed": "In jedem Vorkommen entfernt.",
       "kept": "In jedem Vorkommen behalten.",
       "nothingSelected": "Wählen Sie einen Treffer aus, um ihn zu prüfen.",
       "formOf": "Sieht aus wie eine Form von „{marked}“, das Sie markiert haben. Beim Entfernen wird es durch {placeholder} ersetzt.",
-      "titleTurn": "{type}, Beitrag {n}",
-      "copiesTurns": "Kommt in 1 Beitrag vor. Entfernen ersetzt ihn durch {placeholder}. | Kommt in {n} Beiträgen vor. Entfernen ersetzt jede Kopie durch {placeholder}.",
-      "titleParagraph": "{type}, Absatz {n}",
-      "copiesParagraphs": "Kommt in 1 Absatz vor. Entfernen ersetzt ihn durch {placeholder}. | Kommt in {n} Absätzen vor. Entfernen ersetzt jede Kopie durch {placeholder}."
+      "titleBy": {
+        "row": "{type}, Zeile {n}",
+        "turn": "{type}, Beitrag {n}",
+        "paragraph": "{type}, Absatz {n}"
+      },
+      "copiesBy": {
+        "row": "Kommt in 1 Zeile vor. Beim Entfernen wird der Wert durch {placeholder} ersetzt. | Kommt in {n} Zeilen vor. Beim Entfernen wird jedes Vorkommen durch {placeholder} ersetzt.",
+        "turn": "Kommt in 1 Beitrag vor. Entfernen ersetzt ihn durch {placeholder}. | Kommt in {n} Beiträgen vor. Entfernen ersetzt jede Kopie durch {placeholder}.",
+        "paragraph": "Kommt in 1 Absatz vor. Entfernen ersetzt ihn durch {placeholder}. | Kommt in {n} Absätzen vor. Entfernen ersetzt jede Kopie durch {placeholder}."
+      }
     },
     "remove": "Entfernen",
     "keep": "Behalten",

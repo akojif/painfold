@@ -51,7 +51,7 @@ const copiesText = computed(() => {
   if (!props.finding || !review.value) return ''
   const placeholder = review.value.placeholderFor(props.finding)
   if (props.finding.formOf) return t('review.note.formOf', { marked: props.finding.formOf, placeholder })
-  return t(({ row: 'review.note.copies', turn: 'review.note.copiesTurns', paragraph: 'review.note.copiesParagraphs' } as const)[session.unitKind.value], { n: copyRows.value, placeholder }, copyRows.value)
+  return t(`review.note.copiesBy.${session.unitKind.value}`, { n: copyRows.value, placeholder }, copyRows.value)
 })
 </script>
 
@@ -153,7 +153,7 @@ const copiesText = computed(() => {
           id="margin-note-title"
           class="text-sm text-fg-muted"
         >
-          {{ $t(({ row: 'review.note.title', turn: 'review.note.titleTurn', paragraph: 'review.note.titleParagraph' } as const)[placeOfUnit(finding.unit).kind], { type: $t(`typeOne.${finding.type}`), n: placeOfUnit(finding.unit).number }) }}
+          {{ $t(`review.note.titleBy.${placeOfUnit(finding.unit).kind}`, { type: $t(`typeOne.${finding.type}`), n: placeOfUnit(finding.unit).number }) }}
         </p>
         <p class="mt-1 font-mono text-md wrap-anywhere max-lg:line-clamp-2">
           {{ finding.value }}
