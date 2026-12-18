@@ -44,6 +44,6 @@ I would like to know which kinds of personal data you meet in feedback that Pain
 
 **Is it free?** Cleaning is free and open source. The analysis uses your own API key, billed by your provider, or Ollama at no cost.
 
-**Can we self-host it?** It is a static site, so it runs anywhere that serves files. A Docker image with a local model is on the roadmap.
+**Can we self-host it?** Yes. It is a static site, so it runs anywhere that serves files, and there is a Docker image with the name model inside that works offline (two commands, in the README).
 
 **How accurate is it?** Published per type on painfold.com/accuracy, with confusion tables and known gaps. A missed name is worse than an extra placeholder, so the detectors lean towards finding more, and you review every finding.
