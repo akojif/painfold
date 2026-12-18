@@ -143,7 +143,20 @@
       "accuracy": {
         "title": "Accuracy",
         "line": "Every number is counted in code from the tagged texts, and every quote appears word for word in the cleaned text. How accurate the analysis is, with its known weaknesses: {url}"
-      }
+      },
+      "jira": "Download the themes for Jira (CSV)",
+      "notion": "Download the themes for Notion (CSV)",
+      "notionColumns": {
+        "name": "Name",
+        "kind": "Kind",
+        "texts": "Texts",
+        "share": "Share",
+        "intensity": "Intensity",
+        "nextStep": "Next step",
+        "quotes": "Quotes",
+        "question": "Question"
+      },
+      "row": "Row {n}"
     },
     "sentiments": {
       "label": "Sentiment",

@@ -222,6 +222,23 @@ function close() {
                 ><path :d="ICONS.markdown" /></svg>{{ $t('results.export.report') }}
               </button>
             </li>
+            <li
+              v-for="tool in (['jira', 'notion'] as const)"
+              :key="tool"
+            >
+              <button
+                type="button"
+                class="focus-ring press flex h-9 w-full items-center gap-2.5 rounded-md px-2 text-left text-sm text-fg-muted hover:bg-tint hover:text-fg"
+                @click="tool === 'jira' ? reportExport.downloadJira() : reportExport.downloadNotion()"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  class="size-4 shrink-0 fill-none stroke-current stroke-[1.5]"
+                  stroke-linejoin="round"
+                ><path :d="ICONS.csv" /></svg>{{ $t(`results.export.${tool}`) }}
+              </button>
+            </li>
             <li v-if="session.review.value">
               <button
                 type="button"

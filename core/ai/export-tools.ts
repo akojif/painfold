@@ -19,6 +19,9 @@ export type ToolExportInput = {
   format: { number: (value: number) => string, percent: (share: number) => string, decimal: (value: number) => string }
 }
 
+/** Jira's CSV importer maps these standard fields by name, in any instance language. */
+export const JIRA_COLUMNS = { summary: 'Summary', issueType: 'Issue Type', description: 'Description', labels: 'Labels', priority: 'Priority', task: 'Task', priorities: { mild: 'Low', moderate: 'Medium', strong: 'High' } } as const
+
 export type ToolExportText = {
   kinds: Record<Kind, string>
   intensity: Record<Level, string>
