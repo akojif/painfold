@@ -40,7 +40,8 @@
     "removedHeading": "Replaced with placeholders",
     "nothingRemoved": "Nothing was found or marked.",
     "limitsHeading": "Limits",
-    "nameModel": "Name model"
+    "nameModel": "Name model",
+    "turns": "Turns"
   },
   "nameModel": {
     "heading": "Names and places",
@@ -186,7 +187,7 @@
     "notReviewed": "Includes 1 finding that was not reviewed. | Includes {n} findings that were not reviewed."
   },
   "importErrors": {
-    "unsupported-format": "That file type isn't supported. Painfold reads CSV, TSV and Excel (.xlsx) files."
+    "unsupported-format": "That file type isn't supported. Painfold reads CSV, TSV and Excel (.xlsx) files, and transcripts as TXT, VTT or SRT."
   },
   "aiPrivacy": {
     "keyNote": "Your key is sent only to {provider}, straight from this browser. Painfold has no server and never sees it.",

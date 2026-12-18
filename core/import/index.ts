@@ -1,9 +1,11 @@
 import { readCsv } from './csv.ts'
 import { identify, type FileFormatInfo } from './formats.ts'
 import { readXlsx } from './xlsx.ts'
+import { readTranscript, type Transcript } from './transcript.ts'
 import { ImportError, MAX_FILE_BYTES, type ImportedTable } from './types.ts'
 
 export * from './types.ts'
+export { parseSrt, parseTextTranscript, parseTime, parseVtt, readTranscript, speakersOf, type Transcript, type Turn } from './transcript.ts'
 export { FORMATS, identify, looksLikeTable, SUPPORTED_EXTENSIONS, type FileFormatInfo, type FormatId, type FormatKind } from './formats.ts'
 
 /**
@@ -12,6 +14,7 @@ export { FORMATS, identify, looksLikeTable, SUPPORTED_EXTENSIONS, type FileForma
  */
 export type OpenedFile
   = | { kind: 'table', table: ImportedTable }
+    | { kind: 'transcript', transcript: Transcript, format: FileFormatInfo }
     | { kind: 'document', format: FileFormatInfo }
 
 /**
@@ -28,12 +31,13 @@ export async function openFile(file: { name: string, bytes: Uint8Array }, option
   if (!format) throw new ImportError('unsupported-format', name.toLowerCase().match(/\.([a-z0-9]+)$/)?.[1])
   if (format.status === 'legacy') throw new ImportError('legacy-excel')
   if (format.kind === 'document') return { kind: 'document', format }
+  if (format.kind === 'transcript') return { kind: 'transcript', transcript: readTranscript(name, bytes), format }
   return { kind: 'table', table: format.id === 'xlsx' ? await readXlsx(name, bytes, options.sheetName) : readCsv(name, bytes) }
 }
 
 /** Opens a file that must be a table; a document is reported as unsupported for now. */
 export async function importFile(file: { name: string, bytes: Uint8Array }, options: { sheetName?: string } = {}): Promise<ImportedTable> {
   const opened = await openFile(file, options)
-  if (opened.kind === 'document') throw new ImportError('unsupported-format', opened.format.id)
+  if (opened.kind !== 'table') throw new ImportError('unsupported-format', opened.format.id)
   return opened.table
 }

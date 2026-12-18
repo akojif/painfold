@@ -22,7 +22,7 @@ export function useReportExport() {
   const contexts = useReportContexts()
   const cleanedFile = useCleanedFile()
 
-  const fileNames = computed(() => exportFileNames(session.table.value ? cleanedFile.fileName.value : tagging.demo.value ? 'painfold-demo_cleaned.csv' : 'painfold_cleaned.csv'))
+  const fileNames = computed(() => exportFileNames(session.open.value ? cleanedFile.fileName.value : tagging.demo.value ? 'painfold-demo_cleaned.csv' : 'painfold_cleaned.csv'))
 
   function items(): ExportItem[] {
     const tagged = tagging.result.value?.tagged

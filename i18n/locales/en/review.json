@@ -20,7 +20,9 @@
       "removed": "Removed in every copy.",
       "kept": "Kept in every copy.",
       "nothingSelected": "Select a finding to review it.",
-      "formOf": "Looks like a form of “{marked}”, which you marked. Removing it replaces it with {placeholder}."
+      "formOf": "Looks like a form of “{marked}”, which you marked. Removing it replaces it with {placeholder}.",
+      "titleTurn": "{type}, turn {n}",
+      "copiesTurns": "Appears in 1 turn. Removing it replaces it with {placeholder}. | Appears in {n} turns. Removing it replaces every copy with {placeholder}."
     },
     "remove": "Remove",
     "keep": "Keep",
@@ -57,7 +59,8 @@
     "views": {
       "label": "View",
       "byValue": "By value",
-      "byRow": "By row"
+      "byRow": "By row",
+      "byTurn": "By turn"
     },
     "valuesLabel": "Values found",
     "removeAllOfType": "Remove 1 {one} | Remove all {n} {many}",
@@ -73,6 +76,9 @@
     "noRows": "No rows with findings.",
     "showMoreOfType": "Show {n} more",
     "downloadFile": "Download the cleaned file",
-    "choice": "Only need a clean file? Download it here. To find what hurts your customers, continue to analyze."
+    "choice": "Only need a clean file? Download it here. To find what hurts your customers, continue to analyze.",
+    "turn": "Turn {n}",
+    "onlyTurnsWithFindings": "Only turns with findings",
+    "noTurns": "No turns with findings."
   }
 }

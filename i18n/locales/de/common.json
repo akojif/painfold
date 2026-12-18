@@ -51,7 +51,12 @@
     "ragged": "1 Zeile hatte eine andere Anzahl an Zellen als die Kopfzeile und wurde aufgefüllt. | {n} Zeilen hatten eine andere Anzahl an Zellen als die Kopfzeile und wurden aufgefüllt.",
     "heading": "Datei",
     "rowsLabel": "Zeilen",
-    "columnsLabel": "Spalten"
+    "columnsLabel": "Spalten",
+    "turns": "keine Beiträge | 1 Beitrag | {n} Beiträge",
+    "turnsLabel": "Beiträge",
+    "speakersLabel": "Sprechende",
+    "durationLabel": "Dauer",
+    "speakerLabel": "Sprechende Person"
   },
   "header": {
     "outbound": "Was Ihren Browser verlässt",
@@ -183,7 +188,8 @@
       "columns": {
         "value": "Wert",
         "rows": "Zeilen",
-        "decision": "Entscheidung"
+        "decision": "Entscheidung",
+        "turns": "Beiträge"
       },
       "warningType": "Hinweis, {reason}",
       "noMatch": "Keine Werte passen zu diesen Filtern.",
@@ -199,7 +205,8 @@
         "found": "Treffer",
         "reviewed": "geprüft",
         "left": "noch zu prüfen"
-      }
+      },
+      "inTurns": "In 1 Beitrag | In {n} Beiträgen"
     },
     "download": {
       "sidebar": "Die Datei und was sie enthält"

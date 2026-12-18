@@ -161,7 +161,7 @@ const drawerSub = computed(() => {
   const row = selectedRow.value
   if (!row) return undefined
   if (row.kind === 'warning') return t('workspace.review.warningRow', { n: number(ws.placeOfUnit(row.warning.unit).number) })
-  return t('workspace.review.inRows', { n: number(row.rows) }, row.rows)
+  return t(ws.session.transcript ? 'workspace.review.inTurns' : 'workspace.review.inRows', { n: number(row.rows) }, row.rows)
 })
 
 // Remove all: what is left, or with one type chosen in the filters, what is left of that type.
@@ -260,7 +260,7 @@ const bulk = computed(() => {
               type="checkbox"
               class="focus-ring size-4 accent-fg"
             >
-            {{ $t('review.onlyWithFindings') }}
+            {{ $t(ws.session.transcript ? 'review.onlyTurnsWithFindings' : 'review.onlyWithFindings') }}
           </label>
         </section>
 
@@ -299,7 +299,7 @@ const bulk = computed(() => {
         </h1>
         <MiddleTruncate
           class="mt-1 text-sm text-fg-muted"
-          :text="ws.table!.fileName"
+          :text="ws.session.fileName"
         />
         <!-- The figures as tiles (#235): what was found, what is done, what is left; the actions beside them. -->
         <div class="mt-5 grid gap-3 sm:grid-cols-3">
@@ -424,7 +424,7 @@ const bulk = computed(() => {
               @click="ws.view = option"
               @keydown="ws.onTabKey"
             >
-              {{ $t(option === 'value' ? 'review.views.byValue' : 'review.views.byRow') }}
+              {{ $t(option === 'value' ? 'review.views.byValue' : ws.session.transcript ? 'review.views.byTurn' : 'review.views.byRow') }}
             </button>
           </div>
           <p
@@ -437,7 +437,7 @@ const bulk = computed(() => {
             v-else-if="ws.view === 'row'"
             class="mb-2.5 text-sm text-fg-muted tabular-nums"
           >
-            {{ $t('file.rows', { n: number(ws.unitIds.length) }, ws.unitIds.length) }}
+            {{ $t(ws.session.transcript ? 'file.turns' : 'file.rows', { n: number(ws.unitIds.length) }, ws.unitIds.length) }}
           </p>
         </div>
 
@@ -481,7 +481,7 @@ const bulk = computed(() => {
                     @sort="sortBy"
                   />
                   <WorkspaceSortHeader
-                    :label="$t('workspace.review.columns.rows')"
+                    :label="$t(ws.session.transcript ? 'workspace.review.columns.turns' : 'workspace.review.columns.rows')"
                     column="rows"
                     numeric
                     :sort="sort"
@@ -695,7 +695,7 @@ const bulk = computed(() => {
               v-else
               class="py-4 text-fg-muted"
             >
-              {{ $t('review.noRows') }}
+              {{ $t(ws.session.transcript ? 'review.noTurns' : 'review.noRows') }}
             </p>
             <div
               v-if="ws.shownUnits.length < ws.unitIds.length"

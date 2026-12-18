@@ -131,7 +131,7 @@
       },
       "transcripts": {
         "name": "Interview-Transkripte",
-        "summary": "Transkripte als TXT, VTT oder SRT bereinigen, Sprecherinnen und Sprecher einheitlich ersetzt."
+        "summary": "Transkripte als TXT, VTT oder SRT bereinigen, mit einheitlich ersetzten Sprechenden und getrennt gehaltenen Zeiten; Download als Text oder Markdown."
       },
       "documents": {
         "name": "DOCX- und PDF-Dokumente",

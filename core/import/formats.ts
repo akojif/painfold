@@ -5,7 +5,7 @@
 // adding an entry here and a reader for it, not changing how files are opened.
 import { decodeText } from './decode.ts'
 
-export type FormatKind = 'table' | 'document'
+export type FormatKind = 'table' | 'transcript' | 'document'
 export type FormatId = 'csv' | 'xlsx' | 'xls' | 'docx' | 'doc' | 'odt' | 'rtf' | 'pdf' | 'text' | 'markdown' | 'transcript'
 
 export type FileFormatInfo = {
@@ -26,9 +26,9 @@ export const FORMATS: readonly FileFormatInfo[] = [
   { id: 'rtf', kind: 'document', status: 'planned', extensions: ['rtf'] },
   { id: 'pdf', kind: 'document', status: 'planned', extensions: ['pdf'] },
   { id: 'markdown', kind: 'document', status: 'planned', extensions: ['md', 'markdown'] },
-  { id: 'transcript', kind: 'document', status: 'planned', extensions: ['vtt', 'srt'] },
+  { id: 'transcript', kind: 'transcript', status: 'supported', extensions: ['vtt', 'srt'] },
   // Plain text is a document, unless it reads as a table (see identify).
-  { id: 'text', kind: 'document', status: 'planned', extensions: ['txt'] },
+  { id: 'text', kind: 'transcript', status: 'supported', extensions: ['txt'] },
 ]
 
 const byId = (id: FormatId) => FORMATS.find(format => format.id === id)!

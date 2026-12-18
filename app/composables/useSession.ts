@@ -2,8 +2,9 @@ import type { ColumnRole, RoleSuggestion } from '~~/core/columns/roles'
 import { guessFeedbackColumn, suggestRoles } from '~~/core/columns/roles'
 import type { ItemDetections } from '~~/core/detect/items'
 import { itemsFromTable, sheetIndexOf } from '~~/core/items/table'
+import { itemsFromTranscript, type SpeakerRole } from '~~/core/items/transcript'
 import { placeOf, type Item, type ItemSet, type Place } from '~~/core/items/types'
-import type { ImportedTable } from '~~/core/import'
+import type { ImportedTable, Transcript } from '~~/core/import'
 import { Review } from '~~/core/review/review'
 
 // The file being cleaned and every decision about it. It lives only in this
@@ -11,6 +12,9 @@ import { Review } from '~~/core/review/review'
 // Rows and the review sit in shallowRefs so a large file is never made reactive
 // cell by cell; `revision` changes whenever the review does.
 const table = shallowRef<ImportedTable>()
+// A transcript (#87) instead of a table: its turns, and what happens to the speaker labels.
+const transcript = shallowRef<{ name: string, transcript: Transcript }>()
+const speakers = ref<SpeakerRole>('replace')
 const isSample = ref(false)
 const suggestions = shallowRef<RoleSuggestion[]>([])
 const roles = ref<ColumnRole[]>([])
@@ -46,9 +50,15 @@ const unitIndex = computed(() => {
 })
 
 export function useSession() {
-  const choices = computed(() => JSON.stringify([roles.value, feedbackColumn.value]))
+  const choices = computed(() => JSON.stringify([roles.value, feedbackColumn.value, speakers.value]))
+  /** Whether a file is open: a table or a transcript. */
+  const open = computed(() => Boolean(table.value) || Boolean(transcript.value))
+  const fileName = computed(() => table.value?.fileName ?? transcript.value?.name ?? '')
+  /** How many units the file has: rows of a table, turns of a transcript. */
+  const unitCount = computed(() => table.value?.rows.length ?? transcript.value?.transcript.turns.length ?? 0)
 
   function load(imported: ImportedTable, sample = false) {
+    transcript.value = undefined
     table.value = imported
     isSample.value = sample
     suggestions.value = suggestRoles(imported)
@@ -58,6 +68,20 @@ export function useSession() {
     items.value = undefined
     downloadedAt.value = undefined
     setFeedbackColumn(guessFeedbackColumn(imported))
+    suggestedChoices.value = choices.value
+  }
+
+  function loadTranscript(name: string, read: Transcript) {
+    table.value = undefined
+    transcript.value = { name, transcript: read }
+    speakers.value = 'replace'
+    isSample.value = false
+    suggestions.value = []
+    roles.value = []
+    feedbackColumn.value = undefined
+    review.value = undefined
+    items.value = undefined
+    downloadedAt.value = undefined
     suggestedChoices.value = choices.value
   }
 
@@ -73,6 +97,7 @@ export function useSession() {
 
   /** The checked cells as feedback items, with the rows as units: what detection runs on. */
   function itemsToCheck(): ItemSet | undefined {
+    if (transcript.value) return itemsFromTranscript(transcript.value.transcript, speakers.value)
     if (!table.value) return undefined
     return itemsFromTable({ ...table.value, sheetIndex: sheetIndexOf(table.value) }, roles.value, { feedbackColumn: feedbackColumn.value })
   }
@@ -83,7 +108,7 @@ export function useSession() {
   const itemById = (id: string): Item | undefined => unitIndex.value.byId.get(id)
 
   function startReview(set: ItemSet, results: ItemDetections[]) {
-    if (!table.value) return
+    if (!open.value) return
     items.value = set
     review.value = new Review(set.items, results)
     // A new review means a new analysis.
@@ -100,7 +125,7 @@ export function useSession() {
    * choices were changed, and the cleaned file has not been downloaded since.
    */
   const hasWork = computed(() => {
-    if (!table.value || (!review.value && choices.value === suggestedChoices.value)) return false
+    if (!open.value || (!review.value && choices.value === suggestedChoices.value)) return false
     const saved = downloadedAt.value
     return !saved || saved.revision !== revision.value || saved.choices !== choices.value
   })
@@ -123,6 +148,7 @@ export function useSession() {
     useAiSettings().forgetKey()
     useTagging().reset()
     table.value = undefined
+    transcript.value = undefined
     isSample.value = false
     suggestions.value = []
     roles.value = []
@@ -134,5 +160,5 @@ export function useSession() {
     reviewedChoices.value = ''
   }
 
-  return { table, isSample, suggestions, roles, feedbackColumn, review, items, placeOfUnit, itemsOfUnit, attributesOfUnit, itemById, revision, scanColumns, columnsChanged, hasWork, load, setFeedbackColumn, itemsToCheck, startReview, change, markDownloaded, clear }
+  return { table, transcript, speakers, open, fileName, unitCount, loadTranscript, isSample, suggestions, roles, feedbackColumn, review, items, placeOfUnit, itemsOfUnit, attributesOfUnit, itemById, revision, scanColumns, columnsChanged, hasWork, load, setFeedbackColumn, itemsToCheck, startReview, change, markDownloaded, clear }
 }

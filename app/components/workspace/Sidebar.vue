@@ -17,15 +17,15 @@ const { sentBytes, foreign } = useNetworkLog()
 
 const left = computed(() => (session.revision.value, session.review.value?.counts().left ?? 0))
 const themes = computed(() => (tagging.themes.value ? Object.values(tagging.themes.value).reduce((sum, list) => sum + list.length, 0) : 0))
-const fileLabel = computed(() => session.table.value?.fileName ?? (tagging.demo.value ? t('workspace.sidebar.demoFile', { n: number(Object.keys(tagging.demo.value.items).length) }) : ''))
-const rows = computed(() => (session.table.value ? t('file.rows', { n: number(session.table.value.rows.length) }, session.table.value.rows.length) : ''))
+const fileLabel = computed(() => (session.open.value ? session.fileName.value : undefined) ?? (tagging.demo.value ? t('workspace.sidebar.demoFile', { n: number(Object.keys(tagging.demo.value.items).length) }) : ''))
+const rows = computed(() => (session.transcript.value ? t('file.turns', { n: number(session.unitCount.value) }, session.unitCount.value) : session.table.value ? t('file.rows', { n: number(session.unitCount.value) }, session.unitCount.value) : ''))
 
 type Meta = { pill: string, tail?: string }
 type Step = { id: 'import' | 'review' | 'analyze' | 'report', to?: string, meta?: Meta }
 /** A count as a pill, with the rest of its sentence ("left", "themes") for screen readers only. */
 const counted = (key: string, n: number): Meta => ({ pill: number(n), tail: t(key, { n: '' }, n).trim() })
 const steps = computed<Step[]>(() => [
-  { id: 'import', to: session.table.value ? localePath('/') : undefined },
+  { id: 'import', to: session.open.value ? localePath('/') : undefined },
   { id: 'review', to: session.review.value ? localePath('/review') : undefined, meta: session.review.value && left.value > 0 ? counted('nav.meta.left', left.value) : undefined },
   { id: 'analyze', to: session.review.value ? localePath('/analyze') : undefined, meta: tagging.state.value === 'running' ? { pill: t('nav.meta.running') } : undefined },
   { id: 'report', to: tagging.themes.value ? localePath('/report') : undefined, meta: themes.value ? counted('nav.meta.themes', themes.value) : undefined },

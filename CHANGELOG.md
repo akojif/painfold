@@ -2,6 +2,25 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 0.5.0: Interview transcripts (2026-12-18)
+
+Stage 5, first part: feedback that does not come as a table. Interview transcripts as TXT, VTT and SRT are cleaned from import to download, with the speakers and times kept apart from the text. Documents (DOCX, PDF) follow in the next release.
+
+### Added
+
+- **Transcripts** ([#87](https://github.com/akojif/painfold/issues/87)): a `.vtt`, `.srt` or spoken `.txt` file opens as turns, each with its speaker label and time. The import step asks one thing: replace the speaker names with placeholders (each speaker becomes the same placeholder in every turn, such as `[NAME_1]`, reviewed like any other finding) or keep them (the report can group by speaker). The review shows "Turn 7" with its time; the cleaned transcript downloads as plain text or Markdown in the original order, and the cleaning report lists the turns and the speaker labels replaced. Times never reach the detectors. A `.txt` that reads as a table still opens as a table.
+- **Accuracy on transcripts:** 44 invented interviews composed from the labelled hard cases and test names (no new evaluation text), read through the same parser and adapter as in the app and scored by value, with the speaker labels and the turns read intact counted on their own ([docs/accuracy.md](docs/accuracy.md), the Accuracy page).
+
+### Fixed
+
+- The VTT parser dropped everything in angle brackets, so an address written as `<anna@example.com>` vanished from a cue; it now drops only WebVTT's own tags. Found by the transcript evaluation.
+
+### Known limits
+
+- Documents (DOCX, PDF) are recognised but not read yet ([#88](https://github.com/akojif/painfold/issues/88)).
+- A plain-text transcript has no cue markers, so a line inside a turn that looks like "Name:" starts a new turn; VTT and SRT carry their structure. The Accuracy page measures both.
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
 ## 0.4.4: Maintenance (2026-12-18)
 
 Dependencies and tests only; nothing changes for people using Painfold.
