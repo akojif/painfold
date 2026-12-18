@@ -213,7 +213,7 @@
     "notSent": "Not sent",
     "notSentValue": "Your file, the personal data you removed, the column names, short values such as a channel or a plan, and the columns you kept as they are.",
     "cost": "Cost",
-    "costValue": "About {tokens} tokens, roughly {low} to {high}.",
+    "costValue": "About {tokens} tokens, roughly {low} to {high} ({provider}'s price list, checked on {date}).",
     "costFree": "About {tokens} tokens, at no cost: the model runs on this computer.",
     "costUnknown": "About {tokens} tokens. Painfold has no stored price for this model, so check {provider}'s pricing; a billed account pays for it.",
     "names": "Names were not checked, so these texts may still contain names.",
