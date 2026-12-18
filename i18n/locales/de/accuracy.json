@@ -78,7 +78,8 @@
       "values": "Werte",
       "explain": "Gefunden: der Anteil der Werte, die als die richtige Art von Daten entfernt wurden. Richtig: der Anteil der Treffer, die wirklich diese Art von Daten waren.",
       "generated": "Generierte Daten (eine Kontrolle, dass nichts kaputtgegangen ist)",
-      "generatedNote": "Nachrichten aus denselben Vorlagen wie die Beispieldatei. Die Erkennung konnte auf diese Sätze abgestimmt werden, die Werte sind also bewusst hoch: Sie zeigen, dass nichts kaputtgegangen ist."
+      "generatedNote": "Nachrichten aus denselben Vorlagen wie die Beispieldatei. Die Erkennung konnte auf diese Sätze abgestimmt werden, die Werte sind also bewusst hoch: Sie zeigen, dass nichts kaputtgegangen ist.",
+      "custom": "Muster, die Sie selbst für firmeneigene Kennungen schreiben, werden hier nicht gemessen: ein Muster findet genau das, was Sie geschrieben haben, nicht mehr und nicht weniger."
     },
     "gaps": {
       "heading": "Bekannte Lücken",

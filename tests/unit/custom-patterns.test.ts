@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { detect, DETECTORS } from '../../core/detect'
 import { compilePattern, customDetector, type CustomPattern, MAX_PATTERN_LENGTH, patternDetectors, simpleToRegExp } from '../../core/detect/custom'
 import { handleDetectRequest, type DetectResponse } from '../../core/detect/worker-protocol'
+import { removedByKind } from '../../core/export/csv'
 import { labelWord, PlaceholderMap, redact, valueKey } from '../../core/redact/placeholders'
 import { Review } from '../../core/review/review'
 
@@ -124,5 +125,16 @@ describe('placeholders for custom findings', () => {
     expect(review.findings[0]).toMatchObject({ type: 'CUSTOM', label: 'Customer number' })
     expect(review.placeholderFor(review.findings[0]!)).toBe('[CUSTOMER_NUMBER_1]')
     expect(review.cleanedItem('a')).toBe('[CUSTOMER_NUMBER_1] called')
+  })
+
+  it('is counted per pattern in the cleaning report, next to the types', () => {
+    const items = [{ id: 'a', text: 'KD-48213 and KD-00001, V/2024/0917, anna@example.com', unit: 'u1' }]
+    const detections = detect(items[0]!.text, [...DETECTORS, ...patternDetectors([customer, contract])])
+    const review = new Review(items, [{ id: 'a', detections }])
+    expect(removedByKind(review)).toEqual([
+      { type: 'CUSTOM', label: 'Customer number', count: 2 },
+      { type: 'CUSTOM', label: 'Vertragsnummer', count: 1 },
+      { type: 'EMAIL', count: 1 },
+    ])
   })
 })

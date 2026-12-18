@@ -12,6 +12,7 @@ import type { ValueEntry } from '~/utils/value-list'
 
 const ws = reactive(useReviewWorkspace())
 const { t } = useI18n()
+const { name: typeName } = useTypeName()
 const { number } = useFormat()
 const stats = useReviewStats(ws)
 
@@ -147,15 +148,15 @@ function closeDrawer() {
 const placeholder = (row: Row) => (row.kind === 'value' ? ws.review!.placeholderFor(row.entry.finding) : ws.review!.placeholderForWarning(row.warning))
 const shownText = (row: Row) => (row.status === 'removed' ? placeholder(row) : row.value)
 const label = (row: Row) => row.kind === 'value'
-  ? t('review.valueLabel', { type: t(`typeOne.${row.type}`), state: t(`review.state.${row.status === 'pending' ? 'pending' : row.status === 'removed' ? 'remove' : 'keep'}`), text: shownText(row) })
+  ? t('review.valueLabel', { type: typeName(row.entry.finding), state: t(`review.state.${row.status === 'pending' ? 'pending' : row.status === 'removed' ? 'remove' : 'keep'}`), text: shownText(row) })
   : t('warning.valueLabel', { kind: t(`warning.kind.${row.warning.reason}`), n: ws.placeOfUnit(row.warning.unit).number, state: t(`warning.state.${row.status === 'pending' ? 'pending' : row.status === 'removed' ? 'remove' : 'dismiss'}`), text: shownText(row) })
 
-const typeCell = (row: Row) => (row.kind === 'warning' ? t('workspace.review.warningType', { reason: t(`warning.short.${row.warning.reason}`) }) : t(`typeOne.${row.type}`))
+const typeCell = (row: Row) => (row.kind === 'warning' ? t('workspace.review.warningType', { reason: t(`warning.short.${row.warning.reason}`) }) : typeName(row.entry.finding))
 
 const drawerTitle = computed(() => {
   const row = selectedRow.value
   if (!row) return ''
-  return row.kind === 'value' ? t(`typeOne.${row.type}`) : t(`warning.kind.${row.warning.reason}`)
+  return row.kind === 'value' ? typeName(row.entry.finding) : t(`warning.kind.${row.warning.reason}`)
 })
 const drawerSub = computed(() => {
   const row = selectedRow.value

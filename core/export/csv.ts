@@ -1,3 +1,4 @@
+import type { PiiType } from '../pii-types.ts'
 import type { ColumnRole } from '../columns/roles.ts'
 import { rebuildTable, sheetIndexOf } from '../items/table.ts'
 import type { Review } from '../review/review.ts'
@@ -64,6 +65,26 @@ export function leakedValues(output: string, review: Review): string[] {
 }
 
 /** How many findings of each type the cleaned file replaces. */
+/** A kind of removal in the cleaning report: a type, or one custom pattern by its name. */
+export type RemovedKind = { type: PiiType, label?: string, count: number }
+
+/**
+ * How many findings leave the file, per type, and for custom patterns per
+ * pattern, most first. Findings kept by the reviewer are not counted.
+ */
+export function removedByKind(review: Review): RemovedKind[] {
+  const kinds = new Map<string, RemovedKind>()
+  for (const finding of review.findings) {
+    if (review.decisionFor(finding.key) === 'keep') continue
+    const label = finding.type === 'CUSTOM' ? finding.label : undefined
+    const key = label ? `${finding.type}\u0000${label}` : finding.type
+    const kind = kinds.get(key) ?? { type: finding.type, ...(label ? { label } : {}), count: 0 }
+    kind.count++
+    kinds.set(key, kind)
+  }
+  return [...kinds.values()].sort((a, b) => b.count - a.count)
+}
+
 export function removedByType(review: Review): Map<string, number> {
   const counts = new Map<string, number>()
   for (const finding of review.findings) {
