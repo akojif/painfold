@@ -194,7 +194,12 @@
       "whereItAppears": "Wo er vorkommt",
       "activeFilters": "1 aktiv | {n} aktiv",
       "showFilters": "Filter anzeigen",
-      "hideFilters": "Filter ausblenden"
+      "hideFilters": "Filter ausblenden",
+      "tiles": {
+        "found": "Treffer",
+        "reviewed": "geprüft",
+        "left": "noch zu prüfen"
+      }
     },
     "download": {
       "sidebar": "Die Datei und was sie enthält"
@@ -219,6 +224,13 @@
       "theme": "Thema",
       "caption": "{kind}: eine Zeile pro Thema, die mit den meisten Texten zuerst. Wählen Sie ein Thema für seine Zitate und Texte.",
       "quotes": "Zitate und Texte"
+    },
+    "sidebar": {
+      "steps": "Schritte",
+      "downloads": "Downloads",
+      "demoFile": "Demo, {n} Tickets",
+      "sent": "Nur bereinigter Text, den Sie freigegeben haben, an die gewählte KI.",
+      "nothingSent": "Keine Anfrage hat Daten hinausgetragen."
     }
   }
 }

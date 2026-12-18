@@ -22,6 +22,7 @@ type Row
 
 const STATUS_ORDER: Status[] = ['pending', 'removed', 'kept']
 const STATUS_DOT: Record<Status, string> = { pending: 'bg-pending-line', removed: 'bg-token', kept: 'bg-line-strong' }
+const STATUS_PILL: Record<Status, string> = { pending: 'bg-pending text-on-pending', removed: 'bg-accent-soft text-on-soft', kept: 'bg-tint text-fg-muted' }
 
 // Rows with a warning, and the rows each value appears in: for "In rows with a warning".
 const warningUnits = computed(() => new Set(ws.warnings.map(warning => warning.unit)))
@@ -183,106 +184,108 @@ const bulk = computed(() => {
 <template>
   <WorkspaceBody :sidebar-label="$t('workspace.review.sidebar')">
     <template #sidebar>
-      <section
-        v-if="ws.view === 'value'"
-        aria-labelledby="review-filters"
-        class="space-y-5"
-      >
-        <div class="flex items-baseline justify-between gap-2">
+      <WorkspaceSidebar current="review">
+        <section
+          v-if="ws.view === 'value'"
+          aria-labelledby="review-filters"
+          class="space-y-5"
+        >
+          <div class="flex items-baseline justify-between gap-2">
+            <h2
+              id="review-filters"
+              class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
+            >
+              {{ $t('workspace.review.filters') }}<span
+                v-if="filtered"
+                class="font-normal text-fg-muted lg:sr-only"
+              >, {{ $t('workspace.review.activeFilters', { n: number(activeFilters) }, activeFilters) }}</span>
+            </h2>
+            <div class="flex items-baseline gap-3">
+              <button
+                v-if="filtered"
+                type="button"
+                class="focus-ring press rounded-sm text-sm text-accent underline-offset-4 hover:underline"
+                @click="clearFilters"
+              >
+                {{ $t('workspace.review.clearFilters') }}
+              </button>
+              <button
+                type="button"
+                class="focus-ring press rounded-sm text-sm text-accent underline-offset-4 hover:underline lg:hidden"
+                aria-controls="review-filter-options"
+                :aria-expanded="filtersOpen"
+                @click="filtersOpen = !filtersOpen"
+              >
+                {{ filtersOpen ? $t('workspace.review.hideFilters') : $t('workspace.review.showFilters') }}
+              </button>
+            </div>
+          </div>
+          <div
+            id="review-filter-options"
+            class="space-y-5"
+            :class="filtersOpen ? '' : 'max-lg:hidden'"
+          >
+            <WorkspaceFacet
+              v-model="filters.type"
+              :legend="$t('workspace.review.type')"
+              :options="typeOptions"
+            />
+            <WorkspaceFacet
+              v-model="filters.status"
+              :legend="$t('workspace.review.statusLegend')"
+              :options="statusOptions"
+            />
+            <WorkspaceFacet
+              v-if="ws.warnings.length > 0"
+              v-model="filters.warning"
+              :legend="$t('workspace.review.warnings')"
+              :options="warningOptions"
+            />
+          </div>
+        </section>
+        <section
+          v-else
+          aria-labelledby="review-filters"
+          class="space-y-2"
+        >
           <h2
             id="review-filters"
-            class="text-sm font-medium"
+            class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
           >
-            {{ $t('workspace.review.filters') }}<span
-              v-if="filtered"
-              class="font-normal text-fg-muted lg:sr-only"
-            >, {{ $t('workspace.review.activeFilters', { n: number(activeFilters) }, activeFilters) }}</span>
+            {{ $t('workspace.review.filters') }}
           </h2>
-          <div class="flex items-baseline gap-3">
-            <button
-              v-if="filtered"
-              type="button"
-              class="focus-ring press rounded-sm text-sm text-accent underline-offset-4 hover:underline"
-              @click="clearFilters"
+          <label class="flex min-h-7 items-center gap-2 text-sm">
+            <input
+              v-model="ws.onlyWithFindings"
+              type="checkbox"
+              class="focus-ring size-4 accent-fg"
             >
-              {{ $t('workspace.review.clearFilters') }}
-            </button>
-            <button
-              type="button"
-              class="focus-ring press rounded-sm text-sm text-accent underline-offset-4 hover:underline lg:hidden"
-              aria-controls="review-filter-options"
-              :aria-expanded="filtersOpen"
-              @click="filtersOpen = !filtersOpen"
-            >
-              {{ filtersOpen ? $t('workspace.review.hideFilters') : $t('workspace.review.showFilters') }}
-            </button>
-          </div>
-        </div>
-        <div
-          id="review-filter-options"
-          class="space-y-5"
-          :class="filtersOpen ? '' : 'max-lg:hidden'"
+            {{ $t('review.onlyWithFindings') }}
+          </label>
+        </section>
+
+        <section
+          aria-labelledby="review-names"
+          class="space-y-2"
         >
-          <WorkspaceFacet
-            v-model="filters.type"
-            :legend="$t('workspace.review.type')"
-            :options="typeOptions"
-          />
-          <WorkspaceFacet
-            v-model="filters.status"
-            :legend="$t('workspace.review.statusLegend')"
-            :options="statusOptions"
-          />
-          <WorkspaceFacet
-            v-if="ws.warnings.length > 0"
-            v-model="filters.warning"
-            :legend="$t('workspace.review.warnings')"
-            :options="warningOptions"
-          />
-        </div>
-      </section>
-      <section
-        v-else
-        aria-labelledby="review-filters"
-        class="space-y-2"
-      >
-        <h2
-          id="review-filters"
-          class="text-sm font-medium"
-        >
-          {{ $t('workspace.review.filters') }}
-        </h2>
-        <label class="flex min-h-7 items-center gap-2 text-sm">
-          <input
-            v-model="ws.onlyWithFindings"
-            type="checkbox"
-            class="focus-ring size-4 accent-fg"
+          <h2
+            id="review-names"
+            class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
           >
-          {{ $t('review.onlyWithFindings') }}
-        </label>
-      </section>
+            {{ $t('workspace.review.names') }}
+          </h2>
+          <NameModelDownload compact />
+          <NameScanStatus />
+        </section>
 
-      <section
-        aria-labelledby="review-names"
-        class="space-y-2"
-      >
-        <h2
-          id="review-names"
-          class="text-sm font-medium"
-        >
-          {{ $t('workspace.review.names') }}
-        </h2>
-        <NameModelDownload compact />
-        <NameScanStatus />
-      </section>
-
-      <!-- The privacy notice where people choose what leaves: the cleaned file or the analysis (#147). -->
-      <div class="space-y-3 border-line text-sm md:col-span-2 lg:mt-auto lg:border-t lg:pt-4">
-        <PrivacyNotice />
-        <p class="text-fg-muted">
-          {{ $t('review.limits') }}
-        </p>
-      </div>
+        <!-- The privacy notice where people choose what leaves: the cleaned file or the analysis (#147). -->
+        <div class="space-y-3 text-sm md:col-span-2">
+          <PrivacyNotice />
+          <p class="text-fg-muted">
+            {{ $t('review.limits') }}
+          </p>
+        </div>
+      </WorkspaceSidebar>
     </template>
 
     <div
@@ -291,59 +294,76 @@ const bulk = computed(() => {
     >
       <!-- Below 1,024 px the note is a bar at the bottom: room for it under the last row. -->
       <div class="min-w-0 px-4 pt-6 pb-16 max-lg:pb-72 sm:px-6 lg:pt-8">
-        <div class="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
-          <div class="min-w-0">
-            <h1 class="text-xl font-semibold">
-              {{ ws.heading }}
-            </h1>
-            <MiddleTruncate
-              class="mt-1 text-sm text-fg-muted"
-              :text="ws.table!.fileName"
-            />
-            <div class="mt-2 text-sm text-fg-muted tabular-nums">
-              <i18n-t
-                keypath="review.progress"
-                tag="p"
-              >
-                <template #reviewed>
-                  <span class="font-medium text-fg">{{ number(ws.counts.reviewed) }}</span>
-                </template>
-                <template #left>
-                  {{ number(ws.counts.left) }}
-                </template>
-              </i18n-t>
-              <p v-if="ws.warningCounts.open > 0">
-                {{ $t('warning.toCheck', { n: number(ws.warningCounts.open) }, ws.warningCounts.open) }}
-              </p>
-            </div>
+        <h1 class="text-xl font-semibold">
+          {{ ws.heading }}
+        </h1>
+        <MiddleTruncate
+          class="mt-1 text-sm text-fg-muted"
+          :text="ws.table!.fileName"
+        />
+        <!-- The figures as tiles (#235): what was found, what is done, what is left; the actions beside them. -->
+        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg bg-pending p-5 text-on-pending">
+            <p class="font-display text-3xl leading-none font-semibold tabular-nums">
+              {{ number(ws.counts.total) }}
+            </p>
+            <p class="mt-2 text-sm">
+              {{ $t('workspace.review.tiles.found') }}
+            </p>
           </div>
-          <div class="flex flex-col items-end gap-2">
-            <div class="flex flex-wrap justify-end gap-2">
-              <button
-                v-if="bulk"
-                type="button"
-                class="focus-ring press h-9 rounded-md border border-line px-3.5 hover:border-line-strong"
-                @click="bulk.run"
-              >
-                {{ bulk.label }}
-              </button>
-              <ReviewNextActions :waiting="ws.checkingNames" />
-            </div>
-            <p
-              v-if="ws.counts.left > 0"
-              class="text-sm text-fg-muted"
-            >
+          <div class="rounded-lg border border-line bg-surface p-5">
+            <p class="font-display text-3xl leading-none font-semibold tabular-nums">
+              {{ number(ws.counts.reviewed) }}
+            </p>
+            <p class="mt-2 text-sm text-fg-muted">
+              {{ $t('workspace.review.tiles.reviewed') }}
+            </p>
+          </div>
+          <div class="rounded-lg border border-line bg-surface p-5">
+            <p class="font-display text-3xl leading-none font-semibold tabular-nums">
+              {{ number(ws.counts.left) }}
+            </p>
+            <p class="mt-2 text-sm text-fg-muted">
+              {{ $t('workspace.review.tiles.left') }}<template v-if="ws.warningCounts.open > 0">
+                , {{ $t('warning.toCheck', { n: number(ws.warningCounts.open) }, ws.warningCounts.open) }}
+              </template>
+            </p>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <div class="text-sm text-fg-muted">
+            <p v-if="ws.counts.left > 0">
               {{ $t('review.willRemove', { n: number(ws.counts.left) }, ws.counts.left) }}
             </p>
             <p
               v-if="ws.checkingNames"
               id="download-waits"
-              class="text-sm text-fg-muted"
             >
               {{ $t('nameScan.continueWaits') }}
             </p>
           </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              v-if="bulk"
+              type="button"
+              class="focus-ring press h-9 rounded-full border border-line px-3.5 hover:border-line-strong"
+              @click="bulk.run"
+            >
+              {{ bulk.label }}
+            </button>
+            <ReviewNextActions :waiting="ws.checkingNames" />
+          </div>
         </div>
+        <p class="sr-only">
+          <i18n-t keypath="review.progress">
+            <template #reviewed>
+              {{ number(ws.counts.reviewed) }}
+            </template>
+            <template #left>
+              {{ number(ws.counts.left) }}
+            </template>
+          </i18n-t>
+        </p>
         <div
           role="progressbar"
           :aria-label="$t('review.progressLabel')"
@@ -384,11 +404,11 @@ const bulk = computed(() => {
           <ReviewNextActions :waiting="false" />
         </div>
 
-        <div class="mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-line">
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div
             role="tablist"
             :aria-label="$t('review.views.label')"
-            class="flex gap-5"
+            class="inline-flex rounded-full border border-line bg-surface p-0.5"
           >
             <button
               v-for="option in ws.views"
@@ -399,8 +419,8 @@ const bulk = computed(() => {
               :aria-selected="ws.view === option"
               :aria-controls="`view-${option}`"
               :tabindex="ws.view === option ? 0 : -1"
-              class="focus-ring -mb-px rounded-t-sm border-b pb-2.5 text-sm"
-              :class="ws.view === option ? 'border-fg font-medium text-fg' : 'border-transparent text-fg-muted hover:text-fg'"
+              class="focus-ring press rounded-full px-3 py-1 text-sm"
+              :class="ws.view === option ? 'bg-fg font-medium text-canvas' : 'text-fg-muted hover:text-fg'"
               @click="ws.view = option"
               @keydown="ws.onTabKey"
             >
@@ -409,7 +429,7 @@ const bulk = computed(() => {
           </div>
           <p
             v-if="ws.view === 'value' && allRows.length > 0"
-            class="mb-2.5 text-sm text-fg-muted tabular-nums"
+            class="text-sm text-fg-muted tabular-nums"
           >
             {{ $t('workspace.review.shownOf', { shown: number(rows.length), total: number(allRows.length) }, allRows.length) }}
           </p>
@@ -423,7 +443,7 @@ const bulk = computed(() => {
 
         <p
           v-if="ws.counts.total === 0 && ws.warnings.length === 0"
-          class="mt-6 text-fg-muted"
+          class="mt-6 max-w-measure rounded-lg border border-line bg-surface p-5 text-fg-muted"
         >
           {{ $t('review.noFindings') }}
         </p>
@@ -435,7 +455,7 @@ const bulk = computed(() => {
           aria-labelledby="view-tab-value"
         >
           <template v-if="allRows.length > 0">
-            <table class="mt-1 w-full table-fixed border-separate border-spacing-0 text-sm">
+            <table class="mt-3 w-full table-fixed border-separate border-spacing-0 rounded-lg border border-line bg-surface text-sm">
               <caption class="sr-only">
                 {{ $t('workspace.review.caption') }}
               </caption>
@@ -475,7 +495,7 @@ const bulk = computed(() => {
                   />
                   <th
                     scope="col"
-                    class="sticky top-14 z-10 border-b border-line bg-canvas px-3 text-right text-xs font-medium text-fg-muted"
+                    class="sticky top-14 z-10 border-b border-line bg-surface px-3 text-right text-xs font-medium text-fg-muted"
                   >
                     {{ $t('workspace.review.columns.decision') }}
                   </th>
@@ -543,7 +563,10 @@ const bulk = computed(() => {
                     {{ number(row.rows) }}
                   </td>
                   <td class="border-b border-line px-3">
-                    <span class="flex items-center gap-2">
+                    <span
+                      class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs"
+                      :class="STATUS_PILL[row.status]"
+                    >
                       <span
                         aria-hidden="true"
                         class="size-1.5 shrink-0 rounded-full"

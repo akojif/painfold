@@ -2,37 +2,29 @@ import { describe, expect, it } from 'vitest'
 import { ANSWER_SCHEMA, answerText, openAiJsonRequest, openAiTaggingRequest, usageOf } from '../../core/ai/tagging'
 import { MERGE_SCHEMA } from '../../core/ai/merge'
 import { buildPayload } from '../../core/ai/payload'
-import { AZURE, authHeaders, azureProvider, classifyFailure, MISTRAL, OPENAI, openAiBase, openAiModels, openAiModelsRequest, openAiRequest, PROVIDERS, providerOf, XAI } from '../../core/ai/providers'
+import { authHeaders, classifyFailure, MISTRAL, OPENAI, openAiBase, openAiModels, openAiModelsRequest, openAiRequest, PROVIDERS, providerOf, XAI } from '../../core/ai/providers'
 
-// The OpenAI-compatible providers (#181): OpenAI, xAI, Mistral and the
-// person's own Azure OpenAI resource, through one request shape. Keys and
-// texts here are invented.
+// The OpenAI-compatible providers (#181): OpenAI, xAI and Mistral through one
+// request shape. Keys and texts here are invented. Azure OpenAI is not offered
+// (0.4.2) until there is a resource to test it with.
 
 const KEY = 'not-a-real-key'
 
 describe('the providers', () => {
   it('are the presets, each with its terms link, how it is called and whether it documents browser access', () => {
-    expect(PROVIDERS.map(provider => provider.id)).toEqual(['anthropic', 'ollama', 'openai', 'xai', 'mistral', 'azure'])
+    expect(PROVIDERS.map(provider => provider.id)).toEqual(['anthropic', 'ollama', 'openai', 'xai', 'mistral'])
     for (const provider of PROVIDERS) {
       expect(provider.terms.url).toMatch(/^https:\/\//)
       expect(provider.needsKey).toBe(provider.auth !== 'none')
     }
     expect(providerOf('anthropic').browserAccess).toBe('supported')
     expect(providerOf('ollama').browserAccess).toBe('local')
-    for (const id of ['openai', 'xai', 'mistral', 'azure'] as const) expect(providerOf(id).browserAccess).toBe('undocumented')
-  })
-
-  it('builds the Azure provider from the person\'s resource name only, and refuses anything else', () => {
-    expect(azureProvider('My-Resource')?.endpoint).toBe('https://my-resource.openai.azure.com')
-    expect(openAiBase(azureProvider('my-resource')!)).toBe('https://my-resource.openai.azure.com/openai/v1')
-    for (const bad of ['', 'a.b', 'evil.com/', '-x', 'x_y', 'a'.repeat(65)]) expect(azureProvider(bad), bad).toBeUndefined()
-    expect(AZURE.models).toBe('typed')
+    for (const id of ['openai', 'xai', 'mistral'] as const) expect(providerOf(id).browserAccess).toBe('undocumented')
   })
 
   it('sends the key the way each provider expects', () => {
     expect(authHeaders(OPENAI, KEY)).toEqual({ authorization: `Bearer ${KEY}` })
     expect(authHeaders(XAI, KEY)).toEqual({ authorization: `Bearer ${KEY}` })
-    expect(authHeaders(azureProvider('r')!, KEY)).toEqual({ 'api-key': KEY })
     expect(authHeaders(providerOf('ollama'), KEY)).toEqual({})
   })
 
@@ -64,11 +56,15 @@ describe('the OpenAI-compatible request', () => {
     expect(body.response_format).toEqual({ type: 'json_schema', json_schema: { name: 'tagging', strict: true, schema: ANSWER_SCHEMA } })
   })
 
-  it('uses the deployment name as the model on Azure, on the v1 path without an api-version', () => {
-    const request = openAiJsonRequest(azureProvider('my-resource')!, KEY, 'my-deployment', 'system', 'content', MERGE_SCHEMA, 'merge')
-    expect(request.url).toBe('https://my-resource.openai.azure.com/openai/v1/chat/completions')
-    expect(JSON.parse(request.body!).model).toBe('my-deployment')
-    expect(request.headers['api-key']).toBe(KEY)
+  it('builds the merge request the same way, on the provider\'s v1 path with the schema in strict mode', () => {
+    expect(openAiBase(MISTRAL)).toBe('https://api.mistral.ai/v1')
+    const request = openAiJsonRequest(MISTRAL, KEY, 'mistral-model', 'system', 'content', MERGE_SCHEMA, 'merge')
+    expect(request.url).toBe('https://api.mistral.ai/v1/chat/completions')
+    expect(request.headers.authorization).toBe(`Bearer ${KEY}`)
+    const body = JSON.parse(request.body!)
+    expect(body.model).toBe('mistral-model')
+    expect(body.messages).toEqual([{ role: 'system', content: 'system' }, { role: 'user', content: 'content' }])
+    expect(body.response_format).toEqual({ type: 'json_schema', json_schema: { name: 'merge', strict: true, schema: MERGE_SCHEMA } })
   })
 
   it('both schemas are strict already: every property required, no additional ones', () => {
@@ -93,7 +89,7 @@ describe('the OpenAI-compatible answer', () => {
     expect(answerText('openai', body({ finish_reason: 'stop', message: { content: '{"texts":[]}' } }))).toBe('{"texts":[]}')
     expect(answerText('mistral', body({ finish_reason: 'length', message: { content: '{"te' } }))).toBe('cutOff')
     expect(answerText('xai', body({ finish_reason: 'content_filter', message: { content: null } }))).toBe('refused')
-    expect(answerText('azure', body({ finish_reason: 'stop', message: { content: null, refusal: 'no' } }))).toBe('refused')
+    expect(answerText('openai', body({ finish_reason: 'stop', message: { content: null, refusal: 'no' } }))).toBe('refused')
     expect(answerText('openai', JSON.stringify({ choices: [] }))).toBe('invalid')
     expect(answerText('openai', 'not json')).toBe('invalid')
   })

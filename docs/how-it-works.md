@@ -22,7 +22,7 @@ What you download, and what Painfold stores, is in [privacy.md](privacy.md). The
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/review-dark.png">
-  <img alt="The review step: values grouped by type on the left, a name selected with Remove and Keep on the right, and the row it appears in" src="media/review-light.png">
+  <img alt="The review step: the steps and filters in the sidebar, the findings as three figures, the values in a table with their status, and the selected value on the right with Remove and Keep and the row it appears in" src="media/review-light.png">
 </picture>
 
 | | Light | Dark |
@@ -30,4 +30,5 @@ What you download, and what Painfold stores, is in [privacy.md](privacy.md). The
 | Start | ![Start screen, light](media/start-light.png) | ![Start screen, dark](media/start-dark.png) |
 | Columns | ![Column step, light](media/columns-light.png) | ![Column step, dark](media/columns-dark.png) |
 | Review | ![Review step, light](media/review-light.png) | ![Review step, dark](media/review-dark.png) |
+| Report | ![The demo report, light](media/report-light.png) | ![The demo report, dark](media/report-dark.png) |
 | Accuracy | ![Accuracy page, light](media/accuracy-light.png) | ![Accuracy page, dark](media/accuracy-dark.png) |

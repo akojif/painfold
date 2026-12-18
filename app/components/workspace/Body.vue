@@ -7,12 +7,12 @@ defineProps<{ sidebarLabel: string }>()
 </script>
 
 <template>
-  <div class="flex flex-1 flex-col lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+  <div class="flex flex-1 flex-col lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
     <aside
       :aria-label="sidebarLabel"
       class="border-b border-line bg-surface lg:border-r lg:border-b-0"
     >
-      <div class="grid content-start gap-6 px-4 py-5 sm:px-6 md:grid-cols-2 lg:sticky lg:top-14 lg:flex lg:max-h-[calc(100dvh-3.5rem)] lg:flex-col lg:overflow-y-auto lg:px-4">
+      <div class="grid content-start gap-6 px-3 py-4 sm:px-6 md:grid-cols-2 lg:sticky lg:top-14 lg:flex lg:max-h-[calc(100dvh-3.5rem)] lg:flex-col lg:overflow-y-auto lg:px-3">
         <slot name="sidebar" />
       </div>
     </aside>

@@ -3,7 +3,7 @@
 // checked about each provider, and why these: docs/ai-providers.md. Every
 // endpoint here must also be in the pages' CSP (deploy/headers.ts).
 
-export type ProviderId = 'anthropic' | 'ollama' | 'openai' | 'xai' | 'mistral' | 'azure'
+export type ProviderId = 'anthropic' | 'ollama' | 'openai' | 'xai' | 'mistral'
 
 /** The request shape a provider speaks: Anthropic's Messages API, Ollama's chat API, or the OpenAI chat completions API. */
 export type ProviderApi = 'anthropic' | 'ollama' | 'openai'
@@ -14,12 +14,12 @@ export type Provider = {
   id: ProviderId
   name: string
   api: ProviderApi
-  /** Where requests go: the provider's API, Ollama on this computer, or the person's own Azure resource. */
+  /** Where requests go: the provider's API, or Ollama on this computer. */
   endpoint: string
   /** Whether it needs the person's API key. */
   needsKey: boolean
   /** How the key is sent. */
-  auth: 'x-api-key' | 'bearer' | 'api-key' | 'none'
+  auth: 'x-api-key' | 'bearer' | 'none'
   /**
    * Whether the provider says a browser may call it with the person's key:
    * supported (Anthropic, by its header), undocumented (works when checked,
@@ -28,8 +28,8 @@ export type Provider = {
   browserAccess: 'supported' | 'undocumented' | 'local'
   /** The provider's terms on training and retention, linked from the consent step and the docs. */
   terms: { name: string, url: string }
-  /** Where the models come from: a fixed list, the provider's list, or a deployment name the person types (Azure). */
-  models: 'fixed' | 'listed' | 'typed'
+  /** Where the models come from: a fixed list, or the provider's own list. */
+  models: 'fixed' | 'listed'
 }
 
 export const ANTHROPIC: Provider = { id: 'anthropic', name: 'Anthropic', api: 'anthropic', endpoint: 'https://api.anthropic.com', needsKey: true, auth: 'x-api-key', browserAccess: 'supported', terms: { name: 'Anthropic, how long data is stored', url: 'https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data' }, models: 'fixed' }
@@ -37,32 +37,23 @@ export const OLLAMA: Provider = { id: 'ollama', name: 'Ollama', api: 'ollama', e
 export const OPENAI: Provider = { id: 'openai', name: 'OpenAI', api: 'openai', endpoint: 'https://api.openai.com', needsKey: true, auth: 'bearer', browserAccess: 'undocumented', terms: { name: 'OpenAI, data controls in the API', url: 'https://developers.openai.com/api/docs/guides/your-data' }, models: 'listed' }
 export const XAI: Provider = { id: 'xai', name: 'xAI', api: 'openai', endpoint: 'https://api.x.ai', needsKey: true, auth: 'bearer', browserAccess: 'undocumented', terms: { name: 'xAI, API security FAQ', url: 'https://docs.x.ai/developers/faq/security' }, models: 'listed' }
 export const MISTRAL: Provider = { id: 'mistral', name: 'Mistral', api: 'openai', endpoint: 'https://api.mistral.ai', needsKey: true, auth: 'bearer', browserAccess: 'undocumented', terms: { name: 'Mistral, training opt-out', url: 'https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training' }, models: 'listed' }
-/** Azure OpenAI: the endpoint is the person's own resource (azureProvider); the model is a deployment name they type. */
-export const AZURE: Provider = { id: 'azure', name: 'Azure OpenAI', api: 'openai', endpoint: 'https://example.openai.azure.com', needsKey: true, auth: 'api-key', browserAccess: 'undocumented', terms: { name: 'Microsoft, data, privacy and security for Azure OpenAI', url: 'https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy' }, models: 'typed' }
-
-/** The providers in the order offered. Azure's endpoint is set per person (azureProvider). */
-export const PROVIDERS: readonly Provider[] = [ANTHROPIC, OLLAMA, OPENAI, XAI, MISTRAL, AZURE]
+/**
+ * The providers in the order offered. Azure OpenAI (a person's own resource) was
+ * offered in 0.4.1 and taken out in 0.4.2 until there is a resource to test it with
+ * (#181); docs/ai-providers.md keeps what was learned.
+ */
+export const PROVIDERS: readonly Provider[] = [ANTHROPIC, OLLAMA, OPENAI, XAI, MISTRAL]
 export const providerOf = (id: ProviderId): Provider => PROVIDERS.find(provider => provider.id === id)!
 export const apiOf = (id: ProviderId): ProviderApi => providerOf(id).api
 
-/** An Azure OpenAI resource name: the first label of <resource>.openai.azure.com. */
-export const AZURE_RESOURCE = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/
-/** The Azure provider for the person's own resource, or nothing when the name is not a resource name. */
-export function azureProvider(resource: string): Provider | undefined {
-  const name = resource.trim().toLowerCase()
-  if (!AZURE_RESOURCE.test(name)) return undefined
-  return { ...AZURE, endpoint: `https://${name}.openai.azure.com` }
-}
-
-/** The request's URL for an OpenAI-compatible provider: Azure's v1 API needs no api-version. */
-export const openAiBase = (provider: Provider) => (provider.id === 'azure' ? `${provider.endpoint}/openai/v1` : `${provider.endpoint}/v1`)
+/** The request's base URL for an OpenAI-compatible provider. */
+export const openAiBase = (provider: Provider) => `${provider.endpoint}/v1`
 
 /** The headers that carry the key for a provider. */
 export function authHeaders(provider: Provider, key: string): Record<string, string> {
   switch (provider.auth) {
     case 'x-api-key': return { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }
     case 'bearer': return { authorization: `Bearer ${key}` }
-    case 'api-key': return { 'api-key': key }
     case 'none': return {}
   }
 }

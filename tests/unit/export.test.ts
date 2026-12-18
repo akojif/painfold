@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { attributeColumns, exportFileNames, leakedIntoExport, markdownReport, themesCsv, type CsvText, type ExportItem, type MarkdownText } from '../../core/ai/export'
 import { segment, trend, growing } from '../../core/ai/segments'
+import { reportOf } from '../../core/ai/results'
+import { opportunitiesOf, summaryOf } from '../../core/ai/summary'
 import type { TaggedText } from '../../core/ai/tagging'
 import { labelKey } from '../../core/ai/merge'
 import { countThemes, type Theme } from '../../core/ai/themes'
@@ -29,6 +31,8 @@ const mdText: MarkdownText = {
   noQuote: 'No quote was found word for word.',
   segments: { title: 'Segments', lead: 'Groups from {group} texts; cells from {cell}.', by: 'By {column}', overall: 'All texts', other: 'Other ({n} values)', fewer: 'fewer than {n}', withoutValue: '{n} texts have no value.', hidden: '{n} texts in groups under {group} are not shown.', disclosure: 'Counts under {cell} can sometimes be inferred, never the texts.' },
   trends: { title: 'Over time', lead: 'By period from {column}; periods from {group} texts.', period: 'Period', tooFew: 'fewer than {n} texts', growing: 'New or growing', growingNone: 'Nothing grew (themes from {cell} texts).', change: '{before} to {after} texts', isNew: 'new', noForecast: 'Never a forecast.' },
+  summary: { title: 'Three findings', lead: 'Chosen by the counts.', topPain: 'The most frequent pain: “{name}”, in {n} of {total} texts ({share}).', topJob: 'Top job: “{name}”, {n} texts ({share}).', topGain: 'Top gain: “{name}”, {n} texts ({share}).', growing: 'Growing: “{name}” from {before} to {after}.', isNew: 'New: “{name}”, {after} texts.' },
+  opportunities: { title: 'Opportunities', lead: 'Suggestions from the counts.', question: { pains: 'How might we take away “{name}”?', gains: 'How might we give customers “{name}”?' }, basis: '{n} texts ({share}), {intensity}', next: 'Suggested next step', step: { investigate: 'Investigate', quickFix: 'Quick fix', roadmap: 'Roadmap candidate' }, why: { investigate: 'Ask first.', quickFix: 'Small change.', roadmap: 'Worth a place.' }, none: 'No pain or gain has enough texts yet.' },
   privacy: { title: 'Privacy report', lines: ['2 email addresses removed.', 'Only cleaned text was sent, to Anthropic.'] },
   accuracy: { title: 'Accuracy', lines: ['See painfold.com/accuracy/.'] },
 }
@@ -83,6 +87,8 @@ describe('the Markdown report', () => {
   const trendData = trend(many, 'created_at', themeItems)
   const report = markdownReport({
     items: texts, tagged, themes,
+    findings: summaryOf(reportOf(themes), []),
+    opportunities: opportunitiesOf(reportOf(themes)),
     segments: [segment([...contexts, ...many], 'channel', themeItems)],
     trend: trendData,
     growing: growing(themeItems, trendData.periods),
@@ -110,6 +116,15 @@ describe('the Markdown report', () => {
     expect(report).toContain('### New or growing\n\nNothing grew (themes from 5 texts).\n\nNever a forecast.')
   })
 
+  it('has no findings and an empty opportunities section while every theme is under 5 texts, and fills both from the counts otherwise (#215)', () => {
+    expect(report).not.toContain('## Three findings')
+    expect(report).toContain('## Opportunities\n\nSuggestions from the counts.\n\nNo pain or gain has enough texts yet.\n\n## Segments')
+    const pain = { ...themes.pains[0]!, name: 'Exports are slow', count: 12, share: 0.3, intensity: 2.7, confidence: 'enough' as const }
+    const md = markdownReport({ items: texts, tagged, themes, findings: [{ key: 'topPain', theme: pain }, { key: 'isNew', entry: { theme: 'gains:Dark mode', kind: 'gains', name: 'Dark mode', before: 0, after: 6, isNew: true } }], opportunities: [{ kind: 'pains', theme: pain, step: 'roadmap' }], segments: [], growing: [], trendThemes: [], rowOf: () => 1, format }, mdText)
+    expect(md).toContain('## Three findings\n\nChosen by the counts.\n\n- The most frequent pain: “Exports are slow”, in 12 of 3 texts (30%).\n- New: “Dark mode”, 6 texts.\n\n## Jobs')
+    expect(md).toContain('## Opportunities\n\nSuggestions from the counts.\n\n### How might we take away “Exports are slow”?\n\n12 texts (30%), Strong 2.7\n\nSuggested next step: Roadmap candidate. Worth a place.\n')
+  })
+
   it('ends with the privacy report and the accuracy note, and escapes pipes in cells', () => {
     expect(report.trimEnd().endsWith('## Privacy report\n\n- 2 email addresses removed.\n- Only cleaned text was sent, to Anthropic.\n\n## Accuracy\n\nSee painfold.com/accuracy/.')).toBe(true)
     expect(report).not.toMatch(/\| [^|\n]*[^\\]\| annoying/)
@@ -133,7 +148,7 @@ describe('never the original values', () => {
     const tagged = new Map<string, TaggedText>(items.map(item => [item.id, { id: item.id, jobs: [], pains: [tag(`Slow export ${item.text.slice(0, 40)}`, 3, item.text.slice(0, 40))], gains: [], sentiment: 'negative', type: 'complaint' }]))
     const themes = countThemes(tagged, {}, new Map(items.map(item => [item.id, item.item])))
     const csv = themesCsv({ items, tagged, themes }, csvText)
-    const md = markdownReport({ items, tagged, themes, segments: [], growing: [], trendThemes: [], rowOf: () => 1, format }, mdText)
+    const md = markdownReport({ items, tagged, themes, findings: [], opportunities: [], segments: [], growing: [], trendThemes: [], rowOf: () => 1, format }, mdText)
     return csv + md
   }
 

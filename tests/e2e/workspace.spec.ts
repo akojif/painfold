@@ -1,9 +1,9 @@
 import { connectAnthropic, expect, openSample, test } from './fixtures'
 
-// The workspace shell (#141): the top bar with the four steps on every step of
-// the working flow once a file is open, and the footer below.
+// The workspace shell (#141, #235): the sidebar with the four steps on every
+// step of the working flow once a file is open, the top bar, and the footer below.
 
-test('the top bar shows the steps as links once they can be reached, with what each holds', async ({ page }) => {
+test('the sidebar shows the steps as links once they can be reached, with what each holds', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('navigation', { name: 'Steps' })).toHaveCount(0)
   await openSample(page)
@@ -24,7 +24,7 @@ test('the top bar shows the steps as links once they can be reached, with what e
   await expect(page).toHaveURL(/\/$/)
   await expect(steps.locator('[aria-current="step"]')).toHaveText(/Import/)
 
-  // Steps reached from the top bar show at once, never the empty page a direct visit gets first (#172).
+  // Steps reached from the sidebar show at once, never the empty page a direct visit gets first (#172).
   await steps.getByRole('link', { name: /Review/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/findings in 200 rows/)
@@ -54,7 +54,7 @@ test('Import: the sidebar holds the file and where the rules found personal data
   await expect(sidebar.locator('dl > div')).toHaveText([/^Rows\s*200$/, /^Columns\s*9$/])
   await expect(sidebar.getByText('Sample file with fake data.')).toBeVisible()
   // Most personal data first, with what happens to the column when it is not checked.
-  const columns = sidebar.getByRole('listitem')
+  const columns = sidebar.locator('section').filter({ has: page.getByRole('heading', { name: 'Personal data by column' }) }).getByRole('listitem')
   await expect(columns.first()).toHaveText(/^customer_email\s*Drop\s*200$/)
   await expect(columns.filter({ hasText: 'message' })).toHaveText(/^message\s*\d+$/)
   await expect(page.getByRole('button', { name: 'Find personal data in 200 rows' })).toBeVisible()

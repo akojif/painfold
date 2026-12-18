@@ -1,9 +1,9 @@
 <script setup lang="ts">
 // Where the analysis runs (#124, #181): one of the preset providers with the
 // person's own key, or Ollama on this computer, with a connection test that
-// sends only "Hello". Azure OpenAI calls the person's own resource; OpenAI,
-// xAI and Mistral list their models once the key is in.
-import { ANTHROPIC_MODELS, anthropicRequest, AZURE_RESOURCE, OLLAMA, ollamaModels, ollamaModelsRequest, ollamaRequest, openAiModels, openAiModelsRequest, openAiRequest, PROVIDERS, providerOf, TEST_TEXT, type AiProblem, type ModelChoice } from '~~/core/ai/providers'
+// sends only "Hello". OpenAI, xAI and Mistral list their models once the key
+// is in.
+import { ANTHROPIC_MODELS, anthropicRequest, OLLAMA, ollamaModels, ollamaModelsRequest, ollamaRequest, openAiModels, openAiModelsRequest, openAiRequest, PROVIDERS, providerOf, TEST_TEXT, type AiProblem, type ModelChoice } from '~~/core/ai/providers'
 
 /** Where a person gets a key: the providers' own consoles. */
 const KEY_URLS: Record<string, string> = {
@@ -11,7 +11,6 @@ const KEY_URLS: Record<string, string> = {
   openai: 'https://platform.openai.com/api-keys',
   xai: 'https://console.x.ai/',
   mistral: 'https://console.mistral.ai/api-keys',
-  azure: 'https://portal.azure.com/',
 }
 /** The providers in the order offered: the ones with a key first, Ollama on this computer last. */
 const OFFERED = [...PROVIDERS.filter(option => option.id !== 'ollama'), OLLAMA]
@@ -22,21 +21,18 @@ const ACCESS_CHECKED = '2026-11-19'
 const PULL = 'ollama pull llama3.2:3b'
 
 const settings = useAiSettings()
-const { provider, model, key, rememberKey: remember, ollamaModel, tested, listedModel, listedModels, azure } = settings
+const { provider, model, key, rememberKey: remember, ollamaModel, tested, listedModel, listedModels } = settings
 const { date } = useFormat()
 const showKey = ref(false)
 const modelName = computed(() => settings.activeModelName.value)
 const current = computed(() => providerOf(provider.value))
 const providerName = computed(() => current.value.name)
-// The host the key goes to; Azure's is the person's resource, shown as a pattern until a valid name is typed.
-/** The shape of an Azure OpenAI host, shown until a resource name is typed. */
-const AZURE_HOST_PATTERN = '<name>.openai.azure.com'
-const host = computed(() => (provider.value === 'azure' && !settings.activeProvider.value ? AZURE_HOST_PATTERN : new URL(settings.activeProvider.value?.endpoint ?? current.value.endpoint).host))
-const azureResourceOk = computed(() => AZURE_RESOURCE.test(azure.resource.trim().toLowerCase()))
+// The host the key goes to.
+const host = computed(() => new URL(settings.activeProvider.value?.endpoint ?? current.value.endpoint).host)
 
-type Test = { state: 'idle' | 'testing' } | { state: 'ok', model: string } | { state: 'failed', problem: AiProblem | 'needKey' | 'needModel' | 'needResource' }
+type Test = { state: 'idle' | 'testing' } | { state: 'ok', model: string } | { state: 'failed', problem: AiProblem | 'needKey' | 'needModel' }
 const test = ref<Test>({ state: 'idle' })
-watch([provider, model, key, ollamaModel, () => listedModel[provider.value], () => azure.resource, () => azure.deployment], () => (test.value = { state: 'idle' }))
+watch([provider, model, key, ollamaModel, () => listedModel[provider.value]], () => (test.value = { state: 'idle' }))
 
 // OpenAI, xAI and Mistral: the models this key can use, from the provider's own list.
 const models = ref<'idle' | 'loading' | 'failed'>('idle')
@@ -99,11 +95,7 @@ async function testKey() {
     test.value = { state: 'failed', problem: 'needKey' }
     return
   }
-  const target = settings.activeProvider.value
-  if (!target) {
-    test.value = { state: 'failed', problem: 'needResource' }
-    return
-  }
+  const target = current.value
   if (!settings.activeModel.value) {
     test.value = { state: 'failed', problem: 'needModel' }
     return
@@ -167,7 +159,6 @@ watch(provider, (now) => {
 const problemText = (problem: Test & { state: 'failed' }) => {
   if (problem.problem === 'needKey') return t('analyze.test.needKey')
   if (problem.problem === 'needModel') return t('analyze.test.needModel')
-  if (problem.problem === 'needResource') return t('analyze.azure.resourceInvalid')
   if (problem.problem === 'unreachable' && current.value.browserAccess === 'undocumented') return t('analyze.blocked', { provider: providerName.value })
   return t(`analyze.problem.${problem.problem}`, { model: modelName.value, provider: providerName.value })
 }
@@ -294,82 +285,6 @@ async function copy(text: string) {
           </template>
         </i18n-t>
       </p>
-
-      <div
-        v-if="provider === 'azure'"
-        class="space-y-4"
-      >
-        <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-start">
-          <label
-            for="azure-resource"
-            class="text-sm text-fg-muted sm:pt-2"
-          >{{ $t('analyze.azure.resource') }}</label>
-          <div>
-            <input
-              id="azure-resource"
-              v-model="azure.resource"
-              type="text"
-              autocomplete="off"
-              spellcheck="false"
-              class="focus-ring h-9 w-full max-w-xs rounded-md border border-line-strong bg-canvas px-2.5 font-mono text-sm"
-              aria-describedby="azure-resource-note"
-            >
-            <p
-              id="azure-resource-note"
-              class="mt-1 text-sm"
-              :class="azure.resource.trim() && !azureResourceOk ? 'text-danger' : 'text-fg-muted'"
-            >
-              {{ azure.resource.trim() && !azureResourceOk ? $t('analyze.azure.resourceInvalid') : $t('analyze.azure.resourceNote', { host: AZURE_HOST_PATTERN }) }}
-            </p>
-          </div>
-        </div>
-        <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-start">
-          <label
-            for="azure-deployment"
-            class="text-sm text-fg-muted sm:pt-2"
-          >{{ $t('analyze.azure.deployment') }}</label>
-          <div>
-            <input
-              id="azure-deployment"
-              v-model="azure.deployment"
-              type="text"
-              autocomplete="off"
-              spellcheck="false"
-              class="focus-ring h-9 w-full max-w-xs rounded-md border border-line-strong bg-canvas px-2.5 font-mono text-sm"
-              aria-describedby="azure-deployment-note"
-            >
-            <p
-              id="azure-deployment-note"
-              class="mt-1 text-sm text-fg-muted"
-            >
-              {{ $t('analyze.azure.deploymentNote') }}
-            </p>
-          </div>
-        </div>
-        <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-start">
-          <label
-            for="azure-model"
-            class="text-sm text-fg-muted sm:pt-2"
-          >{{ $t('analyze.azure.model') }}</label>
-          <div>
-            <input
-              id="azure-model"
-              v-model="azure.model"
-              type="text"
-              autocomplete="off"
-              spellcheck="false"
-              class="focus-ring h-9 w-full max-w-xs rounded-md border border-line-strong bg-canvas px-2.5 font-mono text-sm"
-              aria-describedby="azure-model-note"
-            >
-            <p
-              id="azure-model-note"
-              class="mt-1 text-sm text-fg-muted"
-            >
-              {{ $t('analyze.azure.modelNote') }} {{ $t('analyze.notEvaluated') }}
-            </p>
-          </div>
-        </div>
-      </div>
 
       <div
         v-if="provider === 'anthropic'"

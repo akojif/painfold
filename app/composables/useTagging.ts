@@ -86,12 +86,8 @@ export function useTagging() {
     state.value = outcome.stopped ? 'stopped' : 'done'
   }
 
-  /** The provider a payload goes to: Azure's endpoint comes from the settings' resource; every other one is a preset. */
-  function providerFor(payload: AnalysisPayload): Provider {
-    const active = settings.activeProvider.value
-    if (payload.provider === 'azure' && active?.id === 'azure') return active
-    return providerOf(payload.provider)
-  }
+  /** The provider a payload goes to: one of the presets. */
+  const providerFor = (payload: AnalysisPayload): Provider => providerOf(payload.provider)
   const keyFor = (payload: AnalysisPayload) => settings.keys[payload.provider].trim()
   /** Where the last payload went: the report and its export name it. */
   const sentTo = computed(() => (sent.value ? providerFor(sent.value) : undefined))

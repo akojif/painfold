@@ -74,10 +74,20 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
   const pains = texts.filter(({ id }) => number(id) % 3 === 0).length
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What customers said')
-  await expect(page.getByText(`${total} texts analyzed with Claude Haiku 5.5.`)).toBeVisible()
+  await expect(page.getByText(`${total}`, { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('texts analyzed with Claude Haiku 5.5')).toBeVisible()
   await expect(page.getByText('A text can appear under several themes.')).toBeVisible()
-  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Export', 'The cleaned file', 'Jobs', 'Pains', 'Gains', 'Segments', 'Over time'])
-  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Segments', 'Over time'])
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['On this page', 'Downloads', 'Three findings', 'Jobs', 'Pains', 'Gains', 'Opportunities', 'Segments', 'Over time'])
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time'])
+
+  // The summary and the opportunities (#215) come from the same counts: the most frequent pain and job with their numbers, the pain as a question with its next step.
+  const findings = page.getByRole('region', { name: 'Three findings' }).getByRole('listitem')
+  await expect(findings.first()).toContainText(`The most frequent pain: “Slow exports”, in ${pains} of ${total} texts`)
+  await expect(findings.nth(1)).toContainText(`The most frequent job: “Export reports”, in ${total} texts (100%)`)
+  const opportunities = page.getByRole('region', { name: 'Opportunities' }).getByRole('listitem')
+  await expect(opportunities).toHaveCount(1)
+  await expect(opportunities.first()).toContainText('How might we take away “Slow exports”?')
+  await expect(opportunities.first()).toContainText('Roadmap candidate')
 
   // Each kind is a table, one row per theme, with the numbers counted in code.
   const jobs = page.getByRole('region', { name: 'Jobs' })
@@ -133,10 +143,14 @@ test('the report ranks jobs, pains and gains with numbers counted from the answe
 test('every bar uses one scale across jobs, pains and gains', async ({ page }) => {
   const { texts } = await analyzeSample(page)
   const pains = texts.filter(({ id }) => number(id) % 3 === 0).length
-  const bars = page.getByRole('main').locator('svg[data-value]')
+  const bars = page.getByRole('main').locator('table svg[data-value]')
   // The job is in every text: the largest share, a full bar. The pain's bar is its share of that.
   await expect(bars.first()).toHaveAttribute('data-value', '1')
   expect(Number(await bars.nth(1).getAttribute('data-value'))).toBeCloseTo(pains / texts.length, 5)
+  // The tiles above: each kind's share of the three themes found (#235).
+  const tiles = page.getByRole('main').locator('a[href^="#"] svg[data-value]')
+  await expect(tiles).toHaveCount(3)
+  for (const tile of await tiles.all()) expect(Number(await tile.getAttribute('data-value'))).toBeCloseTo(1 / 3, 5)
 })
 
 /** The WCAG contrast ratio of two rgb() colours, as computed by the browser. */
@@ -153,7 +167,7 @@ for (const scheme of ['light', 'dark'] as const) {
   test(`in ${scheme} mode the bars stand out from the page and their track, and every bar has its number beside it`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme })
     await analyzeSample(page)
-    const bars = page.getByRole('main').locator('svg[data-value]')
+    const bars = page.getByRole('main').locator('table svg[data-value]')
     await expect(bars.first()).toBeVisible()
     const colours = await bars.first().evaluate((svg) => {
       const [track, bar] = [...svg.querySelectorAll('rect')].map(rect => getComputedStyle(rect).fill)
@@ -217,7 +231,7 @@ test('segments: the strongest themes by one kept column at a time, with counts f
   await expect(section.getByRole('columnheader')).toHaveCount(2 + plans.size)
   await expect(section.getByRole('columnheader').nth(1)).toHaveText(`All texts ${total}`)
   // The sidebar leads to both sections.
-  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Segments', 'Over time'])
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link')).toHaveText(['Jobs 1', 'Pains 1', 'Gains 1', 'Opportunities', 'Segments', 'Over time'])
 })
 
 test('trends: by month from the date column, the texts per period, cells from 5 texts, and what grew since the period before', async ({ page }) => {
@@ -298,6 +312,9 @@ async function reportBeforeAnalysis(page: Page, start = '/') {
 test('reviewed but not analyzed yet, the report says why and leads to Analyze', async ({ page }) => {
   await reportBeforeAnalysis(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('No report yet')
+  // The empty page keeps the workspace around it: the steps stay in view, with Analyze reachable from the sidebar too.
+  const sidebar = page.getByRole('complementary', { name: 'Sections and the cleaned file' })
+  await expect(sidebar.getByRole('link', { name: 'Analyze' })).toBeVisible()
   await page.getByRole('link', { name: 'Go to Analyze' }).click()
   await expect(page).toHaveURL(/\/analyze\/$/)
 })

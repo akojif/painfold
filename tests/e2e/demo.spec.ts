@@ -124,6 +124,10 @@ test('the German start page opens the German demo report, with German theme name
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Was Ihre Kunden sagen')
   await expect(note(page)).toContainText('Demo mit erfundenen Daten.')
   await expect(outbound(page)).toContainText('0 Bytes')
+  // The summary and the opportunities (#215) read in German too.
+  await expect(page.getByRole('region', { name: 'Drei Erkenntnisse' }).getByRole('listitem')).toHaveCount(3)
+  await expect(page.getByRole('region', { name: 'Chancen' }).getByRole('listitem')).toHaveCount(5)
+  await expect(page.getByRole('region', { name: 'Chancen' })).toContainText('Vorgeschlagener nächster Schritt')
   const first = [...themes.jobs, ...themes.pains, ...themes.gains][0]!
   await expect(page.getByRole('main').getByText(first.name, { exact: true }).first()).toBeVisible()
   expect(asked).toEqual([])

@@ -9,6 +9,7 @@ import { KINDS, labelKey } from './merge.ts'
 import { MIN_CELL, MIN_GROUP, OTHER, themeKey, type Growing, type Segmentation, type Trend } from './segments.ts'
 import type { TaggedText } from './tagging.ts'
 import type { Theme } from './themes.ts'
+import type { Finding, Opportunity, Step } from './summary.ts'
 import { neutralizeFormula } from '../export/csv.ts'
 
 export const QUOTES_EXPORTED = 3
@@ -85,11 +86,16 @@ export type MarkdownText = {
   noQuote: string
   segments: { title: string, lead: string, by: string, overall: string, other: string, fewer: string, withoutValue: string, hidden: string, disclosure: string }
   trends: { title: string, lead: string, period: string, tooFew: string, growing: string, growingNone: string, change: string, isNew: string, noForecast: string }
+  /** The summary (#215): "{name}", "{n}", "{total}", "{share}", "{before}" and "{after}" are filled from the counts. */
+  summary: { title: string, lead: string, topPain: string, topJob: string, topGain: string, growing: string, isNew: string }
+  opportunities: { title: string, lead: string, question: Record<'pains' | 'gains', string>, basis: string, next: string, step: Record<Step, string>, why: Record<Step, string>, none: string }
   privacy: { title: string, lines: readonly string[] }
   accuracy: { title: string, lines: readonly string[] }
 }
 
 export type MarkdownInput = ExportInput & {
+  findings: readonly Finding[]
+  opportunities: readonly Opportunity[]
   segments: readonly Segmentation[]
   trend?: Trend
   growing: readonly Growing[]
@@ -111,6 +117,15 @@ const fill = (template: string, values: Record<string, string>) => template.repl
 export function markdownReport(input: MarkdownInput, text: MarkdownText): string {
   const { number, percent, decimal } = input.format
   const lines: string[] = [`# ${text.title}`, '', text.lead, '', text.several, '']
+  const total = input.tagged.size
+  if (input.findings.length > 0) {
+    lines.push(`## ${text.summary.title}`, '', text.summary.lead, '')
+    for (const finding of input.findings) {
+      if ('entry' in finding) lines.push(`- ${fill(text.summary[finding.key], { name: finding.entry.name, before: number(finding.entry.before), after: number(finding.entry.after) })}`)
+      else lines.push(`- ${fill(text.summary[finding.key], { name: finding.theme.name, n: number(finding.theme.count), total: number(total), share: percent(finding.theme.share) })}`)
+    }
+    lines.push('')
+  }
   for (const kind of KINDS) {
     const themes = input.themes[kind]
     const main = themes.filter(theme => theme.confidence === 'enough')
@@ -132,6 +147,13 @@ export function markdownReport(input: MarkdownInput, text: MarkdownText): string
     if (few.length > 0) {
       lines.push(fill(text.kinds[kind].few, { n: number(few.length), min: number(MIN_CELL) }), '', ...few.map(theme => `- ${theme.name} (${number(theme.count)})`), '')
     }
+  }
+  lines.push(`## ${text.opportunities.title}`, '', text.opportunities.lead, '')
+  if (input.opportunities.length === 0) lines.push(text.opportunities.none, '')
+  for (const entry of input.opportunities) {
+    lines.push(`### ${fill(text.opportunities.question[entry.kind], { name: entry.theme.name })}`, '')
+    lines.push(fill(text.opportunities.basis, { n: number(entry.theme.count), share: percent(entry.theme.share), intensity: `${text.intensity[level(entry.theme.intensity)]} ${decimal(entry.theme.intensity)}` }), '')
+    lines.push(`${text.opportunities.next}: ${text.opportunities.step[entry.step]}. ${text.opportunities.why[entry.step]}`, '')
   }
   if (input.segments.length > 0) {
     lines.push(`## ${text.segments.title}`, '', fill(text.segments.lead, { group: number(MIN_GROUP), cell: number(MIN_CELL) }), '')

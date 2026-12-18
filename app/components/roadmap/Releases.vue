@@ -26,7 +26,7 @@ const view = computed(() => capped(all.value, RELEASES_SHOWN, open.value))
         class="py-3 sm:rounded-md sm:border sm:border-line sm:p-3"
       >
         <h3 class="flex items-baseline gap-2">
-          <span class="font-mono text-xs text-fg-muted">{{ item.version }}</span>
+          <span class="rounded-full bg-tint px-2 py-0.5 font-mono text-xs text-fg-muted tabular-nums">{{ item.version }}</span>
           <span class="font-medium">{{ $t(`roadmap.items.${item.id}.name`) }}</span>
         </h3>
         <p class="mt-1 line-clamp-1 text-sm text-fg-muted sm:line-clamp-none">

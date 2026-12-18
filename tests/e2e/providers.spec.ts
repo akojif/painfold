@@ -1,11 +1,11 @@
 import type { Page, Route } from '@playwright/test'
 import { expect, openSample, test } from './fixtures'
 
-// More AI providers (#181): OpenAI, xAI, Mistral and the person's own Azure
-// OpenAI resource, through one request shape. Playwright stands in for every
-// provider; the keys are invented and nothing reaches anyone.
-const AZURE = 'https://my-resource.openai.azure.com'
-test.use({ allowedOrigins: ['https://api.openai.com', 'https://api.x.ai', 'https://api.mistral.ai', AZURE] })
+// More AI providers (#181): OpenAI, xAI and Mistral through one request
+// shape. Playwright stands in for every provider; the keys are invented and
+// nothing reaches anyone. Azure OpenAI is not offered (0.4.2) until there is a
+// resource to test it with.
+test.use({ allowedOrigins: ['https://api.openai.com', 'https://api.x.ai', 'https://api.mistral.ai'] })
 
 const KEY = 'not-a-real-key'
 const json = (route: Route, status: number, body: unknown) => route.fulfill({ status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) })
@@ -119,23 +119,6 @@ test('Mistral: sending waits for the confirmation that the training setting is o
   await expect(page.getByText('Confirm the Mistral training setting first.')).toBeVisible()
   await page.getByLabel(/I have switched off "Anonymous improvement data"/).check()
   await expect(page.getByRole('button', { name: /^Send \d+ cleaned texts to Mistral$/ })).toBeEnabled()
-})
-
-test('Azure OpenAI: the person\'s own resource, a deployment name as the model, the key as api-key, and no other host', async ({ page }) => {
-  const requests = await standIn(page, AZURE)
-  await openAnalyze(page)
-  await page.getByText('Azure OpenAI', { exact: true }).first().click()
-  await page.getByLabel('Resource name').fill('evil.com/')
-  await expect(page.getByText('A resource name has only letters, digits and dashes.')).toBeVisible()
-  await page.getByLabel('Resource name').fill('My-Resource')
-  await expect(page.getByText(/straight from this browser to my-resource\.openai\.azure\.com/)).toBeVisible()
-  await page.getByLabel('Deployment name').fill('dep-1')
-  await page.getByLabel('Model it runs').fill('some-model')
-  await page.getByLabel('API key', { exact: true }).fill(KEY)
-  await page.getByRole('button', { name: 'Test connection' }).click()
-  await expect(page.getByRole('region', { name: 'Connected' })).toContainText('Azure OpenAI, dep-1 (some-model)')
-  expect(requests[0]).toMatchObject({ url: `${AZURE}/openai/v1/chat/completions`, headers: { 'api-key': KEY }, body: { model: 'dep-1' } })
-  expect(requests[0]!.headers.authorization).toBeUndefined()
 })
 
 test('the keys are kept per provider, in memory unless remembered', async ({ page }) => {

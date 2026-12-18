@@ -108,11 +108,10 @@ export function ollamaJsonRequest(model: string, system: string, content: string
 }
 
 /**
- * One request to an OpenAI-compatible provider (OpenAI, xAI, Mistral, Azure
- * OpenAI): the instructions as the system message, the texts as the user
- * message, the answer held to the schema in strict mode. Both schemas already
- * list every property as required with no additional ones, as strict mode
- * needs. The model is the deployment name on Azure.
+ * One request to an OpenAI-compatible provider (OpenAI, xAI, Mistral): the
+ * instructions as the system message, the texts as the user message, the
+ * answer held to the schema in strict mode. Both schemas already list every
+ * property as required with no additional ones, as strict mode needs.
  */
 export function openAiJsonRequest(provider: Provider, key: string, model: string, system: string, content: string, schema: object, name: string): AiRequest {
   return {

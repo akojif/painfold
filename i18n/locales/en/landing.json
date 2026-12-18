@@ -92,7 +92,7 @@
         },
         "key": {
           "title": "Your AI, your key.",
-          "body": "Anthropic, OpenAI, xAI, Mistral or your own Azure resource, straight from the browser. Or Ollama on your computer, so nothing leaves it."
+          "body": "Anthropic, OpenAI, xAI or Mistral, straight from the browser. Or Ollama on your computer, so nothing leaves it."
         },
         "counted": {
           "title": "Counted in code, quoted word for word.",
@@ -109,7 +109,7 @@
         },
         "which": {
           "q": "Which AI does the analysis?",
-          "a": "The one you choose: Anthropic, OpenAI, xAI, Mistral or your own Azure OpenAI resource with your key, or Ollama on your computer. The published accuracy numbers belong to Claude Haiku 5.5."
+          "a": "The one you choose: Anthropic, OpenAI, xAI or Mistral with your key, or Ollama on your computer. The published accuracy numbers belong to Claude Haiku 5.5."
         },
         "german": {
           "q": "Does it handle German and Austrian data?",

@@ -9,7 +9,7 @@ const active = computed(() => props.sort.column === props.column)
   <th
     scope="col"
     :aria-sort="active ? sort.direction : undefined"
-    class="sticky top-14 z-10 border-b border-line bg-canvas px-3 py-0 text-xs font-medium whitespace-nowrap text-fg-muted"
+    class="sticky top-14 z-10 border-b border-line bg-surface px-3 py-0 text-xs font-medium whitespace-nowrap text-fg-muted"
     :class="numeric ? 'text-right' : 'text-left'"
   >
     <button

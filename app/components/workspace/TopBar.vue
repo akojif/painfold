@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // The workspace top bar, on every step of the working flow once a file is
-// open: the logo, the four steps, the app controls and Start over. It spans
+// open: the logo, the app controls and Start over; the steps are in the
+// sidebar (WorkspaceSidebar.vue). It spans
 // the full width and fits from 768 px, the narrowest the flow supports.
 defineProps<{ current: number }>()
 const localePath = useLocalePath()
@@ -29,7 +30,6 @@ function onLogo(event: MouseEvent) {
         />
         <span class="max-lg:sr-only">{{ $t('app.name') }}</span>
       </a>
-      <WorkspaceSteps :current="current" />
       <div class="ml-auto flex items-center gap-1.5 lg:gap-2">
         <LanguageToggle />
         <ThemeToggle />
