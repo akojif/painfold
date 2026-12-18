@@ -25,6 +25,8 @@ export type Finding = {
   source: 'detected' | 'marked' | 'form'
   /** For a possible form of marked text ("Annas" for "Anna"): the text that was marked. */
   formOf?: string
+  /** For a custom pattern's finding: the pattern's name, the word in its placeholder. */
+  label?: string
 }
 
 export type Decision = 'remove' | 'keep'
@@ -127,8 +129,8 @@ export class Review {
     return this.decisions.get(key)
   }
 
-  placeholderFor(finding: Pick<Finding, 'type' | 'value' | 'formOf'>): string {
-    return this.placeholders.placeholderFor(finding.type, finding.formOf ?? finding.value)
+  placeholderFor(finding: Pick<Finding, 'type' | 'value' | 'formOf' | 'label'>): string {
+    return this.placeholders.placeholderFor(finding.type, finding.formOf ?? finding.value, finding.label)
   }
 
   copiesOf(key: string): Finding[] {
@@ -312,11 +314,11 @@ export class Review {
   private add(found: Omit<Finding, 'id' | 'key' | 'source' | 'formOf' | 'unit'>, source: Finding['source'], formOf?: string): Finding {
     // A form gets its own key, so it is reviewed separately from the marked text.
     const key = formOf
-      ? `${valueKey(found.type, formOf)}\u0000form\u0000${found.value.toLowerCase()}`
-      : valueKey(found.type, found.value)
+      ? `${valueKey(found.type, formOf, found.label)}\u0000form\u0000${found.value.toLowerCase()}`
+      : valueKey(found.type, found.value, found.label)
     const unit = this.itemsById.get(found.item)?.unit ?? ''
     const finding: Finding = { ...found, unit, id: this.nextId++, key, source, ...(formOf ? { formOf } : {}) }
-    this.placeholders.placeholderFor(finding.type, formOf ?? finding.value)
+    this.placeholders.placeholderFor(finding.type, formOf ?? finding.value, finding.label)
     this.list.push(finding)
     const inItem = this.byItem.get(finding.item)
     if (inItem) inItem.splice(this.firstEndingAfter(inItem, finding.start), 0, finding)

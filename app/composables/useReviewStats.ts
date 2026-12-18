@@ -1,5 +1,5 @@
 // The review's counts per type and per decision, for the workspace's filters and charts.
-import { PII_TYPES, type PiiType } from '~~/core/pii-types'
+import { type PiiType, typeOrder } from '~~/core/pii-types'
 import type { ReviewWs } from './useReviewWorkspace'
 
 export type TypeStats = { type: PiiType, values: number, findings: number, pending: number, removed: number, kept: number }
@@ -21,7 +21,7 @@ export function useReviewStats(ws: ReviewWs) {
       }
       stats.set(finding.type, entry)
     }
-    return [...stats.values()].sort((a, b) => b.findings - a.findings || PII_TYPES.indexOf(a.type) - PII_TYPES.indexOf(b.type))
+    return [...stats.values()].sort((a, b) => b.findings - a.findings || typeOrder(a.type) - typeOrder(b.type))
   })
   const totals = computed(() => byType.value.reduce((sum, entry) => ({
     values: sum.values + entry.values,
