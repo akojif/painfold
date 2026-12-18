@@ -145,6 +145,10 @@
         "name": "Company identifiers",
         "summary": "Customer numbers, contract IDs and other identifiers only your company knows, found by patterns you write, as a plain example or a regular expression, and replaced under the pattern's own name."
       },
+      "compare": {
+        "name": "Compare",
+        "summary": "Any two groups of the analyzed texts side by side in the report, two periods or two values of a column, with each theme's count and share on both sides and the difference, counted in code."
+      },
       "engine": {
         "name": "Painfold Engine",
         "summary": "An optional self-hosted service that runs the analysis with a local model, for teams that host Painfold themselves."
