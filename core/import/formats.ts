@@ -20,7 +20,7 @@ export const FORMATS: readonly FileFormatInfo[] = [
   { id: 'csv', kind: 'table', status: 'supported', extensions: ['csv', 'tsv'] },
   { id: 'xlsx', kind: 'table', status: 'supported', extensions: ['xlsx'] },
   { id: 'xls', kind: 'table', status: 'legacy', extensions: ['xls'] },
-  { id: 'docx', kind: 'document', status: 'planned', extensions: ['docx'] },
+  { id: 'docx', kind: 'document', status: 'supported', extensions: ['docx'] },
   { id: 'doc', kind: 'document', status: 'planned', extensions: ['doc'] },
   { id: 'odt', kind: 'document', status: 'planned', extensions: ['odt'] },
   { id: 'rtf', kind: 'document', status: 'planned', extensions: ['rtf'] },

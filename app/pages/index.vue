@@ -9,7 +9,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { number } = useFormat()
 const session = useSession()
-const { table, transcript, open, unitCount, isSample, roles, review, columnsChanged } = session
+const { table, transcript, document, open, unitCount, unitKind, isSample, roles, review, columnsChanged } = session
 const mayDiscard = useDiscardGuard()
 const { confirm } = useConfirm()
 const detection = useDetection()
@@ -50,7 +50,8 @@ watch(table, async (current) => {
   }
 })
 
-const rowCount = computed(() => t(transcript.value ? 'file.turns' : 'file.rows', { n: number(unitCount.value) }, unitCount.value))
+const UNIT_WORDS = { row: 'file.rows', turn: 'file.turns', paragraph: 'file.paragraphs' } as const
+const rowCount = computed(() => t(UNIT_WORDS[unitKind.value], { n: number(unitCount.value) }, unitCount.value))
 
 /** Columns where the rules found personal data, most first, with what happens to each. */
 const personalColumns = computed(() => (columnCounts.value ?? [])
@@ -138,7 +139,7 @@ async function findPersonalData() {
     <input
       ref="input"
       type="file"
-      accept=".csv,.tsv,.txt,.xlsx,.vtt,.srt,text/csv,text/tab-separated-values,text/plain,text/vtt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      accept=".csv,.tsv,.txt,.xlsx,.vtt,.srt,.docx,text/csv,text/tab-separated-values,text/plain,text/vtt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
       class="hidden"
       data-testid="file-input"
       @change="onInputChange"
@@ -221,6 +222,17 @@ async function findPersonalData() {
         @example="onExample"
       />
     </template>
+
+    <!-- A document (#88): nothing to choose; what it carries besides its text is listed, and left out. -->
+    <DocumentSetup
+      v-else-if="document"
+      :detecting="detecting"
+      :failed="detectionFailed"
+      :back-to-review="backToReview"
+      :progress="detecting ? detection.progress.value : undefined"
+      @find="findPersonalData"
+      @choose-another="chooseAnother"
+    />
 
     <!-- A transcript (#87): no columns to choose, only what happens to the speaker labels. -->
     <TranscriptSetup
