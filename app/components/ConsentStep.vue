@@ -16,7 +16,7 @@ const MORE = 100
 const localePath = useLocalePath()
 const { locale } = useI18n()
 const { number, date } = useFormat()
-const { table, review, items, revision } = useSession()
+const { fileName, review, items, revision } = useSession()
 const settings = useAiSettings()
 const nameScan = useNameScan()
 
@@ -124,7 +124,7 @@ function download() {
 
     <template v-else-if="payload && cost">
       <p class="mt-3">
-        {{ $t('consent.count', { n: number(payload.texts.length), file: table?.fileName ?? '' }, payload.texts.length) }}
+        {{ $t('consent.count', { n: number(payload.texts.length), file: fileName }, payload.texts.length) }}
       </p>
       <dl class="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[8rem_minmax(0,1fr)]">
         <dt class="text-fg-muted">
@@ -183,7 +183,7 @@ function download() {
         :open="listOpen"
         focus-on-open
         :title="$t('workspace.analyze.sentTexts')"
-        :sub="$t('consent.count', { n: number(payload.texts.length), file: table?.fileName ?? '' }, payload.texts.length)"
+        :sub="$t('consent.count', { n: number(payload.texts.length), file: fileName }, payload.texts.length)"
         @close="closeList"
       >
         <label

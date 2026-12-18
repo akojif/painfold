@@ -27,7 +27,7 @@ const text = computed(() => sentText.value.get(props.item) ?? '')
     :aria-controls="panel"
     @click="open = !open"
   >
-    {{ place ? $t('review.row', { n: place.number }) : item }}
+    {{ place ? $t('kind' in place && place.kind === 'turn' ? 'review.turn' : 'review.row', { n: place.number }) : item }}
   </button>
   <div
     v-if="open"
