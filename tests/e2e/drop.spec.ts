@@ -75,7 +75,7 @@ test.describe('on the start screen', () => {
   test('anything else says it is not supported, and which files are', async ({ page }) => {
     await page.goto('/')
     await drop(page, 'photo.png', Buffer.from([0x89, 0x50, 0x4E, 0x47]))
-    await expect(toast(page)).toContainText('That file type isn\'t supported. Painfold reads CSV, TSV and Excel (.xlsx) files.')
+    await expect(toast(page)).toContainText('That file type isn\'t supported. Painfold reads CSV, TSV and Excel (.xlsx) files, and transcripts as TXT, VTT or SRT.')
   })
 
   test('choosing a document in the file picker gives the same note', async ({ page }) => {
