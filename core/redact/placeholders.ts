@@ -33,14 +33,26 @@ export function normalizeValue(type: PlaceholderType, value: string): string {
 // Placeholder labels read as plain words where the internal type name does not.
 const LABELS: Partial<Record<PlaceholderType, string>> = { URL: 'LINK', VAT_ID: 'VAT' }
 
-/** The word inside a placeholder, e.g. EMAIL in [EMAIL_3] or LINK for a URL. */
-export function placeholderLabel(type: PlaceholderType): string {
+/**
+ * A custom pattern's name as the word in its placeholder: "Customer number"
+ * becomes CUSTOMER_NUMBER, "Kundennummer" KUNDENNUMMER. Letters with accents
+ * lose them, so the placeholder reads in any export.
+ */
+export function labelWord(label: string): string {
+  const word = label.normalize('NFKD').replace(/\p{M}/gu, '').toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '')
+  return word || 'CUSTOM'
+}
+
+/** The word inside a placeholder, e.g. EMAIL in [EMAIL_3], LINK for a URL, or a custom pattern's name. */
+export function placeholderLabel(type: PlaceholderType, label?: string): string {
+  if (type === 'CUSTOM' && label) return labelWord(label)
   return LABELS[type] ?? type
 }
 
-/** Identifies a value for decisions and placeholders: the same key means the same value. */
-export function valueKey(type: PlaceholderType, value: string): string {
-  return `${type}\u0000${normalizeValue(type, value)}`
+/** Identifies a value for decisions and placeholders: the same key means the same value. A custom pattern's findings are keyed by its name too. */
+export function valueKey(type: PlaceholderType, value: string, label?: string): string {
+  const scope = type === 'CUSTOM' && label ? `${type}\u0000${labelWord(label)}` : type
+  return `${scope}\u0000${normalizeValue(type, value)}`
 }
 
 /**
@@ -50,15 +62,17 @@ export function valueKey(type: PlaceholderType, value: string): string {
  */
 export class PlaceholderMap {
   private readonly byKey = new Map<string, string>()
-  private readonly counts = new Map<PlaceholderType, number>()
+  /** Numbers per type, and per custom pattern's name. */
+  private readonly counts = new Map<string, number>()
 
-  placeholderFor(type: PlaceholderType, value: string): string {
-    const key = valueKey(type, value)
+  placeholderFor(type: PlaceholderType, value: string, label?: string): string {
+    const key = valueKey(type, value, label)
     let placeholder = this.byKey.get(key)
     if (!placeholder) {
-      const next = (this.counts.get(type) ?? 0) + 1
-      this.counts.set(type, next)
-      placeholder = `[${placeholderLabel(type)}_${next}]`
+      const word = placeholderLabel(type, label)
+      const next = (this.counts.get(word) ?? 0) + 1
+      this.counts.set(word, next)
+      placeholder = `[${word}_${next}]`
       this.byKey.set(key, placeholder)
     }
     return placeholder
@@ -75,7 +89,7 @@ export function redact(text: string, detections: readonly Detection[], placehold
   let last = 0
   for (const found of [...detections].sort((a, b) => a.start - b.start)) {
     if (found.start < last) throw new Error('Detections overlap')
-    result += text.slice(last, found.start) + placeholders.placeholderFor(found.type, found.value)
+    result += text.slice(last, found.start) + placeholders.placeholderFor(found.type, found.value, found.label)
     last = found.end
   }
   return result + text.slice(last)

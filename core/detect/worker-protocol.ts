@@ -6,6 +6,8 @@
 // its own, so a download can be cancelled by stopping that worker while the
 // rules keep working.
 import { chunkText, mergeOverlapping } from './chunks.ts'
+import { type CustomPattern, patternDetectors } from './custom.ts'
+import { DETECTORS } from './index.ts'
 import { withNameRules } from './name-cues.ts'
 import { nameDetections, type ModelToken } from './names.ts'
 import { countTypes, detectItems, unitProgress, type ItemCounts, type ItemDetections, type TextItem } from './items.ts'
@@ -16,7 +18,8 @@ import type { Detection } from './types.ts'
 // detect: every finding in the items, for review.
 // survey: only how much personal data each item holds, so a column kept as is
 // can be flagged before anything is reviewed.
-export type DetectRequest = { kind: 'detect' | 'survey', id: number, items: TextItem[] }
+// patterns: the custom patterns the user wrote (core/detect/custom.ts), run with the built-in rules.
+export type DetectRequest = { kind: 'detect' | 'survey', id: number, items: TextItem[], patterns?: CustomPattern[] }
 
 export type DetectResponse
   = | { kind: 'progress', id: number, done: number, total: number }
@@ -51,6 +54,7 @@ const errorMessage = (error: unknown) => (error instanceof Error ? error.message
 export function handleDetectRequest(request: DetectRequest, send: (response: DetectResponse) => void): void {
   try {
     const items = detectItems(request.items, {
+      detectors: [...DETECTORS, ...patternDetectors(request.patterns ?? [])],
       onProgress: (done, total) => send({ kind: 'progress', id: request.id, done, total }),
     })
     if (request.kind === 'survey') send({ kind: 'survey', id: request.id, counts: countTypes(items) })

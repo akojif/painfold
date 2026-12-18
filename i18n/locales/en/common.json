@@ -41,7 +41,8 @@
     "ADDRESS": "street addresses",
     "POSTCODE": "postcodes",
     "NAME": "names",
-    "PLACE": "places"
+    "PLACE": "places",
+    "CUSTOM": "custom patterns"
   },
   "file": {
     "rows": "no rows | 1 row | {n} rows",
@@ -78,7 +79,8 @@
     "ADDRESS": "Street address",
     "POSTCODE": "Postcode",
     "NAME": "Name",
-    "PLACE": "Place"
+    "PLACE": "Place",
+    "CUSTOM": "Custom pattern"
   },
   "typeShort": {
     "EMAIL": "Email",
@@ -93,7 +95,8 @@
     "ADDRESS": "Address",
     "POSTCODE": "Postcode",
     "NAME": "Name",
-    "PLACE": "Place"
+    "PLACE": "Place",
+    "CUSTOM": "Pattern"
   },
   "typeMany": {
     "EMAIL": "Email addresses",
@@ -108,7 +111,8 @@
     "ADDRESS": "Street addresses",
     "POSTCODE": "Postcodes",
     "NAME": "Names",
-    "PLACE": "Places"
+    "PLACE": "Places",
+    "CUSTOM": "Custom patterns"
   },
   "theme": {
     "label": "Theme",
@@ -129,7 +133,8 @@
     "ADDRESS": "addresses",
     "POSTCODE": "postcodes",
     "NAME": "names",
-    "PLACE": "places"
+    "PLACE": "places",
+    "CUSTOM": "custom patterns"
   },
   "typeOneLower": {
     "EMAIL": "email address",
