@@ -19,16 +19,16 @@ test('the roadmap page is prerendered and shows what is released, what is being 
   await page.locator('footer').getByRole('link', { name: 'Roadmap' }).click()
   await expect(page).toHaveURL(/\/roadmap\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
-  await expect(page.getByText('Current version: v0.5.0. 0 in progress, 3 planned, and 3 ideas.')).toBeVisible()
+  await expect(page.getByText('Current version: v0.5.1. 0 in progress, 3 planned, and 3 ideas.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Released/, /^Now/, /^Next/, /^Later/, /^Ideas/])
 
   // The releases, newest first: three shown, the fourth on request.
-  await expect(page.locator('#roadmap-releases > li h3')).toHaveText([/v0\.5\.0\s*Interview transcripts/, /v0\.4\.3\s*Report/, /v0\.4\.1\s*More AI providers/])
-  await expect(page.getByRole('link', { name: 'Release v0.5.0 (opens in a new tab)' })).toHaveAttribute('href', 'https://github.com/akojif/painfold/releases/tag/v0.5.0')
-  const allReleases = page.getByRole('button', { name: 'All releases (8)' })
+  await expect(page.locator('#roadmap-releases > li h3')).toHaveText([/v0\.5\.1\s*Word documents/, /v0\.5\.0\s*Interview transcripts/, /v0\.4\.3\s*Report/])
+  await expect(page.getByRole('link', { name: 'Release v0.5.1 (opens in a new tab)' })).toHaveAttribute('href', 'https://github.com/akojif/painfold/releases/tag/v0.5.1')
+  const allReleases = page.getByRole('button', { name: 'All releases (9)' })
   await expect(allReleases).toHaveAttribute('aria-expanded', 'false')
   await allReleases.click()
-  await expect(page.locator('#roadmap-releases > li h3')).toHaveCount(8)
+  await expect(page.locator('#roadmap-releases > li h3')).toHaveCount(9)
   await page.getByRole('button', { name: 'Show fewer releases' }).click()
 
   // Now carries the current work; Next is empty since the start page was parked (2026-12-01); Later shows its four cards.
@@ -60,7 +60,7 @@ test('the roadmap page is prerendered and shows what is released, what is being 
 
 test('the German roadmap reads in German', async ({ page }) => {
   await page.goto('/de/roadmap/')
-  await expect(page.getByText('Aktuelle Version: v0.5.0. 0 in Arbeit, 3 geplant und 3 Ideen.')).toBeVisible()
+  await expect(page.getByText('Aktuelle Version: v0.5.1. 0 in Arbeit, 3 geplant und 3 Ideen.')).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Veröffentlicht/, /^Jetzt/, /^Als Nächstes/, /^Später/, /^Ideen/])
   await expect(page.getByRole('region', { name: /^Als Nächstes/ }).getByText('Hier ist noch nichts')).toBeVisible()
   await expect(page.getByRole('region', { name: /^Ideen/ }).getByRole('heading', { level: 3 })).toHaveText(['Painfold Engine', 'MCP-Server', 'Neue Startseite'])

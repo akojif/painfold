@@ -134,8 +134,8 @@
         "summary": "Clean transcripts as TXT, VTT or SRT, with speakers replaced consistently and times kept apart; download as text or Markdown."
       },
       "documents": {
-        "name": "DOCX and PDF documents",
-        "summary": "Clean documents, with their metadata, comments and tracked changes removed."
+        "name": "Word documents",
+        "summary": "Clean Word documents (DOCX): the text by paragraph and page, with the properties, comments, tracked changes, headers, footers and images left out and listed in the cleaning report."
       },
       "docker": {
         "name": "Docker image",
@@ -148,6 +148,10 @@
       "mcp": {
         "name": "MCP server",
         "summary": "Painfold as a privacy gate for AI assistants: files are cleaned on your machine before an assistant sees them."
+      },
+      "pdf": {
+        "name": "PDF documents",
+        "summary": "Clean PDF documents with their metadata removed; needs a text-extraction library."
       }
     },
     "summary": "Current version: {version}. {counts}.",
