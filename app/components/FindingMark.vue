@@ -12,9 +12,10 @@ import type { Decision, Finding } from '~~/core/review/review'
 const props = defineProps<{ finding: Finding, decision?: Decision, placeholder: string, selected: boolean, motion?: RemovalMotion }>()
 const emit = defineEmits<{ select: [event: MouseEvent | KeyboardEvent] }>()
 const { t } = useI18n()
+const { name: typeName } = useTypeName()
 
 const label = computed(() => t('review.markLabel', {
-  type: t(`typeOne.${props.finding.type}`),
+  type: typeName(props.finding),
   state: t(`review.state.${props.decision ?? 'pending'}`),
   text: props.decision === 'remove' ? props.placeholder : props.finding.value,
 }))

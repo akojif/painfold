@@ -34,8 +34,13 @@ test.describe('custom patterns on the import step', () => {
 
     await page.getByRole('button', { name: /^Find personal data in/ }).click()
     await expect(page).toHaveURL(/\/review\/$/)
-    // The pattern's matches are findings in the review (shown under the pattern's own name from step 3 on).
+    // The pattern's matches are findings in the review, under the pattern's own name, and the cleaning report counts them by pattern.
     await expect(page.getByText(/Ticket #\d{5}/).first()).toBeVisible()
+    await expect(page.getByText('Ticket number').first()).toBeVisible()
+    await page.getByRole('link', { name: 'Download the cleaned file' }).first().click()
+    await expect(page).toHaveURL(/\/download\/$/)
+    const removedList = page.getByRole('region', { name: /removed/i }).or(page.locator('section').filter({ has: page.locator('#removed-heading') }))
+    await expect(removedList.locator('dl > div').filter({ hasText: 'Ticket number' }).locator('dd')).toHaveText('2')
   })
 
   test('patterns are stored only with "Remember on this device", and read back', async ({ page }) => {

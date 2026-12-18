@@ -78,7 +78,8 @@
       "values": "Values",
       "explain": "Found: the share of values removed as the right kind of data. Correct: the share of findings that really were that kind of data.",
       "generated": "Generated data (a check that nothing broke)",
-      "generatedNote": "Messages built from the same templates as the sample file. The detectors could be tuned to these sentences, so the numbers are high by design: they show that nothing broke."
+      "generatedNote": "Messages built from the same templates as the sample file. The detectors could be tuned to these sentences, so the numbers are high by design: they show that nothing broke.",
+      "custom": "Patterns you write yourself for company identifiers are not measured here: a pattern finds exactly what you wrote, no more and no less."
     },
     "gaps": {
       "heading": "Known gaps",

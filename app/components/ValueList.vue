@@ -7,6 +7,7 @@ const props = defineProps<{ groups: ValueGroup[], warnings: readonly Warning[], 
 const emit = defineEmits<{ select: [id: number], removeType: [type: PiiType], showMore: [type: PiiType], selectWarning: [key: string], removeWarnings: [] }>()
 const { t } = useI18n()
 const { number } = useFormat()
+const { name: typeName } = useTypeName()
 const { review, revision, placeOfUnit } = useSession()
 
 // Read the revision so decisions re-render the list.
@@ -20,7 +21,7 @@ const warningLabel = (warning: Warning) => t('warning.valueLabel', {
   text: warningDecisionFor(warning.key) === 'remove' ? review.value!.placeholderForWarning(warning) : warning.value,
 })
 const label = (entry: ValueEntry) => t('review.valueLabel', {
-  type: t(`typeOne.${entry.type}`),
+  type: typeName(entry.finding),
   state: t(`review.state.${decisionFor(entry.key) ?? 'pending'}`),
   text: decisionFor(entry.key) === 'remove' ? review.value!.placeholderFor(entry.finding) : entry.finding.value,
 })

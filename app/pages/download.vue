@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { removedByType, reportFileName } from '~~/core/export/csv'
+import { removedByKind, reportFileName } from '~~/core/export/csv'
+import type { PiiType } from '~~/core/pii-types'
 import { cleaningReport, reportTimestamp } from '~~/core/export/report'
 import { NAME_MODEL } from '~~/deploy/model'
 
@@ -40,7 +41,9 @@ const { fileName, download } = useCleanedFile()
 // A transcript's replaced speaker labels, by distinct label, for the summary and the report (#87).
 const speakersReplaced = computed(() => (revision.value, transcript.value && speakers.value === 'replace' && review.value ? new Set(review.value.findings.filter(finding => finding.item.startsWith('speaker:') && review.value!.decisionFor(finding.key) !== 'keep').map(finding => finding.value)).size : 0))
 // Largest first, in the summary and in the cleaning report.
-const removed = computed(() => (revision.value, review.value ? [...removedByType(review.value)].sort((a, b) => b[1] - a[1]) : []))
+const removed = computed(() => (revision.value, review.value ? removedByKind(review.value) : []))
+/** A kind's name: a custom pattern's own name, else the type's word. */
+const kindName = (kind: { type: PiiType, label?: string }) => kind.label ?? t(`typeMany.${kind.type}`)
 const notReviewed = computed(() => (revision.value, review.value?.counts().left ?? 0))
 const kept = computed(() => (revision.value, review.value?.findings.filter(finding => review.value?.decisionFor(finding.key) === 'keep').length ?? 0))
 // Warnings for text that could identify someone: kept unless the reviewer removed them.
@@ -89,7 +92,7 @@ function downloadReport() {
       ...(namesChecked.value ? [[t('report.nameModel'), `${NAME_MODEL.original} (${NAME_MODEL.license})`] as [string, string]] : []),
     ],
     removedHeading: t('report.removedHeading'),
-    removed: removed.value.map(([type, count]) => [t(`typeMany.${type}`), number(count)]),
+    removed: removed.value.map(kind => [kindName(kind), number(kind.count)]),
     nothingRemoved: t('report.nothingRemoved'),
     notes,
     limitsHeading: t('report.limitsHeading'),
@@ -212,13 +215,13 @@ function downloadReport() {
           class="mt-2 divide-y divide-line border-y border-line"
         >
           <div
-            v-for="[type, count] in removed"
-            :key="type"
+            v-for="kind in removed"
+            :key="kind.label ? `${kind.type}:${kind.label}` : kind.type"
             class="flex justify-between gap-6 py-2"
           >
-            <dt>{{ $t(`typeMany.${type}`) }}</dt>
+            <dt>{{ kindName(kind) }}</dt>
             <dd class="font-mono tabular-nums">
-              {{ number(count) }}
+              {{ number(kind.count) }}
             </dd>
           </div>
         </dl>

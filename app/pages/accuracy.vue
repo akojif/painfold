@@ -326,6 +326,9 @@ const GITHUB = 'https://github.com/akojif/painfold/blob/main'
       <p class="mt-3 max-w-measure text-xs text-fg-muted">
         {{ $t('accuracy.rules.explain') }}
       </p>
+      <p class="mt-2 max-w-measure text-xs text-fg-muted">
+        {{ $t('accuracy.rules.custom') }}
+      </p>
 
       <details class="group mt-6 border-t border-line pt-4">
         <summary class="focus-ring flex cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-medium [&::-webkit-details-marker]:hidden">
