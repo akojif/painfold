@@ -50,7 +50,8 @@ export function useOpenFile() {
     reading.value = file.name
     try {
       const opened = await openFile(file, { sheetName: options.sheetName })
-      if (opened.kind === 'document') {
+      if (opened.kind === 'planned' || opened.kind === 'document') {
+        // A DOCX is read (#88) but the workspace takes documents in the next step; the other formats are still planned.
         planned()
         return false
       }
