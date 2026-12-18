@@ -171,6 +171,22 @@
         "cards": "Karten"
       },
       "noQuote": "Kein Zitat wortwörtlich gefunden."
+    },
+    "compare": {
+      "title": "Vergleichen",
+      "lead": "Zwei beliebige Gruppen nebeneinander: ein Zeitraum oder ein Wert einer unverändert behaltenen Spalte. Dieselben Regeln wie oben: Eine Gruppe braucht {group} Texte, eine Zahl wird ab {cell} gezeigt.",
+      "sideA": "A",
+      "sideB": "B",
+      "periods": "Zeiträume",
+      "other": "Andere Werte von {column}",
+      "groupName": "{value} ({column})",
+      "sides": "{a}, {na} Texte, gegenüber {b}, {nb} Texte.",
+      "caption": "Themen in {a} und in {b}: eine Zeile pro Thema, mit Anzahl und Anteil der Texte jeder Seite und der Differenz der Anteile.",
+      "difference": "Differenz der Anteile",
+      "noDifference": "auf einer Seite kein Anteil",
+      "note": "Die Differenz ist der Anteil von B minus dem von A. Ein Thema mit weniger als {cell} Texten auf einer Seite hat dort keinen Anteil, also keine Differenz. Differenzen, die kleiner sind als der Fehler der Analyse selbst, sind keine Erkenntnisse.",
+      "same": "Wählen Sie zwei verschiedene Gruppen zum Vergleichen.",
+      "hiddenThemes": "{n} Thema hat auf beiden Seiten weniger als {cell} Texte und wird nicht gezeigt. | {n} Themen haben auf beiden Seiten weniger als {cell} Texte und werden nicht gezeigt."
     }
   }
 }

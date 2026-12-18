@@ -1,3 +1,5 @@
+import { compare, compareOptions } from '~~/core/ai/compare'
+import { decodeSide, useCompareSides } from '~/composables/useCompareSides'
 import { exportFileNames, markdownReport, themesCsv, type ExportItem, type MarkdownText } from '~~/core/ai/export'
 import { KINDS } from '~~/core/ai/merge'
 import { ANTHROPIC_MODELS } from '~~/core/ai/providers'
@@ -16,6 +18,7 @@ import { useReportContexts } from './useReportContexts'
  */
 export function useReportExport() {
   const { t } = useI18n()
+  const sides = useCompareSides()
   const { number, percent, decimal, date } = useFormat()
   const tagging = useTagging()
   const session = useSession()
@@ -84,6 +87,15 @@ export function useReportExport() {
         hidden: t('results.segments.hidden', { n: '{n}', group: '{group}' }, 2),
         disclosure: t('results.segments.disclosure', { cell: '{cell}' }),
       },
+      compare: {
+        title: t('results.compare.title'),
+        lead: t('results.compare.lead', { group: '{group}', cell: '{cell}' }),
+        sides: t('results.compare.sides', { a: '{a}', na: '{na}', b: '{b}', nb: '{nb}' }),
+        difference: t('results.compare.difference'),
+        noDifference: t('results.compare.noDifference'),
+        hiddenThemes: t('results.compare.hiddenThemes', { n: '{n}', cell: '{cell}' }, 2),
+        note: t('results.compare.note', { cell: '{cell}' }),
+      },
       trends: {
         title: t('results.trends.title'),
         lead: t('results.trends.leadMonth', { column: '{column}', group: '{group}' }),
@@ -138,6 +150,12 @@ export function useReportExport() {
     const dated = dateColumn(list)
     const trendData = dated ? trend(list, dated.column, themeItems.slice(0, TREND_THEMES)) : undefined
     const grown = trendData ? growing(themeItems, trendData.periods) : []
+    // The comparison as chosen in the report's Compare section, if two sides are set.
+    const specA = decodeSide(sides.sideA.value)
+    const specB = decodeSide(sides.sideB.value)
+    const comparison = specA && specB ? compare(specA, specB, list, themeItems) : undefined
+    const unit = compareOptions(list, themeItems).unit
+    const compared = comparison ? { comparison, names: [sides.sideName(comparison.a, unit), sides.sideName(comparison.b, unit)] as [string, string] } : undefined
     const report = reportOf(themes)
     const exported = items()
     const rowOf = new Map(exported.map(item => [item.item, item.row]))
@@ -147,6 +165,7 @@ export function useReportExport() {
       themes,
       segments,
       trend: trendData,
+      compare: compared,
       findings: summaryOf(report, grown),
       opportunities: opportunitiesOf(report),
       growing: grown,

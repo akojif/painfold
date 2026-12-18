@@ -1,3 +1,4 @@
+import { compare } from '../../core/ai/compare'
 import { describe, expect, it } from 'vitest'
 import { attributeColumns, exportFileNames, leakedIntoExport, markdownReport, themesCsv, type CsvText, type ExportItem, type MarkdownText } from '../../core/ai/export'
 import { segment, trend, growing } from '../../core/ai/segments'
@@ -31,6 +32,7 @@ const mdText: MarkdownText = {
   noQuote: 'No quote was found word for word.',
   segments: { title: 'Segments', lead: 'Groups from {group} texts; cells from {cell}.', by: 'By {column}', overall: 'All texts', other: 'Other ({n} values)', fewer: 'fewer than {n}', withoutValue: '{n} texts have no value.', hidden: '{n} texts in groups under {group} are not shown.', disclosure: 'Counts under {cell} can sometimes be inferred, never the texts.' },
   trends: { title: 'Over time', lead: 'By period from {column}; periods from {group} texts.', period: 'Period', tooFew: 'fewer than {n} texts', growing: 'New or growing', growingNone: 'Nothing grew (themes from {cell} texts).', change: '{before} to {after} texts', isNew: 'new', noForecast: 'Never a forecast.' },
+  compare: { title: 'Compare', lead: 'Two groups side by side; groups from {group} texts, cells from {cell}.', sides: '{a}, {na} texts, against {b}, {nb} texts.', difference: 'Difference in share', noDifference: 'no share on one side', hiddenThemes: '{n} themes under {cell} on both sides are not shown.', note: 'B minus A; nothing under {cell} texts.' },
   summary: { title: 'Three findings', lead: 'Chosen by the counts.', topPain: 'The most frequent pain: “{name}”, in {n} of {total} texts ({share}).', topJob: 'Top job: “{name}”, {n} texts ({share}).', topGain: 'Top gain: “{name}”, {n} texts ({share}).', growing: 'Growing: “{name}” from {before} to {after}.', isNew: 'New: “{name}”, {after} texts.' },
   opportunities: { title: 'Opportunities', lead: 'Suggestions from the counts.', question: { pains: 'How might we take away “{name}”?', gains: 'How might we give customers “{name}”?' }, basis: '{n} texts ({share}), {intensity}', next: 'Suggested next step', step: { investigate: 'Investigate', quickFix: 'Quick fix', roadmap: 'Roadmap candidate' }, why: { investigate: 'Ask first.', quickFix: 'Small change.', roadmap: 'Worth a place.' }, none: 'No pain or gain has enough texts yet.' },
   privacy: { title: 'Privacy report', lines: ['2 email addresses removed.', 'Only cleaned text was sent, to Anthropic.'] },
@@ -91,11 +93,25 @@ describe('the Markdown report', () => {
     opportunities: opportunitiesOf(reportOf(themes)),
     segments: [segment([...contexts, ...many], 'channel', themeItems)],
     trend: trendData,
+    compare: { comparison: compare({ kind: 'segment', column: 'channel', value: 'Email' }, { kind: 'segment', column: 'channel', value: 'Chat' }, [...contexts, ...many], themeItems)!, names: ['Email (channel)', 'Chat (channel)'] },
     growing: growing(themeItems, trendData.periods),
     trendThemes: strong.slice(0, 2),
     rowOf: item => texts.find(text => text.item === item)?.row,
     format,
   }, mdText)
+
+  it('carries the Compare section with the two sides, their counts and the difference per theme', () => {
+    const start = report.indexOf('## Compare')
+    expect(start).toBeGreaterThan(0)
+    const section = report.slice(start, report.indexOf('## Privacy report'))
+    expect(section).toContain('Two groups side by side; groups from 10 texts, cells from 5.')
+    expect(section).toContain('Email (channel), 14 texts, against Chat (channel), 13 texts.')
+    expect(section).toContain('| Theme | Email (channel) (14) | Chat (channel) (13) | Difference in share |')
+    // The invented themes have no texts in these groups: every theme is under 5 on both sides, so the table holds no row and the count says so.
+    expect(section).not.toMatch(/\| fewer than 5 \|/)
+    expect(section).toContain('3 themes under 5 on both sides are not shown.')
+    expect(section).toContain('B minus A; nothing under 5 texts.')
+  })
 
   it('reads top down: title, lead, the kinds with their tables, quotes with their rows, and the few-text themes as a list', () => {
     expect(report.startsWith('# What customers said\n\n4 texts analyzed with Claude Haiku 5.5 on 2026-11-30.\n\nA text can appear under several themes.\n\n## Jobs\n')).toBe(true)

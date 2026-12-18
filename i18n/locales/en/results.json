@@ -171,6 +171,22 @@
         "cards": "Cards"
       },
       "noQuote": "No quote found word for word."
+    },
+    "compare": {
+      "title": "Compare",
+      "lead": "Any two groups side by side: a period, or a value of a column kept as is. The same rules as above: a group needs {group} texts, a count is shown from {cell}.",
+      "sideA": "A",
+      "sideB": "B",
+      "periods": "Periods",
+      "other": "Other values of {column}",
+      "groupName": "{value} ({column})",
+      "sides": "{a}, {na} texts, against {b}, {nb} texts.",
+      "caption": "Themes in {a} and in {b}: one row per theme, with the count and the share of each side's texts and the difference in share.",
+      "difference": "Difference in share",
+      "noDifference": "no share on one side",
+      "note": "The difference is B's share minus A's. A theme with fewer than {cell} texts on one side has no share there, so no difference. Differences smaller than the analysis' own error are not findings.",
+      "same": "Choose two different groups to compare.",
+      "hiddenThemes": "{n} theme has fewer than {cell} texts on both sides and is not shown. | {n} themes have fewer than {cell} texts on both sides and are not shown."
     }
   }
 }
