@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// The website's home page (Francis's design of 2026-12-19, "Painfold website —
-// final design"). The app itself lives at /app. Every number here comes from
-// the stored evaluation results or the demo's stored run; the tour's ticket is
-// invented and says so.
+// The website's home page, built from the Home board of Francis's design of
+// 2026-12-19 ("Painfold website — final design"), section by section. The app
+// itself lives at /app. Every number here comes from the stored evaluation
+// results or the demo's stored run; the tour's ticket is invented and says so.
 import { reportOf } from '~~/core/ai/results'
 import type { Theme } from '~~/core/ai/themes'
 
@@ -13,7 +13,7 @@ const { number, percent } = useFormat()
 useHead({ title: () => t('home.title') })
 const facts = useSiteFacts()
 
-// The tour: five steps over one invented ticket. Entrances are short and off under reduced motion (main.css).
+// The tour: five steps over one invented ticket. Entrances are the design's and off under reduced motion (main.css).
 const STEPS = ['find', 'review', 'download', 'analyze', 'report'] as const
 /** One class per step: the policy blocks inline styles, so the pill slides by class. */
 const PILL_OFFSETS = ['translate-x-0', 'translate-x-[100%]', 'translate-x-[200%]', 'translate-x-[300%]', 'translate-x-[400%]'] as const
@@ -30,6 +30,7 @@ const raw = [
 const rows = ['import', 'find', 'review', 'download', 'analyze', 'report'] as const
 /** The provider host the walkthrough shows for the analysis request; the real panel shows the host the person chose. */
 const host = 'api.anthropic.com/v1/messages'
+const arrow = '→'
 const rowOn = (row: typeof rows[number]) => row === current.value
 
 // The profile: the demo's stored run on the sample (200 invented tickets), replayed in the browser with no request, the strongest job, pain and gain.
@@ -65,7 +66,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
       id="top"
       class="relative mx-auto max-w-[1240px] px-6 pt-[clamp(48px,7vw,96px)] pb-14 text-center"
     >
-      <p class="mb-[22px] font-mono text-[13px] tracking-[0.06em] text-accent">
+      <p class="mb-[22px] font-mono text-[13px] tracking-[0.06em] text-link">
         {{ $t('home.eyebrow') }}
       </p>
       <h1 class="mx-auto max-w-[980px] text-[clamp(46px,6.8vw,92px)] leading-[0.98] font-semibold tracking-[-0.045em]">
@@ -88,14 +89,14 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
       </i18n-t>
       <div class="mt-[34px] flex flex-wrap justify-center gap-3">
         <NuxtLink
-          :to="localePath('/app')"
-          class="focus-ring press inline-flex min-h-[50px] items-center rounded-[14px] bg-brand px-[22px] text-md font-semibold text-on-brand hover:opacity-90"
+          :to="localePath('/demo')"
+          class="lift focus-ring inline-flex min-h-[50px] items-center gap-2 rounded-[14px] bg-brand px-[22px] text-md font-semibold text-on-brand"
         >
           {{ $t('home.demo') }}
         </NuxtLink>
         <NuxtLink
           :to="localePath('/app')"
-          class="glass focus-ring press inline-flex min-h-[50px] items-center rounded-[14px] px-[22px] text-md font-semibold text-fg"
+          class="glass lift focus-ring inline-flex min-h-[50px] items-center gap-2 rounded-[14px] px-[22px] text-md font-semibold text-fg"
         >
           {{ $t('home.clean') }}
         </NuxtLink>
@@ -130,7 +131,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           role="tab"
           type="button"
           :aria-selected="index === step"
-          class="focus-ring press relative flex min-h-12 items-center justify-center gap-2.5 rounded-xl px-2 text-[15px]"
+          class="press-site focus-ring relative flex min-h-12 items-center justify-center gap-2.5 rounded-xl border border-transparent px-[18px] text-[15px] transition-colors duration-300"
           :class="index === step ? 'font-semibold text-on-brand' : 'font-medium text-fg-muted'"
           @click="step = index"
         >
@@ -139,13 +140,14 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
       </div>
       <div class="glass overflow-hidden">
         <div class="flex flex-wrap">
-          <div class="min-w-0 flex-[3_1_560px] border-r border-line p-8">
+          <div class="glass-line min-w-0 flex-[3_1_560px] border-r p-8">
             <p class="mb-3.5 font-mono text-xs text-fg-muted">
               {{ $t('home.tour.panelHead') }}
             </p>
             <p
               :key="step === 0 ? 'raw' : 'clean'"
-              class="enter text-[clamp(18px,1.8vw,22px)] leading-[1.7]"
+              class="text-[clamp(18px,1.8vw,22px)] leading-[1.7]"
+              :class="step === 0 ? 'mark-in enter' : 'clean-pop'"
               lang="de"
             >
               <template
@@ -157,11 +159,11 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
                 </template>
                 <span
                   v-else-if="step === 0"
-                  class="rounded-xs bg-pending px-0.5 text-on-pending shadow-[inset_0_-2px_var(--color-pending-line)]"
+                  class="pii rounded-xs bg-pending px-0.5 text-on-pending shadow-[inset_0_-2px_var(--color-pending-line)]"
                 >{{ part.pii }}</span>
                 <span
                   v-else
-                  class="rounded-[5px] bg-token px-1.5 font-mono text-[0.84em] text-on-token"
+                  class="tok rounded-[5px] bg-token px-1.5 font-mono text-[0.84em] text-on-token"
                 >{{ part.token }}</span>
               </template>
             </p>
@@ -169,12 +171,12 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
               v-if="step >= 3"
               class="stagger mt-[18px] flex flex-wrap gap-2"
             >
-              <span class="inline-flex items-center rounded-lg border border-pains px-2.5 py-1.5 text-[13px] font-medium text-pains">{{ $t('home.tour.tags.pain') }}</span>
-              <span class="inline-flex items-center rounded-lg border border-jobs px-2.5 py-1.5 text-[13px] font-medium text-jobs">{{ $t('home.tour.tags.job') }}</span>
-              <span class="inline-flex items-center rounded-lg border border-line px-2.5 py-1.5 text-[13px] font-medium text-fg-muted">{{ $t('home.tour.tags.type') }}</span>
-              <span class="inline-flex items-center rounded-lg border border-line px-2.5 py-1.5 text-[13px] font-medium text-fg-muted">{{ $t('home.tour.tags.sentiment') }}</span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-pains px-2.5 py-1.5 text-[13px] font-medium text-pains">{{ $t('home.tour.tags.pain') }}</span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-jobs px-2.5 py-1.5 text-[13px] font-medium text-jobs">{{ $t('home.tour.tags.job') }}</span>
+              <span class="glass-line inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-fg-muted">{{ $t('home.tour.tags.type') }}</span>
+              <span class="glass-line inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-fg-muted">{{ $t('home.tour.tags.sentiment') }}</span>
             </div>
-            <div class="mt-6 border-t border-line pt-5">
+            <div class="glass-line mt-6 border-t pt-5">
               <div
                 :key="current"
                 class="enter"
@@ -188,7 +190,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
               </div>
               <button
                 type="button"
-                class="focus-ring press mt-[18px] min-h-[46px] rounded-xl bg-brand px-5 text-[15px] font-semibold text-on-brand hover:opacity-90"
+                class="press-site focus-ring mt-[18px] min-h-[46px] rounded-xl bg-brand px-5 text-[15px] font-semibold text-on-brand"
                 @click="step = (step + 1) % 5"
               >
                 {{ nextLabel }}
@@ -201,8 +203,8 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
             </div>
             <div class="flex min-h-[200px] flex-1 flex-col justify-center px-[18px] py-7 text-center">
               <template v-if="sent">
-                <div class="enter rounded-[10px] border border-brand p-3.5 text-left font-mono text-[13px] leading-[1.8]">
-                  <div class="text-accent">
+                <div class="drop rounded-[10px] border border-brand p-3.5 text-left font-mono text-[13px] leading-[1.8] shadow-[0_10px_30px_-16px_var(--color-brand)]">
+                  <div class="text-link">
                     {{ $t('home.tour.request') }}
                   </div>
                   <div>{{ host }}</div>
@@ -229,18 +231,15 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           </div>
         </div>
       </div>
-      <p class="mt-3 text-center font-mono text-xs text-fg-muted">
-        {{ $t('home.tour.walkthrough') }}
-      </p>
     </section>
 
     <section
       id="profile"
-      class="relative scroll-mt-6 border-t border-line"
+      class="glass-line relative scroll-mt-6 border-t"
       :aria-label="$t('site.nav.profile')"
     >
       <div class="mx-auto max-w-[1180px] px-6 py-[104px] text-center">
-        <p class="font-mono text-xs tracking-[0.06em] text-accent">
+        <p class="font-mono text-xs tracking-[0.06em] text-link">
           {{ $t('home.profile.eyebrow') }}
         </p>
         <h2 class="mx-auto mt-3 max-w-[760px] text-[clamp(36px,4.6vw,58px)] leading-none font-semibold tracking-[-0.045em]">
@@ -258,7 +257,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
               v-for="(entry, index) in profile"
               :key="entry.kind"
               class="flex flex-col gap-3.5 px-7 py-8"
-              :class="index < profile.length - 1 ? 'border-r border-line' : ''"
+              :class="index < profile.length - 1 ? 'glass-line border-r' : ''"
             >
               <p class="flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-fg-muted">
                 <span
@@ -286,24 +285,24 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           >
             {{ $t('home.profile.loading') }}
           </p>
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line bg-surface px-7 py-5">
+          <div class="glass-line flex flex-wrap items-center gap-x-5 gap-y-3 border-t bg-surface px-7 py-5">
             <span
               v-if="quote"
               class="text-[17px]"
             ><q><PlaceholderText :text="quote" /></q></span>
-            <span class="font-mono text-xs text-accent">{{ $t('home.profile.verified') }}</span>
+            <span class="font-mono text-xs text-link">{{ $t('home.profile.verified') }}</span>
             <span class="flex-1" />
             <span class="font-mono text-xs text-fg-muted">{{ $t('home.profile.demoNote', { n: number(analyzed || 200) }) }}</span>
           </div>
         </div>
         <div class="mt-6 flex flex-wrap justify-center gap-2.5 font-mono text-[13px]">
-          <span class="inline-flex items-center rounded-lg border border-line px-2.5 py-1.5">{{ $t('home.profile.tags.findings') }}</span>
-          <span class="inline-flex items-center rounded-lg border border-line px-2.5 py-1.5">{{ $t('home.profile.tags.segments') }}</span>
-          <span class="inline-flex items-center rounded-lg border border-line px-2.5 py-1.5">{{ $t('home.profile.tags.hmw') }}</span>
+          <span class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.findings') }}</span>
+          <span class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.segments') }}</span>
+          <span class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.hmw') }}</span>
           <NuxtLink
             v-if="facts.painsFound !== undefined && facts.gainsFound !== undefined"
             :to="localePath('/accuracy')"
-            class="focus-ring press inline-flex items-center rounded-lg border border-line px-2.5 py-1.5 text-fg hover:border-line-strong"
+            class="glass-line focus-ring inline-flex items-center rounded-lg border px-2.5 py-1.5 font-medium text-fg"
           >
             {{ $t('home.profile.tags.measured', { pains: percent(facts.painsFound), gains: percent(facts.gainsFound) }) }}
           </NuxtLink>
@@ -343,8 +342,8 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
             <tr
               v-for="row in rows"
               :key="row"
-              class="border-t border-line"
-              :class="rowOn(row) ? 'bg-accent-soft/40' : ''"
+              class="glass-line border-t"
+              :class="rowOn(row) ? 'row-on' : ''"
             >
               <td class="px-5 py-4 font-semibold">
                 {{ $t(`home.privacy.rows.${row}.step`) }}
@@ -394,13 +393,13 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
       id="selfhost"
       class="relative mx-auto max-w-[1180px] scroll-mt-6 px-6 pb-28"
     >
-      <a
-        href="https://github.com/akojif/painfold/blob/main/docs/development.md#self-hosting-with-docker"
-        class="glass focus-ring press flex flex-wrap items-center gap-[18px] rounded-[18px] px-6 py-5 text-fg"
+      <NuxtLink
+        :to="localePath('/self-host')"
+        class="glass hint focus-ring flex flex-wrap items-center gap-[18px] rounded-[18px] px-6 py-5 text-fg"
       >
         <span
           aria-hidden="true"
-          class="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-surface"
+          class="glass-line grid size-11 shrink-0 place-items-center rounded-xl border bg-surface"
         >
           <svg
             viewBox="0 0 24 24"
@@ -413,9 +412,12 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           <b class="block text-[17px] font-semibold">{{ $t('home.selfHost.h') }}</b>
           <span class="mt-0.5 block text-[15px] text-fg-muted">{{ $t('home.selfHost.p') }}</span>
         </span>
-        <span class="rounded-lg border border-line px-2.5 py-1.5 font-mono text-[13px] text-fg-muted">{{ $t('home.selfHost.command') }}</span>
-        <span class="inline-flex items-center gap-1.5 text-[15px] font-semibold">{{ $t('home.selfHost.link') }}</span>
-      </a>
+        <span class="glass-line rounded-lg border px-2.5 py-1.5 font-mono text-[13px] text-fg-muted">{{ $t('home.selfHost.command') }}</span>
+        <span class="inline-flex items-center gap-1.5 text-[15px] font-semibold">{{ $t('home.selfHost.link') }} <span
+          class="hint-arrow"
+          aria-hidden="true"
+        >{{ arrow }}</span></span>
+      </NuxtLink>
     </section>
   </div>
 </template>

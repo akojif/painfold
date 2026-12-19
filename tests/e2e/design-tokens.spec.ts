@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { expect, test } from './fixtures'
+import { expect, openSample, test } from './fixtures'
 
 // The fonts and the page colours are read from the stylesheet and the documented
 // palette (docs/design/palette.md), so a design change lands in those two places
@@ -49,15 +49,20 @@ for (const scheme of ['light', 'dark'] as const) {
   })
 }
 
-test('the theme toggle overrides the system and is remembered', async ({ page }) => {
+// The website's header has one button that flips the theme (the design of 2026-12-19); the workspace keeps System, Light and Dark.
+test('the theme button overrides the system and is remembered; the workspace\'s System forgets it', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/')
-  await page.getByRole('button', { name: 'Dark' }).click()
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
   const body = page.locator('body')
   await expect(body).toHaveCSS('background-color', documented('canvas', 'dark'))
   await page.reload()
   await expect(body).toHaveCSS('background-color', documented('canvas', 'dark'))
-  await expect(page.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Switch to light mode' }).click()
+  await expect(body).toHaveCSS('background-color', documented('canvas', 'light'))
+  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ 'painfold-theme': 'light' })
+  await page.goto('/app/')
+  await openSample(page)
   await page.getByRole('button', { name: 'System' }).click()
   await expect(body).toHaveCSS('background-color', documented('canvas', 'light'))
   expect(await page.evaluate(() => localStorage.length)).toBe(0)

@@ -66,8 +66,7 @@
       "counter": {
         "none": "0 Anfragen · 0 B",
         "sent": "1 Anfrage · 3,1 kB"
-      },
-      "walkthrough": "Eine Tour mit einem erfundenen Ticket; die gezeigte Anfrage ist das, was die Netzwerkanzeige der App beim Analysieren einer Zeile meldet."
+      }
     },
     "profile": {
       "eyebrow": "WAS SIE BEKOMMEN",
@@ -151,7 +150,11 @@
       "h": "Lieber auf eigenen Servern?",
       "p": "Painfold gibt es auch als ein Docker-Image, das offline läuft.",
       "command": "docker run … painfold",
-      "link": "Anleitung zum Selbst-Hosten →"
+      "link": "Anleitung zum Selbsthosten"
+    },
+    "demoPage": {
+      "title": "Painfold: der Demo-Bericht",
+      "loading": "Der Demo-Bericht wird geladen …"
     }
   }
 }

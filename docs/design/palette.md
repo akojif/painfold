@@ -5,10 +5,11 @@ is the source the token tests check the stylesheet against
 (`tests/unit/design-tokens.test.ts`, `tests/e2e/design-tokens.spec.ts`): a
 colour changes here and in `app/assets/css/main.css` together, in one pull
 request, with the reason in the changelog. The values of 2026-12-19 come from
-Francis's website design ("Painfold website — final design"): the page colours,
-the one brand green #0D8254 and the jobs blue as designed; the pains, gains and
-accent values are the nearest ones that pass the contrast and colour-blindness
-checks (see design.md, "Colour"). The roles are explained in design.md.
+Francis's website design ("Painfold website — final design") and follow it
+exactly: the page colours, the one brand green #0D8254, the jobs blue, the pains
+orange, the gains green (the brand green in dark), the found mark's orange and
+the link colour; the accent greens are the ones that read as text on the page
+(see design.md, "Colour"). The roles are explained in design.md.
 
 | Role | Light | Dark |
 | --- | --- | --- |
@@ -27,14 +28,14 @@ checks (see design.md, "Colour"). The roles are explained in design.md.
 | on-danger | #FFFFFF | #0B0D10 |
 | chart-bar | #4A525C | #A9B1BA |
 | chart-track | #E3E7EC | #1E232A |
-| pending | #FCE7B0 | #4A3A14 |
-| pending-line | #B45309 | #F5B841 |
+| pending | #FFE3D8 | #372320 |
+| pending-line | #D9541E | #FF8A65 |
 | on-pending | #0B0D10 | #ECEEF0 |
 | token | #0D8254 | #0D8254 |
 | on-token | #FFFFFF | #FFFFFF |
 | jobs | #1D4ED8 | #8FB8FF |
-| pains | #881F58 | #E0629F |
-| gains | #16522B | #6CA93C |
+| pains | #C2410C | #FF8A65 |
+| gains | #0C794E | #0D8254 |
 | band | #0B0D10 | #F4F6F8 |
 | on-band | #ECEEF0 | #0B0D10 |
 | band-muted | #A9B1BA | #4A525C |
@@ -51,3 +52,4 @@ checks (see design.md, "Colour"). The roles are explained in design.md.
 | on-soft | #0B0D10 | #0B0D10 |
 | brand | #0D8254 | #0D8254 |
 | on-brand | #FFFFFF | #FFFFFF |
+| link | #0C794E | #ECEEF0 |

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// The website's footer (the design of 2026-12-19): the mark and the tagline,
-// the bytes pill, three columns of links, the bottom line, and the giant
-// clipped wordmark. The imprint and self-host links arrive with their pages.
+// The website's footer, from Francis's design of 2026-12-19: the mark and the
+// tagline, the bytes pill, three columns of links, the bottom line with the
+// language switch, and the giant clipped wordmark.
 /** The wordmark is lowercase by design and the same in every language; the arrow marks links that leave the site. */
 const brand = 'painfold'
 const arrow = '↗'
@@ -17,11 +17,14 @@ const columns = computed(() => [
   { heading: t('site.footer.product'), links: [
     { href: section('tour'), label: t('site.nav.tour') },
     { href: section('profile'), label: t('site.nav.profile') },
+    { href: localePath('/demo'), label: t('site.footer.demo') },
     { href: localePath('/roadmap'), label: t('site.nav.roadmap') },
   ] },
   { heading: t('site.footer.trust'), links: [
     { href: section('privacy'), label: t('site.footer.leaves') },
     { href: localePath('/accuracy'), label: t('site.footer.accuracy') },
+    { href: localePath('/self-host'), label: t('site.nav.selfHost') },
+    { href: localePath('/imprint'), label: t('site.footer.imprint') },
   ] },
   { heading: t('site.footer.openSource'), external: true, links: [
     { href: 'https://github.com/akojif/painfold', label: 'GitHub' },
@@ -35,7 +38,7 @@ const bytes = computed(() => t('site.footer.sent', { n: number(sentBytes.value) 
 
 <template>
   <footer
-    class="relative border-t border-line bg-surface"
+    class="glass-line relative border-t bg-surface"
     data-toast-avoid
   >
     <div class="mx-auto max-w-[1240px] px-6 pt-[72px] pb-8">
@@ -43,7 +46,7 @@ const bytes = computed(() => t('site.footer.sent', { n: number(sentBytes.value) 
         <div class="max-w-[380px] min-w-0 flex-[1_1_300px]">
           <a
             :href="home"
-            class="focus-ring press inline-flex items-center gap-3 rounded-md text-[22px] font-bold tracking-[-0.03em] text-fg"
+            class="focus-ring inline-flex items-center gap-3 rounded-md text-[22px] font-bold tracking-[-0.03em] text-fg"
             :aria-label="$t('site.home')"
           >
             <SiteBrandMark :size="32" />
@@ -52,7 +55,7 @@ const bytes = computed(() => t('site.footer.sent', { n: number(sentBytes.value) 
           <p class="mt-3 mb-[18px] text-[15px] leading-[1.6] text-fg-muted">
             {{ $t('site.footer.tagline') }}
           </p>
-          <span class="inline-flex items-center gap-2 rounded-full border border-line px-3 py-[7px] font-mono text-xs text-fg-muted">
+          <span class="glass-line inline-flex items-center gap-2 rounded-full border px-3 py-[7px] font-mono text-xs text-fg-muted">
             <span
               aria-hidden="true"
               class="size-[7px] rounded-full bg-brand"
@@ -86,10 +89,10 @@ const bytes = computed(() => t('site.footer.sent', { n: number(sentBytes.value) 
           </div>
         </nav>
       </div>
-      <div class="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-line pt-5 font-mono text-xs text-fg-muted">
+      <div class="glass-line mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t pt-5 font-mono text-xs text-fg-muted">
         <span>{{ $t('site.footer.copyright') }}</span>
         <span>{{ $t('site.footer.notAdvice') }}</span>
-        <span><LanguageToggle plain /></span>
+        <LanguageToggle plain />
       </div>
     </div>
     <div

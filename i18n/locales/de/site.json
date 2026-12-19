@@ -25,7 +25,12 @@
       "issue": "Problem melden",
       "licence": "MIT-Lizenz",
       "copyright": "© 2026 Painfold · MIT · von einer Person gemacht",
-      "notAdvice": "Keine Rechtsberatung. Macht eine Verarbeitung nicht von selbst DSGVO-konform."
+      "notAdvice": "Keine Rechtsberatung. Macht eine Verarbeitung nicht von selbst DSGVO-konform.",
+      "demo": "Demo-Bericht"
+    },
+    "theme": {
+      "toLight": "Zum hellen Modus wechseln",
+      "toDark": "Zum dunklen Modus wechseln"
     }
   }
 }

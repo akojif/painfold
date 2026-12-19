@@ -1,16 +1,5 @@
 import { expect, openSample, test } from './fixtures'
 
-test('the footer credits the author in a new tab, announced as one, without a heart or emoji', async ({ page }) => {
-  await page.goto('/')
-  const footer = page.locator('footer')
-  await expect(footer.getByText('Built by')).toHaveText('Built by Francis Akoji (opens in a new tab)')
-  const link = footer.getByRole('link', { name: 'Francis Akoji (opens in a new tab)' })
-  await expect(link).toHaveAttribute('href', 'https://francisakoji.com')
-  await expect(link).toHaveAttribute('target', '_blank')
-  await expect(link).toHaveAttribute('rel', 'noopener')
-  expect(await footer.innerText()).not.toMatch(/\p{Extended_Pictographic}/u)
-})
-
 test('the roadmap page is prerendered and shows what is released, what is being built and what comes after', async ({ page, request }) => {
   const html = await (await request.get('/roadmap/')).text()
   expect(html).toContain('What is released, what is being built, and what comes after.')

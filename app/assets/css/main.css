@@ -64,14 +64,14 @@
   --pf-light-on-danger: #FFFFFF;
   --pf-light-chart-bar: #4A525C;       /* charts: a magnitude bar in one neutral hue */
   --pf-light-chart-track: #E3E7EC;     /* charts: the track behind a bar */
-  --pf-light-pending: #FCE7B0;         /* amber: personal data found, waiting for review */
-  --pf-light-pending-line: #B45309;    /* its underline and mark, so colour is not the only cue */
+  --pf-light-pending: #FFE3D8;         /* amber: personal data found, waiting for review */
+  --pf-light-pending-line: #D9541E;    /* its underline and mark, so colour is not the only cue */
   --pf-light-on-pending: #0B0D10;
   --pf-light-token: #0D8254;           /* placeholder chips such as [EMAIL_1]: teal means cleaned, in both themes (darker on paper for 3:1) */
   --pf-light-on-token: #FFFFFF;
   --pf-light-jobs: #1D4ED8;            /* category colours (docs/design.md): jobs, pains and gains, always with a label */
-  --pf-light-pains: #881F58;
-  --pf-light-gains: #16522B;
+  --pf-light-pains: #C2410C;
+  --pf-light-gains: #0C794E;
   --pf-light-band: #0B0D10;            /* the contrasting band of the public pages: ink on paper, paper on ink */
   --pf-light-on-band: #ECEEF0;         /* text on the band */
   --pf-light-band-muted: #A9B1BA;      /* secondary text on the band */
@@ -88,6 +88,7 @@
   --pf-light-on-soft: #0B0D10;         /* text on the pastel fills */
   --pf-light-brand: #0D8254;           /* the one green of the website (2026-12-19): button fills, the mark's fold, the cleaned chips; white text on it */
   --pf-light-on-brand: #FFFFFF;
+  --pf-light-link: #0C794E;
 
   --pf-dark-canvas: #0B0D10;
   --pf-dark-surface: #111419;
@@ -104,14 +105,14 @@
   --pf-dark-on-danger: #0B0D10;
   --pf-dark-chart-bar: #A9B1BA;
   --pf-dark-chart-track: #1E232A;
-  --pf-dark-pending: #4A3A14;
-  --pf-dark-pending-line: #F5B841;
+  --pf-dark-pending: #372320;
+  --pf-dark-pending-line: #FF8A65;
   --pf-dark-on-pending: #ECEEF0;
   --pf-dark-token: #0D8254;
   --pf-dark-on-token: #FFFFFF;
   --pf-dark-jobs: #8FB8FF;
-  --pf-dark-pains: #E0629F;
-  --pf-dark-gains: #6CA93C;
+  --pf-dark-pains: #FF8A65;
+  --pf-dark-gains: #0D8254;
   --pf-dark-band: #F4F6F8;
   --pf-dark-on-band: #0B0D10;
   --pf-dark-band-muted: #4A525C;
@@ -128,6 +129,7 @@
   --pf-dark-on-soft: #0B0D10;
   --pf-dark-brand: #0D8254;
   --pf-dark-on-brand: #FFFFFF;
+  --pf-dark-link: #ECEEF0;
 }
 
 /* Light is the default; "System" follows the OS; data-theme on <html> overrides both. */
@@ -173,6 +175,13 @@
   --pf-on-soft: var(--pf-light-on-soft);
   --pf-brand: var(--pf-light-brand);
   --pf-on-brand: var(--pf-light-on-brand);
+  --pf-link: var(--pf-light-link);
+  /* The website's glass panels (the design of 2026-12-19): translucent fills, borders and highlights, not roles of the palette. */
+  --pf-glass: rgba(255, 255, 255, 0.72);
+  --pf-glass-line: rgba(11, 13, 16, 0.12);
+  --pf-glass-highlight: #FFFFFF;
+  --pf-glass-shadow: rgba(20, 30, 50, 0.22);
+  --pf-row-on: rgba(13, 130, 84, 0.08);
   --pf-shadow-color: 17 24 39;
 }
 
@@ -218,6 +227,12 @@
     --pf-on-soft: var(--pf-dark-on-soft);
   --pf-brand: var(--pf-dark-brand);
   --pf-on-brand: var(--pf-dark-on-brand);
+  --pf-link: var(--pf-dark-link);
+  --pf-glass: rgba(255, 255, 255, 0.06);
+  --pf-glass-line: rgba(255, 255, 255, 0.14);
+  --pf-glass-highlight: rgba(255, 255, 255, 0.16);
+  --pf-glass-shadow: rgba(0, 0, 0, 0.7);
+  --pf-row-on: rgba(13, 130, 84, 0.22);
     --pf-shadow-color: 0 0 0;
   }
 }
@@ -263,6 +278,12 @@
   --pf-on-soft: var(--pf-dark-on-soft);
   --pf-brand: var(--pf-dark-brand);
   --pf-on-brand: var(--pf-dark-on-brand);
+  --pf-link: var(--pf-dark-link);
+  --pf-glass: rgba(255, 255, 255, 0.06);
+  --pf-glass-line: rgba(255, 255, 255, 0.14);
+  --pf-glass-highlight: rgba(255, 255, 255, 0.16);
+  --pf-glass-shadow: rgba(0, 0, 0, 0.7);
+  --pf-row-on: rgba(13, 130, 84, 0.22);
   --pf-shadow-color: 0 0 0;
 }
 
@@ -318,6 +339,7 @@
   --color-on-soft: var(--pf-on-soft);
   --color-brand: var(--pf-brand);
   --color-on-brand: var(--pf-on-brand);
+  --color-link: var(--pf-link);
   --color-transparent: transparent;
   --color-current: currentcolor;
 
@@ -407,30 +429,46 @@
   }
 }
 
-/* The website's surfaces and entrances (the design of 2026-12-19). Public pages only; the workspace uses none of them. */
+/* The website's surfaces and motion (the design of 2026-12-19). Public pages only; the workspace uses none of them. */
 @utility glass {
-  background-color: color-mix(in srgb, var(--color-surface) 60%, transparent);
-  border: 1px solid var(--color-line);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-fg) 8%, transparent), 0 30px 80px -30px color-mix(in srgb, var(--color-canvas) 70%, black);
+  background-color: var(--pf-glass);
+  border: 1px solid var(--pf-glass-line);
+  box-shadow: inset 0 1px 0 var(--pf-glass-highlight), 0 30px 80px -30px var(--pf-glass-shadow);
   border-radius: 22px;
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.35s, border-color 0.35s, box-shadow 0.35s;
+  }
+}
+/* The translucent hairline of the glass panels, for borders inside and beside them. */
+@utility glass-line {
+  border-color: var(--pf-glass-line);
+}
+/* The row of the current tour step in the privacy table. */
+@utility row-on {
+  background-color: var(--pf-row-on);
 }
 @utility glow {
   background: var(--color-brand);
   opacity: 0.09;
   filter: blur(140px);
 }
-/* Entrances: opacity and a small movement, scale from 0.98, ease-out, once; nothing under reduced motion. */
+/* Entrances, once, nothing under reduced motion: "in" rises and sharpens, "pop" grows from the centre, "drop" falls in from above. */
 @utility enter {
   @media (prefers-reduced-motion: no-preference) {
-    animation: site-enter 0.45s var(--ease-out) both;
+    animation: site-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@utility drop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: site-drop 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both;
   }
 }
 @utility stagger {
   @media (prefers-reduced-motion: no-preference) {
     & > * {
-      animation: site-enter 0.45s var(--ease-out) both;
+      animation: site-pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
     }
     & > *:nth-child(2) { animation-delay: 0.07s; }
     & > *:nth-child(3) { animation-delay: 0.14s; }
@@ -438,16 +476,104 @@
     & > *:nth-child(5) { animation-delay: 0.28s; }
   }
 }
-/* The tour's moving pill: a transform transition, interruptible. */
-@utility pill {
+/* The tour's cleaned row: each placeholder pops in, one after the other. */
+@utility clean-pop {
   @media (prefers-reduced-motion: no-preference) {
-    transition: transform 0.3s var(--ease-in-out);
+    & .tok {
+      display: inline-block;
+      animation: site-pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    }
+    & .tok:nth-of-type(2) { animation-delay: 0.08s; }
+    & .tok:nth-of-type(3) { animation-delay: 0.16s; }
+    & .tok:nth-of-type(4) { animation-delay: 0.24s; }
   }
 }
-@keyframes site-enter {
+/* The tour's found row: the marks under the personal data draw in. */
+@utility mark-in {
+  @media (prefers-reduced-motion: no-preference) {
+    & .pii {
+      animation: site-mark 0.6s ease-out both;
+    }
+  }
+}
+/* The tour's moving pill: a transform transition, interruptible. */
+@utility pill {
+  box-shadow: 0 8px 24px -10px var(--color-brand);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+}
+/* A card that is a link: the border turns green and it lifts; an arrow inside slides. */
+@utility hint {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: border-color 0.25s, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    & .hint-arrow {
+      display: inline-block;
+      transition: transform 0.25s;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: var(--color-brand);
+      transform: translateY(-2px);
+    }
+    &:hover .hint-arrow {
+      transform: translateX(4px);
+    }
+  }
+}
+/* The website's buttons: a one-pixel lift on hover, and the press scales to 0.96. */
+@utility lift {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s, color 0.25s, box-shadow 0.25s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+  &:active {
+    transform: scale(0.96);
+  }
+}
+/* The website's plain buttons (tabs, Next): the press scales to 0.96, no lift. */
+@utility press-site {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s, color 0.25s;
+  }
+  &:active {
+    transform: scale(0.96);
+  }
+}
+/* The theme button's icon turns half a circle when the theme changes. */
+@utility theme-turn {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+}
+@keyframes site-in {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.98);
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+@keyframes site-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+@keyframes site-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+}
+@keyframes site-mark {
+  from {
+    box-shadow: inset 0 0 var(--color-pending-line);
+    background-color: transparent;
   }
 }
 

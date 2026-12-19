@@ -66,8 +66,7 @@
       "counter": {
         "none": "0 requests · 0 B",
         "sent": "1 request · 3.1 kB"
-      },
-      "walkthrough": "A walkthrough with an invented ticket; the request shown is what the app's network panel reports when a row is analyzed."
+      }
     },
     "profile": {
       "eyebrow": "WHAT YOU GET",
@@ -151,7 +150,11 @@
       "h": "Prefer your own servers?",
       "p": "Painfold also ships as one Docker image that works offline.",
       "command": "docker run … painfold",
-      "link": "Self-hosting guide →"
+      "link": "Self-hosting guide"
+    },
+    "demoPage": {
+      "title": "Painfold: the demo report",
+      "loading": "Loading the demo report…"
     }
   }
 }
