@@ -1,0 +1,31 @@
+{
+  "site": {
+    "home": "Painfold home",
+    "open": "Open Painfold",
+    "github": "Painfold on GitHub",
+    "nav": {
+      "label": "Main",
+      "tour": "How it works",
+      "profile": "Customer profile",
+      "privacy": "Privacy",
+      "accuracy": "Accuracy",
+      "roadmap": "Roadmap",
+      "selfHost": "Self-host"
+    },
+    "footer": {
+      "tagline": "See what hurts your customers without seeing your customers. Free, open source, and runs in your browser.",
+      "sent": "{n} B sent from this page | {n} B sent from this page | {n} B sent from this page",
+      "product": "Product",
+      "trust": "Trust",
+      "openSource": "Open source",
+      "leaves": "What leaves your browser",
+      "accuracy": "Accuracy & limits",
+      "imprint": "Imprint & privacy",
+      "releases": "Releases",
+      "issue": "Report an issue",
+      "licence": "MIT license",
+      "copyright": "© 2026 Painfold · MIT · made by one person",
+      "notAdvice": "Not legal advice. Doesn't by itself make processing GDPR-compliant."
+    }
+  }
+}

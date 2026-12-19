@@ -49,7 +49,7 @@ test('every link, canonical and hreflang link on every page ends in a slash', as
 
 test('the review and download steps link with a slash too', async ({ page, baseURL }) => {
   const origin = new URL(baseURL!).origin
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await page.getByRole('button', { name: /^Find personal data in/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)

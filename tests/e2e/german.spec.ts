@@ -13,7 +13,7 @@ test('German pages are prerendered under /de/ with the right language', async ({
 })
 
 test('switching language keeps the open file and every review decision', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose what to check')
 
@@ -37,7 +37,7 @@ test('switching language keeps the open file and every review decision', async (
 })
 
 test('the cleaning report follows the interface language', async ({ page }) => {
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await openSample(page)
   await page.getByRole('button', { name: /Personenbezogene Daten in 200 Zeilen finden/ }).click()
   await page.getByRole('link', { name: 'Bereinigte Datei herunterladen' }).last().click()
@@ -49,7 +49,7 @@ test('the cleaning report follows the interface language', async ({ page }) => {
 })
 
 test('the start page below the hero reads in German', async ({ page }) => {
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await expect(page.getByRole('group', { name: 'Dieser Browser' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toContainText(['Nichts verlässt Ihren Browser', 'So funktioniert es', 'Vor Painfold', 'Grundsätze', 'Fragen'])
   await expect(page.getByRole('region', { name: 'So funktioniert es' }).getByRole('heading', { level: 3 })).toHaveText(['Bereinigen', 'Finden', 'Lesen'])
@@ -57,7 +57,7 @@ test('the start page below the hero reads in German', async ({ page }) => {
 })
 
 test('the Analyze step names each provider\'s terms in German, with the same links', async ({ page }) => {
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await openSample(page)
   await page.getByRole('button', { name: /^Personenbezogene Daten in/ }).click()
   await page.getByRole('link', { name: 'Weiter zur Analyse' }).last().click()
@@ -68,7 +68,7 @@ test('the Analyze step names each provider\'s terms in German, with the same lin
 })
 
 test('only the language choice is stored, in localStorage, besides the theme', async ({ page, context }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
   await expect(page).toHaveURL(/\/de\/$/)
   expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ 'painfold-language': 'de' })
@@ -80,7 +80,7 @@ test.describe('choosing the language at the root', () => {
     test.use({ locale: 'de-AT' })
 
     test('the root opens the German start page', async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/app/')
       await expect(page).toHaveURL(/\/de\/$/)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Finden Sie, was Ihren Kunden wehtut. Ohne preiszugeben, wer sie sind.')
     })
@@ -88,13 +88,13 @@ test.describe('choosing the language at the root', () => {
     test('a saved English choice wins over the browser language', async ({ page }) => {
       await page.goto('/roadmap/')
       await page.evaluate(() => localStorage.setItem('painfold-language', 'en'))
-      await page.goto('/')
+      await page.goto('/app/')
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find what hurts your customers. Without exposing who they are.')
     })
   })
 
   test('a shared German link stays German, even after choosing English', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await page.evaluate(() => localStorage.setItem('painfold-language', 'en'))
     await page.goto('/de/roadmap/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
@@ -104,7 +104,7 @@ test.describe('choosing the language at the root', () => {
   test('a saved German choice opens German at the root', async ({ page }) => {
     await page.goto('/roadmap/')
     await page.evaluate(() => localStorage.setItem('painfold-language', 'de'))
-    await page.goto('/')
+    await page.goto('/app/')
     await expect(page).toHaveURL(/\/de\/$/)
   })
 })
@@ -114,7 +114,7 @@ test.describe('German at 320px', () => {
 
   // Phones see the informational pages only (#139); the flow needs 768 px or more.
   test('long German words do not make the start page, the sheet, the notice or the roadmap scroll sideways', async ({ page }) => {
-    await page.goto('/de/')
+    await page.goto('/de/app/')
     expect(await sideways(page), 'start').toBeLessThanOrEqual(0)
     await page.getByRole('button', { name: 'Beispiel ausprobieren' }).click()
     expect(await sideways(page), 'sheet').toBeLessThanOrEqual(0)

@@ -53,7 +53,7 @@ async function analyzeSample(page: Page) {
     texts.push(...content.texts)
     return tag(route)
   })
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await page.getByRole('button', { name: /^Find personal data in/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)

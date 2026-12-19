@@ -71,7 +71,7 @@ async function browserLayoutAfter(page: Page, path: string, start: string) {
 
 for (const step of ['review', 'analyze'] as const) {
   test(`reloading ${step} mid-flow leads to an intact start page, after the browser asks`, async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     const fresh = await startLayout(page)
     await openSample(page)
     await page.getByRole('button', { name: /^Find personal data in/ }).click()

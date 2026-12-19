@@ -122,7 +122,7 @@ test('Stop asks first; skipping is recorded, and names can still be checked afte
 })
 
 freshBrowser('without the name model, the review and the download say names were not checked', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await sample(page)()
   await findButton(page).click()
   await expect(page.getByText('Names aren\'t checked.')).toBeVisible()

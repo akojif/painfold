@@ -21,7 +21,7 @@ test.describe('the name accuracy check', { tag: '@name-eval' }, () => {
 
   test.beforeAll(async ({ browser }, testInfo) => {
     page = await browser.newPage({ baseURL: testInfo.project.use.baseURL })
-    await page.goto('/')
+    await page.goto('/app/')
   })
   test.afterAll(async () => {
     await page.close()

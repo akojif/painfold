@@ -4,7 +4,7 @@ import { connectAnthropic, expect, openSample, test } from './fixtures'
 // step of the working flow once a file is open, the top bar, and the footer below.
 
 test('the sidebar shows the steps as links once they can be reached, with what each holds', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await expect(page.getByRole('navigation', { name: 'Steps' })).toHaveCount(0)
   await openSample(page)
   const steps = page.getByRole('navigation', { name: 'Steps' })
@@ -35,7 +35,7 @@ test('the sidebar shows the steps as links once they can be reached, with what e
 })
 
 test('the steps read in German', async ({ page }) => {
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await openSample(page)
   await page.getByRole('button', { name: /^Personenbezogene Daten in .+ finden$/ }).click()
   const steps = page.getByRole('navigation', { name: 'Schritte' })
@@ -45,7 +45,7 @@ test('the steps read in German', async ({ page }) => {
 })
 
 test('Import: the sidebar holds the file and where the rules found personal data', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose what to check')
   const sidebar = page.getByRole('complementary', { name: 'File and columns' })
@@ -86,7 +86,7 @@ const reviewCsv = [
   '3,"Unser Server 192.0.2.7 meldet seit gestern Fehler"',
 ].join('\n')
 async function openReviewTable(page: import('@playwright/test').Page) {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByTestId('file-input').setInputFiles({ name: 'tickets.csv', mimeType: 'text/csv', buffer: Buffer.from(reviewCsv) })
   await page.getByRole('button', { name: /Find personal data/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)

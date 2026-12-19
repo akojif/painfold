@@ -15,7 +15,7 @@ const file = () => Buffer.from(docx([
 }, { deflate: true }))
 
 test('a Word document opens as paragraphs with its metadata listed, is reviewed by paragraph and page, and downloads as text and Markdown without the metadata', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByTestId('file-input').setInputFiles({ name: 'notes.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: file() })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your document')
   await expect(page.getByText('3 paragraphs on 2 pages.', { exact: false })).toBeVisible()
@@ -52,7 +52,7 @@ test('a Word document opens as paragraphs with its metadata listed, is reviewed 
 })
 
 test('a Word document in German opens in German', async ({ page }) => {
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await page.getByTestId('file-input').setInputFiles({ name: 'notizen.docx', mimeType: 'application/octet-stream', buffer: file() })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ihr Dokument')
   await expect(page.getByText('Dokumenteigenschaften: Autor und zuletzt geändert von.')).toBeVisible()
