@@ -112,10 +112,6 @@
         "name": "Bericht",
         "summary": "Ein Bericht, mit dem Ihr Team in einem Meeting arbeiten kann: die wichtigsten Befunde zuerst, Hinweise auf wenige Texte, und die stärksten Probleme und Wünsche als Fragen für Ihr Team."
       },
-      "landing": {
-        "name": "Neue Startseite",
-        "summary": "Seit 1. Dezember 2026 zurückgestellt: eine Startseite, die Schritt für Schritt zeigt, was in Ihrem Browser geprüft wird und dass nichts ihn verlässt. Sie wartet auf eine Entscheidung zur Richtung."
-      },
       "namesMore": {
         "name": "Bessere Namenserkennung",
         "summary": "Spitznamen, Namen am Satzanfang und mehr Namenszusätze, gemessen an einem neuen, unabhängigen Testsatz."
@@ -163,6 +159,10 @@
       "pdf": {
         "name": "PDF-Dokumente",
         "summary": "PDF-Dokumente mit entfernten Metadaten bereinigen; braucht eine Bibliothek zum Auslesen des Texts."
+      },
+      "website": {
+        "name": "Neue Website",
+        "summary": "Eine Startseite, die den ganzen Ablauf an einem erfundenen Ticket zeigt, Seiten zum Selbst-Hosten und zu Datenschutz und Impressum sowie eine neue Roadmap- und Genauigkeitsseite; die App liegt jetzt unter painfold.com/app."
       }
     },
     "empty": "Noch nichts hier",
@@ -179,7 +179,6 @@
       "ideas": "IDEEN"
     },
     "boardLabel": "Was als Nächstes kommt",
-    "parked": "geparkt",
     "released": {
       "lead": "Neueste zuerst. Vom Bereinigen einer einzelnen Datei im November bis zu Docker-Image, Firmenkennungen, Vergleichen und Jira-Exporten.",
       "notes": "Release Notes {version}",
