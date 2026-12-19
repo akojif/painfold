@@ -1,0 +1,94 @@
+{
+  "imprint": {
+    "title": "Privacy and imprint",
+    "eyebrow": "PRIVACY & IMPRINT",
+    "h1a": "The short version:",
+    "h1b": "we never get your data.",
+    "lead": "Painfold has no server of its own. Below is exactly what happens in your browser, what our host sees, and who is responsible.",
+    "cards": {
+      "file": { "h": "Your file stays put", "p": "Never uploaded. It is read, cleaned and downloaded inside your browser tab." },
+      "cookies": { "h": "No cookies, no tracking", "p": "No analytics, no ads, no cookie banner — because there is nothing to consent to." },
+      "ai": { "h": "AI only if you send", "p": "Only the cleaned text you approve, straight from your browser to the provider you chose." },
+      "host": { "h": "Our host sees requests", "p": "Cloudflare serves the site and sees your IP address — never your file." }
+    },
+    "toc": {
+      "label": "On this page",
+      "eyebrow": "ON THIS PAGE"
+    },
+    "controller": {
+      "h": "Who is responsible",
+      "p1": "The controller for this website under the GDPR is {name}, based in Austria. Email: {email}.",
+      "p2": "Painfold is a free, open-source, non-commercial project. It has no backend and no database, so it holds no personal data about you."
+    },
+    "files": {
+      "h": "Your files",
+      "p1": "Files you open in Painfold are never uploaded. Opening, finding, reviewing and downloading all happen in your browser tab. The original file and the list of removed values are held in memory and are gone when you close the tab.",
+      "p2": "This is checked, not just promised: an automated test fails if any request leaves the browser while a file is imported, cleaned and downloaded. {link}",
+      "link": "The claims and their tests ↗"
+    },
+    "hosting": {
+      "h": "Hosting",
+      "p1": "painfold.com is served by {host}. Like any web host, Cloudflare receives each request for the site’s files: your IP address, the page address and your browser’s request headers. It never receives your file.",
+      "host": "Cloudflare",
+      "p2": "Painfold adds nothing on top: no analytics, Worker logs are switched off, and Network Error Logging is off. Cloudflare processes request data under its own privacy policy. Legal basis: Art. 6(1)(f) GDPR — our legitimate interest in delivering a secure, working website.",
+      "p3": "The site also serves {link}, a plain-text summary of Painfold for language models and the people using them.",
+      "llms": "llms.txt"
+    },
+    "storage": {
+      "h": "Stored in your browser",
+      "p": "Painfold sets no cookies. It keeps a few things in your own browser, only when you use the feature that needs them. You can remove any of them at any time.",
+      "what": "What",
+      "where": "Where",
+      "when": "When",
+      "rows": {
+        "theme": { "what": "Theme (light or dark)", "where": "localStorage · painfold-theme", "when": "When you pick one; “System” removes it" },
+        "language": { "what": "Language", "where": "localStorage · painfold-language", "when": "When you switch language" },
+        "key": { "what": "API key (Anthropic, OpenAI, xAI or Mistral)", "where": "localStorage · painfold.anthropic-key, painfold.openai-key, painfold.xai-key, painfold.mistral-key", "when": "Only if you tick “Remember on this device”" },
+        "patterns": { "what": "Your own patterns", "where": "localStorage · painfold.patterns", "when": "Only if you tick “Remember on this device”" },
+        "model": { "what": "Name model (152 MB)", "where": "Cache Storage · painfold-name-model", "when": "Only if you download it; removable in Painfold" },
+        "scroll": { "what": "Scroll position", "where": "sessionStorage · vue-router:scroll", "when": "Gone when you close the tab" }
+      },
+      "never": "Never stored: your file, its values or your findings."
+    },
+    "ai": {
+      "h": "AI providers",
+      "p1": "Analysis is optional. When you press Send, the cleaned text you reviewed goes directly from your browser to the provider you chose, with your own API key. Painfold never sees it, and the provider’s terms apply from that moment.",
+      "ollama": "localhost:11434 · Ollama, stays on your computer",
+      "p2": "The site’s content security policy allows no other destinations. Mistral may use API data for training unless your account’s “Anonymous improvement data” setting is off, so Painfold asks you to confirm that before the first send."
+    },
+    "limits": {
+      "h": "What we can’t protect against",
+      "extensions": "Browser extensions",
+      "extensionsText": " allowed to read the sites you visit can read your file and findings in the tab. Use a profile without them for sensitive files.",
+      "device": "A compromised device",
+      "deviceText": " — malware or someone with access to your browser profile sees what you see.",
+      "details": "Details that still point to someone",
+      "detailsText": " after cleaning. Automatic detection misses some values; review before you share. ",
+      "measured": "Measured rates →"
+    },
+    "rights": {
+      "h": "Your rights",
+      "p1": "You have the right to access, rectification, erasure, restriction of processing, data portability and to object (Art. 15–21 GDPR). Because Painfold stores nothing about you, most requests concern the request data Cloudflare processes. Write to {email}.",
+      "p2": "You can also complain to the Austrian data protection authority, the {authority}, Barichgasse 40–42, 1030 Vienna — {link}.",
+      "authority": "Datenschutzbehörde",
+      "link": "dsb.gv.at ↗"
+    },
+    "legal": {
+      "h": "Imprint",
+      "sub": "Disclosure under § 25 MedienG",
+      "owner": "Media owner and publisher",
+      "based": "Based in",
+      "basedValue": "Austria",
+      "contact": "Contact",
+      "purpose": "Purpose of the site",
+      "purposeValue": "Information about and provision of Painfold, a free, open-source tool. Non-commercial project.",
+      "direction": "Basic direction",
+      "directionValue": "Information about Painfold, its accuracy, its roadmap and how to use and host it.",
+      "source": "Source code",
+      "sourceValue": "github.com/akojif/painfold ↗",
+      "license": "MIT license",
+      "notice": "Painfold is not legal advice and does not by itself make processing GDPR-compliant.",
+      "updated": "Last updated: {date}"
+    }
+  }
+}

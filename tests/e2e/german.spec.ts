@@ -7,18 +7,18 @@ const sideways = (page: Page) => page.evaluate(() => document.documentElement.sc
 test('German pages are prerendered under /de/ with the right language', async ({ request }) => {
   const html = await (await request.get('/de/')).text()
   expect(html).toContain('lang="de-AT"')
-  expect(html).toContain('Finden Sie, was Ihren Kunden wehtut.')
+  expect(html).toContain('Das Feedback durchschauen.')
   expect(html).toMatch(/<link[^>]*rel="alternate"[^>]*href="https:\/\/painfold\.com\/?"[^>]*hreflang="en"/)
   expect(await (await request.get('/de/roadmap/')).text()).toContain('Was veröffentlicht ist, was gerade entsteht und was danach kommt.')
 })
 
 test('switching language keeps the open file and every review decision', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose what to check')
 
-  await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
-  await expect(page).toHaveURL(/\/de\/$/)
+  await page.locator('header').getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
+  await expect(page).toHaveURL(/\/de\/app\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wählen Sie, was geprüft wird')
   await expect(page.locator('html')).toHaveAttribute('lang', 'de-AT')
 
@@ -37,7 +37,7 @@ test('switching language keeps the open file and every review decision', async (
 })
 
 test('the cleaning report follows the interface language', async ({ page }) => {
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await openSample(page)
   await page.getByRole('button', { name: /Personenbezogene Daten in 200 Zeilen finden/ }).click()
   await page.getByRole('link', { name: 'Bereinigte Datei herunterladen' }).last().click()
@@ -49,7 +49,7 @@ test('the cleaning report follows the interface language', async ({ page }) => {
 })
 
 test('the start page below the hero reads in German', async ({ page }) => {
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await expect(page.getByRole('group', { name: 'Dieser Browser' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toContainText(['Nichts verlässt Ihren Browser', 'So funktioniert es', 'Vor Painfold', 'Grundsätze', 'Fragen'])
   await expect(page.getByRole('region', { name: 'So funktioniert es' }).getByRole('heading', { level: 3 })).toHaveText(['Bereinigen', 'Finden', 'Lesen'])
@@ -57,7 +57,7 @@ test('the start page below the hero reads in German', async ({ page }) => {
 })
 
 test('the Analyze step names each provider\'s terms in German, with the same links', async ({ page }) => {
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await openSample(page)
   await page.getByRole('button', { name: /^Personenbezogene Daten in/ }).click()
   await page.getByRole('link', { name: 'Weiter zur Analyse' }).last().click()
@@ -68,9 +68,9 @@ test('the Analyze step names each provider\'s terms in German, with the same lin
 })
 
 test('only the language choice is stored, in localStorage, besides the theme', async ({ page, context }) => {
-  await page.goto('/')
-  await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
-  await expect(page).toHaveURL(/\/de\/$/)
+  await page.goto('/app/')
+  await page.locator('header').getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
+  await expect(page).toHaveURL(/\/de\/app\/$/)
   expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ 'painfold-language': 'de' })
   expect(await context.cookies()).toEqual([])
 })
@@ -79,22 +79,22 @@ test.describe('choosing the language at the root', () => {
   test.describe('with a German browser', () => {
     test.use({ locale: 'de-AT' })
 
-    test('the root opens the German start page', async ({ page }) => {
+    test('the root opens the German home', async ({ page }) => {
       await page.goto('/')
       await expect(page).toHaveURL(/\/de\/$/)
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Finden Sie, was Ihren Kunden wehtut. Ohne preiszugeben, wer sie sind.')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Das Feedback durchschauen\./)
     })
 
     test('a saved English choice wins over the browser language', async ({ page }) => {
       await page.goto('/roadmap/')
       await page.evaluate(() => localStorage.setItem('painfold-language', 'en'))
       await page.goto('/')
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find what hurts your customers. Without exposing who they are.')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^See through the feedback\./)
     })
   })
 
   test('a shared German link stays German, even after choosing English', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await page.evaluate(() => localStorage.setItem('painfold-language', 'en'))
     await page.goto('/de/roadmap/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
@@ -114,7 +114,7 @@ test.describe('German at 320px', () => {
 
   // Phones see the informational pages only (#139); the flow needs 768 px or more.
   test('long German words do not make the start page, the sheet, the notice or the roadmap scroll sideways', async ({ page }) => {
-    await page.goto('/de/')
+    await page.goto('/de/app/')
     expect(await sideways(page), 'start').toBeLessThanOrEqual(0)
     await page.getByRole('button', { name: 'Beispiel ausprobieren' }).click()
     expect(await sideways(page), 'sheet').toBeLessThanOrEqual(0)

@@ -12,7 +12,7 @@ const CSV = [
 ].join('\n')
 
 async function openReview(page: Page, csv = CSV) {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByTestId('file-input').setInputFiles({ name: 'tickets.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) })
   await page.getByRole('button', { name: /Find personal data/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)
@@ -250,7 +250,7 @@ test.describe('review step', () => {
   })
 
   test('the sample file reviews without errors and the stepper marks import done', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await openSample(page)
     await page.getByRole('button', { name: /Find personal data/ }).click()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/findings in 200 rows/)

@@ -6,6 +6,6 @@ export function useStartOver() {
   return async function startOver() {
     if (!(await mayDiscard())) return
     session.clear()
-    await navigateTo(localePath('/'))
+    await navigateTo(localePath('/app'))
   }
 }

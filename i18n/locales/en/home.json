@@ -1,0 +1,160 @@
+{
+  "home": {
+    "title": "Painfold: see through the feedback, not into the people",
+    "eyebrow": "FREE · OPEN SOURCE · NO BACKEND",
+    "h1a": "See through the feedback.",
+    "h1b": "Not into the people.",
+    "lead": "Painfold turns support tickets, surveys, reviews and interviews into an evidence-backed customer profile — the {jobs}, {pains} and {gains} of the Value Proposition Canvas — without exposing who your customers are.",
+    "jobs": "jobs",
+    "pains": "pains",
+    "gains": "gains",
+    "demo": "See the demo report",
+    "clean": "Clean your own file",
+    "noAccount": "No account. No upload.",
+    "selfHostLink": "Or run it on your own servers with one Docker image →",
+    "tour": {
+      "label": "Tour steps",
+      "panelHead": "painfold.com/app · ticket_4471.csv · row 12",
+      "steps": {
+        "find": "Find",
+        "review": "Review",
+        "download": "Download",
+        "analyze": "Analyze",
+        "report": "Report"
+      },
+      "captions": {
+        "find": {
+          "h": "Found in your tab",
+          "p": "Validated rules and a multilingual name model ran in a web worker. Four findings, including KD-20418 — a pattern you taught it."
+        },
+        "review": {
+          "h": "You decided",
+          "p": "Each value became its placeholder. The same value always gets the same one, so the meaning survives."
+        },
+        "download": {
+          "h": "Downloaded — and you can stop here",
+          "p": "The cleaned file in its own format, plus a cleaning report. A download is local: still nothing on the network."
+        },
+        "analyze": {
+          "h": "Tagged by the AI you chose",
+          "p": "Only the cleaned row went, only to your provider, with your key — after you saw the text and the estimated cost. It came back with a job, a pain, a type and a sentiment."
+        },
+        "report": {
+          "h": "Ranked into a customer profile",
+          "p": "Across every row, code counts the themes, ranks them, checks each quote word for word and breaks them down by segment and over time."
+        }
+      },
+      "tags": {
+        "pain": "Pain · export broken after update",
+        "job": "Job · prepare the billing",
+        "type": "Type · bug report",
+        "sentiment": "Sentiment · negative"
+      },
+      "next": "Next: {step}",
+      "startOver": "Start over",
+      "network": "Network",
+      "thirdParty": "third-party",
+      "noRequests": "0 requests",
+      "request": "POST 200 · 3.1 kB",
+      "requestBody": "body: the cleaned row only",
+      "notes": {
+        "none": "0 B to third parties",
+        "download": "the download never touched the network",
+        "analyze": "nothing else, to nobody else",
+        "report": "the report itself is built in your tab — nothing new sent"
+      },
+      "counter": {
+        "none": "0 requests · 0 B",
+        "sent": "1 request · 3.1 kB"
+      }
+    },
+    "profile": {
+      "eyebrow": "WHAT YOU GET",
+      "h2": "A customer profile you can defend.",
+      "lead": "Jobs, pains and gains — ranked, counted and backed by your customers’ own words.",
+      "job": "JOB",
+      "pain": "PAIN",
+      "gain": "GAIN",
+      "texts": "{n} texts · {intensity} intensity",
+      "intensity": {
+        "mild": "mild",
+        "moderate": "moderate",
+        "strong": "high"
+      },
+      "verified": "✓ verified word for word",
+      "demoNote": "demo · {n} invented tickets",
+      "loading": "Loading the demo’s stored run…",
+      "tags": {
+        "findings": "Three findings first",
+        "segments": "By segment & over time",
+        "hmw": "“How might we” next steps",
+        "measured": "{pains} pains · {gains} gains, measured →"
+      }
+    },
+    "privacy": {
+      "h2": "Where each step runs — and what leaves.",
+      "lead": "A counter in the app’s header lists every request. The content security policy allows only the AI provider you chose. Tests fail the build if anything leaks.",
+      "columns": {
+        "step": "Step",
+        "what": "What happens",
+        "runs": "Runs in",
+        "bytes": "Bytes out"
+      },
+      "rows": {
+        "import": {
+          "step": "Import",
+          "what": "CSV, Excel, TXT/VTT/SRT, Word",
+          "runs": "your tab",
+          "bytes": "0"
+        },
+        "find": {
+          "step": "Find",
+          "what": "Rules + multilingual name model",
+          "runs": "web worker",
+          "bytes": "0"
+        },
+        "review": {
+          "step": "Review",
+          "what": "Remove, keep, mark what was missed",
+          "runs": "your tab",
+          "bytes": "0"
+        },
+        "download": {
+          "step": "Download",
+          "what": "Cleaned file + cleaning report",
+          "runs": "your tab",
+          "bytes": "0"
+        },
+        "analyze": {
+          "step": "Analyze",
+          "what": "Tag jobs, pains, gains — your key",
+          "runs": "your AI provider",
+          "bytes": "approved text only"
+        },
+        "report": {
+          "step": "Report",
+          "what": "Ranking, segments, verified quotes",
+          "runs": "your tab",
+          "bytes": "0"
+        }
+      },
+      "figures": {
+        "names": "of names removed on the test set",
+        "groups": "in every name-origin group",
+        "zero": "sent until you approve the cleaned text"
+      },
+      "zeroBytes": "0 B",
+      "atLeast": "≥{n}"
+    },
+    "selfHost": {
+      "h": "Prefer your own servers?",
+      "p": "Painfold also ships as one Docker image that works offline.",
+      "command": "docker run … painfold",
+      "link": "Self-hosting guide"
+    },
+    "demoPage": {
+      "title": "Painfold: the demo report",
+      "loading": "Loading the demo report…"
+    }
+  }
+}

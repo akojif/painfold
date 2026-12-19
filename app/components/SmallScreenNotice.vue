@@ -40,7 +40,7 @@ const { link, copied, copy } = useCopyLink()
           {{ copied === 'yes' ? $t('smallScreen.copied') : $t('smallScreen.copy') }}
         </button>
         <NuxtLink
-          :to="localePath('/')"
+          :to="localePath('/app')"
           class="press focus-ring inline-flex h-11 items-center justify-center rounded-md border border-line px-4 hover:border-line-strong"
         >
           {{ $t('smallScreen.start') }}

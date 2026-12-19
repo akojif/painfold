@@ -58,7 +58,7 @@ export function useOpenFile() {
       else if (opened.kind === 'document') session.loadDocument(file.name, opened.document)
       else session.load(opened.table, options.sample)
       lastFile = file
-      if (route.meta.step !== 1) await navigateTo(localePath('/'))
+      if (route.meta.step !== 1) await navigateTo(localePath('/app'))
       return true
     }
     catch (caught) {

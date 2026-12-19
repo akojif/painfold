@@ -20,7 +20,7 @@ for (const width of [390, 320]) {
     test.use({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true })
 
     test('the start screen reads in order: headline, actions, example, then the trust row with the roadmap and accuracy pages', async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/app/')
       const y = async (locator: ReturnType<Page['locator']>) => (await locator.boundingBox())!.y
       const actions = await y(choose(page))
       const example = await y(page.getByRole('figure'))
@@ -33,7 +33,7 @@ for (const width of [390, 320]) {
     })
 
     test('both actions open the sheet, with Copy link and Close and no way on; it is focused, closes, and fits', async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/app/')
       for (const action of [choose, sample]) {
         await action(page).tap()
         await expect(sheet(page)).toBeVisible()
@@ -77,22 +77,22 @@ test.describe('on a phone', () => {
 
   test('Copy link puts the start page\'s address on the clipboard and says so', async ({ page, context, baseURL }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-    await page.goto('/')
+    await page.goto('/app/')
     await choose(page).tap()
     await sheet(page).getByRole('button', { name: 'Copy link' }).tap()
     await expect(sheet(page).getByRole('button', { name: 'Link copied' })).toBeVisible()
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${baseURL}/`)
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${baseURL}/app/`)
   })
 
   test('where copying is not allowed, the address is shown to copy by hand', async ({ page, baseURL }) => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('blocked')) } }))
     await page.goto('/review/')
     await page.getByRole('main').getByRole('button', { name: 'Copy link' }).tap()
-    await expect(page.getByRole('main')).toContainText(`${baseURL}/`)
+    await expect(page.getByRole('main')).toContainText(`${baseURL}/app/`)
   })
 
   test('a dropped file is ignored: no drop state, nothing opens', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await page.locator('main').evaluate((target) => {
       const data = new DataTransfer()
       data.items.add(new File(['feedback\nThe export is slow\n'], 'feedback.csv', { type: 'text/csv' }))
@@ -110,7 +110,7 @@ test.describe('on a phone', () => {
   })
 
   test('the German sheet and notice read in German', async ({ page }) => {
-    await page.goto('/de/')
+    await page.goto('/de/app/')
     await page.getByRole('button', { name: 'Beispiel ausprobieren' }).tap()
     const german = page.getByRole('dialog', { name: 'Painfold mag größere Bildschirme' })
     await expect(german).toContainText('Öffnen Sie Painfold auf Ihrem Computer')
@@ -123,7 +123,7 @@ test.describe('on a phone', () => {
 
 test('narrowing the window mid-flow keeps the file and the review; widening brings them back without a reload', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await expect(heading(page)).toHaveText('Choose what to check')
   await page.evaluate(() => ((window as unknown as { notReloaded: boolean }).notReloaded = true))
@@ -161,7 +161,7 @@ test('widening on a direct link with no file open leads to where a larger screen
 for (const width of [1280, 768]) {
   test(`a larger screen (${width} px) never sees the sheet or the notice`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
-    await page.goto('/')
+    await page.goto('/app/')
     await openSample(page)
     await expect(heading(page)).toHaveText('Choose what to check')
     await expect(sheet(page)).toHaveCount(0)

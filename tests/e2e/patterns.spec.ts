@@ -6,7 +6,7 @@ import { openSample } from './fixtures'
 
 test.describe('custom patterns on the import step', () => {
   test('a pattern shows its matches in the first texts, says what is wrong, and runs with the review', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await openSample(page)
 
     const panel = page.locator('details').filter({ hasText: 'Company identifiers' })
@@ -44,7 +44,7 @@ test.describe('custom patterns on the import step', () => {
   })
 
   test('patterns are stored only with "Remember on this device", and read back', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await openSample(page)
     const panel = page.locator('details').filter({ hasText: 'Company identifiers' })
     await panel.getByText('Company identifiers').click()
@@ -65,7 +65,7 @@ test.describe('custom patterns on the import step', () => {
   })
 
   test('in German', async ({ page }) => {
-    await page.goto('/de/')
+    await page.goto('/de/app/')
     await openSample(page)
     const panel = page.locator('details').filter({ hasText: 'Firmeneigene Kennungen' })
     await expect(panel.getByText('keine Muster')).toBeVisible()

@@ -1,7 +1,7 @@
 import { expect, openSample, test } from './fixtures'
 
 test('pages and app files are served with the security headers', async ({ page, request }) => {
-  const response = await page.goto('/')
+  const response = await page.goto('/app/')
   const headers = response!.headers()
   expect(headers['content-security-policy']).toBe("frame-ancestors 'none'")
   expect(headers['x-content-type-options']).toBe('nosniff')
@@ -22,7 +22,7 @@ test('the app runs under its Content-Security-Policy without violations', async 
     })
   })
 
-  await page.goto('/')
+  await page.goto('/app/')
   await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1)
   // Vue has mounted, so the hashed inline scripts and the app bundle ran.
   await expect.poll(() => page.evaluate(() => '__vue_app__' in (document.querySelector('#__nuxt') ?? {}))).toBe(true)
@@ -30,13 +30,13 @@ test('the app runs under its Content-Security-Policy without violations', async 
 })
 
 test('an injected inline script is blocked', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.addScriptTag({ content: 'window.injected = true' }).catch(() => {})
   expect(await page.evaluate(() => 'injected' in window)).toBe(false)
 })
 
 test('no cookies are set', async ({ page, context }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.waitForLoadState('networkidle')
   expect(await context.cookies()).toEqual([])
 })
@@ -49,8 +49,8 @@ const SCROLL_KEY = 'vue-router:scroll'
 const scrollEntry = /^-?\d+\/(?:[a-z0-9-]+\/)*$/
 
 test('the theme choice is the only thing stored in the browser, apart from scroll positions', async ({ page, context }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Dark' }).click()
+  await page.goto('/app/')
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
   await openSample(page)
   await page.getByRole('button', { name: /Find personal data/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)
@@ -96,7 +96,7 @@ test('no response asks the browser to send reports anywhere', async ({ request, 
 })
 
 test('pages are cross-origin isolated, so the name model can use threads', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   expect(await page.evaluate(() => crossOriginIsolated)).toBe(true)
 })
 

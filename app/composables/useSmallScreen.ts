@@ -23,7 +23,7 @@ export function useSmallScreen() {
 export function useCopyLink() {
   const localePath = useLocalePath()
   const copied = ref<'yes' | 'manual'>()
-  const link = computed(() => (import.meta.client ? new URL(localePath('/'), location.origin).href : ''))
+  const link = computed(() => (import.meta.client ? new URL(localePath('/app'), location.origin).href : ''))
   async function copy() {
     try {
       await navigator.clipboard.writeText(link.value)

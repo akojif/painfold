@@ -27,7 +27,7 @@ async function visitUntilStart(page: Page, path: string, start: string) {
     // Only once the stylesheets have loaded: a browser paints nothing before that, so there is nothing to see yet.
     const state = await page.evaluate(() => {
       const styled = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(link => link.sheet !== null)
-      return styled ? { path: location.pathname, text: document.querySelector('main')?.innerText.trim() ?? '', steps: document.querySelector('header nav') !== null } : undefined
+      return styled ? { path: location.pathname, text: document.querySelector('main')?.innerText.trim() ?? '', steps: [...document.querySelectorAll('header nav')].some(nav => /^(Steps|Schritte)$/.test(nav.getAttribute('aria-label') ?? '')) } : undefined
     }).catch(() => undefined)
     if (state?.path === start) break
     if (state) expect(state.text, `${path}: visible before the start page`).toBe('')
@@ -40,7 +40,7 @@ async function visitUntilStart(page: Page, path: string, start: string) {
 
 for (const [language, prefix] of [['English', ''], ['German', '/de']] as const) {
   test(`${language}: a direct visit to a step with nothing open shows nothing of it and leads to an intact start page`, async ({ page, request }) => {
-    const start = `${prefix}/`
+    const start = `${prefix}/app/`
     await page.goto(start)
     await expect(page.locator('main h1')).toBeVisible()
     const fresh = await startLayout(page)
@@ -71,7 +71,7 @@ async function browserLayoutAfter(page: Page, path: string, start: string) {
 
 for (const step of ['review', 'analyze'] as const) {
   test(`reloading ${step} mid-flow leads to an intact start page, after the browser asks`, async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     const fresh = await startLayout(page)
     await openSample(page)
     await page.getByRole('button', { name: /^Find personal data in/ }).click()

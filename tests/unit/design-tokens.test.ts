@@ -39,6 +39,8 @@ const pairs: Array<[foreground: string, background: string, minimum: number]> = 
   ['on-brand', 'brand', TEXT],
   ['brand', 'canvas', NON_TEXT],
   ['brand', 'surface', NON_TEXT],
+  ['link', 'canvas', TEXT],
+  ['link', 'surface', TEXT],
   ['line-strong', 'canvas', NON_TEXT],
   ['line-strong', 'surface', NON_TEXT],
   ['pending-line', 'pending', NON_TEXT],

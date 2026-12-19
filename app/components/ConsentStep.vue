@@ -109,7 +109,7 @@ function download() {
     >
       {{ $t('consent.noReview') }}
       <NuxtLink
-        :to="localePath('/')"
+        :to="localePath('/app')"
         class="focus-ring rounded-sm text-accent underline-offset-4 hover:underline"
       >
         {{ $t('consent.openFile') }}

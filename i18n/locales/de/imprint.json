@@ -1,0 +1,94 @@
+{
+  "imprint": {
+    "title": "Datenschutz und Impressum",
+    "eyebrow": "DATENSCHUTZ & IMPRESSUM",
+    "h1a": "Kurz gesagt:",
+    "h1b": "Ihre Daten erreichen uns nie.",
+    "lead": "Painfold hat keinen eigenen Server. Hier steht genau, was in Ihrem Browser passiert, was unser Hoster sieht und wer verantwortlich ist.",
+    "cards": {
+      "file": { "h": "Ihre Datei bleibt bei Ihnen", "p": "Wird nie hochgeladen. Sie wird in Ihrem Browser-Tab gelesen, bereinigt und heruntergeladen." },
+      "cookies": { "h": "Keine Cookies, kein Tracking", "p": "Keine Analyse, keine Werbung, kein Cookie-Banner – weil es nichts gibt, dem Sie zustimmen müssten." },
+      "ai": { "h": "KI nur, wenn Sie senden", "p": "Nur der bereinigte Text, den Sie freigeben – direkt aus Ihrem Browser zum Anbieter Ihrer Wahl." },
+      "host": { "h": "Unser Hoster sieht Anfragen", "p": "Cloudflare liefert die Website aus und sieht Ihre IP-Adresse – nie Ihre Datei." }
+    },
+    "toc": {
+      "label": "Auf dieser Seite",
+      "eyebrow": "AUF DIESER SEITE"
+    },
+    "controller": {
+      "h": "Verantwortlicher",
+      "p1": "Verantwortlicher für diese Website im Sinne der DSGVO ist {name} mit Sitz in Österreich. E-Mail: {email}.",
+      "p2": "Painfold ist ein kostenloses, nicht-kommerzielles Open-Source-Projekt. Es hat kein Backend und keine Datenbank und speichert daher keine personenbezogenen Daten über Sie."
+    },
+    "files": {
+      "h": "Ihre Dateien",
+      "p1": "Dateien, die Sie in Painfold öffnen, werden nie hochgeladen. Öffnen, Erkennen, Prüfen und Herunterladen passieren vollständig in Ihrem Browser-Tab. Die Originaldatei und die Liste der entfernten Werte liegen nur im Arbeitsspeicher und sind weg, sobald Sie den Tab schließen.",
+      "p2": "Das ist geprüft, nicht nur versprochen: Ein automatisierter Test schlägt fehl, sobald während Import, Bereinigung und Download eine Anfrage den Browser verlässt. {link}",
+      "link": "Die Zusagen und ihre Tests ↗"
+    },
+    "hosting": {
+      "h": "Hosting",
+      "p1": "painfold.com wird über {host} ausgeliefert. Wie jeder Webhoster erhält Cloudflare jede Anfrage nach den Dateien der Website: Ihre IP-Adresse, die Seitenadresse und die Request-Header Ihres Browsers. Ihre Datei erhält Cloudflare nie.",
+      "host": "Cloudflare",
+      "p2": "Painfold fügt nichts hinzu: keine Analyse, Worker-Logs sind abgeschaltet, Network Error Logging ist deaktiviert. Cloudflare verarbeitet die Anfragedaten gemäß seiner eigenen Datenschutzerklärung. Rechtsgrundlage: berechtigtes Interesse gemäß Art. 6 Abs. 1 lit. f DSGVO an der Bereitstellung einer sicheren, funktionierenden Website.",
+      "p3": "Die Website liefert außerdem {link} aus, eine Kurzbeschreibung von Painfold als Textdatei für Sprachmodelle und die Menschen, die sie nutzen.",
+      "llms": "llms.txt"
+    },
+    "storage": {
+      "h": "In Ihrem Browser gespeichert",
+      "p": "Painfold setzt keine Cookies. Einige wenige Dinge speichert es in Ihrem eigenen Browser – nur, wenn Sie die Funktion nutzen, die sie braucht. Sie können jeden Eintrag jederzeit entfernen.",
+      "what": "Was",
+      "where": "Wo",
+      "when": "Wann",
+      "rows": {
+        "theme": { "what": "Design (hell oder dunkel)", "where": "localStorage · painfold-theme", "when": "Wenn Sie eines wählen; „System“ entfernt den Eintrag" },
+        "language": { "what": "Sprache", "where": "localStorage · painfold-language", "when": "Wenn Sie die Sprache wechseln" },
+        "key": { "what": "API-Schlüssel (Anthropic, OpenAI, xAI oder Mistral)", "where": "localStorage · painfold.anthropic-key, painfold.openai-key, painfold.xai-key, painfold.mistral-key", "when": "Nur wenn Sie „Auf diesem Gerät merken“ anhaken" },
+        "patterns": { "what": "Eigene Muster", "where": "localStorage · painfold.patterns", "when": "Nur wenn Sie „Auf diesem Gerät merken“ anhaken" },
+        "model": { "what": "Namensmodell (152 MB)", "where": "Cache Storage · painfold-name-model", "when": "Nur wenn Sie es herunterladen; in Painfold entfernbar" },
+        "scroll": { "what": "Scrollposition", "where": "sessionStorage · vue-router:scroll", "when": "Weg, sobald Sie den Tab schließen" }
+      },
+      "never": "Nie gespeichert: Ihre Datei, deren Werte oder Ihre Ergebnisse."
+    },
+    "ai": {
+      "h": "KI-Anbieter",
+      "p1": "Die Analyse ist optional. Wenn Sie auf Senden klicken, geht der von Ihnen geprüfte, bereinigte Text direkt aus Ihrem Browser an den gewählten Anbieter – mit Ihrem eigenen API-Schlüssel. Painfold sieht ihn nie; ab diesem Moment gelten die Bedingungen des Anbieters.",
+      "ollama": "localhost:11434 · Ollama, bleibt auf Ihrem Computer",
+      "p2": "Die Content Security Policy der Website lässt keine anderen Ziele zu. Mistral darf API-Daten zum Training verwenden, solange die Einstellung „Anonymous improvement data“ in Ihrem Konto nicht deaktiviert ist – deshalb lässt Painfold Sie das vor dem ersten Senden bestätigen."
+    },
+    "limits": {
+      "h": "Wovor wir nicht schützen können",
+      "extensions": "Browser-Erweiterungen",
+      "extensionsText": ", die die besuchten Websites lesen dürfen, können Ihre Datei und Ergebnisse im Tab lesen. Nutzen Sie für sensible Dateien ein Profil ohne Erweiterungen.",
+      "device": "Ein kompromittiertes Gerät",
+      "deviceText": " – Schadsoftware oder jemand mit Zugriff auf Ihr Browserprofil sieht, was Sie sehen.",
+      "details": "Angaben, die nach der Bereinigung noch auf eine Person hinweisen",
+      "detailsText": ". Die automatische Erkennung übersieht manche Werte; prüfen Sie vor dem Teilen. ",
+      "measured": "Gemessene Quoten →"
+    },
+    "rights": {
+      "h": "Ihre Rechte",
+      "p1": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Da Painfold nichts über Sie speichert, betreffen die meisten Anfragen die Anfragedaten, die Cloudflare verarbeitet. Schreiben Sie an {email}.",
+      "p2": "Sie können sich außerdem bei der österreichischen Datenschutzbehörde beschweren, der {authority}, Barichgasse 40–42, 1030 Wien – {link}.",
+      "authority": "Datenschutzbehörde",
+      "link": "dsb.gv.at ↗"
+    },
+    "legal": {
+      "h": "Impressum",
+      "sub": "Offenlegung gemäß § 25 MedienG",
+      "owner": "Medieninhaber und Herausgeber",
+      "based": "Sitz",
+      "basedValue": "Österreich",
+      "contact": "Kontakt",
+      "purpose": "Zweck der Website",
+      "purposeValue": "Information über und Bereitstellung von Painfold, einem kostenlosen Open-Source-Werkzeug. Nicht-kommerzielles Projekt.",
+      "direction": "Grundlegende Richtung",
+      "directionValue": "Information über Painfold, seine Genauigkeit, seine Roadmap sowie Nutzung und Hosting.",
+      "source": "Quellcode",
+      "sourceValue": "github.com/akojif/painfold ↗",
+      "license": "MIT-Lizenz",
+      "notice": "Painfold ist keine Rechtsberatung und macht eine Verarbeitung nicht von selbst DSGVO-konform.",
+      "updated": "Zuletzt aktualisiert: {date}"
+    }
+  }
+}
