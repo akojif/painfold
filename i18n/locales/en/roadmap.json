@@ -1,7 +1,6 @@
 {
   "roadmap": {
     "title": "Roadmap",
-    "intro": "What is released, what is being built, and what comes after.",
     "status": {
       "available": "Available",
       "preview": "Preview",
@@ -9,7 +8,7 @@
       "planned": "Planned",
       "next": "Next"
     },
-    "full": "Read the full roadmap on GitHub",
+    "full": "Full roadmap on GitHub",
     "stages": {
       "clean": {
         "name": "Clean",
@@ -88,10 +87,6 @@
         "hint": "Being considered, not planned yet."
       }
     },
-    "linkRelease": "Release {label}",
-    "linkIssue": "Issue {label}",
-    "linkMilestone": "Milestone {label}",
-    "newTab": "(opens in a new tab)",
     "items": {
       "clean": {
         "name": "Clean",
@@ -170,18 +165,31 @@
         "summary": "Clean PDF documents with their metadata removed; needs a text-extraction library."
       }
     },
-    "summary": "Current version: {version}. {counts}.",
-    "counts": {
-      "inProgress": "{n} in progress",
-      "planned": "{n} planned",
-      "idea": "{n} idea | {n} ideas"
+    "empty": "Nothing here yet",
+    "eyebrow": "ROADMAP",
+    "h1a": "What’s shipped.",
+    "h1b": "What comes next.",
+    "lead": "Painfold is built in public. Every release links to its notes on GitHub, every plan to its issue.",
+    "stats": {
+      "current": "CURRENT",
+      "releases": "RELEASES",
+      "since": "since {date}",
+      "inProgress": "IN PROGRESS",
+      "planned": "PLANNED",
+      "ideas": "IDEAS"
     },
-    "allReleases": "All releases ({n})",
-    "fewerReleases": "Show fewer releases",
-    "showMore": "Show {n} more",
-    "showFewer": "Show fewer",
-    "more": "More",
-    "less": "Less",
-    "empty": "Nothing here yet"
+    "boardLabel": "What comes next",
+    "parked": "parked",
+    "released": {
+      "lead": "Newest first. From cleaning one file in November to a Docker image, company identifiers, comparisons and Jira exports.",
+      "notes": "Release notes {version}",
+      "all": "Show all {n} releases",
+      "fewer": "Show fewer releases"
+    },
+    "closing": {
+      "h2": "Missing something your team needs?",
+      "p": "Open an issue. Ideas start there, and the ones that get planned show up on this page.",
+      "suggest": "Suggest a feature"
+    }
   }
 }
