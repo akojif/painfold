@@ -74,7 +74,7 @@ test.describe('on a phone', () => {
   test('the roadmap and the footer do not scroll sideways, with the columns stacked in order', async ({ page }) => {
     for (const path of ['/roadmap/', '/de/roadmap/']) {
       await page.goto(path)
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(path.startsWith('/de/') ? /^Was fertig ist\./ : /^What’s shipped\./)
       const tops = await page.getByRole('heading', { level: 2 }).evaluateAll(headings => headings.map(heading => heading.getBoundingClientRect().top))
       expect(tops, path).toEqual([...tops].sort((a, b) => a - b))
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0)

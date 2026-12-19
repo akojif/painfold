@@ -94,9 +94,11 @@ const figures = [
 const tab = ref<'pii' | 'analysis'>('pii')
 const PILL_OFFSETS = { pii: 'translate-x-0', analysis: 'translate-x-[100%]' } as const
 const GAPS_SHOWN = 3
+/** The board's order: the weakest area first, then who wrote the test texts (the last item in the strings, #190), then the rest. */
+const boardOrder = (items: string[]) => (items.length < 2 ? items : [items[0]!, items.at(-1)!, ...items.slice(1, -1)])
 const gapLists = [
-  { key: 'pii', items: tm('accuracy.gaps.items') as string[] },
-  { key: 'analysis', items: tm('accuracy.analysis.weaknesses.items') as string[] },
+  { key: 'pii', items: boardOrder(tm('accuracy.gaps.items') as string[]) },
+  { key: 'analysis', items: boardOrder(tm('accuracy.analysis.weaknesses.items') as string[]) },
 ] as const
 const openGaps = reactive({ pii: false, analysis: false })
 </script>
@@ -425,6 +427,7 @@ const openGaps = reactive({ pii: false, analysis: false })
           >
             <div
               v-for="entry in kinds"
+              :id="`kind-${entry.kind}`"
               :key="entry.kind"
             >
               <div class="mb-2 flex items-baseline justify-between">

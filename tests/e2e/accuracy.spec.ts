@@ -91,7 +91,7 @@ test('the second tab shows how well jobs, pains and gains are found, under the r
   await expect(section).toContainText(`${analysisRuns.reduce((sum, run) => sum + run.texts, 0)} hand-labeled texts`)
   const pains = addRates(analysisRuns.map(run => run.scores.tags.pains.recall))
   await expect(page.locator('#accuracy-top')).toContainText(`${percent(pains.hits / pains.of)}`)
-  const painsRow = section.locator('div').filter({ has: page.getByText('Pains', { exact: true }) }).last()
+  const painsRow = section.locator('#kind-pains')
   await expect(painsRow).toContainText(percent(pains.hits / pains.of))
   await expect(painsRow).toContainText(`${pains.of} mentions`)
   await page.getByRole('button', { name: 'In the right texts' }).click()

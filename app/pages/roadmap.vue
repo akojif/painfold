@@ -164,7 +164,7 @@ const shownReleases = computed(() => capped(releases.value, RELEASES_SHOWN, allR
                   {{ $t(`roadmap.items.${item.id}.name`) }}
                 </h3>
                 <span class="text-[14px] leading-[1.5] text-fg-muted">{{ $t(`roadmap.items.${item.id}.summary`) }}</span>
-                <span class="font-mono text-xs text-fg-muted">{{ item.link.label }} <span aria-hidden="true">{{ arrow }}</span><span class="sr-only">{{ ` ${$t('nav.newTab')}` }}</span><template v-if="item.id === 'landing'"> · {{ $t('roadmap.parked') }}</template></span>
+                <span class="font-mono text-xs text-fg-muted">{{ item.link.label }} <span aria-hidden="true">{{ arrow }}</span><template v-if="item.id === 'landing'"> · {{ $t('roadmap.parked') }}</template><span class="sr-only">{{ ` ${$t('nav.newTab')}` }}</span></span>
               </a>
             </li>
           </ul>

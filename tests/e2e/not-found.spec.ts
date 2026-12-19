@@ -25,7 +25,7 @@ test('a missing German address shows the not-found page in German', async ({ pag
 test('the roadmap link leaves the not-found page', async ({ page }) => {
   await page.goto('/no-such-page')
   await page.getByRole('link', { name: 'See the roadmap' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^What’s shipped\./)
 })
 
 test('a malformed address still shows the not-found page', async ({ page }) => {
