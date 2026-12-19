@@ -12,7 +12,7 @@ const BUDGET = process.env.CI ? 20_000 : 10_000
 test('a 5,000-row file is cleaned within the time budget', async ({ page }) => {
   test.setTimeout(60_000)
   const csv = Buffer.from(buildSample(4711, ROWS))
-  await page.goto('/')
+  await page.goto('/app/')
 
   const started = Date.now()
   await page.getByTestId('file-input').setInputFiles({ name: 'large.csv', mimeType: 'text/csv', buffer: csv })
@@ -43,7 +43,7 @@ test('names in a 5,000-row file are checked within the time budget, model cached
   test.skip(!process.env.BENCH, 'run with npm run bench')
   test.setTimeout(300_000)
   const csv = Buffer.from(buildSample(4711, ROWS))
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByTestId('file-input').setInputFiles({ name: 'large.csv', mimeType: 'text/csv', buffer: csv })
   await page.getByRole('button', { name: /^Download name model/ }).click()
   await expect(page.getByText(/^Name model stored in this browser/)).toBeVisible({ timeout: 120_000 })

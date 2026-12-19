@@ -1,0 +1,160 @@
+{
+  "home": {
+    "title": "Painfold: das Feedback durchschauen, nicht die Menschen",
+    "eyebrow": "KOSTENLOS · OPEN SOURCE · KEIN BACKEND",
+    "h1a": "Das Feedback durchschauen.",
+    "h1b": "Nicht die Menschen.",
+    "lead": "Painfold macht aus Support-Tickets, Umfragen, Bewertungen und Interviews ein belegtes Kundenprofil – die {jobs}, {pains} und {gains} des Value Proposition Canvas –, ohne preiszugeben, wer Ihre Kundinnen und Kunden sind.",
+    "jobs": "Jobs",
+    "pains": "Pains",
+    "gains": "Gains",
+    "demo": "Demo-Bericht ansehen",
+    "clean": "Eigene Datei bereinigen",
+    "noAccount": "Kein Konto. Kein Upload.",
+    "selfHostLink": "Oder mit einem Docker-Image auf eigenen Servern betreiben →",
+    "tour": {
+      "label": "Schritte der Tour",
+      "panelHead": "painfold.com/app · ticket_4471.csv · Zeile 12",
+      "steps": {
+        "find": "Finden",
+        "review": "Prüfen",
+        "download": "Herunterladen",
+        "analyze": "Analysieren",
+        "report": "Bericht"
+      },
+      "captions": {
+        "find": {
+          "h": "Gefunden in Ihrem Tab",
+          "p": "Geprüfte Regeln und ein mehrsprachiges Namensmodell liefen in einem Web Worker. Vier Funde, darunter KD-20418 – ein Muster, das Sie ihm beigebracht haben."
+        },
+        "review": {
+          "h": "Sie haben entschieden",
+          "p": "Jeder Wert wurde durch seinen Platzhalter ersetzt. Gleiche Werte bekommen immer denselben – so bleibt die Bedeutung erhalten."
+        },
+        "download": {
+          "h": "Heruntergeladen – hier können Sie aufhören",
+          "p": "Die bereinigte Datei im Originalformat, dazu ein Bereinigungsbericht. Ein Download ist lokal: weiterhin nichts im Netzwerk."
+        },
+        "analyze": {
+          "h": "Getaggt von der KI Ihrer Wahl",
+          "p": "Nur die bereinigte Zeile ging hinaus, nur an Ihren Anbieter, mit Ihrem Schlüssel – nachdem Sie Text und geschätzte Kosten gesehen hatten. Zurück kamen ein Job, ein Pain, ein Typ und eine Stimmung."
+        },
+        "report": {
+          "h": "Zu einem Kundenprofil gereiht",
+          "p": "Über alle Zeilen hinweg zählt Code die Themen, reiht sie, prüft jedes Zitat Wort für Wort und schlüsselt sie nach Segment und Zeitverlauf auf."
+        }
+      },
+      "tags": {
+        "pain": "Pain · Export nach Update defekt",
+        "job": "Job · Abrechnung vorbereiten",
+        "type": "Typ · Fehlermeldung",
+        "sentiment": "Stimmung · negativ"
+      },
+      "next": "Weiter: {step}",
+      "startOver": "Von vorne beginnen",
+      "network": "Netzwerk",
+      "thirdParty": "Drittanbieter",
+      "noRequests": "0 Anfragen",
+      "request": "POST 200 · 3,1 kB",
+      "requestBody": "Inhalt: nur die bereinigte Zeile",
+      "notes": {
+        "none": "0 B an Dritte",
+        "download": "der Download hat das Netzwerk nie berührt",
+        "analyze": "sonst nichts, an niemanden sonst",
+        "report": "der Bericht selbst entsteht in Ihrem Tab – nichts Neues gesendet"
+      },
+      "counter": {
+        "none": "0 Anfragen · 0 B",
+        "sent": "1 Anfrage · 3,1 kB"
+      }
+    },
+    "profile": {
+      "eyebrow": "WAS SIE BEKOMMEN",
+      "h2": "Ein Kundenprofil, das jeder Nachfrage standhält.",
+      "lead": "Jobs, Pains und Gains – gereiht, gezählt und belegt mit den eigenen Worten Ihrer Kundschaft.",
+      "job": "JOB",
+      "pain": "PAIN",
+      "gain": "GAIN",
+      "texts": "{n} Texte · {intensity} Intensität",
+      "intensity": {
+        "mild": "geringe",
+        "moderate": "mittlere",
+        "strong": "hohe"
+      },
+      "verified": "✓ wortgetreu geprüft",
+      "demoNote": "Demo · {n} erfundene Tickets",
+      "loading": "Der gespeicherte Demo-Lauf wird geladen …",
+      "tags": {
+        "findings": "Drei Erkenntnisse zuerst",
+        "segments": "Nach Segment & im Zeitverlauf",
+        "hmw": "Nächste Schritte als „Wie könnten wir …“",
+        "measured": "{pains} Pains · {gains} Gains, gemessen →"
+      }
+    },
+    "privacy": {
+      "h2": "Wo jeder Schritt läuft – und was hinausgeht.",
+      "lead": "Ein Zähler in der Kopfzeile der App listet jede Anfrage auf. Die Content Security Policy erlaubt nur den von Ihnen gewählten KI-Anbieter. Tests lassen den Build scheitern, sobald etwas nach außen dringt.",
+      "columns": {
+        "step": "Schritt",
+        "what": "Was passiert",
+        "runs": "Läuft in",
+        "bytes": "Bytes hinaus"
+      },
+      "rows": {
+        "import": {
+          "step": "Import",
+          "what": "CSV, Excel, TXT/VTT/SRT, Word",
+          "runs": "Ihr Tab",
+          "bytes": "0"
+        },
+        "find": {
+          "step": "Finden",
+          "what": "Regeln + mehrsprachiges Namensmodell",
+          "runs": "Web Worker",
+          "bytes": "0"
+        },
+        "review": {
+          "step": "Prüfen",
+          "what": "Entfernen, behalten, Übersehenes markieren",
+          "runs": "Ihr Tab",
+          "bytes": "0"
+        },
+        "download": {
+          "step": "Herunterladen",
+          "what": "Bereinigte Datei + Bereinigungsbericht",
+          "runs": "Ihr Tab",
+          "bytes": "0"
+        },
+        "analyze": {
+          "step": "Analysieren",
+          "what": "Jobs, Pains, Gains taggen – Ihr Schlüssel",
+          "runs": "Ihr KI-Anbieter",
+          "bytes": "nur freigegebener Text"
+        },
+        "report": {
+          "step": "Bericht",
+          "what": "Reihung, Segmente, geprüfte Zitate",
+          "runs": "Ihr Tab",
+          "bytes": "0"
+        }
+      },
+      "figures": {
+        "names": "der Namen im Testdatensatz entfernt",
+        "groups": "in jeder Gruppe nach Namensherkunft",
+        "zero": "gesendet, bis Sie den bereinigten Text freigeben"
+      },
+      "zeroBytes": "0 B",
+      "atLeast": "≥ {n}"
+    },
+    "selfHost": {
+      "h": "Lieber auf eigenen Servern?",
+      "p": "Painfold gibt es auch als ein Docker-Image, das offline läuft.",
+      "command": "docker run … painfold",
+      "link": "Anleitung zum Selbsthosten"
+    },
+    "demoPage": {
+      "title": "Painfold: der Demo-Bericht",
+      "loading": "Der Demo-Bericht wird geladen …"
+    }
+  }
+}

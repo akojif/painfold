@@ -1,74 +1,63 @@
 import { expect, openSample, test } from './fixtures'
 
-test('the footer credits the author in a new tab, announced as one, without a heart or emoji', async ({ page }) => {
-  await page.goto('/')
-  const footer = page.locator('footer')
-  await expect(footer.getByText('Built by')).toHaveText('Built by Francis Akoji (opens in a new tab)')
-  const link = footer.getByRole('link', { name: 'Francis Akoji (opens in a new tab)' })
-  await expect(link).toHaveAttribute('href', 'https://francisakoji.com')
-  await expect(link).toHaveAttribute('target', '_blank')
-  await expect(link).toHaveAttribute('rel', 'noopener')
-  expect(await footer.innerText()).not.toMatch(/\p{Extended_Pictographic}/u)
-})
-
+// The roadmap of Francis's design (2026-12-19): the stats band, four columns, the releases as a timeline, the closing card.
 test('the roadmap page is prerendered and shows what is released, what is being built and what comes after', async ({ page, request }) => {
   const html = await (await request.get('/roadmap/')).text()
-  expect(html).toContain('What is released, what is being built, and what comes after.')
+  expect(html).toContain('Painfold is built in public. Every release links to its notes on GitHub, every plan to its issue.')
 
   await page.goto('/')
   await page.locator('footer').getByRole('link', { name: 'Roadmap' }).click()
   await expect(page).toHaveURL(/\/roadmap\/$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
-  await expect(page.getByText('Current version: v1.4.0. 0 in progress, 2 planned, and 3 ideas.')).toBeVisible()
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Released/, /^Now/, /^Next/, /^Later/, /^Ideas/])
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^What’s shipped\./)
+  // The stats band counts the list: the app's version, the releases since the first one, and the work by status.
+  const stats = page.locator('#roadmap-stats')
+  await expect(stats).toContainText('v1.5.0')
+  await expect(stats).toContainText('15 since 9 Nov 2026')
+  await expect(stats.locator('div').filter({ hasText: 'IN PROGRESS' })).toContainText('0')
+  await expect(stats.locator('div').filter({ hasText: 'PLANNED' })).toContainText('2')
+  await expect(stats.locator('div').filter({ hasText: 'IDEAS' })).toContainText('2')
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Now', 'Next', 'Later', 'Ideas', 'Released', 'Missing something your team needs?'])
 
-  // The releases, newest first: three shown, the fourth on request.
-  await expect(page.locator('#roadmap-releases > li h3')).toHaveText([/v1\.4\.0\s*All themes/, /v1\.3\.0\s*Exports for Jira and Notion/, /v1\.2\.0\s*Compare/])
-  await expect(page.getByRole('link', { name: 'Release v1.4.0 (opens in a new tab)' })).toHaveAttribute('href', 'https://github.com/akojif/painfold/releases/tag/v1.4.0')
-  const allReleases = page.getByRole('button', { name: 'All releases (14)' })
+  // Now and Next are empty since the start page was parked (2026-12-01); Later holds two cards, Ideas three, each a link to its issue.
+  for (const name of [/^Now/, /^Next/]) {
+    const column = page.getByRole('region', { name })
+    await expect(column.getByRole('heading', { level: 3 })).toHaveCount(0)
+    await expect(column.getByText('Nothing here yet')).toBeVisible()
+  }
+  await expect(page.getByRole('region', { name: /^Later/ }).getByRole('heading', { level: 3 })).toHaveText(['Better name detection', 'PDF documents'])
+  const ideas = page.getByRole('region', { name: /^Ideas/ })
+  await expect(ideas.getByRole('heading', { level: 3 })).toHaveText(['Painfold Engine', 'MCP server'])
+  const engine = ideas.getByRole('link', { name: /^Painfold Engine/ })
+  await expect(engine).toHaveAttribute('href', 'https://github.com/akojif/painfold/issues/69')
+  await expect(engine).toContainText('#69 ↗')
+
+  // The releases, newest first: four shown, the rest on request, each with its notes on GitHub.
+  await expect(page.locator('#roadmap-releases > li h3')).toHaveText(['New website', 'All themes', 'Exports for Jira and Notion', 'Compare'])
+  await expect(page.getByRole('link', { name: 'Release notes v1.5.0 (opens in a new tab)' })).toHaveAttribute('href', 'https://github.com/akojif/painfold/releases/tag/v1.5.0')
+  const allReleases = page.getByRole('button', { name: 'Show all 15 releases' })
   await expect(allReleases).toHaveAttribute('aria-expanded', 'false')
   await allReleases.click()
-  await expect(page.locator('#roadmap-releases > li h3')).toHaveCount(14)
+  await expect(page.locator('#roadmap-releases > li h3')).toHaveCount(15)
   await page.getByRole('button', { name: 'Show fewer releases' }).click()
+  await expect(page.locator('#roadmap-releases > li h3')).toHaveCount(4)
 
-  // Now carries the current work; Next is empty since the start page was parked (2026-12-01); Later shows its two cards.
-  const now = page.getByRole('region', { name: /^Now/ })
-  // The report shipped with 0.4.3; nothing is being built for the next release yet.
-  await expect(now.getByRole('heading', { level: 3 })).toHaveCount(0)
-  await expect(now.getByText('Nothing here yet')).toBeVisible()
-  const next = page.getByRole('region', { name: /^Next/ })
-  await expect(next.getByRole('heading', { level: 3 })).toHaveCount(0)
-  await expect(next.getByText('Nothing here yet')).toBeVisible()
-  await expect(page.getByRole('region', { name: /^Ideas/ }).getByRole('heading', { level: 3 })).toHaveText(['Painfold Engine', 'MCP server', 'New start page'])
-  // Later holds two cards now, so there is nothing to show on request.
-  const later = page.getByRole('region', { name: /^Later/ })
-  await expect(later.getByRole('listitem')).toHaveCount(2)
-  await expect(later.getByRole('button', { name: /^Show/ })).toHaveCount(0)
-
-  // Later and Ideas show a first line, and the rest in place.
-  const engine = page.getByRole('region', { name: /^Ideas/ }).getByRole('listitem').first()
-  const toggle = engine.getByRole('button', { name: /^More\s*:\s*Painfold Engine$/ })
-  await toggle.click()
-  await expect(engine.getByRole('button', { name: /^Less\s*:\s*Painfold Engine$/ })).toHaveAttribute('aria-expanded', 'true')
-
-  await expect(page.getByRole('link', { name: 'Read the full roadmap on GitHub' })).toHaveAttribute('href', 'https://github.com/akojif/painfold/blob/main/ROADMAP.md')
+  await expect(page.getByRole('link', { name: 'Full roadmap on GitHub ↗ (opens in a new tab)' }).or(page.getByRole('link', { name: 'Full roadmap on GitHub (opens in a new tab)' }))).toHaveAttribute('href', 'https://github.com/akojif/painfold/blob/main/ROADMAP.md')
   await expect(page.getByRole('navigation', { name: 'Steps' })).toHaveCount(0)
-  const source = page.locator('footer').getByRole('link', { name: 'Open source' })
-  await expect(source).toHaveAttribute('href', 'https://github.com/akojif/painfold')
-  await expect(source.locator('svg')).toHaveCount(1)
+  await expect(page.locator('footer').getByRole('link', { name: /^GitHub/ })).toHaveAttribute('href', 'https://github.com/akojif/painfold')
 })
 
 test('the German roadmap reads in German', async ({ page }) => {
   await page.goto('/de/roadmap/')
-  await expect(page.getByText('Aktuelle Version: v1.4.0. 0 in Arbeit, 2 geplant und 3 Ideen.')).toBeVisible()
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText([/^Veröffentlicht/, /^Jetzt/, /^Als Nächstes/, /^Später/, /^Ideen/])
-  await expect(page.getByRole('region', { name: /^Als Nächstes/ }).getByText('Hier ist noch nichts')).toBeVisible()
-  await expect(page.getByRole('region', { name: /^Ideen/ }).getByRole('heading', { level: 3 })).toHaveText(['Painfold Engine', 'MCP-Server', 'Neue Startseite'])
-  await expect(page.getByRole('button', { name: /weitere zeigen/ })).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Was fertig ist\./)
+  await expect(page.locator('#roadmap-stats')).toContainText('15 seit 9. Nov. 2026')
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Jetzt', 'Als Nächstes', 'Später', 'Ideen', 'Veröffentlicht', 'Fehlt etwas, das Ihr Team braucht?'])
+  await expect(page.getByRole('region', { name: /^Als Nächstes/ }).getByText('Noch nichts hier')).toBeVisible()
+  await expect(page.getByRole('region', { name: /^Ideen/ }).getByRole('heading', { level: 3 })).toHaveText(['Painfold Engine', 'MCP-Server'])
+  await expect(page.getByRole('button', { name: 'Alle 15 Releases anzeigen' })).toBeVisible()
 })
 
 test('the download page leads on to Analyze, and going back keeps the cleaned file', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await page.getByRole('button', { name: /Find personal data/ }).click()
   await page.getByRole('link', { name: 'Download the cleaned file' }).last().click()
@@ -84,24 +73,10 @@ test.describe('on a phone', () => {
   test('the roadmap and the footer do not scroll sideways, with the columns stacked in order', async ({ page }) => {
     for (const path of ['/roadmap/', '/de/roadmap/']) {
       await page.goto(path)
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(path.startsWith('/de/') ? /^Was fertig ist\./ : /^What’s shipped\./)
       const tops = await page.getByRole('heading', { level: 2 }).evaluateAll(headings => headings.map(heading => heading.getBoundingClientRect().top))
       expect(tops, path).toEqual([...tops].sort((a, b) => a - b))
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0)
     }
   })
-})
-
-test('no link or button anywhere ends in an arrow', async ({ page }) => {
-  for (const path of ['/', '/roadmap/', '/de/', '/does-not-exist']) {
-    await page.goto(path)
-    const arrows = await page.locator('a, button').evaluateAll(elements => elements.filter(element => /[→↗➜]/.test(element.textContent ?? '') || element.querySelector('svg path[d*="h10m-3.5"], svg path[d*="L13 8"]')).length)
-    expect(arrows, path).toBe(0)
-  }
-})
-
-test('the German footer credit and the new-tab hint read in German', async ({ page }) => {
-  await page.goto('/de/')
-  await expect(page.locator('footer').getByRole('link', { name: 'Francis Akoji (öffnet in neuem Tab)' })).toBeVisible()
-  await expect(page.locator('footer').getByText('Entwickelt von')).toBeVisible()
 })

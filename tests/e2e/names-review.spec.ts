@@ -32,7 +32,7 @@ test.describe.configure({ timeout: 240_000 })
 const text = async (download: Download) => readFileSync((await download.path())!, 'utf8')
 
 /** Opens a file with the name model ready: downloaded if this worker's browser does not have it yet. */
-async function withModel(page: Page, open: () => Promise<void>, path = '/') {
+async function withModel(page: Page, open: () => Promise<void>, path = '/app/') {
   await page.goto(path)
   await open()
   const download = page.getByRole('button', { name: /^(Download name model|Namensmodell herunterladen)/ })
@@ -122,7 +122,7 @@ test('Stop asks first; skipping is recorded, and names can still be checked afte
 })
 
 freshBrowser('without the name model, the review and the download say names were not checked', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await sample(page)()
   await findButton(page).click()
   await expect(page.getByText('Names aren\'t checked.')).toBeVisible()
@@ -132,7 +132,7 @@ freshBrowser('without the name model, the review and the download say names were
 })
 
 test('the German review explains the check in German', async ({ page }) => {
-  await withModel(page, () => openSample(page), '/de/')
+  await withModel(page, () => openSample(page), '/de/app/')
   await page.getByRole('button', { name: /^Personenbezogene Daten in/ }).click()
   // As long as the first test allows: whichever runs first in a worker also loads the model.
   await expect(page.getByText('Namen und Orte geprüft.', { exact: true })).toBeVisible({ timeout: 180_000 })

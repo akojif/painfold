@@ -32,12 +32,12 @@ const DOCUMENT_NOTE = 'PDF and other documents are on the roadmap. For now, Pain
 
 test.describe('on the start screen', () => {
   test('CSV and Excel files open', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await drop(page, 'tickets.csv', sampleCsv)
     await expect(heading(page)).toHaveText('Choose what to check')
     await expectRows(page, 200)
 
-    await page.goto('/')
+    await page.goto('/app/')
     await drop(page, 'feedback.xlsx', xlsx(), 'footer')
     await expect(heading(page)).toHaveText('Choose what to check')
     await expectRows(page, 2)
@@ -47,7 +47,7 @@ test.describe('on the start screen', () => {
     ['report.pdf', pdf()],
   ] as const) {
     test(`${name} gets a friendly note about documents, with a link to the roadmap`, async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/app/')
       await drop(page, name, content)
       await expect(toast(page)).toContainText(DOCUMENT_NOTE)
       await expect(page.getByRole('status').filter({ has: toast(page) })).toHaveCount(1)
@@ -63,26 +63,26 @@ test.describe('on the start screen', () => {
     ['notes.docx', docx(), 'Your document'],
   ] as const) {
     test(`${name} opens as its own step`, async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/app/')
       await drop(page, name, content)
       await expect(heading(page)).toHaveText(title)
     })
   }
 
   test('a .txt that reads as a table opens as one', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await drop(page, 'export.txt', Buffer.from('id;message\n1;Danke, Anna\n2;Bitte zurückrufen'))
     await expect(heading(page)).toHaveText('Choose what to check')
   })
 
   test('anything else says it is not supported, and which files are', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await drop(page, 'photo.png', Buffer.from([0x89, 0x50, 0x4E, 0x47]))
     await expect(toast(page)).toContainText('That file type isn\'t supported. Painfold reads CSV, TSV and Excel (.xlsx) files, Word documents (.docx), and transcripts as TXT, VTT or SRT.')
   })
 
   test('choosing a document in the file picker gives the same note', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await page.getByTestId('file-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: pdf() })
     await expect(toast(page)).toContainText(DOCUMENT_NOTE)
   })
@@ -90,7 +90,7 @@ test.describe('on the start screen', () => {
 
 test.describe('during a review', () => {
   const startReview = async (page: Page) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await openSample(page)
     await page.getByRole('button', { name: /^Find personal data in/ }).click()
     await expect(heading(page)).toHaveText(/findings in 200 rows$/)
@@ -123,7 +123,7 @@ test.describe('during a review', () => {
 
 test.describe('a dropped file that does not open', () => {
   test('shows its message on the drop sheet first, then the sheet shrinks into the toast', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await drop(page, 'report.pdf', pdf())
     const sheet = page.getByTestId('drop-sheet')
     await expect(sheet).toHaveText(DOCUMENT_NOTE)
@@ -134,7 +134,7 @@ test.describe('a dropped file that does not open', () => {
   })
 
   test('a file chosen in the picker goes straight to the toast', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await page.getByTestId('file-input').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from([0x89, 0x50, 0x4E, 0x47]) })
     await expect(toast(page)).toBeVisible({ timeout: 1000 })
     await expect(page.getByTestId('drop-overlay')).toHaveCount(0)
@@ -143,7 +143,7 @@ test.describe('a dropped file that does not open', () => {
   test.describe('with reduced motion', () => {
     test.use({ reducedMotion: 'reduce' })
     test('the toast simply appears', async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/app/')
       await drop(page, 'report.pdf', pdf())
       await expect(toast(page)).toContainText(DOCUMENT_NOTE, { timeout: 1000 })
       await expect(page.getByTestId('drop-sheet')).toHaveCount(0)
@@ -154,7 +154,7 @@ test.describe('a dropped file that does not open', () => {
 test.describe('the toast', () => {
   test('leaves after about 8 seconds, but not while hovered or focused', async ({ page }) => {
     await page.clock.install()
-    await page.goto('/')
+    await page.goto('/app/')
     await page.getByTestId('file-input').setInputFiles({ name: 'report.pdf', mimeType: 'application/pdf', buffer: pdf() })
     await expect(toast(page)).toBeVisible()
     await toast(page).hover()
@@ -171,7 +171,7 @@ test.describe('the toast', () => {
   })
 
   test('nothing on the page moves, and it sits above the column step\'s action bar', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await openSample(page)
     const find = page.getByRole('button', { name: /^Find personal data in/ })
     const before = await find.boundingBox()
@@ -184,7 +184,7 @@ test.describe('the toast', () => {
   })
 
   test('floats above the footer, on its own raised surface', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await drop(page, 'photo.png', Buffer.from([0x89, 0x50, 0x4E, 0x47]))
     await expect(toast(page)).toBeVisible({ timeout: 4000 })
     const footer = (await page.locator('footer').boundingBox())!
@@ -214,7 +214,7 @@ test.describe('the drop state', () => {
   test.describe('with reduced motion', () => {
     test.use({ reducedMotion: 'reduce' })
     test('appears without moving', async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/app/')
       await dragOver(page)
       const overlay = page.getByTestId('drop-overlay')
       await expect(overlay).toBeVisible()
@@ -225,7 +225,7 @@ test.describe('the drop state', () => {
 })
 
 test('the German note reads in German', async ({ page }) => {
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await drop(page, 'report.pdf', pdf())
   await expect(toast(page)).toContainText('PDF und andere Dokumente stehen auf der Roadmap. Derzeit liest Painfold CSV-, Excel- und Word-Dateien sowie Transkripte.')
   await expect(toast(page).getByRole('link', { name: 'Zur Roadmap' })).toHaveAttribute('href', '/de/roadmap/')

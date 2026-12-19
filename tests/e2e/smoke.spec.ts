@@ -1,14 +1,18 @@
 import { expect, test } from './fixtures'
 
-test('start page loads without contacting other origins', async ({ page }) => {
+// The website's home at / and the app's start at /app/ (the design of 2026-12-19); the fixture fails either on any request to another origin.
+test('the home and the start page load without contacting other origins', async ({ page }) => {
   await page.goto('/')
+  await expect(page).toHaveTitle('Painfold: see through the feedback, not into the people')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^See through the feedback\./)
+  await page.goto('/app/')
   await expect(page).toHaveTitle('Painfold')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find what hurts your customers. Without exposing who they are.')
 })
 
 // The start page below the hero (#97): what is proven, with the checks it links to; the questions open in place.
 test('the start page shows the proof, the principles and the questions, and links each privacy line to its check', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await expect(page.getByRole('group', { name: 'This browser' })).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toContainText(['Nothing leaves your browser', 'How it works', 'Before Painfold', 'Principles', 'Questions', 'Find what hurts your customers. Without exposing who they are.'])
   const proof = page.getByRole('region', { name: 'Nothing leaves your browser' })
@@ -29,7 +33,7 @@ test('the start page shows the proof, the principles and the questions, and link
 
 // How it works (#97): three steps that stick and stack while scrolling; the covered step scales down.
 test('How it works lists the three steps, the first one cleans its ticket in view, and the covered step scales down while scrolling', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   const how = page.getByRole('region', { name: 'How it works' })
   await expect(how.getByRole('heading', { level: 3 })).toHaveText(['Clean', 'Find', 'Read'])
   const clean = how.locator('[data-step="clean"]')
@@ -48,7 +52,7 @@ test('How it works lists the three steps, the first one cleans its ticket in vie
 test('with reduced motion, How it works scrolls normally: nothing is scaled, and the ticket starts cleaned', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' })
   const page = await context.newPage()
-  await page.goto('/')
+  await page.goto('/app/')
   const how = page.getByRole('region', { name: 'How it works' })
   await how.locator('[data-step="read"]').scrollIntoViewIfNeeded()
   await page.waitForTimeout(300)

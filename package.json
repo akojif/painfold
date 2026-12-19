@@ -1,6 +1,6 @@
 {
   "name": "painfold",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Find what hurts your customers, without exposing who they are.",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "@huggingface/transformers": "^4.3.2",
     "@nuxtjs/i18n": "10.8.0",
     "nuxt": "4.7.1",
-    "papaparse": "5.7.1",
+    "papaparse": "5.7.2",
     "vue": "3.5.47",
     "vue-router": "5.7.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
@@ -49,8 +49,8 @@
     "@playwright/test": "1.65.2",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "24.19.5",
-    "@types/papaparse": "5.5.2",
-    "eslint": "10.16.0",
+    "@types/papaparse": "5.5.3",
+    "eslint": "10.17.0",
     "license-checker-rseidelsohn": "5.0.1",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",

@@ -1,7 +1,6 @@
 {
   "roadmap": {
     "title": "Roadmap",
-    "intro": "What is released, what is being built, and what comes after.",
     "status": {
       "available": "Available",
       "preview": "Preview",
@@ -9,7 +8,7 @@
       "planned": "Planned",
       "next": "Next"
     },
-    "full": "Read the full roadmap on GitHub",
+    "full": "Full roadmap on GitHub",
     "stages": {
       "clean": {
         "name": "Clean",
@@ -88,10 +87,6 @@
         "hint": "Being considered, not planned yet."
       }
     },
-    "linkRelease": "Release {label}",
-    "linkIssue": "Issue {label}",
-    "linkMilestone": "Milestone {label}",
-    "newTab": "(opens in a new tab)",
     "items": {
       "clean": {
         "name": "Clean",
@@ -116,10 +111,6 @@
       "report": {
         "name": "Report",
         "summary": "A report your team can act on in one meeting: the main findings first, confidence markers, and the strongest pains and gains as questions for your team."
-      },
-      "landing": {
-        "name": "New start page",
-        "summary": "Parked since 1 December 2026: a start page that shows, step by step, what is checked in your browser and that nothing leaves it. It waits for a decision on its direction."
       },
       "namesMore": {
         "name": "Better name detection",
@@ -168,20 +159,38 @@
       "pdf": {
         "name": "PDF documents",
         "summary": "Clean PDF documents with their metadata removed; needs a text-extraction library."
+      },
+      "website": {
+        "name": "New website",
+        "summary": "A home page that shows the whole flow on one invented ticket, pages for self-hosting and for privacy and the imprint, and a new roadmap and accuracy page; the app moves to painfold.com/app."
       }
     },
-    "summary": "Current version: {version}. {counts}.",
-    "counts": {
-      "inProgress": "{n} in progress",
-      "planned": "{n} planned",
-      "idea": "{n} idea | {n} ideas"
+    "empty": "Nothing here yet",
+    "eyebrow": "ROADMAP",
+    "h1a": "What’s shipped.",
+    "h1b": "What comes next.",
+    "lead": "Painfold is built in public. Every release links to its notes on GitHub, every plan to its issue.",
+    "stats": {
+      "current": "CURRENT",
+      "releases": "RELEASES",
+      "since": "since {date}",
+      "inProgress": "IN PROGRESS",
+      "planned": "PLANNED",
+      "ideas": "IDEAS"
     },
-    "allReleases": "All releases ({n})",
-    "fewerReleases": "Show fewer releases",
+    "boardLabel": "What comes next",
+    "released": {
+      "lead": "Newest first. From cleaning one file in November to a Docker image, company identifiers, comparisons and Jira exports.",
+      "notes": "Release notes {version}",
+      "all": "Show all {n} releases",
+      "fewer": "Show fewer releases"
+    },
+    "closing": {
+      "h2": "Missing something your team needs?",
+      "p": "Open an issue. Ideas start there, and the ones that get planned show up on this page.",
+      "suggest": "Suggest a feature"
+    },
     "showMore": "Show {n} more",
-    "showFewer": "Show fewer",
-    "more": "More",
-    "less": "Less",
-    "empty": "Nothing here yet"
+    "showFewer": "Show fewer"
   }
 }

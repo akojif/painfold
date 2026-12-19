@@ -12,7 +12,7 @@ const json = (route: Route, status: number, body: unknown) => route.fulfill({ st
 const chat = (content: string) => ({ choices: [{ finish_reason: 'stop', message: { content } }], usage: { prompt_tokens: 10, completion_tokens: 5 } })
 
 async function openAnalyze(page: Page) {
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await page.getByRole('button', { name: /^Find personal data in/ }).click()
   await page.getByRole('link', { name: 'Continue to analyze' }).last().click()

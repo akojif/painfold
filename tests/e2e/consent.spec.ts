@@ -14,7 +14,7 @@ import { connectAnthropic, expect, openSample, openSentTexts, test } from './fix
 test.use({ allowedOrigins: ['https://api.anthropic.com', 'http://localhost:11434'] })
 
 async function reviewSample(page: Page) {
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await page.getByRole('button', { name: /^Find personal data in/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)
@@ -125,7 +125,7 @@ test('when names were not checked, says so and asks for a confirmation', async (
 })
 
 test('the privacy notice says that only approved cleaned text goes to the chosen AI, on the start page, Review and Analyze', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await expect(page.getByText('Only the cleaned text you approve is sent to the AI you choose.')).toBeVisible()
   await openSample(page)
   await page.getByRole('button', { name: /^Find personal data in/ }).click()

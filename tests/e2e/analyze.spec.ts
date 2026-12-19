@@ -24,7 +24,7 @@ async function anthropic(page: Page, status = 200, body: unknown = { content: [{
 
 /** Analyze is step 3 (#142): reached from a reviewed file, as people reach it. */
 async function openAnalyze(page: Page, german = false) {
-  await page.goto(german ? '/de/' : '/')
+  await page.goto(german ? '/de/app/' : '/app/')
   await openSample(page)
   await page.getByRole('button', { name: german ? /^Personenbezogene Daten in/ : /^Find personal data in/ }).click()
   await page.getByRole('link', { name: german ? 'Weiter zur Analyse' : 'Continue to analyze' }).last().click()

@@ -121,8 +121,6 @@
       "none": "No pain or gain has enough texts for a question yet."
     },
     "export": {
-      "title": "Export",
-      "body": "The themes per text as a CSV, and this report as Markdown, from the cleaned text and the counts only. Never the original values.",
       "themes": "Download the themes as CSV",
       "report": "Download the report as Markdown",
       "csv": {

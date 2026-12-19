@@ -42,20 +42,21 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   { id: 'compare', status: 'released', horizon: 'released', version: 'v1.2.0', released: '2026-12-19', link: release('v1.2.0') },
   { id: 'exports', status: 'released', horizon: 'released', version: 'v1.3.0', released: '2026-12-19', link: release('v1.3.0') },
   { id: 'explorer', status: 'released', horizon: 'released', version: 'v1.4.0', released: '2026-12-19', link: release('v1.4.0') },
+  // Francis's website design of 2026-12-19; it also settles the start page parked on 2026-12-01 (#97).
+  { id: 'website', status: 'released', horizon: 'released', version: 'v1.5.0', released: '2026-12-19', link: release('v1.5.0') },
   // PDF stays planned (#88): it needs a text-extraction library, asked for in the Factory log.
   { id: 'namesMore', status: 'planned', horizon: 'later', link: issue(82) },
   { id: 'pdf', status: 'planned', horizon: 'later', version: 'v0.5', link: issue(88) },
   { id: 'engine', status: 'idea', horizon: 'idea', link: issue(69) },
   { id: 'mcp', status: 'idea', horizon: 'idea', link: issue(157) },
-  // Parked on 2026-12-01: no direction chosen for a new start page; the work so far is on the branch proto/start-page.
-  { id: 'landing', status: 'idea', horizon: 'idea', link: issue(97) },
 ]
 
 /** The columns after the released strip, in the order they are shown. */
 export const COLUMNS: readonly Column[] = ['now', 'next', 'later', 'idea']
-/** Cards shown per column, and releases in the strip, before "Show more". */
+/** Cards shown per column before "Show more", so a long column stays readable. */
 export const COLUMN_CAP = 4
-export const RELEASES_SHOWN = 3
+/** Releases shown in the timeline before "Show all" (the design of 2026-12-19). */
+export const RELEASES_SHOWN = 4
 
 /** Released versions, newest first. */
 /** The released items, newest first: by date, then by version for two releases on one day. */

@@ -40,7 +40,7 @@ const note = (page: Page) => page.getByRole('note')
 test('from the start page, the demo report opens without importing anything, sends nothing and says it is a demo', async ({ page }) => {
   const asked = await noAi(page)
   const themes = await expected('en')
-  await page.goto('/')
+  await page.goto('/app/')
   await openDemo(page)
   await expect(page).toHaveURL(/\/report\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What customers said')
@@ -78,7 +78,7 @@ test('from the start page, the demo report opens without importing anything, sen
 
 test('the demo report has segments by the sample\'s channel, plan and country, and the months, from the stored rows', async ({ page }) => {
   const asked = await noAi(page)
-  await page.goto('/')
+  await page.goto('/app/')
   await openDemo(page)
   const segments = page.getByRole('region', { name: 'Segments' })
   await expect(segments.getByRole('group').locator('label')).toHaveText(['channel', 'country', 'plan', 'rating'])
@@ -92,7 +92,7 @@ test('the demo report has segments by the sample\'s channel, plan and country, a
 })
 
 test('"Try an example" offers both paths as one choice, works from the keyboard, and names what happens next', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByRole('button', { name: 'Try an example' }).click()
   const dialog = page.getByRole('dialog', { name: 'Try Painfold with made-up data' })
   await expect(dialog).toContainText('200 support tickets in German and English. No real people.')
@@ -118,7 +118,7 @@ test('"Try an example" offers both paths as one choice, works from the keyboard,
 test('the German start page opens the German demo report, with German theme names', async ({ page }) => {
   const asked = await noAi(page)
   const themes = await expected('de')
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await openDemo(page, true)
   await expect(page).toHaveURL(/\/de\/report\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Was Ihre Kunden sagen')
@@ -136,7 +136,7 @@ test('the German start page opens the German demo report, with German theme name
 test('switching the language on the demo report renames the themes, still without a request', async ({ page }) => {
   const asked = await noAi(page)
   const german = await expected('de')
-  await page.goto('/')
+  await page.goto('/app/')
   await openDemo(page)
   await expect(note(page)).toBeVisible()
   await page.getByRole('button', { name: 'German' }).click()
@@ -148,7 +148,7 @@ test('switching the language on the demo report renames the themes, still withou
 
 test('on Analyze, the sample offers the demo; it opens the report, and leaving it returns to a normal analysis', async ({ page }) => {
   const asked = await noAi(page)
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await page.getByRole('button', { name: /^Find personal data in/ }).click()
   await page.getByRole('link', { name: 'Continue to analyze' }).last().click()
@@ -172,7 +172,7 @@ test('on Analyze, the sample offers the demo; it opens the report, and leaving i
 })
 
 test('another file is not offered the demo', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByTestId('file-input').setInputFiles({ name: 'feedback.csv', mimeType: 'text/csv', buffer: Buffer.from('feedback\nThe export to Excel is slow.\nInvoices show the old address.\n') })
   await page.getByRole('button', { name: /^Find personal data in/ }).click()
   await page.getByRole('link', { name: 'Continue to analyze' }).last().click()
@@ -184,14 +184,14 @@ test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
   test('"Try an example" opens the bigger-screen sheet, like the other start action', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await page.getByRole('button', { name: 'Try an example' }).tap()
     await expect(page.getByRole('dialog', { name: 'Painfold likes a bigger screen' })).toBeVisible()
   })
 })
 
 test('all themes on the demo: the first 25 rows, then all of them on request (#211)', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await openDemo(page)
   const section = page.getByRole('region', { name: 'All themes' })
   const rows = section.getByRole('rowgroup').last().getByRole('row')

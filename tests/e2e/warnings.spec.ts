@@ -13,7 +13,7 @@ const ROWS = [
 const csv = ROWS.map(row => row.map(cell => `"${cell}"`).join(',')).join('\n')
 
 async function openReview(page: Page) {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByTestId('file-input').setInputFiles({ name: 'feedback.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) })
   await page.getByRole('button', { name: /Find personal data/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)

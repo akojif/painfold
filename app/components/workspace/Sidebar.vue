@@ -25,7 +25,7 @@ type Step = { id: 'import' | 'review' | 'analyze' | 'report', to?: string, meta?
 /** A count as a pill, with the rest of its sentence ("left", "themes") for screen readers only. */
 const counted = (key: string, n: number): Meta => ({ pill: number(n), tail: t(key, { n: '' }, n).trim() })
 const steps = computed<Step[]>(() => [
-  { id: 'import', to: session.open.value ? localePath('/') : undefined },
+  { id: 'import', to: session.open.value ? localePath('/app') : undefined },
   { id: 'review', to: session.review.value ? localePath('/review') : undefined, meta: session.review.value && left.value > 0 ? counted('nav.meta.left', left.value) : undefined },
   { id: 'analyze', to: session.review.value ? localePath('/analyze') : undefined, meta: tagging.state.value === 'running' ? { pill: t('nav.meta.running') } : undefined },
   { id: 'report', to: tagging.themes.value ? localePath('/report') : undefined, meta: themes.value ? counted('nav.meta.themes', themes.value) : undefined },

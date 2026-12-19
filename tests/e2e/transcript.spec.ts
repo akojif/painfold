@@ -24,7 +24,7 @@ async function openTranscript(page: Page, name: string, content: string) {
 }
 
 test('a VTT transcript opens as turns, its speakers become one placeholder each, and the cleaned transcript downloads as text and Markdown', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await openTranscript(page, 'interview.vtt', VTT)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your transcript')
   await expect(page.getByText('4 turns, each with its speaker and time kept apart from the text.', { exact: false })).toBeVisible()
@@ -67,7 +67,7 @@ test('a VTT transcript opens as turns, its speakers become one placeholder each,
 })
 
 test('with the speakers kept, only the text is checked and the labels stay in the cleaned transcript', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await openTranscript(page, 'interview.vtt', VTT)
   await page.getByRole('radio', { name: 'Keep as they are' }).check()
   await page.getByRole('button', { name: 'Find personal data in 4 turns' }).click()
@@ -81,7 +81,7 @@ test('with the speakers kept, only the text is checked and the labels stay in th
 })
 
 test('a plain-text transcript in German opens the same way, in German', async ({ page }) => {
-  await page.goto('/de/')
+  await page.goto('/de/app/')
   await page.locator('[data-testid="file-input"]').setInputFiles({ name: 'gespraech.txt', mimeType: 'text/plain', buffer: Buffer.from('[00:00:03] Moderatorin: Wie lief der Export?\nHerr Huber: Langsam. Rufen Sie mich unter +43 660 1234567 an.\n') })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ihr Transkript')
   await expect(page.getByText('2 Sprecherbezeichnungen gefunden.')).toBeVisible()

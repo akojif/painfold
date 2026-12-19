@@ -2,6 +2,30 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 1.5.0: New website (2026-12-19)
+
+painfold.com gets the website Francis designed: a home page, pages for self-hosting and for privacy and the imprint, and new Roadmap and Accuracy pages, in English and German. The app itself moves to painfold.com/app. From the design canvas "Painfold website — final design" in [#307](https://github.com/akojif/painfold/issues/307); it also settles the start page parked since 1 December ([#97](https://github.com/akojif/painfold/issues/97)).
+
+### Added
+
+- **Home** (/): the promise in one line, a five-step tour over one invented German ticket (find, review, download, analyze, report) with the network panel beside it, the strongest job, pain and gain of the demo's stored run with a verified quote, a table of where each step runs and what leaves the browser, and three figures from the stored evaluation results.
+- **Self-host** (/self-host): a diagram of the app inside your network, a three-step quick start with a Copy button (build the image from the repository, open it, add a local model with Ollama), the three choices for the analysis step, moving the image to a machine with no internet, and questions from IT.
+- **Privacy and imprint** (/imprint): what happens in the browser, what Cloudflare sees, every key Painfold stores in the browser and when, the AI providers the content security policy allows, what Painfold cannot protect against, your rights, and the disclosure under § 25 MedienG.
+- **Demo report** (/demo): opens the report of the stored demo run directly; nothing is sent.
+
+### Changed
+
+- **The app is at /app** ("Open Painfold" in the header); / is the website's home. Links to the old start page lead to the home, which links to the app.
+- **Roadmap** and **Accuracy** follow the new design: a stats band, the four columns and a release timeline; the three figures, two result tabs, the known gaps and how it's measured. Every number is still counted from the roadmap data and the stored evaluation results. The Accuracy page shows both languages added up; the per-language numbers stay in [docs/accuracy.md](docs/accuracy.md).
+- **Header and footer** on the public pages: a glass header with the navigation, the bytes counter, GitHub, the language and the theme; a footer with three columns of links. The workspace keeps its own top bar.
+- **Colours and type**: the design's palette (one brand green, jobs blue, pains orange, gains green, the found mark in orange) and Geist alone; Bricolage Grotesque is removed. The colour-blindness check now keeps the three category colours apart from each other ([#312](https://github.com/akojif/painfold/pull/312)).
+
+### Known limits
+
+- There is no published Docker image yet; the self-host page builds it from the repository.
+- llms.txt is no longer linked in the footer; it is linked from the hosting section of the privacy page and still served at painfold.com/llms.txt.
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
 ## 1.4.0: All themes (2026-12-19)
 
 The report's explorer: every theme with a count in one table, sorted and filtered the way the reader wants. From the dashboard prototype's list in [#211](https://github.com/akojif/painfold/issues/211).

@@ -26,7 +26,7 @@ async function text(download: Download) {
 
 /** Runs the whole flow and returns every request made after the page loaded, and the downloaded file. */
 async function cleanFile(page: Page, file: { name: string, mimeType: string, buffer: Buffer }) {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.waitForLoadState('networkidle')
   const requests: Request[] = []
   page.on('request', request => requests.push(request))
@@ -130,7 +130,7 @@ test('the download step summarises what the file contains', async ({ page }) => 
 })
 
 test('a semicolon file is downloaded with semicolons', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByTestId('file-input').setInputFiles({ name: 'de.csv', mimeType: 'text/csv', buffer: Buffer.from('Nr;Rückmeldung\n1;Bitte an anna@example.com schreiben, danke\n') })
   await page.getByRole('button', { name: /Find personal data/ }).click()
   await page.getByRole('link', { name: 'Download the cleaned file' }).click()
@@ -140,7 +140,7 @@ test('a semicolon file is downloaded with semicolons', async ({ page }) => {
 })
 
 test('the privacy panel lists every request, all to this site', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.waitForLoadState('networkidle')
   await page.getByRole('button', { name: /What leaves your browser/ }).click()
   const dialog = page.getByRole('dialog', { name: 'What leaves your browser' })
@@ -153,7 +153,7 @@ test('the privacy panel lists every request, all to this site', async ({ page })
 })
 
 test('Start over after downloading goes back to the start with nothing kept', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await page.getByRole('button', { name: /Find personal data/ }).click()
   await page.getByRole('link', { name: 'Download the cleaned file' }).click()

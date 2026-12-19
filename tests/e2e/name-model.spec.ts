@@ -13,7 +13,7 @@ const MODEL_FILE = '**/onnx/model_int8.onnx'
 
 test.describe.configure({ timeout: 60_000 })
 
-async function gotoSample(page: Page, path = '/') {
+async function gotoSample(page: Page, path = '/app/') {
   await page.goto(path)
   await openSample(page)
 }
@@ -164,7 +164,7 @@ test('nothing extra is shown where the browser does not report the connection', 
 })
 
 test('the German page explains the download in German', async ({ page }) => {
-  await gotoSample(page, '/de/')
+  await gotoSample(page, '/de/app/')
   await expect(page.getByRole('heading', { name: 'Namen und Orte' })).toBeVisible()
   await expect(page.getByRole('button', { name: `Namensmodell herunterladen (${SIZE})` })).toBeVisible()
 })
