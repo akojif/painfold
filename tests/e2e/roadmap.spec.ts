@@ -42,9 +42,7 @@ test('the roadmap page is prerendered and shows what is released, what is being 
 
   await expect(page.getByRole('link', { name: 'Read the full roadmap on GitHub' })).toHaveAttribute('href', 'https://github.com/akojif/painfold/blob/main/ROADMAP.md')
   await expect(page.getByRole('navigation', { name: 'Steps' })).toHaveCount(0)
-  const source = page.locator('footer').getByRole('link', { name: 'Open source' })
-  await expect(source).toHaveAttribute('href', 'https://github.com/akojif/painfold')
-  await expect(source.locator('svg')).toHaveCount(1)
+  await expect(page.locator('footer').getByRole('link', { name: /^GitHub/ })).toHaveAttribute('href', 'https://github.com/akojif/painfold')
 })
 
 test('the German roadmap reads in German', async ({ page }) => {
@@ -57,7 +55,7 @@ test('the German roadmap reads in German', async ({ page }) => {
 })
 
 test('the download page leads on to Analyze, and going back keeps the cleaned file', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await page.getByRole('button', { name: /Find personal data/ }).click()
   await page.getByRole('link', { name: 'Download the cleaned file' }).last().click()
@@ -79,18 +77,4 @@ test.describe('on a phone', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0)
     }
   })
-})
-
-test('no link or button anywhere ends in an arrow', async ({ page }) => {
-  for (const path of ['/', '/roadmap/', '/de/', '/does-not-exist']) {
-    await page.goto(path)
-    const arrows = await page.locator('a, button').evaluateAll(elements => elements.filter(element => /[→↗➜]/.test(element.textContent ?? '') || element.querySelector('svg path[d*="h10m-3.5"], svg path[d*="L13 8"]')).length)
-    expect(arrows, path).toBe(0)
-  }
-})
-
-test('the German footer credit and the new-tab hint read in German', async ({ page }) => {
-  await page.goto('/de/')
-  await expect(page.locator('footer').getByRole('link', { name: 'Francis Akoji (öffnet in neuem Tab)' })).toBeVisible()
-  await expect(page.locator('footer').getByText('Entwickelt von')).toBeVisible()
 })

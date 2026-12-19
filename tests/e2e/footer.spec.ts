@@ -28,7 +28,8 @@ test('every public page has the same footer: three columns of links, the bytes p
   await expect(nav.getByRole('link', { name: 'Imprint & privacy' })).toHaveAttribute('href', '/imprint/')
   // The links that leave the site open in a new tab, announced to screen readers, and carry the arrow.
   for (const name of ['GitHub', 'Releases', 'Report an issue', 'MIT license']) {
-    const link = nav.getByRole('link', { name: new RegExp(`^${name} ↗ \\(opens in a new tab\\)$`) })
+    // The arrow is hidden from assistive technology, so the accessible name is the label and the new-tab hint.
+    const link = nav.getByRole('link', { name: new RegExp(`^${name} \\(opens in a new tab\\)$`) })
     await expect(link).toHaveAttribute('target', '_blank')
     await expect(link).toHaveAttribute('rel', 'noopener')
   }

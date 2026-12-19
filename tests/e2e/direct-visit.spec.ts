@@ -27,7 +27,7 @@ async function visitUntilStart(page: Page, path: string, start: string) {
     // Only once the stylesheets have loaded: a browser paints nothing before that, so there is nothing to see yet.
     const state = await page.evaluate(() => {
       const styled = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(link => link.sheet !== null)
-      return styled ? { path: location.pathname, text: document.querySelector('main')?.innerText.trim() ?? '', steps: document.querySelector('header nav') !== null } : undefined
+      return styled ? { path: location.pathname, text: document.querySelector('main')?.innerText.trim() ?? '', steps: [...document.querySelectorAll('header nav')].some(nav => /^(Steps|Schritte)$/.test(nav.getAttribute('aria-label') ?? '')) } : undefined
     }).catch(() => undefined)
     if (state?.path === start) break
     if (state) expect(state.text, `${path}: visible before the start page`).toBe('')

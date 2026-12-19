@@ -17,7 +17,7 @@ test('switching language keeps the open file and every review decision', async (
   await openSample(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose what to check')
 
-  await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
+  await page.locator('header').getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
   await expect(page).toHaveURL(/\/de\/app\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wählen Sie, was geprüft wird')
   await expect(page.locator('html')).toHaveAttribute('lang', 'de-AT')
@@ -69,7 +69,7 @@ test('the Analyze step names each provider\'s terms in German, with the same lin
 
 test('only the language choice is stored, in localStorage, besides the theme', async ({ page, context }) => {
   await page.goto('/app/')
-  await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
+  await page.locator('header').getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
   await expect(page).toHaveURL(/\/de\/app\/$/)
   expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ 'painfold-language': 'de' })
   expect(await context.cookies()).toEqual([])
@@ -79,17 +79,17 @@ test.describe('choosing the language at the root', () => {
   test.describe('with a German browser', () => {
     test.use({ locale: 'de-AT' })
 
-    test('the root opens the German start page', async ({ page }) => {
-      await page.goto('/app/')
-      await expect(page).toHaveURL(/\/de\/app\/$/)
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Finden Sie, was Ihren Kunden wehtut. Ohne preiszugeben, wer sie sind.')
+    test('the root opens the German home', async ({ page }) => {
+      await page.goto('/')
+      await expect(page).toHaveURL(/\/de\/$/)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Das Feedback durchschauen\./)
     })
 
     test('a saved English choice wins over the browser language', async ({ page }) => {
       await page.goto('/roadmap/')
       await page.evaluate(() => localStorage.setItem('painfold-language', 'en'))
-      await page.goto('/app/')
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find what hurts your customers. Without exposing who they are.')
+      await page.goto('/')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^See through the feedback\./)
     })
   })
 
@@ -104,8 +104,8 @@ test.describe('choosing the language at the root', () => {
   test('a saved German choice opens German at the root', async ({ page }) => {
     await page.goto('/roadmap/')
     await page.evaluate(() => localStorage.setItem('painfold-language', 'de'))
-    await page.goto('/app/')
-    await expect(page).toHaveURL(/\/de\/app\/$/)
+    await page.goto('/')
+    await expect(page).toHaveURL(/\/de\/$/)
   })
 })
 

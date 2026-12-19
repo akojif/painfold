@@ -403,7 +403,7 @@ async function reportBeforeAnalysis(page: Page, start = '/app/') {
   await openSample(page)
   await page.getByRole('button', { name: start === '/app/' ? /^Find personal data in/ : /^Personenbezogene Daten in/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)
-  await page.evaluate(path => (document.querySelector('#__nuxt') as unknown as { __vue_app__: { config: { globalProperties: { $router: { push: (to: string) => Promise<void> } } } } }).__vue_app__.config.globalProperties.$router.push(path), `${start}report/`)
+  await page.evaluate(path => (document.querySelector('#__nuxt') as unknown as { __vue_app__: { config: { globalProperties: { $router: { push: (to: string) => Promise<void> } } } } }).__vue_app__.config.globalProperties.$router.push(path), `${start.replace(/app\/$/, '')}report/`)
 }
 
 test('reviewed but not analyzed yet, the report says why and leads to Analyze', async ({ page }) => {
