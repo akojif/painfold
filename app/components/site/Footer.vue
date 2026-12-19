@@ -89,10 +89,13 @@ const bytes = computed(() => t('site.footer.sent', { n: number(sentBytes.value) 
           </div>
         </nav>
       </div>
-      <div class="glass-line mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t pt-5 font-mono text-xs text-fg-muted">
+      <div class="glass-line mt-12 flex flex-wrap justify-between items-center gap-x-6 gap-y-3 border-t pt-5 font-mono text-xs text-fg-muted">
         <span>{{ $t('site.footer.copyright') }}</span>
         <span>{{ $t('site.footer.notAdvice') }}</span>
-        <LanguageToggle plain />
+        <div class="flex items-center gap-4">
+          <LanguageToggle plain />
+          <ThemeToggle site />
+        </div>
       </div>
     </div>
     <div

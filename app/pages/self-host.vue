@@ -81,9 +81,9 @@ const CARDS = ['local', 'hosted', 'none'] as const
           >{{ $t('selfhost.github') }}<span class="sr-only">{{ ` ${$t('nav.newTab')}` }}</span></a>
         </div>
         <div class="mt-7 flex flex-wrap gap-2 font-mono">
-          <span class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 text-xs font-medium">{{ $t('selfhost.tags.mit') }}</span>
-          <span class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 text-xs font-medium">{{ $t('selfhost.tags.noBackend') }}</span>
-          <span class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 text-xs font-medium">{{ $t('selfhost.tags.offline') }}</span>
+          <span class="glass-line inline-flex items-center rounded-[8px] border px-2.5 py-1.5 text-xs font-medium">{{ $t('selfhost.tags.mit') }}</span>
+          <span class="glass-line inline-flex items-center rounded-[8px] border px-2.5 py-1.5 text-xs font-medium">{{ $t('selfhost.tags.noBackend') }}</span>
+          <span class="glass-line inline-flex items-center rounded-[8px] border px-2.5 py-1.5 text-xs font-medium">{{ $t('selfhost.tags.offline') }}</span>
         </div>
       </div>
 
@@ -91,7 +91,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
         class="min-w-0 flex-[1_1_440px]"
         :aria-label="$t('selfhost.figure.label')"
       >
-        <div class="glass rounded-3xl border-[1.5px] border-dashed p-[22px]">
+        <div class="glass rounded-[24px] border-[1.5px] border-dashed p-[22px]">
           <p class="mb-4 flex justify-between font-mono text-xs text-fg-muted">
             <span>{{ $t('selfhost.figure.network') }}</span>
             <span class="inline-flex items-center gap-1.5"><span
@@ -151,11 +151,11 @@ const CARDS = ['local', 'hosted', 'none'] as const
         <div
           role="tablist"
           :aria-label="$t('selfhost.quick.label')"
-          class="glass relative mb-[18px] grid grid-cols-3 rounded-2xl p-1.5"
+          class="glass relative mb-[18px] grid grid-cols-3 rounded-[16px] p-1.5"
         >
           <div
             aria-hidden="true"
-            class="pill absolute inset-y-1.5 left-1.5 w-[calc((100%-12px)/3)] rounded-xl bg-brand"
+            class="pill absolute inset-y-1.5 left-1.5 w-[calc((100%-12px)/3)] rounded-[12px] bg-brand"
             :class="PILL_OFFSETS[step]"
           />
           <button
@@ -164,7 +164,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
             role="tab"
             type="button"
             :aria-selected="index === step"
-            class="press-site focus-ring relative flex min-h-12 items-center justify-center gap-2.5 rounded-xl border border-transparent px-[18px] text-[15px] transition-colors duration-300"
+            class="press-site focus-ring relative flex min-h-12 items-center justify-center gap-2.5 rounded-[12px] border border-transparent px-[18px] text-[15px] transition-colors duration-300"
             :class="index === step ? 'font-semibold text-on-brand' : 'font-medium text-fg-muted'"
             @click="step = index"
           >
@@ -195,7 +195,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
               <span class="flex-1 text-center font-mono text-xs text-fg-muted">{{ $t('selfhost.quick.terminal') }}</span>
               <button
                 type="button"
-                class="glass-line press-site focus-ring min-h-8 rounded-lg border px-3 font-mono text-xs font-medium text-fg"
+                class="glass-line press-site focus-ring min-h-8 rounded-[8px] border px-3 font-mono text-xs font-medium text-fg"
                 @click="copy"
               >
                 <span
@@ -223,7 +223,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
           </p>
           <button
             type="button"
-            class="press-site focus-ring min-h-[46px] rounded-xl bg-brand px-5 text-[15px] font-semibold text-on-brand"
+            class="press-site focus-ring min-h-[46px] rounded-[12px] bg-brand px-5 text-[15px] font-semibold text-on-brand"
             @click="step = (step + 1) % STEPS.length"
           >
             {{ nextLabel }}

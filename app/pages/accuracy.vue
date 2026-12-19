@@ -161,11 +161,11 @@ const openGaps = reactive({ pii: false, analysis: false })
       <div
         role="tablist"
         :aria-label="$t('accuracy.tabs.label')"
-        class="glass relative mx-auto mb-6 grid max-w-[560px] grid-cols-2 rounded-2xl p-1.5"
+        class="glass relative mx-auto mb-6 grid max-w-[560px] grid-cols-2 rounded-[16px] p-1.5"
       >
         <div
           aria-hidden="true"
-          class="pill absolute inset-y-1.5 left-1.5 w-[calc((100%-12px)/2)] rounded-xl bg-brand"
+          class="pill absolute inset-y-1.5 left-1.5 w-[calc((100%-12px)/2)] rounded-[12px] bg-brand"
           :class="PILL_OFFSETS[tab]"
         />
         <button
@@ -175,7 +175,7 @@ const openGaps = reactive({ pii: false, analysis: false })
           type="button"
           :aria-selected="tab === name"
           :aria-controls="`panel-${name}`"
-          class="press-site focus-ring relative flex min-h-12 items-center justify-center rounded-xl border border-transparent px-[18px] text-[15px] transition-colors duration-300"
+          class="press-site focus-ring relative flex min-h-12 items-center justify-center rounded-[12px] border border-transparent px-[18px] text-[15px] transition-colors duration-300"
           :class="tab === name ? 'font-semibold text-on-brand' : 'font-medium text-fg-muted'"
           @click="tab = name"
         >
@@ -320,7 +320,7 @@ const openGaps = reactive({ pii: false, analysis: false })
                 <div
                   v-for="entry in formats"
                   :key="entry.key"
-                  class="glass-line rounded-xl border p-3.5"
+                  class="glass-line rounded-[12px] border p-3.5"
                 >
                   <dd class="text-[28px] font-semibold tracking-[-0.03em] tabular-nums">
                     {{ percent(entry.share) }}
@@ -402,7 +402,7 @@ const openGaps = reactive({ pii: false, analysis: false })
               <div
                 role="group"
                 :aria-label="$t('accuracy.analysis.measure')"
-                class="glass-line mt-[22px] inline-flex gap-1 rounded-xl border p-1"
+                class="glass-line mt-[22px] inline-flex gap-1 rounded-[12px] border p-1"
               >
                 <button
                   v-for="option in (['tags', 'presence'] as const)"

@@ -55,7 +55,7 @@ const CARDS = [
         >
           <span
             aria-hidden="true"
-            class="glass-line grid size-10 place-items-center rounded-xl border bg-surface text-fg"
+            class="glass-line grid size-10 place-items-center rounded-[12px] border bg-surface text-fg"
           >
             <svg
               viewBox="0 0 24 24"
@@ -158,7 +158,7 @@ const CARDS = [
         <section id="storage">
           <h2>{{ $t('imprint.storage.h') }}</h2>
           <p>{{ $t('imprint.storage.p') }}</p>
-          <div class="glass mt-[18px] overflow-x-auto rounded-2xl">
+          <div class="glass mt-[18px] overflow-x-auto rounded-[16px]">
             <table class="w-full min-w-[560px] border-collapse text-[14px]">
               <thead>
                 <tr>
@@ -203,9 +203,9 @@ const CARDS = [
             <span
               v-for="host in HOSTS"
               :key="host"
-              class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 text-xs font-medium"
+              class="glass-line inline-flex items-center rounded-[8px] border px-2.5 py-1.5 text-xs font-medium"
             >{{ host }}</span>
-            <span class="inline-flex items-center rounded-lg border border-brand px-2.5 py-1.5 text-xs font-medium">{{ $t('imprint.ai.ollama') }}</span>
+            <span class="inline-flex items-center rounded-[8px] border border-brand px-2.5 py-1.5 text-xs font-medium">{{ $t('imprint.ai.ollama') }}</span>
           </div>
           <p class="mt-4">
             {{ $t('imprint.ai.p2') }}
@@ -262,7 +262,7 @@ const CARDS = [
           <p class="mb-[18px] font-mono text-xs">
             {{ $t('imprint.legal.sub') }}
           </p>
-          <div class="glass overflow-hidden rounded-2xl">
+          <div class="glass overflow-hidden rounded-[16px]">
             <dl class="grid grid-cols-[minmax(150px,220px)_minmax(0,1fr)] [&_dd]:border-t [&_dd]:border-line [&_dd]:px-5 [&_dd]:py-3.5 [&_dd]:text-[15px] [&_dd:first-of-type]:border-t-0 [&_dt]:border-t [&_dt]:border-line [&_dt]:px-5 [&_dt]:py-3.5 [&_dt]:text-[14px] [&_dt]:text-fg-muted [&_dt:first-of-type]:border-t-0">
               <dt>{{ $t('imprint.legal.owner') }}</dt><dd>{{ controller.name }}</dd>
               <dt>{{ $t('imprint.legal.based') }}</dt><dd>{{ $t('imprint.legal.basedValue') }}</dd>

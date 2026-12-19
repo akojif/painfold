@@ -16,7 +16,6 @@ const items = computed(() => [
   { href: section('tour'), label: t('site.nav.tour') },
   { href: section('profile'), label: t('site.nav.profile') },
   { href: section('privacy'), label: t('site.nav.privacy') },
-  { href: localePath('/accuracy'), label: t('site.nav.accuracy'), current: route.path.includes('/accuracy') },
   { href: localePath('/roadmap'), label: t('site.nav.roadmap'), current: route.path.includes('/roadmap') },
   { href: localePath('/self-host'), label: t('site.nav.selfHost'), current: route.path.includes('/self-host') },
 ])
@@ -24,7 +23,7 @@ const items = computed(() => [
 
 <template>
   <header class="relative z-20 mx-auto w-full max-w-[1240px] px-6 pt-[18px]">
-    <div class="glass flex flex-wrap items-center gap-2 rounded-2xl py-2.5 pr-3 pl-5">
+    <div class="glass flex flex-wrap items-center gap-2 rounded-[16px] py-2.5 pr-3 pl-5">
       <a
         :href="home"
         class="focus-ring flex items-center gap-2.5 rounded-md text-[19px] font-bold tracking-[-0.02em] text-fg"
@@ -62,10 +61,9 @@ const items = computed(() => [
         <span class="sr-only">{{ `${$t('site.github')} ${$t('nav.newTab')}` }}</span>
       </a>
       <LanguageToggle site />
-      <SiteThemeToggle />
       <NuxtLink
         :to="localePath('/app')"
-        class="focus-ring inline-flex min-h-11 items-center rounded-xl bg-fg px-4 text-[14px] font-semibold text-canvas"
+        class="focus-ring inline-flex min-h-11 items-center rounded-[12px] bg-fg px-4 text-[14px] font-semibold text-canvas"
       >
         {{ $t('site.open') }}
       </NuxtLink>

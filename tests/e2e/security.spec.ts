@@ -50,7 +50,7 @@ const scrollEntry = /^-?\d+\/(?:[a-z0-9-]+\/)*$/
 
 test('the theme choice is the only thing stored in the browser, apart from scroll positions', async ({ page, context }) => {
   await page.goto('/app/')
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+  await page.locator('footer').getByRole('group', { name: 'Theme' }).getByRole('button', { name: 'Dark' }).click()
   await openSample(page)
   await page.getByRole('button', { name: /Find personal data/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)
