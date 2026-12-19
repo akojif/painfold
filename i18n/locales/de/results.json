@@ -121,8 +121,6 @@
       "none": "Noch hat kein Schmerz oder Gewinn genug Texte für eine Frage."
     },
     "export": {
-      "title": "Export",
-      "body": "Die Themen je Text als CSV und dieser Bericht als Markdown, nur aus dem bereinigten Text und den Zahlen. Nie die Originalwerte.",
       "themes": "Themen als CSV herunterladen",
       "report": "Bericht als Markdown herunterladen",
       "csv": {
