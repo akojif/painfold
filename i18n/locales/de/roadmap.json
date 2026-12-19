@@ -1,7 +1,6 @@
 {
   "roadmap": {
     "title": "Roadmap",
-    "intro": "Was veröffentlicht ist, was gerade entsteht und was danach kommt.",
     "status": {
       "available": "Verfügbar",
       "preview": "Vorschau",
@@ -9,7 +8,7 @@
       "planned": "Geplant",
       "next": "Als Nächstes"
     },
-    "full": "Die ganze Roadmap auf GitHub lesen",
+    "full": "Vollständige Roadmap auf GitHub",
     "stages": {
       "clean": {
         "name": "Bereinigen",
@@ -88,10 +87,6 @@
         "hint": "Wird überlegt, ist noch nicht geplant."
       }
     },
-    "linkRelease": "Version {label}",
-    "linkIssue": "Issue {label}",
-    "linkMilestone": "Meilenstein {label}",
-    "newTab": "(öffnet in einem neuen Tab)",
     "items": {
       "clean": {
         "name": "Bereinigen",
@@ -170,18 +165,33 @@
         "summary": "PDF-Dokumente mit entfernten Metadaten bereinigen; braucht eine Bibliothek zum Auslesen des Texts."
       }
     },
-    "summary": "Aktuelle Version: {version}. {counts}.",
-    "counts": {
-      "inProgress": "{n} in Arbeit",
-      "planned": "{n} geplant",
-      "idea": "{n} Idee | {n} Ideen"
+    "empty": "Noch nichts hier",
+    "eyebrow": "ROADMAP",
+    "h1a": "Was fertig ist.",
+    "h1b": "Was als Nächstes kommt.",
+    "lead": "Painfold entsteht öffentlich. Jedes Release verlinkt auf seine Notes auf GitHub, jeder Plan auf sein Issue.",
+    "stats": {
+      "current": "AKTUELL",
+      "releases": "RELEASES",
+      "since": "seit {date}",
+      "inProgress": "IN ARBEIT",
+      "planned": "GEPLANT",
+      "ideas": "IDEEN"
     },
-    "allReleases": "Alle Versionen ({n})",
-    "fewerReleases": "Weniger Versionen zeigen",
+    "boardLabel": "Was als Nächstes kommt",
+    "parked": "geparkt",
+    "released": {
+      "lead": "Neueste zuerst. Vom Bereinigen einer einzelnen Datei im November bis zu Docker-Image, Firmenkennungen, Vergleichen und Jira-Exporten.",
+      "notes": "Release Notes {version}",
+      "all": "Alle {n} Releases anzeigen",
+      "fewer": "Weniger Releases anzeigen"
+    },
+    "closing": {
+      "h2": "Fehlt etwas, das Ihr Team braucht?",
+      "p": "Eröffnen Sie ein Issue. Ideen beginnen dort, und die geplanten erscheinen auf dieser Seite.",
+      "suggest": "Feature vorschlagen"
+    },
     "showMore": "{n} weitere zeigen",
-    "showFewer": "Weniger zeigen",
-    "more": "Mehr",
-    "less": "Weniger",
-    "empty": "Hier ist noch nichts"
+    "showFewer": "Weniger zeigen"
   }
 }

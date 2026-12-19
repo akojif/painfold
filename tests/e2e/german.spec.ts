@@ -9,7 +9,7 @@ test('German pages are prerendered under /de/ with the right language', async ({
   expect(html).toContain('lang="de-AT"')
   expect(html).toContain('Das Feedback durchschauen.')
   expect(html).toMatch(/<link[^>]*rel="alternate"[^>]*href="https:\/\/painfold\.com\/?"[^>]*hreflang="en"/)
-  expect(await (await request.get('/de/roadmap/')).text()).toContain('Was veröffentlicht ist, was gerade entsteht und was danach kommt.')
+  expect(await (await request.get('/de/roadmap/')).text()).toContain('Painfold entsteht öffentlich.')
 })
 
 test('switching language keeps the open file and every review decision', async ({ page }) => {
@@ -97,8 +97,8 @@ test.describe('choosing the language at the root', () => {
     await page.goto('/app/')
     await page.evaluate(() => localStorage.setItem('painfold-language', 'en'))
     await page.goto('/de/roadmap/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap')
-    await expect(page.getByText('Aktuelle Version: v1.4.0. 0 in Arbeit, 2 geplant und 3 Ideen.')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Was fertig ist\./)
+    await expect(page.locator('#roadmap-stats')).toContainText('v1.4.0')
   })
 
   test('a saved German choice opens German at the root', async ({ page }) => {
