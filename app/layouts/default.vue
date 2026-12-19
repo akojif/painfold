@@ -52,6 +52,8 @@ const allowed = computed(() => Boolean(session.review.value) || (current.value.m
 const showPage = computed(() => renderPage.value && (!gated.value || (mounted.value && allowed.value)))
 // Workspace pages (#141) span the full width below the top bar and place their own sidebar.
 const workspace = computed(() => showSteps.value && Boolean(current.value.meta.workspace))
+// The website's pages (public, the design of 2026-12-19) lay out their own sections and the full-width glow; the layout adds no frame.
+const site = computed(() => Boolean(current.value.meta.public))
 // Widened with nothing to review: where the page's own guard would have sent it.
 watch(narrow, (now) => {
   if (!now && current.value.meta.needsReview && !session.review.value && !tagging.demo.value) void navigateTo(localePath('/app'))
@@ -83,11 +85,11 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', onBeforeUnload)
 
     <div
       class="flex w-full flex-1 flex-col"
-      :class="workspace ? '' : 'mx-auto max-w-6xl px-4 sm:px-6'"
+      :class="workspace || site ? '' : 'mx-auto max-w-6xl px-4 sm:px-6'"
     >
       <main
         class="flex flex-1 flex-col"
-        :class="workspace ? '' : 'py-8 sm:py-10'"
+        :class="workspace || site ? '' : 'py-8 sm:py-10'"
       >
         <SmallScreenNotice
           v-if="working"

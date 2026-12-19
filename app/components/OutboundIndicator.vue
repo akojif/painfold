@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { NetworkEntry } from '~/composables/useNetworkLog'
 
-/** In the workspace top bar the label waits for a wide screen, and from 1 kB the count is rounded (48 kB), so the steps fit at 768 px; screen readers always hear the label and the exact count. */
-defineProps<{ compact?: boolean }>()
+/** In the workspace top bar (compact) the label waits for a wide screen, and from 1 kB the count is rounded (48 kB), so the steps fit at 768 px; screen readers always hear the label and the exact count. In the website's header (site, the design of 2026-12-19) it is one line of mono text, "↑ 0 bytes", with a dot only once something was sent. */
+defineProps<{ compact?: boolean, site?: boolean }>()
+const arrow = '↑'
 const { t } = useI18n()
 const { number } = useFormat()
 const { entries, ai, foreign, sentBytes } = useNetworkLog()
@@ -22,6 +23,25 @@ function size(entry: NetworkEntry) {
 <template>
   <div>
     <button
+      v-if="site"
+      type="button"
+      class="focus-ring inline-flex min-h-10 items-center gap-1.5 rounded-[10px] px-2 font-mono text-xs hover:text-fg"
+      :class="foreign.length > 0 ? 'text-danger' : sentBytes > 0 ? 'text-fg' : 'text-fg-muted'"
+      aria-haspopup="dialog"
+      @click="dialog?.showModal()"
+    >
+      <span
+        v-if="sentBytes > 0 || foreign.length > 0"
+        aria-hidden="true"
+        class="size-[7px] rounded-full"
+        :class="foreign.length > 0 ? 'bg-danger' : 'bg-brand'"
+      />
+      <span class="sr-only">{{ $t('header.outbound') }}</span>
+      <span aria-hidden="true">{{ arrow }}</span>
+      <span>{{ label }}</span>
+    </button>
+    <button
+      v-else
       type="button"
       class="press focus-ring flex h-8 items-center gap-2 rounded-md border border-line px-2.5 text-sm text-fg-muted hover:border-line-strong hover:text-fg"
       aria-haspopup="dialog"

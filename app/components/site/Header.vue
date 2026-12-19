@@ -47,7 +47,7 @@ const items = computed(() => [
         >{{ item.label }}</a>
       </nav>
       <div class="flex-1" />
-      <OutboundIndicator compact />
+      <OutboundIndicator site />
       <a
         href="https://github.com/akojif/painfold"
         target="_blank"

@@ -41,7 +41,8 @@ test('every public page has the same footer: three columns of links, the bytes p
   await expect(footer(page).getByText('Not legal advice. Doesn’t by itself make processing GDPR-compliant.')).toBeVisible()
   await expect(footer(page).getByRole('group', { name: 'Language' }).getByRole('button')).toHaveText(['en', 'de'])
   // No emoji, no cookie or account items, and no privacy claim beyond the pill.
-  expect(await footer(page).innerText()).not.toMatch(/\p{Extended_Pictographic}/u)
+  // The design's arrow (↗) and the copyright sign are symbols, not pictographs for this check.
+  expect((await footer(page).innerText()).replace(/[↗©]/g, '')).not.toMatch(/\p{Extended_Pictographic}/u)
   await expect(footer(page)).not.toContainText(/cookies|account|uploaded/i)
 })
 
