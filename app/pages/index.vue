@@ -118,11 +118,11 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
       <div
         role="tablist"
         :aria-label="$t('home.tour.label')"
-        class="glass relative mb-[18px] grid grid-cols-5 overflow-x-auto rounded-2xl p-1.5"
+        class="glass relative mb-[18px] grid grid-cols-5 overflow-x-auto rounded-[16px] p-1.5"
       >
         <div
           aria-hidden="true"
-          class="pill absolute inset-y-1.5 left-1.5 w-[calc((100%-12px)/5)] rounded-xl bg-brand"
+          class="pill absolute inset-y-1.5 left-1.5 w-[calc((100%-12px)/5)] rounded-[12px] bg-brand"
           :class="PILL_OFFSETS[step]"
         />
         <button
@@ -131,7 +131,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           role="tab"
           type="button"
           :aria-selected="index === step"
-          class="press-site focus-ring relative flex min-h-12 items-center justify-center gap-2.5 rounded-xl border border-transparent px-[18px] text-[15px] transition-colors duration-300"
+          class="press-site focus-ring relative flex min-h-12 items-center justify-center gap-2.5 rounded-[12px] border border-transparent px-[18px] text-[15px] transition-colors duration-300"
           :class="index === step ? 'font-semibold text-on-brand' : 'font-medium text-fg-muted'"
           @click="step = index"
         >
@@ -159,7 +159,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
                 </template>
                 <span
                   v-else-if="step === 0"
-                  class="pii rounded-xs bg-pending px-0.5 text-on-pending shadow-[inset_0_-2px_var(--color-pending-line)]"
+                  class="pii rounded-[2px] bg-pending px-0.5 text-on-pending shadow-[inset_0_-2px_var(--color-pending-line)]"
                 >{{ part.pii }}</span>
                 <span
                   v-else
@@ -171,10 +171,10 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
               v-if="step >= 3"
               class="stagger mt-[18px] flex flex-wrap gap-2"
             >
-              <span class="inline-flex items-center gap-1.5 rounded-lg border border-pains px-2.5 py-1.5 text-[13px] font-medium text-pains">{{ $t('home.tour.tags.pain') }}</span>
-              <span class="inline-flex items-center gap-1.5 rounded-lg border border-jobs px-2.5 py-1.5 text-[13px] font-medium text-jobs">{{ $t('home.tour.tags.job') }}</span>
-              <span class="glass-line inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-fg-muted">{{ $t('home.tour.tags.type') }}</span>
-              <span class="glass-line inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-fg-muted">{{ $t('home.tour.tags.sentiment') }}</span>
+              <span class="inline-flex items-center gap-1.5 rounded-[8px] border border-pains px-2.5 py-1.5 text-[13px] font-medium text-pains">{{ $t('home.tour.tags.pain') }}</span>
+              <span class="inline-flex items-center gap-1.5 rounded-[8px] border border-jobs px-2.5 py-1.5 text-[13px] font-medium text-jobs">{{ $t('home.tour.tags.job') }}</span>
+              <span class="glass-line inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-1.5 text-[13px] font-medium text-fg-muted">{{ $t('home.tour.tags.type') }}</span>
+              <span class="glass-line inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-1.5 text-[13px] font-medium text-fg-muted">{{ $t('home.tour.tags.sentiment') }}</span>
             </div>
             <div class="glass-line mt-6 border-t pt-5">
               <div
@@ -190,7 +190,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
               </div>
               <button
                 type="button"
-                class="press-site focus-ring mt-[18px] min-h-[46px] rounded-xl bg-brand px-5 text-[15px] font-semibold text-on-brand"
+                class="press-site focus-ring mt-[18px] min-h-[46px] rounded-[12px] bg-brand px-5 text-[15px] font-semibold text-on-brand"
                 @click="step = (step + 1) % 5"
               >
                 {{ nextLabel }}
@@ -296,13 +296,13 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           </div>
         </div>
         <div class="mt-6 flex flex-wrap justify-center gap-2.5 font-mono text-[13px]">
-          <span class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.findings') }}</span>
-          <span class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.segments') }}</span>
-          <span class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.hmw') }}</span>
+          <span class="glass-line inline-flex items-center rounded-[8px] border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.findings') }}</span>
+          <span class="glass-line inline-flex items-center rounded-[8px] border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.segments') }}</span>
+          <span class="glass-line inline-flex items-center rounded-[8px] border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.hmw') }}</span>
           <NuxtLink
             v-if="facts.painsFound !== undefined && facts.gainsFound !== undefined"
             :to="localePath('/accuracy')"
-            class="glass-line focus-ring inline-flex items-center rounded-lg border px-2.5 py-1.5 font-medium text-fg"
+            class="glass-line focus-ring inline-flex items-center rounded-[8px] border px-2.5 py-1.5 font-medium text-fg"
           >
             {{ $t('home.profile.tags.measured', { pains: percent(facts.painsFound), gains: percent(facts.gainsFound) }) }}
           </NuxtLink>
@@ -399,7 +399,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
       >
         <span
           aria-hidden="true"
-          class="glass-line grid size-11 shrink-0 place-items-center rounded-xl border bg-surface"
+          class="glass-line grid size-11 shrink-0 place-items-center rounded-[12px] border bg-surface"
         >
           <svg
             viewBox="0 0 24 24"
@@ -412,7 +412,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           <b class="block text-[17px] font-semibold">{{ $t('home.selfHost.h') }}</b>
           <span class="mt-0.5 block text-[15px] text-fg-muted">{{ $t('home.selfHost.p') }}</span>
         </span>
-        <span class="glass-line rounded-lg border px-2.5 py-1.5 font-mono text-[13px] text-fg-muted">{{ $t('home.selfHost.command') }}</span>
+        <span class="glass-line rounded-[8px] border px-2.5 py-1.5 font-mono text-[13px] text-fg-muted">{{ $t('home.selfHost.command') }}</span>
         <span class="inline-flex items-center gap-1.5 text-[15px] font-semibold">{{ $t('home.selfHost.link') }} <span
           class="hint-arrow"
           aria-hidden="true"

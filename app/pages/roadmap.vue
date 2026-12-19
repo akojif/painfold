@@ -141,7 +141,7 @@ const shownReleases = computed(() => capped(releases.value, RELEASES_SHOWN, allR
           </p>
           <p
             v-if="columnOf(items, column).length === 0"
-            class="glass-line rounded-xl border-[1.5px] border-dashed px-3.5 py-[26px] text-center font-mono text-xs text-fg-muted"
+            class="glass-line rounded-[12px] border-[1.5px] border-dashed px-3.5 py-[26px] text-center font-mono text-xs text-fg-muted"
           >
             {{ $t('roadmap.empty') }}
           </p>
@@ -158,7 +158,7 @@ const shownReleases = computed(() => capped(releases.value, RELEASES_SHOWN, allR
                 :href="item.link.url"
                 target="_blank"
                 rel="noopener"
-                class="glass-line hint focus-ring flex flex-col gap-1.5 rounded-xl border bg-surface p-3.5 text-fg"
+                class="glass-line hint focus-ring flex flex-col gap-1.5 rounded-[12px] border bg-surface p-3.5 text-fg"
               >
                 <h3 class="text-[15px] font-semibold">
                   {{ $t(`roadmap.items.${item.id}.name`) }}
@@ -212,7 +212,7 @@ const shownReleases = computed(() => capped(releases.value, RELEASES_SHOWN, allR
             >
               <div>
                 <span
-                  class="inline-block rounded-lg border px-[9px] py-[5px] font-mono text-xs font-medium tabular-nums"
+                  class="inline-block rounded-[8px] border px-[9px] py-[5px] font-mono text-xs font-medium tabular-nums"
                   :class="index === 0 ? 'border-brand bg-brand text-on-brand' : 'glass-line text-fg'"
                 >{{ item.version }}</span>
               </div>
@@ -243,7 +243,7 @@ const shownReleases = computed(() => capped(releases.value, RELEASES_SHOWN, allR
           <button
             v-if="releases.length > RELEASES_SHOWN"
             type="button"
-            class="glass glass-line press-site focus-ring ml-[108px] min-h-[46px] rounded-xl border px-5 text-[15px] font-semibold text-fg"
+            class="glass glass-line press-site focus-ring ml-[108px] min-h-[46px] rounded-[12px] border px-5 text-[15px] font-semibold text-fg"
             :aria-expanded="allReleases"
             aria-controls="roadmap-releases"
             @click="allReleases = !allReleases"

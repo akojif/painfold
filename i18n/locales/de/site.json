@@ -8,7 +8,6 @@
       "tour": "So geht’s",
       "profile": "Kundenprofil",
       "privacy": "Datenschutz",
-      "accuracy": "Genauigkeit",
       "roadmap": "Roadmap",
       "selfHost": "Selbst hosten"
     },
@@ -27,10 +26,6 @@
       "copyright": "© 2026 Painfold · MIT · von einer Person gemacht",
       "notAdvice": "Keine Rechtsberatung. Macht eine Verarbeitung nicht von selbst DSGVO-konform.",
       "demo": "Demo-Bericht"
-    },
-    "theme": {
-      "toLight": "Zum hellen Modus wechseln",
-      "toDark": "Zum dunklen Modus wechseln"
     }
   }
 }
