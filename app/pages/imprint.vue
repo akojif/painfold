@@ -43,7 +43,7 @@ const CARDS = [
         <h1 class="min-w-0 flex-[2_1_560px] text-[clamp(44px,6vw,80px)] leading-[0.98] font-semibold tracking-[-0.045em]">
           {{ $t('imprint.h1a') }}<br><span class="text-fg-muted">{{ $t('imprint.h1b') }}</span>
         </h1>
-        <p class="min-w-0 flex-[1_1_320px] text-lg leading-[1.55] text-fg-muted">
+        <p class="min-w-0 flex-[1_1_320px] text-[18px] leading-[1.55] text-fg-muted">
           {{ $t('imprint.lead') }}
         </p>
       </div>
@@ -87,7 +87,7 @@ const CARDS = [
           >
             <a
               :href="`#${section}`"
-              class="focus-ring -ml-px flex min-h-9 items-center border-l-2 border-transparent pl-4 text-sm text-fg-muted transition-colors duration-200 hover:border-brand hover:text-fg"
+              class="focus-ring -ml-px flex min-h-9 items-center border-l-2 border-transparent pl-4 text-[14px] text-fg-muted transition-colors duration-200 hover:border-brand hover:text-fg"
             >{{ $t(`imprint.${section}.h`) }}</a>
           </li>
         </ol>
@@ -149,7 +149,7 @@ const CARDS = [
             <template #link>
               <a
                 href="/llms.txt"
-                class="focus-ring rounded-sm font-mono text-sm"
+                class="focus-ring rounded-sm font-mono text-[14px]"
               >{{ $t('imprint.hosting.llms') }}</a>
             </template>
           </i18n-t>
@@ -159,7 +159,7 @@ const CARDS = [
           <h2>{{ $t('imprint.storage.h') }}</h2>
           <p>{{ $t('imprint.storage.p') }}</p>
           <div class="glass mt-[18px] overflow-x-auto rounded-2xl">
-            <table class="w-full min-w-[560px] border-collapse text-sm">
+            <table class="w-full min-w-[560px] border-collapse text-[14px]">
               <thead>
                 <tr>
                   <th class="glass-line border-b px-[18px] py-3 text-left font-mono text-[11px] font-medium tracking-[0.06em] text-fg-muted uppercase">
@@ -263,7 +263,7 @@ const CARDS = [
             {{ $t('imprint.legal.sub') }}
           </p>
           <div class="glass overflow-hidden rounded-2xl">
-            <dl class="grid grid-cols-[minmax(150px,220px)_minmax(0,1fr)] [&_dd]:border-t [&_dd]:border-line [&_dd]:px-5 [&_dd]:py-3.5 [&_dd]:text-[15px] [&_dd:first-of-type]:border-t-0 [&_dt]:border-t [&_dt]:border-line [&_dt]:px-5 [&_dt]:py-3.5 [&_dt]:text-sm [&_dt]:text-fg-muted [&_dt:first-of-type]:border-t-0">
+            <dl class="grid grid-cols-[minmax(150px,220px)_minmax(0,1fr)] [&_dd]:border-t [&_dd]:border-line [&_dd]:px-5 [&_dd]:py-3.5 [&_dd]:text-[15px] [&_dd:first-of-type]:border-t-0 [&_dt]:border-t [&_dt]:border-line [&_dt]:px-5 [&_dt]:py-3.5 [&_dt]:text-[14px] [&_dt]:text-fg-muted [&_dt:first-of-type]:border-t-0">
               <dt>{{ $t('imprint.legal.owner') }}</dt><dd>{{ controller.name }}</dd>
               <dt>{{ $t('imprint.legal.based') }}</dt><dd>{{ $t('imprint.legal.basedValue') }}</dd>
               <dt>{{ $t('imprint.legal.contact') }}</dt><dd>

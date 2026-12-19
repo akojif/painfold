@@ -75,7 +75,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
       <i18n-t
         keypath="home.lead"
         tag="p"
-        class="mx-auto mt-[26px] max-w-[680px] text-xl leading-[1.55] text-fg-muted"
+        class="mx-auto mt-[26px] max-w-[680px] text-lg leading-[1.55] text-fg-muted"
       >
         <template #jobs>
           <span class="text-fg">{{ $t('home.jobs') }}</span>
@@ -101,7 +101,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           {{ $t('home.clean') }}
         </NuxtLink>
       </div>
-      <p class="mt-[22px] text-sm text-fg-muted">
+      <p class="mt-[22px] text-[14px] text-fg-muted">
         {{ $t('home.noAccount') }}
         <a
           href="#selfhost"
@@ -217,7 +217,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
                 </p>
               </template>
               <template v-else>
-                <div class="enter text-5xl font-semibold tracking-[-0.04em]">
+                <div class="enter text-3xl font-semibold tracking-[-0.04em]">
                   {{ $t('home.tour.noRequests') }}
                 </div>
                 <p class="mt-1.5 font-mono text-xs text-fg-muted">
@@ -245,7 +245,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
         <h2 class="mx-auto mt-3 max-w-[760px] text-[clamp(36px,4.6vw,58px)] leading-none font-semibold tracking-[-0.045em]">
           {{ $t('home.profile.h2') }}
         </h2>
-        <p class="mx-auto mt-[18px] max-w-[560px] text-lg leading-[1.55] text-fg-muted">
+        <p class="mx-auto mt-[18px] max-w-[560px] text-[18px] leading-[1.55] text-fg-muted">
           {{ $t('home.profile.lead') }}
         </p>
         <div class="glass mt-12 overflow-hidden text-left">
@@ -267,7 +267,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
                 />{{ $t(LABEL[entry.kind]) }}
               </p>
               <div class="flex items-baseline justify-between gap-3">
-                <b class="text-xl font-semibold tracking-[-0.02em]">{{ entry.theme.name }}</b>
+                <b class="text-lg font-semibold tracking-[-0.02em]">{{ entry.theme.name }}</b>
                 <span class="text-[34px] font-semibold tracking-[-0.04em] tabular-nums">{{ percent(entry.theme.share) }}</span>
               </div>
               <ChartBar
@@ -281,7 +281,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           </div>
           <p
             v-else
-            class="px-7 py-8 text-sm text-fg-muted"
+            class="px-7 py-8 text-[14px] text-fg-muted"
           >
             {{ $t('home.profile.loading') }}
           </p>
@@ -363,7 +363,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
       </div>
       <div class="mt-4 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
         <div class="glass rounded-[18px] p-6">
-          <div class="text-5xl font-semibold tracking-[-0.05em] tabular-nums">
+          <div class="text-3xl font-semibold tracking-[-0.05em] tabular-nums">
             {{ percent(facts.namesRemoved) }}
           </div>
           <p class="mt-1 text-fg-muted">
@@ -371,7 +371,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           </p>
         </div>
         <div class="glass rounded-[18px] p-6">
-          <div class="text-5xl font-semibold tracking-[-0.05em] tabular-nums">
+          <div class="text-3xl font-semibold tracking-[-0.05em] tabular-nums">
             {{ $t('home.privacy.atLeast', { n: percent(facts.weakestGroup) }) }}
           </div>
           <p class="mt-1 text-fg-muted">
@@ -379,7 +379,7 @@ const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'ho
           </p>
         </div>
         <div class="glass rounded-[18px] p-6">
-          <div class="text-5xl font-semibold tracking-[-0.05em] tabular-nums">
+          <div class="text-3xl font-semibold tracking-[-0.05em] tabular-nums">
             {{ $t('home.privacy.zeroBytes') }}
           </div>
           <p class="mt-1 text-fg-muted">

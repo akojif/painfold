@@ -102,7 +102,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
           <div class="flex flex-col">
             <div class="glass-line rounded-[14px] border bg-surface px-[18px] py-4">
               <b class="font-semibold">{{ $t('selfhost.figure.browser') }}</b>
-              <span class="mt-0.5 block text-sm text-fg-muted">{{ $t('selfhost.figure.browserText') }}</span>
+              <span class="mt-0.5 block text-[14px] text-fg-muted">{{ $t('selfhost.figure.browserText') }}</span>
             </div>
             <div
               aria-hidden="true"
@@ -112,7 +112,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
             </div>
             <div class="rounded-[14px] border border-brand bg-surface px-[18px] py-4 shadow-[0_12px_30px_-18px_var(--color-brand)]">
               <b class="font-semibold">{{ $t('selfhost.figure.container') }}</b>
-              <span class="mt-0.5 block text-sm text-fg-muted">{{ $t('selfhost.figure.containerText') }}</span>
+              <span class="mt-0.5 block text-[14px] text-fg-muted">{{ $t('selfhost.figure.containerText') }}</span>
             </div>
             <div
               aria-hidden="true"
@@ -122,7 +122,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
             </div>
             <div class="glass-line rounded-[14px] border border-dashed px-[18px] py-4">
               <b class="font-semibold">{{ $t('selfhost.figure.ollama') }}</b>
-              <span class="mt-0.5 block text-sm text-fg-muted">{{ $t('selfhost.figure.ollamaText') }}</span>
+              <span class="mt-0.5 block text-[14px] text-fg-muted">{{ $t('selfhost.figure.ollamaText') }}</span>
             </div>
           </div>
         </div>
@@ -205,7 +205,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
                 <span v-else>{{ $t('selfhost.quick.copy') }}</span>
               </button>
             </div>
-            <div class="stagger flex-1 p-[26px] font-mono text-sm leading-[2]">
+            <div class="stagger flex-1 p-[26px] font-mono text-[14px] leading-[2]">
               <div
                 v-for="entry in current.lines"
                 :key="entry.key"
@@ -259,7 +259,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
           <h3 class="mt-3.5 mb-2 text-[22px] font-semibold">
             {{ $t(`selfhost.ai.${card}.h`) }}
           </h3>
-          <p class="leading-[1.55] text-fg-muted">
+          <p class="text-md leading-[1.55] text-fg-muted">
             {{ $t(`selfhost.ai.${card}.p`) }}
           </p>
           <p class="mt-[18px] font-mono text-[13px]">
@@ -285,7 +285,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
             {{ $t('selfhost.offline.p') }}
           </p>
         </div>
-        <div class="glass-line min-w-0 flex-[1.3_1_460px] border-l bg-surface px-[26px] py-7 font-mono text-sm leading-[2]">
+        <div class="glass-line min-w-0 flex-[1.3_1_460px] border-l bg-surface px-[26px] py-7 font-mono text-[14px] leading-[2]">
           <div class="text-fg-muted">
             {{ $t('selfhost.offline.c1') }}
           </div>

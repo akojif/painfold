@@ -42,7 +42,7 @@ const items = computed(() => [
           :key="item.href"
           :href="item.href"
           :aria-current="item.current ? 'page' : undefined"
-          class="focus-ring inline-flex min-h-10 items-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-fg-muted transition-colors duration-150 hover:bg-tint hover:text-fg"
+          class="focus-ring inline-flex min-h-10 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg-muted transition-colors duration-150 hover:bg-tint hover:text-fg"
           :class="item.current ? 'bg-tint text-fg' : ''"
         >{{ item.label }}</a>
       </nav>
@@ -65,7 +65,7 @@ const items = computed(() => [
       <SiteThemeToggle />
       <NuxtLink
         :to="localePath('/app')"
-        class="focus-ring inline-flex min-h-11 items-center rounded-xl bg-fg px-[18px] text-sm font-semibold text-canvas"
+        class="focus-ring inline-flex min-h-11 items-center rounded-xl bg-fg px-[18px] text-[14px] font-semibold text-canvas"
       >
         {{ $t('site.open') }}
       </NuxtLink>
