@@ -24,7 +24,7 @@ const items = computed(() => [
 
 <template>
   <header class="relative z-20 mx-auto w-full max-w-[1240px] px-6 pt-[18px]">
-    <div class="glass flex flex-wrap items-center gap-2.5 rounded-2xl py-2.5 pr-3 pl-5">
+    <div class="glass flex flex-wrap items-center gap-2 rounded-2xl py-2.5 pr-3 pl-5">
       <a
         :href="home"
         class="focus-ring flex items-center gap-2.5 rounded-md text-[19px] font-bold tracking-[-0.02em] text-fg"
@@ -35,14 +35,14 @@ const items = computed(() => [
       </a>
       <nav
         :aria-label="$t('site.nav.label')"
-        class="glass-line ml-[clamp(16px,3.2vw,48px)] flex flex-wrap gap-0.5 border-l pl-[clamp(12px,1.6vw,24px)] max-md:hidden"
+        class="glass-line flex flex-wrap max-md:hidden max-xl:order-last max-xl:mt-1 max-xl:basis-full max-xl:border-t max-xl:pt-2 xl:ml-4 xl:border-l xl:pl-3"
       >
         <a
           v-for="item in items"
           :key="item.href"
           :href="item.href"
           :aria-current="item.current ? 'page' : undefined"
-          class="focus-ring inline-flex min-h-10 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg-muted transition-colors duration-150 hover:bg-tint hover:text-fg"
+          class="focus-ring inline-flex min-h-10 items-center gap-1.5 rounded-[10px] px-2.5 text-[14px] font-medium text-fg-muted transition-colors duration-150 hover:bg-tint hover:text-fg"
           :class="item.current ? 'bg-tint text-fg' : ''"
         >{{ item.label }}</a>
       </nav>
@@ -65,7 +65,7 @@ const items = computed(() => [
       <SiteThemeToggle />
       <NuxtLink
         :to="localePath('/app')"
-        class="focus-ring inline-flex min-h-11 items-center rounded-xl bg-fg px-[18px] text-[14px] font-semibold text-canvas"
+        class="focus-ring inline-flex min-h-11 items-center rounded-xl bg-fg px-4 text-[14px] font-semibold text-canvas"
       >
         {{ $t('site.open') }}
       </NuxtLink>
