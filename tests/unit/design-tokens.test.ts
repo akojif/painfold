@@ -63,9 +63,15 @@ describe('design tokens', () => {
     expect(Object.keys(themes.dark).sort()).toEqual(Object.keys(themes.light).sort())
   })
 
-  it('use the ink colours of the redesign brief (docs/design/redesign-brief.md, section 3)', () => {
-    expect(themes.dark).toMatchObject({ 'canvas': '#0C1117', 'surface': '#151C26', 'line': '#263140', 'fg': '#E8EDF3', 'fg-muted': '#9AA6B6', 'accent': '#2DD4BF', 'pending-line': '#F5B841' })
-    expect(themes.light).toMatchObject({ 'canvas': '#F6F5F0', 'fg': '#10161F', 'fg-muted': '#5B6472', 'accent': '#0F766E', 'teal-band': '#0F5F58' })
+  it('match the documented palette, role by role (docs/design/palette.md)', () => {
+    const doc = readFileSync(new URL('../../docs/design/palette.md', import.meta.url), 'utf8')
+    const documented = [...doc.matchAll(/^\| ([a-z-]+) \| (#[0-9A-Fa-f]{6}) \| (#[0-9A-Fa-f]{6}) \|$/gm)].map(([, role, light, dark]) => [role!, light!, dark!] as const)
+    expect(documented.length).toBeGreaterThan(10)
+    expect(documented.map(([role]) => role).sort()).toEqual(Object.keys(themes.light).sort())
+    for (const [role, light, dark] of documented) {
+      expect(themes.light[role], `light ${role}`).toBe(light)
+      expect(themes.dark[role], `dark ${role}`).toBe(dark)
+    }
   })
 
   it('map every Tailwind colour to a defined role', () => {
