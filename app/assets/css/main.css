@@ -6,7 +6,7 @@
  */
 @import "tailwindcss";
 
-/* Fonts: Geist for text, Bricolage Grotesque for headings and big figures, Geist Mono for tokens, counts and bytes; self-hosted, SIL Open Font License (see OFL.txt next to each file). */
+/* Fonts (website design of 2026-12-19): Geist for text and headings, Geist Mono for tokens, counts and bytes; self-hosted, SIL Open Font License (see OFL.txt next to each file). */
 
 @font-face {
   font-family: "Geist";
@@ -25,24 +25,6 @@
   src: url("../fonts/geist/geist-latin-ext-wght-normal.woff2") format("woff2-variations");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-@font-face {
-  font-family: "Bricolage Grotesque";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url("../fonts/bricolage/bricolage-latin-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Bricolage Grotesque";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url("../fonts/bricolage/bricolage-latin-ext-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
 @font-face {
   font-family: "Geist Mono";
   font-style: normal;
@@ -67,81 +49,85 @@
  * one `--pf-light-*` / `--pf-dark-*: #rrggbb;` per line.
  */
 :root {
-  --pf-light-canvas: #F6F5F0;          /* the page: warm paper in light, ink in dark */
+  --pf-light-canvas: #F4F6F8;          /* the page: warm paper in light, ink in dark */
   --pf-light-surface: #FFFFFF;         /* cards, lists, mockup windows */
-  --pf-light-tint: #ECEAE3;            /* a fill that groups or selects: a selected row, a filter on hover, a track */
+  --pf-light-tint: #E9EDF1;            /* a fill that groups or selects: a selected row, a filter on hover, a track */
   --pf-light-raised: #FFFFFF;          /* things that float above the page: toasts, popovers */
-  --pf-light-raised-line: #CFCBC0;     /* their border, stronger than a hairline */
-  --pf-light-line: #E3E0D7;            /* hairline borders and dividers */
-  --pf-light-line-strong: #767C86;     /* borders of inputs and controls (3:1) */
-  --pf-light-fg: #10161F;              /* text */
-  --pf-light-fg-muted: #5B6472;        /* secondary text */
-  --pf-light-accent: #0F766E;          /* teal, the one accent: links, focus, progress, "cleaned" */
+  --pf-light-raised-line: #C2C9D1;     /* their border, stronger than a hairline */
+  --pf-light-line: #E3E7EC;            /* hairline borders and dividers */
+  --pf-light-line-strong: #6E7A86;     /* borders of inputs and controls (3:1) */
+  --pf-light-fg: #0B0D10;              /* text */
+  --pf-light-fg-muted: #4A525C;        /* secondary text */
+  --pf-light-accent: #14794F;          /* teal, the one accent: links, focus, progress, "cleaned" */
   --pf-light-on-accent: #FFFFFF;
   --pf-light-danger: #B91C1C;          /* errors and risks only */
   --pf-light-on-danger: #FFFFFF;
-  --pf-light-chart-bar: #5B6472;       /* charts: a magnitude bar in one neutral hue */
-  --pf-light-chart-track: #E3E0D7;     /* charts: the track behind a bar */
+  --pf-light-chart-bar: #4A525C;       /* charts: a magnitude bar in one neutral hue */
+  --pf-light-chart-track: #E3E7EC;     /* charts: the track behind a bar */
   --pf-light-pending: #FCE7B0;         /* amber: personal data found, waiting for review */
   --pf-light-pending-line: #B45309;    /* its underline and mark, so colour is not the only cue */
-  --pf-light-on-pending: #10161F;
-  --pf-light-token: #0F9B8A;           /* placeholder chips such as [EMAIL_1]: teal means cleaned, in both themes (darker on paper for 3:1) */
-  --pf-light-on-token: #0C1117;
-  --pf-light-jobs: #2F5FD0;            /* category colours (docs/design.md): jobs, pains and gains, always with a label */
-  --pf-light-pains: #A02479;
-  --pf-light-gains: #17552E;
-  --pf-light-band: #0C1117;            /* the contrasting band of the public pages: ink on paper, paper on ink */
-  --pf-light-on-band: #E8EDF3;         /* text on the band */
-  --pf-light-band-muted: #9AA6B6;      /* secondary text on the band */
-  --pf-light-band-line: #263140;       /* hairlines on the band */
-  --pf-light-band-surface: #151C26;    /* cards on the band */
-  --pf-light-teal-band: #0F5F58;       /* the one teal band: the proof section */
+  --pf-light-on-pending: #0B0D10;
+  --pf-light-token: #0D8254;           /* placeholder chips such as [EMAIL_1]: teal means cleaned, in both themes (darker on paper for 3:1) */
+  --pf-light-on-token: #FFFFFF;
+  --pf-light-jobs: #1D4ED8;            /* category colours (docs/design.md): jobs, pains and gains, always with a label */
+  --pf-light-pains: #881F58;
+  --pf-light-gains: #16522B;
+  --pf-light-band: #0B0D10;            /* the contrasting band of the public pages: ink on paper, paper on ink */
+  --pf-light-on-band: #ECEEF0;         /* text on the band */
+  --pf-light-band-muted: #A9B1BA;      /* secondary text on the band */
+  --pf-light-band-line: #1E232A;       /* hairlines on the band */
+  --pf-light-band-surface: #111419;    /* cards on the band */
+  --pf-light-teal-band: #0D8254;       /* the one teal band: the proof section */
   --pf-light-on-teal-band: #FFFFFF;    /* text on the teal band */
-  --pf-light-teal-band-muted: #BFE9E3; /* secondary text on the teal band */
-  --pf-light-hero-light: #E4F1EE;      /* the one atmospheric light: the hero of the start page only */
-  --pf-light-accent-soft: #BFEDE6;     /* pastel fills with ink text: the hero figure and the category tiles of a dashboard */
+  --pf-light-teal-band-muted: #D6F2E4; /* secondary text on the teal band */
+  --pf-light-hero-light: #E3F3EB;      /* the one atmospheric light: the hero of the start page only */
+  --pf-light-accent-soft: #CDEFE0;     /* pastel fills with ink text: the hero figure and the category tiles of a dashboard */
   --pf-light-jobs-soft: #D6E2FA;
   --pf-light-pains-soft: #F6D3E6;
   --pf-light-gains-soft: #D5E8C3;
-  --pf-light-on-soft: #0C1117;         /* text on the pastel fills */
+  --pf-light-on-soft: #0B0D10;         /* text on the pastel fills */
+  --pf-light-brand: #0D8254;           /* the one green of the website (2026-12-19): button fills, the mark's fold, the cleaned chips; white text on it */
+  --pf-light-on-brand: #FFFFFF;
 
-  --pf-dark-canvas: #0C1117;
-  --pf-dark-surface: #151C26;
-  --pf-dark-tint: #1C2532;
-  --pf-dark-raised: #1A2230;
-  --pf-dark-raised-line: #34404F;
-  --pf-dark-line: #263140;
+  --pf-dark-canvas: #0B0D10;
+  --pf-dark-surface: #111419;
+  --pf-dark-tint: #181D24;
+  --pf-dark-raised: #161B22;
+  --pf-dark-raised-line: #2E3640;
+  --pf-dark-line: #1E232A;
   --pf-dark-line-strong: #6F7D90;
-  --pf-dark-fg: #E8EDF3;
-  --pf-dark-fg-muted: #9AA6B6;
-  --pf-dark-accent: #2DD4BF;
-  --pf-dark-on-accent: #0C1117;
+  --pf-dark-fg: #ECEEF0;
+  --pf-dark-fg-muted: #A9B1BA;
+  --pf-dark-accent: #34C184;
+  --pf-dark-on-accent: #0B0D10;
   --pf-dark-danger: #F87171;
-  --pf-dark-on-danger: #0C1117;
-  --pf-dark-chart-bar: #9AA6B6;
-  --pf-dark-chart-track: #263140;
+  --pf-dark-on-danger: #0B0D10;
+  --pf-dark-chart-bar: #A9B1BA;
+  --pf-dark-chart-track: #1E232A;
   --pf-dark-pending: #4A3A14;
   --pf-dark-pending-line: #F5B841;
-  --pf-dark-on-pending: #E8EDF3;
-  --pf-dark-token: #2DD4BF;
-  --pf-dark-on-token: #0C1117;
-  --pf-dark-jobs: #8AB4FF;
+  --pf-dark-on-pending: #ECEEF0;
+  --pf-dark-token: #0D8254;
+  --pf-dark-on-token: #FFFFFF;
+  --pf-dark-jobs: #8FB8FF;
   --pf-dark-pains: #E0629F;
-  --pf-dark-gains: #64A33A;
-  --pf-dark-band: #F6F5F0;
-  --pf-dark-on-band: #10161F;
-  --pf-dark-band-muted: #5B6472;
-  --pf-dark-band-line: #E3E0D7;
+  --pf-dark-gains: #6CA93C;
+  --pf-dark-band: #F4F6F8;
+  --pf-dark-on-band: #0B0D10;
+  --pf-dark-band-muted: #4A525C;
+  --pf-dark-band-line: #E3E7EC;
   --pf-dark-band-surface: #FFFFFF;
-  --pf-dark-teal-band: #0F5F58;
+  --pf-dark-teal-band: #0D8254;
   --pf-dark-on-teal-band: #FFFFFF;
-  --pf-dark-teal-band-muted: #BFE9E3;
-  --pf-dark-hero-light: #12302E;
-  --pf-dark-accent-soft: #BFEDE6;
+  --pf-dark-teal-band-muted: #D6F2E4;
+  --pf-dark-hero-light: #0F2A1F;
+  --pf-dark-accent-soft: #CDEFE0;
   --pf-dark-jobs-soft: #C9D9FA;
   --pf-dark-pains-soft: #F5C7E1;
   --pf-dark-gains-soft: #CFE6B6;
-  --pf-dark-on-soft: #0C1117;
+  --pf-dark-on-soft: #0B0D10;
+  --pf-dark-brand: #0D8254;
+  --pf-dark-on-brand: #FFFFFF;
 }
 
 /* Light is the default; "System" follows the OS; data-theme on <html> overrides both. */
@@ -185,6 +171,8 @@
   --pf-pains-soft: var(--pf-light-pains-soft);
   --pf-gains-soft: var(--pf-light-gains-soft);
   --pf-on-soft: var(--pf-light-on-soft);
+  --pf-brand: var(--pf-light-brand);
+  --pf-on-brand: var(--pf-light-on-brand);
   --pf-shadow-color: 17 24 39;
 }
 
@@ -228,6 +216,8 @@
     --pf-pains-soft: var(--pf-dark-pains-soft);
     --pf-gains-soft: var(--pf-dark-gains-soft);
     --pf-on-soft: var(--pf-dark-on-soft);
+  --pf-brand: var(--pf-dark-brand);
+  --pf-on-brand: var(--pf-dark-on-brand);
     --pf-shadow-color: 0 0 0;
   }
 }
@@ -271,6 +261,8 @@
   --pf-pains-soft: var(--pf-dark-pains-soft);
   --pf-gains-soft: var(--pf-dark-gains-soft);
   --pf-on-soft: var(--pf-dark-on-soft);
+  --pf-brand: var(--pf-dark-brand);
+  --pf-on-brand: var(--pf-dark-on-brand);
   --pf-shadow-color: 0 0 0;
 }
 
@@ -324,11 +316,13 @@
   --color-pains-soft: var(--pf-pains-soft);
   --color-gains-soft: var(--pf-gains-soft);
   --color-on-soft: var(--pf-on-soft);
+  --color-brand: var(--pf-brand);
+  --color-on-brand: var(--pf-on-brand);
   --color-transparent: transparent;
   --color-current: currentcolor;
 
   --font-sans: "Geist", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  --font-display: "Geist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 
   /* Type scale: 12, 13, 14, 16, 20, 24, 32, 48. Large sizes tighten their tracking. */
@@ -405,7 +399,7 @@
 }
 
 /* Every control: the same focus ring, and a small press on :active. */
-/* Page and section headings in Bricolage Grotesque; everything else, smaller headings in lists included, in Geist. */
+/* Headings and text share Geist since the website design of 2026-12-19; the display variable stays for the headings' utilities. */
 @layer base {
   h1,
   h2 {

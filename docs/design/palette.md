@@ -1,48 +1,53 @@
 # The palette
 
 The colour tokens of the site, one row per role, light and dark. This table
-is the source the token test checks the stylesheet against
-(`tests/unit/design-tokens.test.ts`): a colour changes here and in
-`app/assets/css/main.css` together, in one pull request, with the reason in
-the changelog. The values of 2026-11-30 come from the redesign brief
-(redesign-brief.md, section 3); the roles are explained in design.md.
+is the source the token tests check the stylesheet against
+(`tests/unit/design-tokens.test.ts`, `tests/e2e/design-tokens.spec.ts`): a
+colour changes here and in `app/assets/css/main.css` together, in one pull
+request, with the reason in the changelog. The values of 2026-12-19 come from
+Francis's website design ("Painfold website — final design"): the page colours,
+the one brand green #0D8254 and the jobs blue as designed; the pains, gains and
+accent values are the nearest ones that pass the contrast and colour-blindness
+checks (see design.md, "Colour"). The roles are explained in design.md.
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| canvas | #F6F5F0 | #0C1117 |
-| surface | #FFFFFF | #151C26 |
-| tint | #ECEAE3 | #1C2532 |
-| raised | #FFFFFF | #1A2230 |
-| raised-line | #CFCBC0 | #34404F |
-| line | #E3E0D7 | #263140 |
-| line-strong | #767C86 | #6F7D90 |
-| fg | #10161F | #E8EDF3 |
-| fg-muted | #5B6472 | #9AA6B6 |
-| accent | #0F766E | #2DD4BF |
-| on-accent | #FFFFFF | #0C1117 |
+| canvas | #F4F6F8 | #0B0D10 |
+| surface | #FFFFFF | #111419 |
+| tint | #E9EDF1 | #181D24 |
+| raised | #FFFFFF | #161B22 |
+| raised-line | #C2C9D1 | #2E3640 |
+| line | #E3E7EC | #1E232A |
+| line-strong | #6E7A86 | #6F7D90 |
+| fg | #0B0D10 | #ECEEF0 |
+| fg-muted | #4A525C | #A9B1BA |
+| accent | #14794F | #34C184 |
+| on-accent | #FFFFFF | #0B0D10 |
 | danger | #B91C1C | #F87171 |
-| on-danger | #FFFFFF | #0C1117 |
-| chart-bar | #5B6472 | #9AA6B6 |
-| chart-track | #E3E0D7 | #263140 |
+| on-danger | #FFFFFF | #0B0D10 |
+| chart-bar | #4A525C | #A9B1BA |
+| chart-track | #E3E7EC | #1E232A |
 | pending | #FCE7B0 | #4A3A14 |
 | pending-line | #B45309 | #F5B841 |
-| on-pending | #10161F | #E8EDF3 |
-| token | #0F9B8A | #2DD4BF |
-| on-token | #0C1117 | #0C1117 |
-| jobs | #2F5FD0 | #8AB4FF |
-| pains | #A02479 | #E0629F |
-| gains | #17552E | #64A33A |
-| band | #0C1117 | #F6F5F0 |
-| on-band | #E8EDF3 | #10161F |
-| band-muted | #9AA6B6 | #5B6472 |
-| band-line | #263140 | #E3E0D7 |
-| band-surface | #151C26 | #FFFFFF |
-| teal-band | #0F5F58 | #0F5F58 |
+| on-pending | #0B0D10 | #ECEEF0 |
+| token | #0D8254 | #0D8254 |
+| on-token | #FFFFFF | #FFFFFF |
+| jobs | #1D4ED8 | #8FB8FF |
+| pains | #881F58 | #E0629F |
+| gains | #16522B | #6CA93C |
+| band | #0B0D10 | #F4F6F8 |
+| on-band | #ECEEF0 | #0B0D10 |
+| band-muted | #A9B1BA | #4A525C |
+| band-line | #1E232A | #E3E7EC |
+| band-surface | #111419 | #FFFFFF |
+| teal-band | #0D8254 | #0D8254 |
 | on-teal-band | #FFFFFF | #FFFFFF |
-| teal-band-muted | #BFE9E3 | #BFE9E3 |
-| hero-light | #E4F1EE | #12302E |
-| accent-soft | #BFEDE6 | #BFEDE6 |
+| teal-band-muted | #D6F2E4 | #D6F2E4 |
+| hero-light | #E3F3EB | #0F2A1F |
+| accent-soft | #CDEFE0 | #CDEFE0 |
 | jobs-soft | #D6E2FA | #C9D9FA |
 | pains-soft | #F6D3E6 | #F5C7E1 |
 | gains-soft | #D5E8C3 | #CFE6B6 |
-| on-soft | #0C1117 | #0C1117 |
+| on-soft | #0B0D10 | #0B0D10 |
+| brand | #0D8254 | #0D8254 |
+| on-brand | #FFFFFF | #FFFFFF |

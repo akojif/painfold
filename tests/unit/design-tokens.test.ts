@@ -35,6 +35,10 @@ const pairs: Array<[foreground: string, background: string, minimum: number]> = 
   ['raised-line', 'canvas', 1.4],
   ['on-pending', 'pending', TEXT],
   ['on-token', 'token', TEXT],
+  // The brand green (the website design of 2026-12-19): button fills with white text, and a mark on the page and the surface.
+  ['on-brand', 'brand', TEXT],
+  ['brand', 'canvas', NON_TEXT],
+  ['brand', 'surface', NON_TEXT],
   ['line-strong', 'canvas', NON_TEXT],
   ['line-strong', 'surface', NON_TEXT],
   ['pending-line', 'pending', NON_TEXT],
