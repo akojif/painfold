@@ -1,0 +1,135 @@
+{
+  "selfhost": {
+    "title": "Painfold on your own servers",
+    "eyebrow": "SELF-HOST",
+    "h1a": "Painfold on your own servers.",
+    "h1b": "Nothing leaves the building.",
+    "lead": "One Docker image holds the whole app: the static build and the name model. Run it inside your network, pair it with a local AI if you like, and work offline.",
+    "start": "Start in three steps",
+    "github": "View on GitHub",
+    "tags": {
+      "mit": "MIT · no license key",
+      "noBackend": "no backend, no database",
+      "offline": "works offline"
+    },
+    "figure": {
+      "label": "Diagram: everything runs inside your network",
+      "network": "YOUR NETWORK",
+      "outbound": "0 B outbound",
+      "browser": "Your browser",
+      "browserText": "Files open here and never leave. Detection runs in a web worker.",
+      "loads": "loads the app once",
+      "container": "Painfold container",
+      "containerText": "Static build + name model, served from your machine.",
+      "optional": "optional · cleaned text only",
+      "ollama": "Ollama",
+      "ollamaText": "A local model for jobs, pains and gains — no AI provider needed.",
+      "caption": "The internet isn’t part of the picture."
+    },
+    "quick": {
+      "h2": "Quick start",
+      "lead": "You need Docker. Everything else is in the image.",
+      "label": "Quick start steps",
+      "terminal": "terminal — your server",
+      "copy": "Copy",
+      "copied": "Copied ✓",
+      "next": "Next: {step}",
+      "back": "Back to step 1",
+      "note": "No published image yet: build it from the repository with the first command. llama3.2:3b is an example; any model Ollama runs works.",
+      "steps": {
+        "run": {
+          "label": "Run",
+          "h": "Run the container",
+          "p": "One image, one command. It serves the app and the bundled name model on the port you choose.",
+          "note": "No account, no license key, no database.",
+          "l1": "$ docker build -t painfold .",
+          "l2": "$ docker run -d --name painfold -p 8080:8080 painfold",
+          "l3": "✓ static build served",
+          "l4": "✓ name model bundled · 152 MB",
+          "l5": "✓ listening on http://localhost:8080"
+        },
+        "open": {
+          "label": "Open",
+          "h": "Open it like any internal tool",
+          "p": "Point a browser at it. Put it behind your reverse proxy or SSO if you want — it is a static site.",
+          "note": "Check the header counter: it reads 0 B.",
+          "l1": "$ open http://localhost:8080",
+          "l2": "✓ Painfold loads from your server",
+          "l3": "✓ files stay in each person’s browser",
+          "l4": "✓ outbound to the internet: none"
+        },
+        "ai": {
+          "label": "Add local AI",
+          "h": "Add a local model (optional)",
+          "p": "For jobs, pains and gains without any AI provider, run a model with Ollama, then choose Ollama in Painfold and test the connection.",
+          "note": "Skip this step to use Painfold as an anonymizer only.",
+          "l1": "$ ollama pull llama3.2:3b",
+          "l2": "✓ model stored on this machine",
+          "l3": "→ Painfold › Analyze › Ollama › Test connection",
+          "l4": "✓ connected · nothing leaves the network"
+        }
+      }
+    },
+    "ai": {
+      "h2": "Pick how much leaves your network.",
+      "lead": "Self-hosting covers the app. The analysis step is your choice, and you can change it per file.",
+      "outbound": "Outbound:",
+      "local": {
+        "eyebrow": "RECOMMENDED",
+        "h": "Local AI with Ollama",
+        "p": "Jobs, pains and gains from a model on your own machine. Nothing leaves the network.",
+        "out": "none"
+      },
+      "hosted": {
+        "eyebrow": "YOUR KEY",
+        "h": "A hosted provider",
+        "p": "Anthropic, OpenAI, xAI or Mistral. You see the exact texts and the estimated cost before anything is sent.",
+        "out": "cleaned text you approve"
+      },
+      "none": {
+        "eyebrow": "NO AI",
+        "h": "Anonymizer only",
+        "p": "Find, review and download the cleaned file with its cleaning report. Many teams stop here.",
+        "out": "none"
+      }
+    },
+    "offline": {
+      "eyebrow": "NO INTERNET AT ALL?",
+      "h2": "Move it in on a file.",
+      "p": "The name model is already inside the image, so a machine with no internet runs the full app. Save the image where you have access, carry it over, load it.",
+      "c1": "# on a machine with internet",
+      "l1": "docker save painfold -o painfold.tar",
+      "c2": "# on the offline machine",
+      "l2": "docker load -i painfold.tar",
+      "l3": "docker run -d -p 8080:8080 painfold"
+    },
+    "faq": {
+      "h2": "Questions from IT",
+      "license": {
+        "q": "Do we need a license or an account?",
+        "a": "No. Painfold is MIT-licensed. The image has no license key, no sign-up and no usage limit."
+      },
+      "backend": {
+        "q": "Is there a database or a backend to run?",
+        "a": "No. It’s a static site. Files are read and cleaned in each person’s browser; the container only serves the app and the name model."
+      },
+      "sso": {
+        "q": "Can it sit behind our SSO or reverse proxy?",
+        "a": "Yes — treat it like any static site and put it behind whatever you already use for internal tools."
+      },
+      "people": {
+        "q": "What do people need on their side?",
+        "a": "A modern browser and a screen at least 768 px wide. On a phone, the start page and documentation read fine."
+      },
+      "gdpr": {
+        "q": "Does self-hosting make us GDPR-compliant?",
+        "a": "Painfold isn’t legal advice and doesn’t by itself make processing compliant. It keeps the people in your data out of sight while your team works with it."
+      }
+    },
+    "closing": {
+      "h2": "Try it in the browser first. Self-host when you’re sure.",
+      "demo": "Open the demo report",
+      "back": "Back to the quick start"
+    }
+  }
+}
