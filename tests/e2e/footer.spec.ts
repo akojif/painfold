@@ -39,7 +39,10 @@ test('every public page has the same footer: three columns of links, the bytes p
   // The bottom line and the language switch.
   await expect(footer(page).getByText('© 2026 Painfold · MIT · made by one person')).toBeVisible()
   await expect(footer(page).getByText('Not legal advice. Doesn’t by itself make processing GDPR-compliant.')).toBeVisible()
-  await expect(footer(page).getByRole('group', { name: 'Language' }).getByRole('button')).toHaveText(['en', 'de'])
+  // The language is chosen in the header only (Francis, 2026-12-19); the footer ends with the theme switch.
+  await expect(footer(page).getByRole('group', { name: 'Language' })).toHaveCount(0)
+  await expect(page.locator('header').getByRole('group', { name: 'Language' })).toBeVisible()
+  await expect(footer(page).getByRole('group', { name: 'Theme' }).getByRole('button')).toHaveCount(3)
   // No emoji, no cookie or account items, and no privacy claim beyond the pill.
   // The design's arrow (↗) and the copyright sign are symbols, not pictographs for this check.
   expect((await footer(page).innerText()).replace(/[↗©]/g, '')).not.toMatch(/\p{Extended_Pictographic}/u)
