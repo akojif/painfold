@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // The website's footer, from Francis's design of 2026-12-19: the mark and the
 // tagline, the bytes pill, three columns of links, the bottom line with the
-// language switch, and the giant clipped wordmark.
+// theme switch (the language is chosen in the header), and the giant clipped
+// wordmark.
 /** The wordmark is lowercase by design and the same in every language; the arrow marks links that leave the site. */
 const brand = 'painfold'
 const arrow = '↗'
@@ -92,10 +93,7 @@ const bytes = computed(() => t('site.footer.sent', { n: number(sentBytes.value) 
       <div class="glass-line mt-12 flex flex-wrap justify-between items-center gap-x-6 gap-y-3 border-t pt-5 font-mono text-xs text-fg-muted">
         <span>{{ $t('site.footer.copyright') }}</span>
         <span>{{ $t('site.footer.notAdvice') }}</span>
-        <div class="flex items-center gap-4">
-          <LanguageToggle plain />
-          <ThemeToggle site />
-        </div>
+        <ThemeToggle site />
       </div>
     </div>
     <div
