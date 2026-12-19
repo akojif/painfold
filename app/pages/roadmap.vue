@@ -34,6 +34,8 @@ const shortDate = (iso: string) => new Intl.DateTimeFormat(locale.value === 'de'
 const first = computed(() => releases.value.at(-1)?.released)
 
 const allReleases = ref(false)
+const openColumns = reactive<Record<string, boolean>>({})
+const columnView = (column: Column) => capped(columnOf(items.value, column), COLUMN_CAP, Boolean(openColumns[column]))
 const shownReleases = computed(() => capped(releases.value, RELEASES_SHOWN, allReleases.value))
 </script>
 
@@ -145,10 +147,11 @@ const shownReleases = computed(() => capped(releases.value, RELEASES_SHOWN, allR
           </p>
           <ul
             v-else
+            :id="`column-${column}-items`"
             class="flex flex-col gap-2.5"
           >
             <li
-              v-for="item in columnOf(items, column)"
+              v-for="item in columnView(column).shown"
               :key="item.id"
             >
               <a
@@ -165,6 +168,16 @@ const shownReleases = computed(() => capped(releases.value, RELEASES_SHOWN, allR
               </a>
             </li>
           </ul>
+          <button
+            v-if="columnOf(items, column).length > COLUMN_CAP"
+            type="button"
+            class="glass-line press-site focus-ring mt-2.5 min-h-10 w-full rounded-[10px] border px-3.5 text-[14px] font-medium text-fg"
+            :aria-expanded="Boolean(openColumns[column])"
+            :aria-controls="`column-${column}-items`"
+            @click="openColumns[column] = !openColumns[column]"
+          >
+            {{ openColumns[column] ? $t('roadmap.showFewer') : $t('roadmap.showMore', { n: number(columnView(column).more) }) }}
+          </button>
         </section>
       </div>
     </section>

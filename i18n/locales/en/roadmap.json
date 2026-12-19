@@ -190,6 +190,8 @@
       "h2": "Missing something your team needs?",
       "p": "Open an issue. Ideas start there, and the ones that get planned show up on this page.",
       "suggest": "Suggest a feature"
-    }
+    },
+    "showMore": "Show {n} more",
+    "showFewer": "Show fewer"
   }
 }

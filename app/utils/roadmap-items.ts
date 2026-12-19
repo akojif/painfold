@@ -53,6 +53,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
 
 /** The columns after the released strip, in the order they are shown. */
 export const COLUMNS: readonly Column[] = ['now', 'next', 'later', 'idea']
+/** Cards shown per column before "Show more", so a long column stays readable. */
+export const COLUMN_CAP = 4
 /** Releases shown in the timeline before "Show all" (the design of 2026-12-19). */
 export const RELEASES_SHOWN = 4
 

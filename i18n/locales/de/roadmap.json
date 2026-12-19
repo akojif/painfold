@@ -190,6 +190,8 @@
       "h2": "Fehlt etwas, das Ihr Team braucht?",
       "p": "Eröffnen Sie ein Issue. Ideen beginnen dort, und die geplanten erscheinen auf dieser Seite.",
       "suggest": "Feature vorschlagen"
-    }
+    },
+    "showMore": "{n} weitere zeigen",
+    "showFewer": "Weniger zeigen"
   }
 }
