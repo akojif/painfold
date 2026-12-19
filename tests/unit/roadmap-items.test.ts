@@ -24,8 +24,10 @@ describe('a long roadmap (fixture)', () => {
     const releases = releasesOf(large)
     expect(releases).toHaveLength(10)
     expect(releases[0]!.version).toBe('v0.10.0')
-    expect(capped(releases, RELEASES_SHOWN, false)).toMatchObject({ more: 7 })
-    expect(capped(releases, RELEASES_SHOWN, false).shown.map(item => item.version)).toEqual(['v0.10.0', 'v0.9.0', 'v0.8.0'])
+    // How many are shown is the design's choice (RELEASES_SHOWN); the rule is: the newest that many, in order, and the rest counted.
+    expect(capped(releases, RELEASES_SHOWN, false)).toMatchObject({ more: releases.length - RELEASES_SHOWN })
+    expect(capped(releases, RELEASES_SHOWN, false).shown.map(item => item.version)).toEqual(['v0.10.0', 'v0.9.0', 'v0.8.0', 'v0.7.0', 'v0.6.0'].slice(0, RELEASES_SHOWN))
+    expect(RELEASES_SHOWN).toBeGreaterThanOrEqual(3)
     expect(capped(releases, RELEASES_SHOWN, true)).toMatchObject({ more: 0 })
   })
 

@@ -1,0 +1,135 @@
+{
+  "selfhost": {
+    "title": "Painfold auf eigenen Servern",
+    "eyebrow": "SELBST HOSTEN",
+    "h1a": "Painfold auf eigenen Servern.",
+    "h1b": "Nichts verlässt das Haus.",
+    "lead": "Ein Docker-Image enthält die ganze App: den statischen Build und das Namensmodell. Betreiben Sie es in Ihrem Netzwerk, kombinieren Sie es bei Bedarf mit einer lokalen KI und arbeiten Sie offline.",
+    "start": "In drei Schritten starten",
+    "github": "Auf GitHub ansehen",
+    "tags": {
+      "mit": "MIT · kein Lizenzschlüssel",
+      "noBackend": "kein Backend, keine Datenbank",
+      "offline": "funktioniert offline"
+    },
+    "figure": {
+      "label": "Diagramm: Alles läuft in Ihrem Netzwerk",
+      "network": "IHR NETZWERK",
+      "outbound": "0 B ausgehend",
+      "browser": "Ihr Browser",
+      "browserText": "Dateien werden hier geöffnet und verlassen ihn nie. Die Erkennung läuft in einem Web Worker.",
+      "loads": "lädt die App einmal",
+      "container": "Painfold-Container",
+      "containerText": "Statischer Build + Namensmodell, ausgeliefert von Ihrem Rechner.",
+      "optional": "optional · nur bereinigter Text",
+      "ollama": "Ollama",
+      "ollamaText": "Ein lokales Modell für Jobs, Pains und Gains – ohne KI-Anbieter.",
+      "caption": "Das Internet kommt im Bild nicht vor."
+    },
+    "quick": {
+      "h2": "Schnellstart",
+      "lead": "Sie brauchen Docker. Alles andere steckt im Image.",
+      "label": "Schritte zum Schnellstart",
+      "terminal": "Terminal — Ihr Server",
+      "copy": "Kopieren",
+      "copied": "Kopiert ✓",
+      "next": "Weiter: {step}",
+      "back": "Zurück zu Schritt 1",
+      "note": "Noch kein veröffentlichtes Image: Bauen Sie es mit dem ersten Befehl aus dem Repository. llama3.2:3b ist ein Beispiel; jedes Modell, das Ollama ausführt, funktioniert.",
+      "steps": {
+        "run": {
+          "label": "Starten",
+          "h": "Container starten",
+          "p": "Ein Image, ein Befehl. Es liefert die App und das mitgelieferte Namensmodell auf dem Port Ihrer Wahl aus.",
+          "note": "Kein Konto, kein Lizenzschlüssel, keine Datenbank.",
+          "l1": "$ docker build -t painfold .",
+          "l2": "$ docker run -d --name painfold -p 8080:8080 painfold",
+          "l3": "✓ statischer Build ausgeliefert",
+          "l4": "✓ Namensmodell enthalten · 152 MB",
+          "l5": "✓ erreichbar unter http://localhost:8080"
+        },
+        "open": {
+          "label": "Öffnen",
+          "h": "Öffnen wie jedes interne Tool",
+          "p": "Rufen Sie es im Browser auf. Stellen Sie es bei Bedarf hinter Ihren Reverse Proxy oder Ihr SSO – es ist eine statische Website.",
+          "note": "Prüfen Sie den Zähler im Header: Er zeigt 0 B.",
+          "l1": "$ open http://localhost:8080",
+          "l2": "✓ Painfold lädt von Ihrem Server",
+          "l3": "✓ Dateien bleiben im Browser jeder Person",
+          "l4": "✓ ausgehend ins Internet: nichts"
+        },
+        "ai": {
+          "label": "Lokale KI",
+          "h": "Lokales Modell hinzufügen (optional)",
+          "p": "Für Jobs, Pains und Gains ohne KI-Anbieter: Betreiben Sie ein Modell mit Ollama, wählen Sie dann in Painfold Ollama und testen Sie die Verbindung.",
+          "note": "Überspringen Sie diesen Schritt, wenn Sie Painfold nur zum Anonymisieren nutzen.",
+          "l1": "$ ollama pull llama3.2:3b",
+          "l2": "✓ Modell auf diesem Rechner gespeichert",
+          "l3": "→ Painfold › Analysieren › Ollama › Verbindung testen",
+          "l4": "✓ verbunden · nichts verlässt das Netzwerk"
+        }
+      }
+    },
+    "ai": {
+      "h2": "Sie bestimmen, was Ihr Netzwerk verlässt.",
+      "lead": "Selbst hosten deckt die App ab. Den Analyseschritt wählen Sie selbst – und das für jede Datei neu.",
+      "outbound": "Ausgehend:",
+      "local": {
+        "eyebrow": "EMPFOHLEN",
+        "h": "Lokale KI mit Ollama",
+        "p": "Jobs, Pains und Gains von einem Modell auf Ihrem eigenen Rechner. Nichts verlässt das Netzwerk.",
+        "out": "nichts"
+      },
+      "hosted": {
+        "eyebrow": "IHR SCHLÜSSEL",
+        "h": "Ein gehosteter Anbieter",
+        "p": "Anthropic, OpenAI, xAI oder Mistral. Sie sehen die genauen Texte und die geschätzten Kosten, bevor etwas gesendet wird.",
+        "out": "bereinigter Text, den Sie freigeben"
+      },
+      "none": {
+        "eyebrow": "OHNE KI",
+        "h": "Nur anonymisieren",
+        "p": "Personendaten finden, prüfen und die bereinigte Datei samt Bereinigungsbericht herunterladen. Vielen Teams reicht das.",
+        "out": "nichts"
+      }
+    },
+    "offline": {
+      "eyebrow": "GAR KEIN INTERNET?",
+      "h2": "Per Datei hineintragen.",
+      "p": "Das Namensmodell steckt schon im Image, also läuft die volle App auch auf einem Rechner ohne Internet. Image dort speichern, wo Sie Zugang haben, hinübertragen, laden.",
+      "c1": "# auf einem Rechner mit Internet",
+      "l1": "docker save painfold -o painfold.tar",
+      "c2": "# auf dem Offline-Rechner",
+      "l2": "docker load -i painfold.tar",
+      "l3": "docker run -d -p 8080:8080 painfold"
+    },
+    "faq": {
+      "h2": "Fragen aus der IT",
+      "license": {
+        "q": "Brauchen wir eine Lizenz oder ein Konto?",
+        "a": "Nein. Painfold steht unter der MIT-Lizenz. Das Image hat keinen Lizenzschlüssel, keine Registrierung und kein Nutzungslimit."
+      },
+      "backend": {
+        "q": "Müssen wir eine Datenbank oder ein Backend betreiben?",
+        "a": "Nein. Es ist eine statische Website. Dateien werden im Browser der jeweiligen Person gelesen und bereinigt; der Container liefert nur die App und das Namensmodell aus."
+      },
+      "sso": {
+        "q": "Kann es hinter unserem SSO oder Reverse Proxy laufen?",
+        "a": "Ja – behandeln Sie es wie jede statische Website und stellen Sie es hinter das, was Sie ohnehin für interne Tools nutzen."
+      },
+      "people": {
+        "q": "Was brauchen die Nutzer auf ihrer Seite?",
+        "a": "Einen aktuellen Browser und einen Bildschirm ab 768 px Breite. Auf dem Smartphone lassen sich Startseite und Dokumentation gut lesen."
+      },
+      "gdpr": {
+        "q": "Sind wir durch Selbst-Hosting DSGVO-konform?",
+        "a": "Painfold ist keine Rechtsberatung und macht eine Verarbeitung nicht von sich aus konform. Es hält die Personen in Ihren Daten aus dem Blickfeld, während Ihr Team damit arbeitet."
+      }
+    },
+    "closing": {
+      "h2": "Erst im Browser testen. Selbst hosten, wenn Sie überzeugt sind.",
+      "demo": "Demo-Bericht öffnen",
+      "back": "Zurück zum Schnellstart"
+    }
+  }
+}

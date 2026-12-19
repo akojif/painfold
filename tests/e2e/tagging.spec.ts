@@ -11,7 +11,7 @@ type Sent = { id: string, text: string }
 type Label = { id: string, label: string, count: number }
 
 async function reviewSampleAndOpenAnalyze(page: Page) {
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await page.getByRole('button', { name: /^Find personal data in/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)

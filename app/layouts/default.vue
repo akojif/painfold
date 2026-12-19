@@ -52,21 +52,12 @@ const allowed = computed(() => Boolean(session.review.value) || (current.value.m
 const showPage = computed(() => renderPage.value && (!gated.value || (mounted.value && allowed.value)))
 // Workspace pages (#141) span the full width below the top bar and place their own sidebar.
 const workspace = computed(() => showSteps.value && Boolean(current.value.meta.workspace))
+// The website's pages (public, the design of 2026-12-19) lay out their own sections and the full-width glow; the layout adds no frame.
+const site = computed(() => Boolean(current.value.meta.public))
 // Widened with nothing to review: where the page's own guard would have sent it.
 watch(narrow, (now) => {
-  if (!now && current.value.meta.needsReview && !session.review.value && !tagging.demo.value) void navigateTo(localePath('/'))
+  if (!now && current.value.meta.needsReview && !session.review.value && !tagging.demo.value) void navigateTo(localePath('/app'))
 })
-
-const startOver = useStartOver()
-
-// The logo leads to the start screen; with a file open, that means starting over.
-// A plain link, so this runs before any navigation; a new tab opens as usual.
-function onLogo(event: MouseEvent) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
-  event.preventDefault()
-  if (open.value) void startOver()
-  else void navigateTo(localePath('/'))
-}
 
 // Closing or reloading the tab, or leaving the site with Back, while there is work to lose:
 // the browser asks with its own warning (it does not show a custom text).
@@ -77,7 +68,7 @@ function onBeforeUnload(event: BeforeUnloadEvent) {
 }
 onMounted(() => {
   mounted.value = true
-  if (gated.value && !allowed.value && !narrow.value) void navigateTo(localePath('/'), { replace: true })
+  if (gated.value && !allowed.value && !narrow.value) void navigateTo(localePath('/app'), { replace: true })
   window.addEventListener('beforeunload', onBeforeUnload)
 })
 onBeforeUnmount(() => window.removeEventListener('beforeunload', onBeforeUnload))
@@ -90,38 +81,15 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', onBeforeUnload)
       v-if="showSteps"
       :current="step!"
     />
-    <header
-      v-else
-      class="sticky top-0 z-20 border-b border-line bg-canvas"
-    >
-      <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6">
-        <a
-          :href="localePath('/')"
-          class="focus-ring flex items-center gap-2.5 rounded-sm text-md font-semibold tracking-tight"
-          @click="onLogo"
-        >
-          <span
-            aria-hidden="true"
-            class="relative size-[18px] rounded-[5px] bg-fg after:absolute after:inset-x-1 after:top-[7.5px] after:h-[3px] after:rounded-[1px] after:bg-canvas"
-          />
-          <!-- On the narrowest screens the mark alone leaves room for the switches; screen readers still hear the name. -->
-          <span class="max-[399px]:sr-only">{{ $t('app.name') }}</span>
-        </a>
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <LanguageToggle />
-          <ThemeToggle />
-          <OutboundIndicator />
-        </div>
-      </div>
-    </header>
+    <SiteHeader v-else />
 
     <div
       class="flex w-full flex-1 flex-col"
-      :class="workspace ? '' : 'mx-auto max-w-6xl px-4 sm:px-6'"
+      :class="workspace || site ? '' : 'mx-auto max-w-6xl px-4 sm:px-6'"
     >
       <main
         class="flex flex-1 flex-col"
-        :class="workspace ? '' : 'py-8 sm:py-10'"
+        :class="workspace || site ? '' : 'py-8 sm:py-10'"
       >
         <SmallScreenNotice
           v-if="working"
@@ -138,10 +106,13 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', onBeforeUnload)
       </main>
     </div>
 
+    <!-- The website's footer on every page outside the workspace (the design of 2026-12-19); the workspace keeps one line of links. -->
+    <SiteFooter v-if="!workspace" />
     <!-- One footer on every page (#147): links only, on one line on desktop in the header's grid
          (links on the left, the credit on the right). Below 768 px two short centred lines: the
          links, then the credit. The privacy notice is on the start page, Review and Analyze. -->
     <footer
+      v-else
       class="border-t border-line"
       data-toast-avoid
     >

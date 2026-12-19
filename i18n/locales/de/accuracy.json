@@ -1,49 +1,26 @@
 {
   "accuracy": {
     "title": "Genauigkeit",
-    "heading": "Wie gut Painfold personenbezogene Daten findet",
-    "lead": "Von 100 Namen in Ihrem Feedback entfernt Painfold etwa {n}. Deshalb prüfen Sie jeden Treffer, bevor Sie die Datei weitergeben.",
+    "lead": "Von 100 Namen in Ihrem Feedback entfernt Painfold rund {n}. Deshalb prüfen Sie jeden Fund, bevor Sie etwas weitergeben.",
     "findingsLabel": "Kurz gesagt",
     "findings": {
-      "names": "Namen: {removal} werden in deutschem und englischem Feedback entfernt, mindestens {min} in jeder der {groups} Herkunftsgruppen.",
-      "rules": "E-Mail-Adressen, Telefonnummern, IBANs und die übrigen personenbezogenen Daten: {removal} der Werte in den für die Tests geschriebenen schwierigen Fällen werden entfernt.",
-      "targetMet": "Ziel für Stufe 2, mindestens {target} der Namen in jeder Gruppe entfernt: erreicht.",
-      "targetMissed": "Ziel für Stufe 2, mindestens {target} der Namen in jeder Gruppe entfernt: noch nicht erreicht."
+      "targetMet": "Ziel von Stufe 2 – mindestens {target} der Namen in jeder Gruppe entfernt – erreicht.",
+      "targetMissed": "Ziel von Stufe 2 – mindestens {target} der Namen in jeder Gruppe entfernt – noch nicht erreicht."
     },
     "figures": {
-      "names": "der Namen entfernt, mindestens {min} in jeder der {groups} Herkunftsgruppen",
-      "hard": "der Werte in den schweren Fällen entfernt",
-      "pains": "der Probleme gefunden, die Kundinnen und Kunden nennen"
-    },
-    "language": "Sprache",
-    "languages": {
-      "both": "Beide Sprachen",
-      "de": "Deutsch",
-      "en": "Englisch"
+      "names": "der Namen entfernt – mindestens {min} in jeder der {groups} Herkunftsgruppen",
+      "hard": "der Werte in den schwierigen Fällen entfernt: getarnt, eingefügt, ungewöhnlich",
+      "pains": "der von Kunden genannten Pains unter dem richtigen Thema gefunden"
     },
     "measured": {
-      "heading": "Wie gemessen wird",
-      "sets": "Painfold wird an erfundenem Feedback mit bekannten personenbezogenen Daten gemessen, auf Deutsch und Englisch: schwierige Fälle und Namen aus 13 in Österreich lebenden Gemeinschaften, beide für die Tests geschrieben, lange Texte und generierte Nachrichten.",
-      "source": "Die schwierigen Fälle, die Namen, die langen Texte und die Hinweise hat ein Claude-Modell (Claude Opus 5.5) während der Entwicklung geschrieben, in derselben Arbeitssitzung, in der auch die Erkennungsregeln entstanden und abgestimmt wurden. Die generierten Nachrichten stammen aus Vorlagen im selben Code.",
-      "browser": "Das Namensmodell wird im Browser gemessen, so wie es bei Ihnen läuft. Seine Regeln wurden an eigenen Sätzen abgestimmt; die Testsätze wurden nur einmal geprüft, nach der Abstimmung. Ein Testdatensatz, den jemand anderes schreibt, ist geplant.",
-      "terms": "Entfernt: Der Wert ist aus der bereinigten Datei verschwunden, egal, für welche Art von Daten er gehalten wurde. Als Name entfernt: entfernt und als Name erkannt.",
-      "more": "Was gemessen wird, und wie"
-    },
-    "names": {
-      "heading": "Namen",
-      "removal": "Entfernt",
-      "typeCorrect": "Als Name entfernt",
-      "withoutList": "Ohne Vornamensliste entfernt",
-      "count": "{n} Testnamen",
-      "list": "{onList} von {total} Testnamen enthalten einen Vornamen aus der Liste von Painfold. Die Liste wird nur direkt nach einer Begrüßung, einem Dank, einer Grußformel oder einer Vorstellung verwendet („hi anna“, „LG Markus“)."
+      "source": "Die schwierigen Fälle, die Namen, die langen Texte und die Hinweise hat ein Claude-Modell (Claude Opus 5.5) während der Entwicklung geschrieben, in derselben Arbeitssitzung, in der auch die Erkennungsregeln entstanden und abgestimmt wurden. Die generierten Nachrichten stammen aus Vorlagen im selben Code."
     },
     "groups": {
-      "heading": "Nach Herkunftsgruppe der Namen",
-      "note": "Die Gruppen gibt es nur in den Testdaten, damit Namen aus jeder Gemeinschaft gemessen werden. Painfold schließt nie auf die Herkunft einer Person.",
-      "perLanguage": "Pro Sprache hat jede Gruppe nur 12 oder 13 Testnamen, ein verpasster Name verschiebt den Wert also um etwa 8 Punkte. Das Ziel gilt für jede Gruppe über beide Sprachen.",
-      "target": "Ziel {target}",
+      "heading": "Namen aus allen Communitys",
+      "note": "{n} Testnamen in {groups} Gruppen. Die Gruppen gibt es nur in den Testdaten, damit jede Community gemessen wird – Painfold schließt nie auf die Herkunft einer Person.",
+      "target": "Ziel: {target} in jeder Gruppe",
+      "axisTarget": "Ziel {target}",
       "below": "unter dem Ziel",
-      "detail": "Als Name {typeCorrect}, ohne Liste {withoutList}",
       "names": {
         "german-speaking": "Deutschsprachig",
         "english": "Englisch",
@@ -60,26 +37,13 @@
         "east-asian": "Ostasiatisch"
       }
     },
-    "long": {
-      "heading": "Namen in langen Texten",
-      "note": "Das Namensmodell liest etwa 300 Wörter auf einmal, deshalb werden längere Texte in überlappenden Teilen geprüft. Diese Texte sind vier- bis fünfmal so lang.",
-      "positions": [
-        "Am Anfang",
-        "In der Mitte",
-        "Am Ende"
-      ]
-    },
     "rules": {
       "heading": "Weitere personenbezogene Daten",
-      "note": "Für die Tests geschriebene schwierige Fälle: ungewöhnlich geschriebene, eingefügte oder verschleierte Werte und Ähnliches, das nicht entfernt werden darf, etwa Bestellnummern.",
-      "type": "Art der Daten",
+      "note": "Schwierige Fälle: ungewöhnliche Schreibweisen, getarnte Werte und Doppelgänger, die bleiben müssen, etwa Bestellnummern.",
+      "type": "Art",
       "found": "Gefunden",
-      "correct": "Richtig",
-      "values": "Werte",
-      "explain": "Gefunden: der Anteil der Werte, die als die richtige Art von Daten entfernt wurden. Richtig: der Anteil der Treffer, die wirklich diese Art von Daten waren.",
-      "generated": "Generierte Daten (eine Kontrolle, dass nichts kaputtgegangen ist)",
-      "generatedNote": "Nachrichten aus denselben Vorlagen wie die Beispieldatei. Die Erkennung konnte auf diese Sätze abgestimmt werden, die Werte sind also bewusst hoch: Sie zeigen, dass nichts kaputtgegangen ist.",
-      "custom": "Muster, die Sie selbst für firmeneigene Kennungen schreiben, werden hier nicht gemessen: ein Muster findet genau das, was Sie geschrieben haben, nicht mehr und nicht weniger."
+      "correct": "Korrekt",
+      "explain": "Gefunden: Anteil der Werte, die als richtige Art entfernt wurden. Korrekt: Anteil der Funde, die wirklich diese Art waren."
     },
     "gaps": {
       "heading": "Bekannte Lücken",
@@ -94,56 +58,41 @@
         "Einige Dokumentnummern, die wie eine österreichische Sozialversicherungsnummer aussehen, werden entfernt, obwohl sie keine sind.",
         "Die Testtexte sind synthetisch: Ein Claude-Modell hat sie in derselben Arbeitssitzung geschrieben, in der die Erkennungsregeln entstanden und abgestimmt wurden; die Werte sind daher wahrscheinlich zu günstig. Das Namensmodell selbst wurde anderswo trainiert, seine Regeln und Nachbearbeitung aber in dieser Sitzung abgestimmt. Ein Testdatensatz, den jemand anderes schreibt, ist geplant (#82)."
       ],
-      "mark": "Was übersehen wurde, können Sie in der Prüfung mit M markieren.",
-      "more": "{n} weitere zeigen"
+      "mark": "Alles, was Painfold übersieht, können Sie in der Prüfung mit {key} markieren.",
+      "pii": "PERSONENBEZOGENE DATEN",
+      "analysis": "JOBS, PAINS UND GAINS",
+      "all": "Alle {n} anzeigen",
+      "fewer": "Weniger anzeigen"
     },
     "speed": {
       "heading": "Geschwindigkeit",
-      "text": "Eine Datei mit 5.000 Zeilen wird in etwa 1,5 Sekunden auf E-Mail-Adressen, Telefonnummern und die übrigen regelbasierten Daten geprüft. Mit dem Namensmodell in Ihrem Browser dauern die Namen 70 bis 115 Sekunden und werden im Hintergrund geprüft, während Sie prüfen."
-    },
-    "model": {
-      "heading": "Das Namensmodell",
-      "text": "Namen und Orte findet {model} ({license}), ein mehrsprachiges Modell, das mit Nachrichtentexten trainiert wurde, darunter der Datensatz CoNLL-2003. Die CoNLL-Texte sind selbst lizenziert, was für damit trainierte Modelle eine Grauzone ist. Painfold stellt das Modell von der eigenen Website bereit und führt es in Ihrem Browser aus."
+      "text": "5.000 Zeilen auf E-Mail-Adressen, Telefonnummern und andere regelbasierte Daten geprüft in rund {rules}. Namen brauchen {names}, im Hintergrund, während Sie prüfen.",
+      "rules": "1,5 s",
+      "names": "70–115 s"
     },
     "method": {
-      "heading": "Methode und Daten",
+      "eyebrow": "SO WIRD GEMESSEN",
+      "heading": "Lesen Sie diese Zahlen als optimistisch.",
+      "text": "Die Testtexte hat ein Claude-Modell in derselben Arbeitssitzung geschrieben, in der auch die Regeln und der erste Prompt entstanden und abgestimmt wurden. Ein von jemand anderem verfasster Testsatz ist geplant ({issue}). Namen und Orte findet {model} ({license}), ausgeliefert von painfold.com und ausgeführt in Ihrem Browser.",
       "docs": "Alle Zahlen und die Methode",
       "data": "Die Testdaten"
     },
     "warnings": {
-      "heading": "Könnte jemanden erkennbar machen",
-      "text": "Painfold weist auf Text hin, der zusammen mit anderen Angaben auf eine Person zeigen kann: genaue Altersangaben, „die einzige …“, Berufe mit kleinem Ort und Rollen, die eine Person innehat. Hinweise werden nie von selbst entfernt. Gemessen an {n} für die Tests geschriebenen Hinweisen, mit vorgegebenen Orten; die Menge ist klein und in derselben Arbeitssitzung geschrieben wie die Regeln, echtes Feedback schneidet daher wohl schlechter ab."
+      "heading": "Könnte jemanden identifizieren",
+      "text": "Genaues Alter, „die einzige …“, ein Berufstitel mit einem kleinen Ort, eine Rolle, die nur eine Person innehat: {flagged} der {n} Testwarnungen markiert. Warnungen werden nie automatisch entfernt – und die Testmenge ist klein, rechnen Sie bei echtem Feedback mit schlechteren Werten."
     },
     "analysis": {
       "heading": "Aufgaben, Probleme und Wünsche",
       "notMeasured": "Noch nicht gemessen. Die Zahlen stehen hier, bevor Version 0.3.0 erscheint.",
-      "notMeasuredLanguage": "Auf {language} noch nicht gemessen.",
-      "lead": "Von 100 Problemen, die Kundinnen und Kunden nennen, findet Painfold etwa {n}.",
-      "measured": "Gemessen an {texts} von Hand gelabelten Texten aus dem Test-Teil, analysiert von {model} am {date}. Jedes gefundene Thema wurde von Hand den Labels zugeordnet, von {people}.",
-      "classmate": "einem deutschsprachigen Studienkollegen",
-      "sample": "Das ist eine kleine Stichprobe: {n} Texte pro Sprache, also verschiebt ein einzelner Text einen Prozentwert um {points} Punkte oder mehr.",
       "source": "Die Texte hat ein Claude-Modell (Claude Opus 5.5) während der Entwicklung geschrieben, in derselben Arbeitssitzung, in der auch die erste Fassung der Anweisungen entstand, Prompt-Version 1. Die Labels stammen von Menschen, wie oben beschrieben. Die Anweisungen wurden nur an den Texten zum Abstimmen abgestimmt, und beide Abstimmungsrunden wurden zurückgenommen; gemessen wird also Prompt-Version 1.",
-      "scope": "Diese Zahlen gelten für Claude Haiku 5.5 mit Prompt-Version 1. Andere Anbieter und Modelle, die Painfold nutzen kann, sind nicht bewertet.",
-      "tags": "Unter dem richtigen Thema",
-      "presence": "In den richtigen Texten",
-      "kind": "Art",
-      "mentions": "Nennungen",
-      "texts": "Texte",
       "kinds": {
         "jobs": "Aufgaben",
         "pains": "Probleme",
         "gains": "Wünsche"
       },
-      "difference": "„Unter dem richtigen Thema“ zählt nur, was Painfold dem Thema zuordnet, das eine Person dem Label zugeordnet hat. „In den richtigen Texten“ prüft nur, ob ein Text überhaupt etwas dieser Art enthält. Diese Zahl ist höher und überschätzt für sich allein, wie gut Painfold Probleme und Wünsche benennt.",
-      "explain": "Gefunden: der Anteil der gelabelten Aufgaben, Probleme oder Wünsche, die Painfold gefunden hat. Richtig: der Anteil dessen, was Painfold gefunden hat, der zu den Labels passt.",
-      "single": {
-        "sentiment": "Stimmung richtig",
-        "type": "Art der Rückmeldung richtig",
-        "quotes": "Zitate wortgleich gefunden",
-        "stability": "Gleiche Antwort bei zwei Läufen"
-      },
+      "tags": "Unter dem richtigen Thema",
+      "presence": "In den richtigen Texten",
       "weaknesses": {
-        "heading": "Bekannte Schwächen",
         "items": [
           "Wünsche sind die schwächste Art. Unter dem richtigen Thema findet Painfold etwa 2 von 3 gelabelten Wünschen (66 % auf Englisch, 63 % auf Deutsch), und etwa die Hälfte der Wünsche, die es meldet, passt zu den Labels (48 %, 47 %). Wünsche, die als Frage oder als etwas Fehlendes formuliert sind, werden übersehen, und allgemeines Lob zählt manchmal als Wunsch. Eine breitere Definition von Wunsch fand beim Abstimmen mehr Wünsche, zählte aber auch Lob und machte aus Beschwerden Wünsche; sie wurde deshalb nicht übernommen. Hier setzen die Ziele für Version 0.4 an.",
           "Painfold findet mehr Aufgaben, als gelabelt wurden: 65 % (Englisch) und 50 % (Deutsch) der Aufgaben, die es meldet, passen zu den Labels.",
@@ -153,25 +102,39 @@
           "Die Stichprobe ist klein, und die Werte schwanken mit ihr: Ohne Änderung dazwischen lagen manche Werte bei den Testtexten höher als bei den Texten zum Abstimmen und manche niedriger, um bis zu 28 Punkte.",
           "Die deutschen Texte hat ein deutschsprachiger Studienkollege gelabelt, mit Zugang zu den englischen Labels; die beiden Sprachen sind also keine unabhängigen Prüfungen. Gelabelte Themen mit derselben Bedeutung wurden danach zusammengeführt: vorgeschlagen von Claude anhand der Themennamen, geprüft von Francis und für Deutsch von einem deutschsprachigen Studienkollegen überflogen.",
           "Die Texte sind synthetisch und stammen von einem Modell aus derselben Familie wie das, das sie analysiert, und die Arbeitssitzung, die Prompt-Version 1 schrieb, schrieb auch die Testtexte. Beides macht die Werte wahrscheinlich zu günstig. Version 0.4 wird an einem getrennt beschafften Testsatz gemessen."
-        ],
-        "next": "Die Ziele für Version 0.4 werden aus diesen Ergebnissen festgelegt.",
-        "more": "{n} weitere zeigen"
+        ]
+      },
+      "intro": "{texts} von Hand gelabelte Texte, analysiert von {model} mit Prompt-Version 1. Jedes Thema wurde von zwei Personen den Labels zugeordnet. Andere Modelle sind nicht evaluiert.",
+      "measure": "Messart",
+      "notes": {
+        "tags": "Zählt einen Job, Pain oder Gain nur, wenn er unter dem Thema landet, das eine Person dem Label zugeordnet hat.",
+        "presence": "Prüft nur, ob ein Text überhaupt einen davon enthält – deshalb höher, und für sich allein überschätzt es, wie gut Painfold sie benennt."
+      },
+      "mentions": "{n} Nennungen",
+      "texts": "{n} Texte",
+      "found": "gefunden",
+      "correct": "korrekt",
+      "single": {
+        "sentiment": "Stimmung korrekt",
+        "type": "Typ korrekt",
+        "quotes": "Zitate wortgetreu gefunden",
+        "stability": "gleiche Antwort bei zwei Durchläufen"
       }
     },
-    "transcripts": {
-      "heading": "Interview-Transkripte",
-      "note": "{transcripts} erfundene Interviews mit {turns} Beiträgen, zusammengesetzt aus den beschrifteten schwierigen Fällen und Testnamen oben: Jeder Text ist ein Beitrag mit einer Sprecherbezeichnung aus einer festen Liste, es wurde also kein neuer Testtext geschrieben. Als VTT gelesen, durch denselben Parser und Adapter wie in der App.",
-      "speakers": "Ersetzte Sprecherbezeichnungen",
-      "intactVtt": "Aus VTT unverändert gelesene Beiträge",
-      "intactText": "Aus reinem Text unverändert gelesene Beiträge",
-      "explain": "Ein beschrifteter Wert gilt als gefunden, wenn ein Fund seiner Art ihn enthält. Eine Sprecherbezeichnung zählt, wenn die ganze Bezeichnung ein Platzhalter wird. Reiner Text hat keine Cue-Marken, daher kann eine Zeile in einem Beitrag, die wie „Name:“ aussieht, ihn aufteilen; VTT und SRT tragen ihre Struktur."
+    "eyebrow": "GENAUIGKEIT",
+    "h1a": "Wie gut es funktioniert.",
+    "h1b": "Und wo nicht.",
+    "tabs": {
+      "label": "Ergebnisse",
+      "pii": "Personenbezogene Daten",
+      "analysis": "Jobs, Pains und Gains"
     },
-    "documents": {
-      "heading": "Word-Dokumente",
-      "note": "{documents} erfundene Dokumente mit {paragraphs} Absätzen, zusammengesetzt aus den beschrifteten schwierigen Fällen und Testnamen oben: Jeder Text ist ein Absatz, mit Überschrift, Seitenumbrüchen sowie erfundenen Eigenschaften, einem Kommentar und einer Kopfzeile. Als echte .docx-Dateien gebaut und durch denselben Leser und Adapter wie in der App gelesen.",
-      "intact": "Unverändert gelesene Absätze",
-      "metadata": "Aus dem exportierten Text ferngehaltene Metadatenwerte",
-      "explain": "Ein beschrifteter Wert gilt als gefunden, wenn ein Fund seiner Art ihn enthält. Die Eigenschaften, der Kommentar und die Kopfzeile tragen erfundene Namen; keiner davon darf im exportierten Text erscheinen."
+    "formats": {
+      "heading": "Gleiche Datei, andere Formate",
+      "transcripts": "der Namen in {n} Interview-Transkripten",
+      "speakers": "der Sprecherbezeichnungen ersetzt",
+      "documents": "der Namen in {n} Word-Dokumenten",
+      "metadata": "der Metadaten aus dem Export herausgehalten"
     }
   }
 }

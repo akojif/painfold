@@ -52,7 +52,7 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'static',
     // /analyze/ and /report/ are only linked from pages that render in the browser, so they are listed here to be generated.
-    prerender: { routes: ['/roadmap/', '/accuracy/', '/analyze/', '/report/', '/de/', '/de/roadmap/', '/de/accuracy/', '/de/analyze/', '/de/report/'] },
+    prerender: { routes: ['/roadmap/', '/accuracy/', '/self-host/', '/imprint/', '/demo/', '/analyze/', '/report/', '/de/', '/de/roadmap/', '/de/accuracy/', '/de/self-host/', '/de/imprint/', '/de/demo/', '/de/analyze/', '/de/report/'] },
   },
 
   vite: {

@@ -1,431 +1,423 @@
 <script setup lang="ts">
-import { countsByColumn, itemsForColumns, textItems, type ColumnCounts } from '~~/core/items/table'
-import { detectableItems, speakerDetections } from '~~/core/items/transcript'
+// The website's home page, built from the Home board of Francis's design of
+// 2026-12-19 ("Painfold website — final design"), section by section. The app
+// itself lives at /app. Every number here comes from the stored evaluation
+// results or the demo's stored run; the tour's ticket is invented and says so.
+import { reportOf } from '~~/core/ai/results'
+import type { Theme } from '~~/core/ai/themes'
 
-// Once a file is open, the column step is the first page of the workspace (#141).
-definePageMeta({ step: 1, workspace: true })
-
+definePageMeta({ public: true })
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const { number } = useFormat()
-const session = useSession()
-const { table, transcript, document, open, unitCount, unitKind, isSample, roles, review, columnsChanged } = session
-const mayDiscard = useDiscardGuard()
-const { confirm } = useConfirm()
-const detection = useDetection()
-const patterns = usePatterns()
-// Set up here, before the review starts, so names are checked as soon as it does.
-useNameScan()
+const { number, percent } = useFormat()
+useHead({ title: () => t('home.title') })
+const facts = useSiteFacts()
 
-const { reading, openSample, openSheet, openPicked } = useOpenFile()
-const detectionFailed = ref(false)
-const detecting = ref(false)
-const input = useTemplateRef<HTMLInputElement>('input')
-const summary = useTemplateRef<HTMLElement>('summary')
+// The tour: five steps over one invented ticket. Entrances are the design's and off under reduced motion (main.css).
+const STEPS = ['find', 'review', 'download', 'analyze', 'report'] as const
+/** One class per step: the policy blocks inline styles, so the pill slides by class. */
+const PILL_OFFSETS = ['translate-x-0', 'translate-x-[100%]', 'translate-x-[200%]', 'translate-x-[300%]', 'translate-x-[400%]'] as const
+type Step = typeof STEPS[number]
+const step = ref(0)
+const current = computed<Step>(() => STEPS[step.value]!)
+const sent = computed(() => step.value >= 3)
+const note = computed(() => (current.value === 'download' ? 'download' : current.value === 'analyze' ? 'analyze' : current.value === 'report' ? 'report' : 'none'))
+const nextLabel = computed(() => (step.value === 4 ? t('home.tour.startOver') : t('home.tour.next', { step: t(`home.tour.steps.${STEPS[step.value + 1]}`) })))
+const raw = [
+  { text: 'Hallo, hier ist ' }, { pii: 'Katrin Hofer', token: '[NAME_1]' }, { text: ' (' }, { pii: 'katrin.hofer@example.at', token: '[EMAIL_1]' }, { text: ', ' }, { pii: '+43 664 000 4471', token: '[PHONE_1]' },
+  { text: '). Seit dem Update lädt der Export nicht mehr, und mein Vertrag ' }, { pii: 'KD-20418', token: '[CUSTOMER_NUMBER_1]' }, { text: ' läuft im März aus. Ich brauche die Daten für die Abrechnung.' },
+]
+const rows = ['import', 'find', 'review', 'download', 'analyze', 'report'] as const
+/** The provider host the walkthrough shows for the analysis request; the real panel shows the host the person chose. */
+const host = 'api.anthropic.com/v1/messages'
+const arrow = '→'
+const rowOn = (row: typeof rows[number]) => row === current.value
 
-const columnCounts = shallowRef<readonly ColumnCounts[]>()
-const cleanedSummary = computed(() => {
-  const count = (role: string) => roles.value.filter(current => current === role).length
-  const [checked, kept, dropped] = [count('scan'), count('keep'), count('drop')]
-  return t('columns.summary', {
-    columns: t('columns.columnCount', { n: number(checked + kept) }, checked + kept),
-    checked: number(checked),
-    kept: number(kept),
-    dropped: number(dropped),
-  })
-})
-
-// Once a file is open, the worker counts the personal data in every column, so
-// a column kept as is can be flagged before anything is reviewed. Only counts
-// come back, never values.
-watch(table, async (current) => {
-  columnCounts.value = undefined
-  if (!current) return
-  try {
-    const surveyed = itemsForColumns(current, current.columns.map((_, index) => index))
-    const counts = await detection.survey(textItems(surveyed))
-    if (table.value === current) columnCounts.value = countsByColumn(surveyed, counts)
-  }
-  catch {
-    // Without the survey there are no warnings; checking still works as before.
-  }
-})
-
-const UNIT_WORDS = { row: 'file.rows', turn: 'file.turns', paragraph: 'file.paragraphs' } as const
-const rowCount = computed(() => t(UNIT_WORDS[unitKind.value], { n: number(unitCount.value) }, unitCount.value))
-
-/** Columns where the rules found personal data, most first, with what happens to each. */
-const personalColumns = computed(() => (columnCounts.value ?? [])
-  .map(entry => ({ column: entry.column, total: Object.values(entry.counts).reduce((sum, count) => sum + (count ?? 0), 0) }))
-  .filter(entry => entry.total > 0)
-  .sort((a, b) => b.total - a.total)
-  .map(entry => ({ ...entry, name: table.value?.columns[entry.column] ?? '', role: roles.value[entry.column] })))
-
-// A newly opened file moves focus to the column step's heading, so keyboard and screen reader users start there.
-watch(table, async (now, before) => {
-  if (!now || now === before) return
-  await nextTick()
-  summary.value?.focus()
-})
-
-function onInputChange(event: Event) {
-  const target = event.target as HTMLInputElement
-  const file = target.files?.[0]
-  target.value = ''
-  if (file) void openPicked(file)
-}
-
-// On a small screen the two actions open the note that Painfold needs a
-// bigger screen instead (SmallScreenSheet.vue, #139).
-const { narrow } = useSmallScreen()
-const smallScreenSheet = useTemplateRef<{ open: () => void }>('smallScreenSheet')
-function act(action: () => void) {
-  if (narrow.value) smallScreenSheet.value?.open()
-  else action()
-}
-const onChoose = () => act(() => input.value?.click())
-// "Try an example" (ExampleDialog.vue): clean the sample file step by step, or
-// see the demo report (#130), a stored real run on the sample, without
-// importing or reviewing. Loading the demo sends nothing.
-const exampleDialog = useTemplateRef<{ open: () => void }>('exampleDialog')
-const onExample = () => act(() => exampleDialog.value?.open())
+// The profile: the demo's stored run on the sample (200 invented tickets), replayed in the browser with no request, the strongest job, pain and gain.
 const tagging = useTagging()
-const onSample = () => void openSample()
-const onDemo = () => void tagging.loadDemo(locale.value === 'de' ? 'de' : 'en', 'large').then(() => navigateTo(localePath('/report')))
-
-function onSheet(event: Event) {
-  void openSheet((event.target as HTMLSelectElement).value)
-}
-
-async function chooseAnother() {
-  if (!(await mayDiscard())) return
-  session.clear()
-  await nextTick()
-  input.value?.click()
-}
-
-// Back from the review with the same columns: the review, and every decision in it, is still there.
-const backToReview = computed(() => Boolean(review.value) && !columnsChanged.value)
-
-async function findPersonalData() {
-  if (!open.value) return
-  if (backToReview.value) {
-    await navigateTo(localePath('/review'))
-    return
-  }
-  // Changed columns mean a new review; ask first if decisions would be lost.
-  if (review.value && review.value.counts().reviewed > 0) {
-    const reset = await confirm({ title: t('resetReview.title'), body: t('resetReview.body'), confirm: t('resetReview.confirm'), cancel: t('resetReview.cancel') })
-    if (!reset) return
-  }
-  detecting.value = true
-  detectionFailed.value = false
-  try {
-    const set = session.itemsToCheck()!
-    // The detectors read the texts; a transcript's speaker labels are findings by definition (#87).
-    session.startReview(set, [...await detection.run(textItems(detectableItems(set)), patterns.valid.value), ...speakerDetections(set)])
-    await navigateTo(localePath('/review'))
-  }
-  catch {
-    detectionFailed.value = true
-  }
-  finally {
-    detecting.value = false
-  }
-}
+const profile = ref<{ kind: 'jobs' | 'pains' | 'gains', theme: Theme }[]>()
+const analyzed = ref(0)
+const quote = computed(() => profile.value?.find(entry => entry.kind === 'pains')?.theme.quotes[0]?.quote)
+onMounted(async () => {
+  if (!tagging.demo.value || tagging.demo.value.language !== (locale.value === 'de' ? 'de' : 'en')) await tagging.loadDemo(locale.value === 'de' ? 'de' : 'en', 'sample')
+  const themes = tagging.themes.value
+  if (!themes) return
+  const report = reportOf(themes)
+  profile.value = (['jobs', 'pains', 'gains'] as const).flatMap((kind) => {
+    const theme = report.sections.find(section => section.kind === kind)?.main[0]
+    return theme ? [{ kind, theme }] : []
+  })
+  analyzed.value = tagging.result.value?.tagged.size ?? 0
+})
+const largest = computed(() => Math.max(...(profile.value?.map(entry => entry.theme.share) ?? [1])))
+const level = (mean: number) => (mean < 1.5 ? 'mild' : mean < 2.5 ? 'moderate' : 'strong')
+const MARK = { jobs: 'bg-jobs', pains: 'bg-pains', gains: 'bg-gains' } as const
+const LABEL = { jobs: 'home.profile.job', pains: 'home.profile.pain', gains: 'home.profile.gain' } as const
 </script>
 
 <template>
-  <div class="flex flex-1 flex-col">
-    <input
-      ref="input"
-      type="file"
-      accept=".csv,.tsv,.txt,.xlsx,.vtt,.srt,.docx,text/csv,text/tab-separated-values,text/plain,text/vtt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-      class="hidden"
-      data-testid="file-input"
-      @change="onInputChange"
-    >
+  <div class="relative overflow-hidden">
+    <div
+      aria-hidden="true"
+      class="glow pointer-events-none absolute top-[-260px] left-1/2 -ml-[480px] h-[640px] w-[960px] rounded-full"
+    />
 
-    <!-- One grid: on small screens headline, actions, example, then the rest; from lg two columns, the example on the right. -->
-    <template v-if="!open">
-      <section
-        class="grid flex-1 content-center gap-y-10 bg-[radial-gradient(55%_60%_at_78%_8%,var(--color-hero-light),transparent_70%)] bg-no-repeat lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0"
+    <section
+      id="top"
+      class="relative mx-auto max-w-[1240px] px-6 pt-[clamp(48px,7vw,96px)] pb-14 text-center"
+    >
+      <p class="mb-[22px] font-mono text-[13px] tracking-[0.06em] text-link">
+        {{ $t('home.eyebrow') }}
+      </p>
+      <h1 class="mx-auto max-w-[980px] text-[clamp(46px,6.8vw,92px)] leading-[0.98] font-semibold tracking-[-0.045em]">
+        {{ $t('home.h1a') }}<br><span class="text-fg-muted">{{ $t('home.h1b') }}</span>
+      </h1>
+      <i18n-t
+        keypath="home.lead"
+        tag="p"
+        class="mx-auto mt-[26px] max-w-[680px] text-lg leading-[1.55] text-fg-muted"
       >
-        <div class="max-w-xl lg:col-start-1 lg:row-start-1 lg:self-end">
-          <h1 class="text-2xl font-semibold text-balance sm:text-3xl">
-            {{ $t('start.headline') }}
-          </h1>
-          <p class="mt-4 max-w-[52ch] text-md text-fg-muted">
-            {{ $t('start.subline') }}
-          </p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              class="press focus-ring h-10 rounded-md bg-fg px-4 font-medium text-canvas hover:opacity-90"
-              @click="onChoose"
-            >
-              {{ $t('start.choose') }}
-            </button>
-            <button
-              type="button"
-              class="press focus-ring h-10 rounded-md border border-line-strong px-4 font-medium hover:border-fg"
-              @click="onExample"
-            >
-              {{ $t('start.example.button') }}
-            </button>
-          </div>
-
-          <p
-            v-if="reading"
-            class="mt-5 text-sm text-fg-muted"
-            aria-live="polite"
-          >
-            {{ $t('start.reading', { name: reading }) }}
-          </p>
-        </div>
-
-        <!-- The promise drawn: a dashed boundary that nothing crosses, with the live example inside (#97). -->
-        <div
-          role="group"
-          class="rounded-md border border-dashed border-line-strong p-3 sm:p-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
-          aria-labelledby="boundary-label"
+        <template #jobs>
+          <span class="text-fg">{{ $t('home.jobs') }}</span>
+        </template>
+        <template #pains>
+          <span class="text-fg">{{ $t('home.pains') }}</span>
+        </template>
+        <template #gains>
+          <span class="text-fg">{{ $t('home.gains') }}</span>
+        </template>
+      </i18n-t>
+      <div class="mt-[34px] flex flex-wrap justify-center gap-3">
+        <NuxtLink
+          :to="localePath('/demo')"
+          class="lift focus-ring inline-flex min-h-[50px] items-center gap-2 rounded-[14px] bg-brand px-[22px] text-md font-semibold text-on-brand"
         >
-          <p
-            id="boundary-label"
-            class="mb-3 flex items-center gap-2 text-sm font-medium"
-          >
-            <span
-              aria-hidden="true"
-              class="size-1.5 rounded-full bg-accent"
-            />
-            {{ $t('landing.boundary.label') }}
-          </p>
-          <ExamplePanel />
-          <p class="mt-3 text-sm text-fg-muted">
-            {{ $t('landing.boundary.note') }}
-          </p>
-        </div>
+          {{ $t('home.demo') }}
+        </NuxtLink>
+        <NuxtLink
+          :to="localePath('/app')"
+          class="glass lift focus-ring inline-flex min-h-[50px] items-center gap-2 rounded-[14px] px-[22px] text-md font-semibold text-fg"
+        >
+          {{ $t('home.clean') }}
+        </NuxtLink>
+      </div>
+      <p class="mt-[22px] text-[14px] text-fg-muted">
+        {{ $t('home.noAccount') }}
+        <a
+          href="#selfhost"
+          class="focus-ring rounded-sm text-fg"
+        >{{ $t('home.selfHostLink') }}</a>
+      </p>
+    </section>
 
-        <div class="max-w-xl lg:col-start-1 lg:row-start-2 lg:self-start">
-          <PrivacyNotice class="lg:mt-6" />
-        </div>
-
-        <SmallScreenSheet ref="smallScreenSheet" />
-        <ExampleDialog
-          ref="exampleDialog"
-          @sample="onSample"
-          @demo="onDemo"
-        />
-      </section>
-      <LandingSections
-        @choose="onChoose"
-        @example="onExample"
-      />
-    </template>
-
-    <!-- A document (#88): nothing to choose; what it carries besides its text is listed, and left out. -->
-    <DocumentSetup
-      v-else-if="document"
-      :detecting="detecting"
-      :failed="detectionFailed"
-      :back-to-review="backToReview"
-      :progress="detecting ? detection.progress.value : undefined"
-      @find="findPersonalData"
-      @choose-another="chooseAnother"
-    />
-
-    <!-- A transcript (#87): no columns to choose, only what happens to the speaker labels. -->
-    <TranscriptSetup
-      v-else-if="transcript"
-      :detecting="detecting"
-      :failed="detectionFailed"
-      :back-to-review="backToReview"
-      :changed="columnsChanged"
-      :progress="detecting ? detection.progress.value : undefined"
-      @find="findPersonalData"
-      @choose-another="chooseAnother"
-    />
-
-    <WorkspaceBody
-      v-else-if="table"
-      :sidebar-label="$t('workspace.importSidebar')"
+    <section
+      id="tour"
+      class="relative mx-auto max-w-[1180px] scroll-mt-6 px-6 pb-28"
+      :aria-label="$t('site.nav.tour')"
     >
-      <template #sidebar>
-        <WorkspaceSidebar current="import">
-          <section aria-labelledby="sidebar-file">
-            <h2
-              id="sidebar-file"
-              class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
-            >
-              {{ $t('file.heading') }}
-            </h2>
-            <p class="mt-1.5 flex min-w-0 text-sm">
-              <MiddleTruncate :text="table.fileName" />
-            </p>
-            <dl class="mt-2 space-y-1 text-sm">
-              <div class="flex justify-between gap-2">
-                <dt class="text-fg-muted">
-                  {{ $t('file.rowsLabel') }}
-                </dt>
-                <dd class="font-mono tabular-nums">
-                  {{ number(table.rows.length) }}
-                </dd>
-              </div>
-              <div class="flex justify-between gap-2">
-                <dt class="text-fg-muted">
-                  {{ $t('file.columnsLabel') }}
-                </dt>
-                <dd class="font-mono tabular-nums">
-                  {{ number(table.columns.length) }}
-                </dd>
-              </div>
-            </dl>
-            <p
-              v-if="isSample"
-              class="mt-2 text-sm text-fg-muted"
-            >
-              {{ $t('file.sample') }}
-            </p>
-            <p
-              v-if="table.raggedRows > 0"
-              class="mt-2 text-sm text-fg-muted"
-            >
-              {{ $t('file.ragged', { n: number(table.raggedRows) }, table.raggedRows) }}
-            </p>
-            <label
-              v-if="(table.sheetNames?.length ?? 0) > 1"
-              class="mt-2 flex items-center gap-2 text-sm"
-            >
-              <span class="text-fg-muted">{{ $t('file.sheet') }}</span>
-              <select
-                class="focus-ring h-8 min-w-0 flex-1 rounded-md border border-line-strong bg-canvas px-2 text-fg"
-                :value="table.sheetName"
-                @change="onSheet"
-              >
-                <option
-                  v-for="sheet in table.sheetNames"
-                  :key="sheet"
-                  :value="sheet"
-                >
-                  {{ sheet }}
-                </option>
-              </select>
-            </label>
-            <button
-              type="button"
-              class="press focus-ring mt-2 rounded-sm text-sm text-accent underline-offset-4 hover:underline"
-              @click="chooseAnother"
-            >
-              {{ $t('file.chooseAnother') }}
-            </button>
-          </section>
-
-          <section aria-labelledby="sidebar-personal">
-            <h2
-              id="sidebar-personal"
-              class="px-2 text-[11px] font-medium tracking-wide text-fg-muted"
-            >
-              {{ $t('columns.byColumn.heading') }}
-            </h2>
-            <p
-              v-if="!columnCounts"
-              class="mt-1.5 text-sm text-fg-muted"
-            >
-              {{ $t('columns.byColumn.counting') }}
-            </p>
-            <p
-              v-else-if="personalColumns.length === 0"
-              class="mt-1.5 text-sm text-fg-muted"
-            >
-              {{ $t('columns.byColumn.none') }}
-            </p>
-            <ul
-              v-else
-              class="mt-1.5 space-y-1 text-sm"
-            >
-              <li
-                v-for="entry in personalColumns"
-                :key="entry.column"
-                class="flex items-baseline justify-between gap-2"
-              >
-                <span class="min-w-0 truncate">{{ entry.name }}</span>
-                <span class="shrink-0 text-xs text-fg-muted">
-                  <span
-                    v-if="entry.role !== 'scan'"
-                    :class="entry.role === 'keep' ? 'text-danger' : ''"
-                  >{{ $t(`columns.roles.${entry.role}`) }}</span>
-                  <span class="ml-1.5 font-mono tabular-nums">{{ number(entry.total) }}</span>
-                </span>
-              </li>
-            </ul>
-          </section>
-        </WorkspaceSidebar>
-      </template>
-
-      <div class="flex flex-1 flex-col px-4 pt-6 sm:px-6 lg:pt-8">
-        <div class="max-w-measure">
-          <h1
-            ref="summary"
-            tabindex="-1"
-            class="text-xl font-semibold outline-none"
-          >
-            {{ $t('columns.heading') }}
-          </h1>
-          <p class="mt-2 text-sm text-fg-muted">
-            {{ $t('columns.help') }}
-          </p>
-        </div>
-
-        <ColumnTable
-          class="mt-8"
-          :counts="columnCounts"
-        />
-        <PreviewTable class="mt-8" />
-        <PatternsPanel class="mt-10" />
-        <NameModelDownload class="mt-10" />
-
+      <div
+        role="tablist"
+        :aria-label="$t('home.tour.label')"
+        class="glass relative mb-[18px] grid grid-cols-5 overflow-x-auto rounded-[16px] p-1.5"
+      >
         <div
-          class="sticky bottom-0 z-10 mt-8 border-t border-line bg-canvas py-4"
-          data-toast-avoid
+          aria-hidden="true"
+          class="pill absolute inset-y-1.5 left-1.5 w-[calc((100%-12px)/5)] rounded-[12px] bg-brand"
+          :class="PILL_OFFSETS[step]"
+        />
+        <button
+          v-for="(name, index) in STEPS"
+          :key="name"
+          role="tab"
+          type="button"
+          :aria-selected="index === step"
+          class="press-site focus-ring relative flex min-h-12 items-center justify-center gap-2.5 rounded-[12px] border border-transparent px-[18px] text-[15px] transition-colors duration-300"
+          :class="index === step ? 'font-semibold text-on-brand' : 'font-medium text-fg-muted'"
+          @click="step = index"
         >
-          <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <p
-              class="text-sm text-fg-muted tabular-nums"
-              aria-live="polite"
-            >
-              {{ cleanedSummary }}
+          <span class="font-mono text-xs opacity-80">{{ String(index + 1).padStart(2, '0') }}</span>{{ $t(`home.tour.steps.${name}`) }}
+        </button>
+      </div>
+      <div class="glass overflow-hidden">
+        <div class="flex flex-wrap">
+          <div class="glass-line min-w-0 flex-[3_1_560px] border-r p-8">
+            <p class="mb-3.5 font-mono text-xs text-fg-muted">
+              {{ $t('home.tour.panelHead') }}
             </p>
-            <button
-              type="button"
-              class="press focus-ring h-10 rounded-md bg-fg px-4 font-medium text-canvas hover:opacity-90 disabled:opacity-50 max-sm:w-full"
-              :disabled="detecting"
-              @click="findPersonalData"
+            <p
+              :key="step === 0 ? 'raw' : 'clean'"
+              class="text-[clamp(18px,1.8vw,22px)] leading-[1.7]"
+              :class="step === 0 ? 'mark-in enter' : 'clean-pop'"
+              lang="de"
             >
-              {{ backToReview ? $t('find.continue') : $t('find.button', { rows: rowCount }) }}
-            </button>
+              <template
+                v-for="(part, index) in raw"
+                :key="index"
+              >
+                <template v-if="'text' in part">
+                  {{ part.text }}
+                </template>
+                <span
+                  v-else-if="step === 0"
+                  class="pii rounded-[2px] bg-pending px-0.5 text-on-pending shadow-[inset_0_-2px_var(--color-pending-line)]"
+                >{{ part.pii }}</span>
+                <span
+                  v-else
+                  class="tok rounded-[5px] bg-token px-1.5 font-mono text-[0.84em] text-on-token"
+                >{{ part.token }}</span>
+              </template>
+            </p>
+            <div
+              v-if="step >= 3"
+              class="stagger mt-[18px] flex flex-wrap gap-2"
+            >
+              <span class="inline-flex items-center gap-1.5 rounded-[8px] border border-pains px-2.5 py-1.5 text-[13px] font-medium text-pains">{{ $t('home.tour.tags.pain') }}</span>
+              <span class="inline-flex items-center gap-1.5 rounded-[8px] border border-jobs px-2.5 py-1.5 text-[13px] font-medium text-jobs">{{ $t('home.tour.tags.job') }}</span>
+              <span class="glass-line inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-1.5 text-[13px] font-medium text-fg-muted">{{ $t('home.tour.tags.type') }}</span>
+              <span class="glass-line inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-1.5 text-[13px] font-medium text-fg-muted">{{ $t('home.tour.tags.sentiment') }}</span>
+            </div>
+            <div class="glass-line mt-6 border-t pt-5">
+              <div
+                :key="current"
+                class="enter"
+              >
+                <h2 class="mb-1.5 text-[22px] font-semibold tracking-[-0.02em]">
+                  {{ $t(`home.tour.captions.${current}.h`) }}
+                </h2>
+                <p class="text-md leading-[1.6] text-fg-muted">
+                  {{ $t(`home.tour.captions.${current}.p`) }}
+                </p>
+              </div>
+              <button
+                type="button"
+                class="press-site focus-ring mt-[18px] min-h-[46px] rounded-[12px] bg-brand px-5 text-[15px] font-semibold text-on-brand"
+                @click="step = (step + 1) % 5"
+              >
+                {{ nextLabel }}
+              </button>
+            </div>
+          </div>
+          <div class="flex min-w-0 flex-[2_1_360px] flex-col bg-surface">
+            <div class="flex gap-[18px] border-b border-line px-4 py-2.5 font-mono text-xs text-fg-muted">
+              <b class="border-b-2 border-brand pb-[5px] font-medium text-fg">{{ $t('home.tour.network') }}</b><span>{{ $t('home.tour.thirdParty') }}</span>
+            </div>
+            <div class="flex min-h-[200px] flex-1 flex-col justify-center px-[18px] py-7 text-center">
+              <template v-if="sent">
+                <div class="drop rounded-[10px] border border-brand p-3.5 text-left font-mono text-[13px] leading-[1.8] shadow-[0_10px_30px_-16px_var(--color-brand)]">
+                  <div class="text-link">
+                    {{ $t('home.tour.request') }}
+                  </div>
+                  <div>{{ host }}</div>
+                  <div class="text-fg-muted">
+                    {{ $t('home.tour.requestBody') }}
+                  </div>
+                </div>
+                <p class="mt-3 text-left font-mono text-xs text-fg-muted">
+                  {{ $t(`home.tour.notes.${note}`) }}
+                </p>
+              </template>
+              <template v-else>
+                <div class="enter text-3xl font-semibold tracking-[-0.04em]">
+                  {{ $t('home.tour.noRequests') }}
+                </div>
+                <p class="mt-1.5 font-mono text-xs text-fg-muted">
+                  {{ $t(`home.tour.notes.${note}`) }}
+                </p>
+              </template>
+            </div>
+            <div class="border-t border-line px-4 py-[9px] font-mono text-xs text-fg-muted">
+              {{ sent ? $t('home.tour.counter.sent') : $t('home.tour.counter.none') }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="profile"
+      class="glass-line relative scroll-mt-6 border-t"
+      :aria-label="$t('site.nav.profile')"
+    >
+      <div class="mx-auto max-w-[1180px] px-6 py-[104px] text-center">
+        <p class="font-mono text-xs tracking-[0.06em] text-link">
+          {{ $t('home.profile.eyebrow') }}
+        </p>
+        <h2 class="mx-auto mt-3 max-w-[760px] text-[clamp(36px,4.6vw,58px)] leading-none font-semibold tracking-[-0.045em]">
+          {{ $t('home.profile.h2') }}
+        </h2>
+        <p class="mx-auto mt-[18px] max-w-[560px] text-[18px] leading-[1.55] text-fg-muted">
+          {{ $t('home.profile.lead') }}
+        </p>
+        <div class="glass mt-12 overflow-hidden text-left">
+          <div
+            v-if="profile"
+            class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))]"
+          >
+            <div
+              v-for="(entry, index) in profile"
+              :key="entry.kind"
+              class="flex flex-col gap-3.5 px-7 py-8"
+              :class="index < profile.length - 1 ? 'glass-line border-r' : ''"
+            >
+              <p class="flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-fg-muted">
+                <span
+                  aria-hidden="true"
+                  class="size-2.5 rounded-[3px]"
+                  :class="MARK[entry.kind]"
+                />{{ $t(LABEL[entry.kind]) }}
+              </p>
+              <div class="flex items-baseline justify-between gap-3">
+                <b class="text-lg font-semibold tracking-[-0.02em]">{{ entry.theme.name }}</b>
+                <span class="text-[34px] font-semibold tracking-[-0.04em] tabular-nums">{{ percent(entry.theme.share) }}</span>
+              </div>
+              <ChartBar
+                :value="entry.theme.share / largest"
+                :tone="entry.kind"
+              />
+              <p class="font-mono text-xs text-fg-muted">
+                {{ $t('home.profile.texts', { n: number(entry.theme.count), intensity: $t(`home.profile.intensity.${level(entry.theme.intensity)}`) }) }}
+              </p>
+            </div>
           </div>
           <p
-            v-if="columnsChanged"
-            class="mt-3 text-sm text-fg-muted"
+            v-else
+            class="px-7 py-8 text-[14px] text-fg-muted"
           >
-            {{ $t('find.columnsChanged') }}
+            {{ $t('home.profile.loading') }}
           </p>
-          <DetectionProgress
-            v-if="detecting && detection.progress.value"
-            class="mt-3"
-            :done="detection.progress.value.done"
-            :total="detection.progress.value.total"
-          />
-          <p
-            v-if="detectionFailed"
-            role="alert"
-            class="mt-3 text-sm text-danger"
+          <div class="glass-line flex flex-wrap items-center gap-x-5 gap-y-3 border-t bg-surface px-7 py-5">
+            <span
+              v-if="quote"
+              class="text-[17px]"
+            ><q><PlaceholderText :text="quote" /></q></span>
+            <span class="font-mono text-xs text-link">{{ $t('home.profile.verified') }}</span>
+            <span class="flex-1" />
+            <span class="font-mono text-xs text-fg-muted">{{ $t('home.profile.demoNote', { n: number(analyzed || 200) }) }}</span>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap justify-center gap-2.5 font-mono text-[13px]">
+          <span class="glass-line inline-flex items-center rounded-[8px] border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.findings') }}</span>
+          <span class="glass-line inline-flex items-center rounded-[8px] border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.segments') }}</span>
+          <span class="glass-line inline-flex items-center rounded-[8px] border px-2.5 py-1.5 font-medium">{{ $t('home.profile.tags.hmw') }}</span>
+          <NuxtLink
+            v-if="facts.painsFound !== undefined && facts.gainsFound !== undefined"
+            :to="localePath('/accuracy')"
+            class="glass-line focus-ring inline-flex items-center rounded-[8px] border px-2.5 py-1.5 font-medium text-fg"
           >
-            {{ $t('find.failed') }}
+            {{ $t('home.profile.tags.measured', { pains: percent(facts.painsFound), gains: percent(facts.gainsFound) }) }}
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="privacy"
+      class="relative mx-auto max-w-[1180px] scroll-mt-6 px-6 pt-2 pb-[104px]"
+      :aria-label="$t('site.nav.privacy')"
+    >
+      <div class="mb-8 flex flex-wrap items-end gap-x-14 gap-y-6">
+        <h2 class="min-w-0 flex-[2_1_520px] text-[clamp(34px,4vw,48px)] leading-[1.02] font-semibold tracking-[-0.045em]">
+          {{ $t('home.privacy.h2') }}
+        </h2>
+        <p class="min-w-0 flex-[1_1_320px] text-md leading-[1.6] text-fg-muted">
+          {{ $t('home.privacy.lead') }}
+        </p>
+      </div>
+      <div class="glass overflow-x-auto rounded-[18px]">
+        <table class="w-full min-w-[640px] border-collapse text-md">
+          <thead>
+            <tr class="text-left font-mono text-xs text-fg-muted">
+              <th class="px-5 py-3.5 font-medium">
+                {{ $t('home.privacy.columns.step') }}
+              </th><th class="px-5 py-3.5 font-medium">
+                {{ $t('home.privacy.columns.what') }}
+              </th><th class="px-5 py-3.5 font-medium">
+                {{ $t('home.privacy.columns.runs') }}
+              </th><th class="px-5 py-3.5 font-medium">
+                {{ $t('home.privacy.columns.bytes') }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="row in rows"
+              :key="row"
+              class="glass-line border-t"
+              :class="rowOn(row) ? 'row-on' : ''"
+            >
+              <td class="px-5 py-4 font-semibold">
+                {{ $t(`home.privacy.rows.${row}.step`) }}
+              </td>
+              <td class="px-5 py-4 text-fg-muted">
+                {{ $t(`home.privacy.rows.${row}.what`) }}
+              </td>
+              <td class="px-5 py-4 font-mono">
+                {{ $t(`home.privacy.rows.${row}.runs`) }}
+              </td>
+              <td class="px-5 py-4 font-mono">
+                {{ $t(`home.privacy.rows.${row}.bytes`) }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-4 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+        <div class="glass rounded-[18px] p-6">
+          <div class="text-3xl font-semibold tracking-[-0.05em] tabular-nums">
+            {{ percent(facts.namesRemoved) }}
+          </div>
+          <p class="mt-1 text-fg-muted">
+            {{ $t('home.privacy.figures.names') }}
+          </p>
+        </div>
+        <div class="glass rounded-[18px] p-6">
+          <div class="text-3xl font-semibold tracking-[-0.05em] tabular-nums">
+            {{ $t('home.privacy.atLeast', { n: percent(facts.weakestGroup) }) }}
+          </div>
+          <p class="mt-1 text-fg-muted">
+            {{ $t('home.privacy.figures.groups') }}
+          </p>
+        </div>
+        <div class="glass rounded-[18px] p-6">
+          <div class="text-3xl font-semibold tracking-[-0.05em] tabular-nums">
+            {{ $t('home.privacy.zeroBytes') }}
+          </div>
+          <p class="mt-1 text-fg-muted">
+            {{ $t('home.privacy.figures.zero') }}
           </p>
         </div>
       </div>
-    </WorkspaceBody>
+    </section>
+
+    <section
+      id="selfhost"
+      class="relative mx-auto max-w-[1180px] scroll-mt-6 px-6 pb-28"
+    >
+      <NuxtLink
+        :to="localePath('/self-host')"
+        class="glass hint focus-ring flex flex-wrap items-center gap-[18px] rounded-[18px] px-6 py-5 text-fg"
+      >
+        <span
+          aria-hidden="true"
+          class="glass-line grid size-11 shrink-0 place-items-center rounded-[12px] border bg-surface"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            class="size-[22px] fill-none stroke-current stroke-[1.7]"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ><path d="M21 8l-9-5-9 5 9 5 9-5z" /><path d="M3 8v8l9 5 9-5V8" /><path d="M12 13v8" /></svg>
+        </span>
+        <span class="min-w-0 flex-[1_1_360px]">
+          <b class="block text-[17px] font-semibold">{{ $t('home.selfHost.h') }}</b>
+          <span class="mt-0.5 block text-[15px] text-fg-muted">{{ $t('home.selfHost.p') }}</span>
+        </span>
+        <span class="glass-line rounded-[8px] border px-2.5 py-1.5 font-mono text-[13px] text-fg-muted">{{ $t('home.selfHost.command') }}</span>
+        <span class="inline-flex items-center gap-1.5 text-[15px] font-semibold">{{ $t('home.selfHost.link') }} <span
+          class="hint-arrow"
+          aria-hidden="true"
+        >{{ arrow }}</span></span>
+      </NuxtLink>
+    </section>
   </div>
 </template>

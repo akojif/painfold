@@ -25,7 +25,7 @@ function upload(page: import('@playwright/test').Page, name: string, buffer: Buf
 
 test.describe('start screen', () => {
   test('leads with the headline, one primary action, the example and the privacy line', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find what hurts your customers. Without exposing who they are.')
     await expect(page.getByText('Start by cleaning your feedback file: names, emails, phone numbers, IBANs and more are removed before anyone reads them.')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Choose a CSV or Excel file' })).toBeVisible()
@@ -34,19 +34,19 @@ test.describe('start screen', () => {
   })
 
   test('shows that nothing has left the browser', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await expect(page.getByRole('button', { name: /What leaves your browser/ })).toHaveText(/0 bytes/)
   })
 
   test('the stepper appears once a file is open, with Import as the current step', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await expect(page.getByRole('navigation', { name: 'Steps' })).toHaveCount(0)
     await openSample(page)
     await expect(page.getByRole('navigation', { name: 'Steps' }).locator('[aria-current="step"]')).toHaveText(/Import/)
   })
 
   test('the example ticket ends with its values replaced by placeholders', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     const example = page.getByRole('figure')
     await expect(example).toContainText('olivia.hartley@example.com')
     await expect(page.locator('figure[data-cleaned]')).toHaveCount(1, { timeout: 5000 })
@@ -64,13 +64,13 @@ test.describe('start screen', () => {
     test.use({ reducedMotion: 'reduce' })
 
     test('the example ticket shows its end state at once', async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/app/')
       await expect(page.locator('figure[data-cleaned]')).toHaveCount(1, { timeout: 500 })
     })
   })
 
   test('a file dropped anywhere on the page is read', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await page.getByRole('figure').waitFor()
     await page.evaluate(async (text) => {
       const data = new DataTransfer()
@@ -82,7 +82,7 @@ test.describe('start screen', () => {
   })
 
   test('dragging a file over the page shows the drop overlay', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await page.getByRole('figure').waitFor()
     await page.evaluate(() => {
       const data = new DataTransfer()
@@ -95,7 +95,7 @@ test.describe('start screen', () => {
 
 test.describe('choosing a file', () => {
   test('a CSV is read, the feedback column guessed and personal columns dropped', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'support-tickets.csv', sampleCsv)
 
     await expectLoaded(page, 'support-tickets.csv', 200)
@@ -112,14 +112,14 @@ test.describe('choosing a file', () => {
   })
 
   test('the feedback column comes first, then columns that look personal, then the rest', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'support-tickets.csv', sampleCsv)
     const names = page.getByRole('region', { name: 'Columns' }).locator(':scope > ul > li > div:first-of-type > p:first-child')
     await expect(names).toHaveText(['message', 'customer_name', 'customer_email', 'id', 'created_at', 'channel', 'rating', 'plan', 'country'])
   })
 
   test('sample values of dropped columns are masked, the same length for every value', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'support-tickets.csv', sampleCsv)
     const email = columnRow(page, 'customer_email')
     await expect(email).toContainText('Values hidden because this column is dropped')
@@ -131,7 +131,7 @@ test.describe('choosing a file', () => {
   })
 
   test('roles can be changed with the arrow keys, and the summary follows', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'support-tickets.csv', sampleCsv)
     await expect(page.getByText('Cleaned file: 7 columns, 4 checked, 3 kept as is, 2 dropped')).toBeVisible()
     const channel = page.getByRole('group', { name: 'What happens to channel' })
@@ -143,7 +143,7 @@ test.describe('choosing a file', () => {
   })
 
   test('another feedback column is chosen in place and the old one gets its suggested role back', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'support-tickets.csv', sampleCsv)
     await page.getByRole('radio', { name: 'Use channel as the feedback column' }).check()
     await expect(page.getByRole('group', { name: 'What happens to message' }).getByRole('radio', { name: 'Check' })).toBeChecked()
@@ -152,7 +152,7 @@ test.describe('choosing a file', () => {
   })
 
   test('the feedback column can be chosen with the arrow keys', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'support-tickets.csv', sampleCsv)
     await page.getByRole('radio', { name: 'Use message as the feedback column' }).focus()
     await page.keyboard.press('ArrowDown')
@@ -162,7 +162,7 @@ test.describe('choosing a file', () => {
   })
 
   test('a column kept as is that holds personal data is flagged with a count and fixed in one click', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'refs.csv', Buffer.from([
       'message,callback,notes',
       '"Bitte zurückrufen, der Export bricht nach 90 Tagen ab",+43 660 234 2972,',
@@ -183,7 +183,7 @@ test.describe('choosing a file', () => {
   })
 
   test('the preview is collapsed and shows only the columns of the cleaned file, without scrolling sideways', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'support-tickets.csv', sampleCsv)
     const preview = page.getByRole('region', { name: 'Preview of the first rows' })
     await expect(preview).toBeHidden()
@@ -193,7 +193,7 @@ test.describe('choosing a file', () => {
   })
 
   test('a CSV saved by German Excel keeps its umlauts', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'Rückmeldungen.csv', windows1252(GERMAN_EXCEL_TEXT))
     await expectLoaded(page, 'Rückmeldungen.csv', 3)
     await expect(page.getByRole('radio', { name: 'Use Rückmeldung as the feedback column' })).toBeChecked()
@@ -207,7 +207,7 @@ test.describe('choosing a file', () => {
     const book = utils.book_new()
     utils.book_append_sheet(book, utils.aoa_to_sheet([['text'], ['Erste Tabelle, erste Zeile mit Feedback']]), 'Januar')
     utils.book_append_sheet(book, utils.aoa_to_sheet([['text'], ['Second sheet with some feedback text']]), 'Februar')
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'tickets.xlsx', write(book, { type: 'buffer', bookType: 'xlsx' }), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     await expect(page.getByText('Erste Tabelle, erste Zeile mit Feedback').first()).toBeVisible()
     await page.getByLabel('Sheet').selectOption('Februar')
@@ -215,14 +215,14 @@ test.describe('choosing a file', () => {
   })
 
   test('the sample file is labelled as fake data', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await openSample(page)
     await expectLoaded(page, 'support-tickets.csv', 200)
     await expect(page.getByText('Sample file with fake data.')).toBeVisible()
   })
 
   test('"Choose another file" returns to the start', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'support-tickets.csv', sampleCsv)
     await page.getByRole('button', { name: 'Choose another file' }).click()
     await expect(page.getByRole('button', { name: 'Choose a CSV or Excel file' })).toBeVisible()
@@ -237,7 +237,7 @@ test.describe('import errors', () => {
     ['photo.png', '\x89PNG', 'That file type isn\'t supported. Painfold reads CSV, TSV and Excel (.xlsx) files, Word documents (.docx), and transcripts as TXT, VTT or SRT.'],
   ] as const) {
     test(`${name} explains what to do next`, async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/app/')
       await upload(page, name, Buffer.from(content))
       await expect(page.getByTestId('toast')).toContainText(message)
       await upload(page, 'support-tickets.csv', sampleCsv)
@@ -256,7 +256,7 @@ test.describe('finding personal data', () => {
 
     const workers: string[] = []
     page.on('worker', worker => workers.push(worker.url()))
-    await page.goto('/')
+    await page.goto('/app/')
     await upload(page, 'support-tickets.csv', sampleCsv)
     await page.getByRole('button', { name: 'Find personal data in 200 rows' }).click()
 

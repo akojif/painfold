@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { ThemeChoice } from '~/composables/useTheme'
 
+/** site: the website footer's switch (round, as on vercel.com): one pill, three round buttons, the chosen one ringed. */
+defineProps<{ site?: boolean }>()
 const { choice, set } = useTheme()
 const options: { value: ThemeChoice, icon: string }[] = [
   { value: 'system', icon: 'M3 5h18v11H3z M8 20h8 M12 16v4' },
@@ -13,14 +15,15 @@ const options: { value: ThemeChoice, icon: string }[] = [
   <div
     role="group"
     :aria-label="$t('theme.label')"
-    class="flex items-center gap-0.5 rounded-md border border-line p-0.5"
+    class="flex items-center"
+    :class="site ? 'glass-line gap-0.5 rounded-full border p-[3px]' : 'gap-0.5 rounded-md border border-line p-0.5'"
   >
     <button
       v-for="option in options"
       :key="option.value"
       type="button"
-      class="press focus-ring grid size-7 place-items-center rounded-sm text-fg-muted hover:text-fg"
-      :class="{ 'bg-surface text-fg shadow-raised': choice === option.value }"
+      class="press focus-ring grid place-items-center text-fg-muted hover:text-fg"
+      :class="[site ? 'size-8 rounded-full' : 'size-7 rounded-sm', choice === option.value ? (site ? 'bg-canvas text-fg shadow-[0_0_0_1px_var(--pf-glass-line)]' : 'bg-surface text-fg shadow-raised') : '']"
       :aria-pressed="choice === option.value"
       :aria-label="$t(`theme.${option.value}`)"
       :title="$t(`theme.${option.value}`)"

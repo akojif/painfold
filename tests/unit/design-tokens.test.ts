@@ -35,6 +35,12 @@ const pairs: Array<[foreground: string, background: string, minimum: number]> = 
   ['raised-line', 'canvas', 1.4],
   ['on-pending', 'pending', TEXT],
   ['on-token', 'token', TEXT],
+  // The brand green (the website design of 2026-12-19): button fills with white text, and a mark on the page and the surface.
+  ['on-brand', 'brand', TEXT],
+  ['brand', 'canvas', NON_TEXT],
+  ['brand', 'surface', NON_TEXT],
+  ['link', 'canvas', TEXT],
+  ['link', 'surface', TEXT],
   ['line-strong', 'canvas', NON_TEXT],
   ['line-strong', 'surface', NON_TEXT],
   ['pending-line', 'pending', NON_TEXT],
@@ -63,9 +69,15 @@ describe('design tokens', () => {
     expect(Object.keys(themes.dark).sort()).toEqual(Object.keys(themes.light).sort())
   })
 
-  it('use the ink colours of the redesign brief (docs/design/redesign-brief.md, section 3)', () => {
-    expect(themes.dark).toMatchObject({ 'canvas': '#0C1117', 'surface': '#151C26', 'line': '#263140', 'fg': '#E8EDF3', 'fg-muted': '#9AA6B6', 'accent': '#2DD4BF', 'pending-line': '#F5B841' })
-    expect(themes.light).toMatchObject({ 'canvas': '#F6F5F0', 'fg': '#10161F', 'fg-muted': '#5B6472', 'accent': '#0F766E', 'teal-band': '#0F5F58' })
+  it('match the documented palette, role by role (docs/design/palette.md)', () => {
+    const doc = readFileSync(new URL('../../docs/design/palette.md', import.meta.url), 'utf8')
+    const documented = [...doc.matchAll(/^\| ([a-z-]+) \| (#[0-9A-Fa-f]{6}) \| (#[0-9A-Fa-f]{6}) \|$/gm)].map(([, role, light, dark]) => [role!, light!, dark!] as const)
+    expect(documented.length).toBeGreaterThan(10)
+    expect(documented.map(([role]) => role).sort()).toEqual(Object.keys(themes.light).sort())
+    for (const [role, light, dark] of documented) {
+      expect(themes.light[role], `light ${role}`).toBe(light)
+      expect(themes.dark[role], `dark ${role}`).toBe(dark)
+    }
   })
 
   it('map every Tailwind colour to a defined role', () => {
@@ -94,35 +106,32 @@ describe('design tokens', () => {
   }
 })
 
-// The category colours tell jobs, pains and gains apart for every reader
-// (docs/design/redesign-brief.md, #235): at least 15 OKLab units (times 100)
-// apart with normal vision and 6 under protanopia and deuteranopia, among
-// themselves and from the cleaned mark (the token chip) and the found mark (the
-// pending line); every category colour carries a label, which is why 6 is the
-// floor. Tritanopia is reported, not required. The danger red never shares a
-// chart with them and comes with an icon or words, so it only has to be
-// visibly different (8).
+// The category colours tell jobs, pains and gains apart for every reader: at
+// least 15 OKLab units (times 100) apart with normal vision and 6 under
+// protanopia and deuteranopia, among themselves; every category colour carries
+// a label, which is why 6 is the floor. Tritanopia is reported, not required.
+// Until 2026-12-19 they also had to stay apart from the cleaned mark (the token
+// chip), the found mark (the pending line) and the danger red. Francis's
+// website design of that day uses one green for the cleaned chips and the
+// gains, and an orange for the pains that sits near the found mark and the
+// danger red, and he decided to follow the design's colours exactly. The
+// cleaned and found marks never share a chart with the category bars (they
+// live in the review, the bars in the report), and the danger red always comes
+// with words or an icon, so the check is kept where colours do meet: among the
+// three categories.
 describe('category colours', () => {
   const categories = ['jobs', 'pains', 'gains'] as const
   const describeApart = (apart: ReturnType<typeof separation>) => `normal ${apart.normal.toFixed(1)}, protan ${apart.protan.toFixed(1)}, deutan ${apart.deutan.toFixed(1)}, tritan ${apart.tritan.toFixed(1)}`
   for (const [name, theme] of Object.entries(themes)) {
-    it(`stay apart from each other and from the cleaned and found marks for colour-blind readers in ${name}`, () => {
-      const marks = [...categories, 'token', 'pending-line'] as const
+    it(`stay apart from each other for colour-blind readers in ${name}`, () => {
       for (let i = 0; i < categories.length; i++) {
-        for (let j = i + 1; j < marks.length; j++) {
-          const apart = separation(theme[marks[i]!]!, theme[marks[j]!]!)
-          const label = `${marks[i]} vs ${marks[j]} (${name}: ${describeApart(apart)})`
+        for (let j = i + 1; j < categories.length; j++) {
+          const apart = separation(theme[categories[i]!]!, theme[categories[j]!]!)
+          const label = `${categories[i]} vs ${categories[j]} (${name}: ${describeApart(apart)})`
           expect(apart.normal, label).toBeGreaterThanOrEqual(15)
           expect(apart.protan, label).toBeGreaterThanOrEqual(6)
           expect(apart.deutan, label).toBeGreaterThanOrEqual(6)
         }
-      }
-    })
-
-    it(`stay visibly apart from the danger red in ${name}`, () => {
-      for (const category of categories) {
-        const apart = separation(theme[category]!, theme.danger!)
-        expect(apart.normal, `${category} vs danger (${name}: ${describeApart(apart)})`).toBeGreaterThanOrEqual(8)
       }
     })
   }

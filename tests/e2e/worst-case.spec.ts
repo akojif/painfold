@@ -25,7 +25,7 @@ const FILES = {
 const out = process.env.WORST_CASE_SHOTS
 
 async function open(page: Page, file: { name: string, text: string }) {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByTestId('file-input').setInputFiles({ name: file.name, mimeType: 'text/csv', buffer: Buffer.from(file.text) })
   await page.getByRole('button', { name: /Find personal data/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)
@@ -118,7 +118,7 @@ test.describe('at 768px', () => {
     test('the top bar still fits once something has left the browser, in German', async ({ page }) => {
     // A request makes the counter longer ("91 Bytes"): it must not push the bar past the edge.
       await page.route('https://api.anthropic.com/**', route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ content: [{ type: 'text', text: 'Hi' }] }) }))
-      await page.goto('/de/')
+      await page.goto('/de/app/')
       await page.getByRole('button', { name: 'Beispiel ausprobieren' }).click()
       await page.getByRole('button', { name: 'Beispieldatei öffnen' }).click()
       await page.getByRole('button', { name: /^Personenbezogene Daten in/ }).click()
@@ -181,7 +181,7 @@ const COLUMN_FILES = {
 }
 
 async function openColumns(page: Page, file: { name: string, text: string }) {
-  await page.goto('/')
+  await page.goto('/app/')
   await page.getByTestId('file-input').setInputFiles({ name: file.name, mimeType: 'text/csv', buffer: Buffer.from(file.text) })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose what to check')
 }

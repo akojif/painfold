@@ -53,7 +53,7 @@ async function analyzeSample(page: Page) {
     texts.push(...content.texts)
     return tag(route)
   })
-  await page.goto('/')
+  await page.goto('/app/')
   await openSample(page)
   await page.getByRole('button', { name: /^Find personal data in/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)
@@ -398,12 +398,12 @@ test('the Jira and Notion files hold one row per theme from 5 texts, with the nu
 })
 
 /** Opens the report after the review, before any analysis: reachable only by going back and forth in history. */
-async function reportBeforeAnalysis(page: Page, start = '/') {
+async function reportBeforeAnalysis(page: Page, start = '/app/') {
   await page.goto(start)
   await openSample(page)
-  await page.getByRole('button', { name: start === '/' ? /^Find personal data in/ : /^Personenbezogene Daten in/ }).click()
+  await page.getByRole('button', { name: start === '/app/' ? /^Find personal data in/ : /^Personenbezogene Daten in/ }).click()
   await expect(page).toHaveURL(/\/review\/$/)
-  await page.evaluate(path => (document.querySelector('#__nuxt') as unknown as { __vue_app__: { config: { globalProperties: { $router: { push: (to: string) => Promise<void> } } } } }).__vue_app__.config.globalProperties.$router.push(path), `${start}report/`)
+  await page.evaluate(path => (document.querySelector('#__nuxt') as unknown as { __vue_app__: { config: { globalProperties: { $router: { push: (to: string) => Promise<void> } } } } }).__vue_app__.config.globalProperties.$router.push(path), `${start.replace(/app\/$/, '')}report/`)
 }
 
 test('reviewed but not analyzed yet, the report says why and leads to Analyze', async ({ page }) => {
@@ -422,7 +422,7 @@ test('without a reviewed file, a direct link leads to the start page', async ({ 
 })
 
 test('the German report uses the German terms', async ({ page }) => {
-  await reportBeforeAnalysis(page, '/de/')
+  await reportBeforeAnalysis(page, '/de/app/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Noch kein Bericht')
   await expect(page.getByRole('link', { name: 'Zur Analyse' })).toBeVisible()
 })
