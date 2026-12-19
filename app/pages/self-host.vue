@@ -78,7 +78,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
             target="_blank"
             rel="noopener"
             class="glass lift focus-ring inline-flex min-h-[50px] items-center gap-2 rounded-[14px] px-[22px] text-md font-semibold text-fg"
-          >{{ $t('selfhost.github') }}<span class="sr-only"> {{ $t('nav.newTab') }}</span></a>
+          >{{ $t('selfhost.github') }}<span class="sr-only">{{ ` ${$t('nav.newTab')}` }}</span></a>
         </div>
         <div class="mt-7 flex flex-wrap gap-2 font-mono">
           <span class="glass-line inline-flex items-center rounded-lg border px-2.5 py-1.5 text-xs font-medium">{{ $t('selfhost.tags.mit') }}</span>

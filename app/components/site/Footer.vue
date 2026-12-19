@@ -83,7 +83,7 @@ const bytes = computed(() => t('site.footer.sent', { n: number(sentBytes.value) 
                   :target="column.external ? '_blank' : undefined"
                   :rel="column.external ? 'noopener' : undefined"
                   class="focus-ring inline-flex min-h-8 items-center rounded-sm text-sm text-fg-muted hover:text-fg"
-                >{{ link.label }}<template v-if="column.external"> <span aria-hidden="true">{{ arrow }}</span><span class="sr-only"> {{ $t('nav.newTab') }}</span></template></a>
+                >{{ link.label }}<template v-if="column.external">{{ ' ' }}<span aria-hidden="true">{{ arrow }}</span><span class="sr-only">{{ ` ${$t('nav.newTab')}` }}</span></template></a>
               </li>
             </ul>
           </div>

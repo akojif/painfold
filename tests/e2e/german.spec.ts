@@ -7,7 +7,7 @@ const sideways = (page: Page) => page.evaluate(() => document.documentElement.sc
 test('German pages are prerendered under /de/ with the right language', async ({ request }) => {
   const html = await (await request.get('/de/')).text()
   expect(html).toContain('lang="de-AT"')
-  expect(html).toContain('Finden Sie, was Ihren Kunden wehtut.')
+  expect(html).toContain('Das Feedback durchschauen.')
   expect(html).toMatch(/<link[^>]*rel="alternate"[^>]*href="https:\/\/painfold\.com\/?"[^>]*hreflang="en"/)
   expect(await (await request.get('/de/roadmap/')).text()).toContain('Was veröffentlicht ist, was gerade entsteht und was danach kommt.')
 })
@@ -18,7 +18,7 @@ test('switching language keeps the open file and every review decision', async (
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose what to check')
 
   await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
-  await expect(page).toHaveURL(/\/de\/$/)
+  await expect(page).toHaveURL(/\/de\/app\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wählen Sie, was geprüft wird')
   await expect(page.locator('html')).toHaveAttribute('lang', 'de-AT')
 
@@ -70,7 +70,7 @@ test('the Analyze step names each provider\'s terms in German, with the same lin
 test('only the language choice is stored, in localStorage, besides the theme', async ({ page, context }) => {
   await page.goto('/app/')
   await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'German' }).click()
-  await expect(page).toHaveURL(/\/de\/$/)
+  await expect(page).toHaveURL(/\/de\/app\/$/)
   expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ 'painfold-language': 'de' })
   expect(await context.cookies()).toEqual([])
 })
@@ -81,7 +81,7 @@ test.describe('choosing the language at the root', () => {
 
     test('the root opens the German start page', async ({ page }) => {
       await page.goto('/app/')
-      await expect(page).toHaveURL(/\/de\/$/)
+      await expect(page).toHaveURL(/\/de\/app\/$/)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Finden Sie, was Ihren Kunden wehtut. Ohne preiszugeben, wer sie sind.')
     })
 
@@ -105,7 +105,7 @@ test.describe('choosing the language at the root', () => {
     await page.goto('/roadmap/')
     await page.evaluate(() => localStorage.setItem('painfold-language', 'de'))
     await page.goto('/app/')
-    await expect(page).toHaveURL(/\/de\/$/)
+    await expect(page).toHaveURL(/\/de\/app\/$/)
   })
 })
 

@@ -5,10 +5,10 @@ import { expect, openSample, test } from './fixtures'
 // (a review, or changed column choices, not downloaded since), never when
 // nothing would be.
 
-const sample = async (page: Page, path = '/') => {
+const sample = async (page: Page, path = '/app/') => {
   await page.goto(path)
   await openSample(page)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(path === '/' ? 'Choose what to check' : 'Wählen Sie, was geprüft wird')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(path === '/app/' ? 'Choose what to check' : 'Wählen Sie, was geprüft wird')
 }
 const review = async (page: Page) => {
   await sample(page)
@@ -146,7 +146,7 @@ test.describe('back to the column step', () => {
 })
 
 test('the German question reads in German', async ({ page }) => {
-  await sample(page, '/de/')
+  await sample(page, '/de/app/')
   await dropChannel(page, 'Weglassen')
   await page.getByRole('button', { name: 'Neu beginnen' }).click()
   const asked = page.getByRole('dialog', { name: 'Neu beginnen?' })

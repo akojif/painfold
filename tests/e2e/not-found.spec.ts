@@ -11,7 +11,7 @@ test('a missing address gets a 404 status and the not-found page', async ({ page
   // The error page renders outside app.vue, so check it still gets the page colours.
   await expect(page.locator('body')).toHaveClass(/bg-canvas/)
   await page.getByRole('link', { name: 'Back to the start' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find what hurts your customers. Without exposing who they are.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^See through the feedback\./)
 })
 
 test('a missing German address shows the not-found page in German', async ({ page }) => {

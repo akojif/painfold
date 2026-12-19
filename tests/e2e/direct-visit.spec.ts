@@ -40,7 +40,7 @@ async function visitUntilStart(page: Page, path: string, start: string) {
 
 for (const [language, prefix] of [['English', ''], ['German', '/de']] as const) {
   test(`${language}: a direct visit to a step with nothing open shows nothing of it and leads to an intact start page`, async ({ page, request }) => {
-    const start = `${prefix}/`
+    const start = `${prefix}/app/`
     await page.goto(start)
     await expect(page.locator('main h1')).toBeVisible()
     const fresh = await startLayout(page)

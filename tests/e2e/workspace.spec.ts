@@ -64,7 +64,7 @@ test.describe('Import at 768 px', () => {
   test.use({ viewport: { width: 768, height: 900 } })
 
   test('the sidebar comes first, and nothing scrolls sideways, in English and German', async ({ page }) => {
-    for (const [path, sidebarName] of [['/', 'File and columns'], ['/de/', 'Datei und Spalten']] as const) {
+    for (const [path, sidebarName] of [['/app/', 'File and columns'], ['/de/app/', 'Datei und Spalten']] as const) {
       await page.goto(path)
       await openSample(page)
       const sidebar = page.getByRole('complementary', { name: sidebarName })

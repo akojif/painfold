@@ -126,7 +126,7 @@ const CARDS = [
                 target="_blank"
                 rel="noopener"
                 class="focus-ring rounded-sm"
-              >{{ $t('imprint.files.link') }}<span class="sr-only"> {{ $t('nav.newTab') }}</span></a>
+              >{{ $t('imprint.files.link') }}<span class="sr-only">{{ ` ${$t('nav.newTab')}` }}</span></a>
             </template>
           </i18n-t>
         </section>
@@ -252,7 +252,7 @@ const CARDS = [
                 target="_blank"
                 rel="noopener"
                 class="focus-ring rounded-sm"
-              >{{ $t('imprint.rights.link') }}<span class="sr-only"> {{ $t('nav.newTab') }}</span></a>
+              >{{ $t('imprint.rights.link') }}<span class="sr-only">{{ ` ${$t('nav.newTab')}` }}</span></a>
             </template>
           </i18n-t>
         </section>
@@ -280,7 +280,7 @@ const CARDS = [
                   target="_blank"
                   rel="noopener"
                   class="focus-ring rounded-sm"
-                >{{ $t('imprint.legal.sourceValue') }}<span class="sr-only"> {{ $t('nav.newTab') }}</span></a> · {{ $t('imprint.legal.license') }}
+                >{{ $t('imprint.legal.sourceValue') }}<span class="sr-only">{{ ` ${$t('nav.newTab')}` }}</span></a> · {{ $t('imprint.legal.license') }}
               </dd>
             </dl>
           </div>
