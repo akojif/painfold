@@ -2,6 +2,16 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 1.5.1: Dependency security updates (2026-12-31)
+
+Development dependencies updated after new high-severity advisories made the daily dependency audit fail. Nothing in the website or the app changes; none of these packages is part of the static site.
+
+### Fixed
+
+- **ws 8.23.4** (GHSA-w7p6-25gg-jppr, GHSA-rx28-c24h-x234, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525), used by Cloudflare's local Worker runtime (miniflare, through wrangler). The newest wrangler still pins ws 8.23.1, so an npm override raises it to the patched release in the same major version; the override goes once miniflare ships a fixed ws.
+- **node-forge 1.7.0** (six advisories, GHSA-9qhm-wq3j-j774 and others), used by Nuxt's local development server (listhen).
+- **js-yaml 4.3.3** (GHSA-2xrw-5p2q-h55j), used by the development tooling.
+
 ## 1.5.0: New website (2026-12-19)
 
 painfold.com gets the website Francis designed: a home page, pages for self-hosting and for privacy and the imprint, and new Roadmap and Accuracy pages, in English and German. The app itself moves to painfold.com/app. From the design canvas "Painfold website — final design" in [#307](https://github.com/akojif/painfold/issues/307); it also settles the start page parked since 1 December ([#97](https://github.com/akojif/painfold/issues/97)).

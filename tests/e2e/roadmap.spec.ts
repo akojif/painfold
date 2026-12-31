@@ -11,7 +11,7 @@ test('the roadmap page is prerendered and shows what is released, what is being 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^What’s shipped\./)
   // The stats band counts the list: the app's version, the releases since the first one, and the work by status.
   const stats = page.locator('#roadmap-stats')
-  await expect(stats).toContainText('v1.5.0')
+  await expect(stats).toContainText('v1.5.1')
   await expect(stats).toContainText('15 since 9 Nov 2026')
   await expect(stats.locator('div').filter({ hasText: 'IN PROGRESS' })).toContainText('0')
   await expect(stats.locator('div').filter({ hasText: 'PLANNED' })).toContainText('2')
