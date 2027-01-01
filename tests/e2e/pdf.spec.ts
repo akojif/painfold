@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from './fixtures'
+import { readPdf } from '../../core/import'
+import { openPdfInNode } from '../../scripts/open-pdf'
 import { pdfFile } from '../../scripts/pdf-write'
 
 // PDF documents (#88), invented: the names, the mail, the properties. Every test runs under the fixtures' network guard.
@@ -33,9 +35,32 @@ test('a PDF opens as paragraphs with what it carries listed, is reviewed by para
   await page.getByRole('link', { name: 'Download the cleaned file' }).last().click()
   await expect(page.getByText('1 page had no readable text and is missing from the cleaned file.')).toBeVisible()
   const text = page.waitForEvent('download')
-  await page.getByRole('button', { name: /^Download notes_cleaned\.txt/ }).click()
+  await page.getByRole('button', { name: 'Download as text' }).click()
   const cleaned = readFileSync((await (await text).path())!, 'utf8')
   expect(cleaned).toBe('Feedback review\n\nAnna Berger wrote to [EMAIL_1] about the export.\n\n[Page 2]\n\nSecond page, nothing personal.\n')
+})
+
+test('a PDF downloads as a PDF again: the cleaned text on its pages, and nothing of the original file', async ({ page }) => {
+  await page.goto('/app/')
+  const printed = await page.context().newPage()
+  await printed.setContent('<title>Tom Reilly</title><p>Łukasz likes the export 👍 and wrote to anna@example.com.</p><p style="break-before:page">Größere Dateien dauern zu lange.</p>')
+  await page.getByTestId('file-input').setInputFiles(open(await printed.pdf({ format: 'A4' })))
+  await printed.close()
+  await page.getByRole('button', { name: 'Find personal data in 2 paragraphs' }).click()
+  await page.getByRole('button', { name: /^Remove all \d+ left$/ }).click()
+  await page.getByRole('link', { name: 'Download the cleaned file' }).last().click()
+  await expect(page.getByText('The PDF is a new file made from the cleaned text.')).toBeVisible()
+  const saved = page.waitForEvent('download')
+  await page.getByRole('button', { name: /^Download notes_cleaned\.pdf/ }).click()
+  const download = await saved
+  expect(download.suggestedFilename()).toBe('notes_cleaned.pdf')
+  const bytes = new Uint8Array(readFileSync((await download.path())!))
+  const read = await readPdf(bytes, openPdfInNode)
+  expect(read.paragraphs.map(({ page, text }) => [page, text])).toEqual([
+    [1, expect.stringMatching(/ likes the export 👍 and wrote to \[EMAIL_1\]\.$/)],
+    [2, 'Größere Dateien dauern zu lange.'],
+  ])
+  expect(read.metadata).toMatchObject({ properties: [], comments: 0, formFields: 0, attachments: 0 })
 })
 
 test('a PDF made by a browser reads as its paragraphs, umlauts and wrapped lines included', async ({ page }) => {
