@@ -4,6 +4,7 @@ import { guessFeedbackColumn, suggestRoles } from '../../core/columns/roles'
 import { detectItems } from '../../core/detect/items'
 import { itemsFromTable, textItems } from '../../core/items/table'
 import { importFile } from '../../core/import'
+import { SUPPORTED_EXTENSIONS } from '../../core/import/formats'
 import { GERMAN_EXCEL_TEXT, windows1252 } from '../fixtures/german-excel'
 import { expect, expectRows, openSample, test } from './fixtures'
 
@@ -28,9 +29,18 @@ test.describe('start screen', () => {
     await page.goto('/app/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find what hurts your customers. Without exposing who they are.')
     await expect(page.getByText('Start by cleaning your feedback file: names, emails, phone numbers, IBANs and more are removed before anyone reads them.')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Choose a CSV or Excel file' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Choose a file', exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Try an example' })).toBeVisible()
     await expect(page.getByText('Your file is never uploaded. It stays in this browser.')).toHaveCount(1)
+  })
+
+  test('names every format Painfold reads, and the file picker offers the same ones', async ({ page }) => {
+    await page.goto('/app/')
+    const card = page.getByRole('region', { name: 'Open your file' })
+    await expect(card).toContainText('Drop it anywhere on this page, or choose it.')
+    await expect(card.getByRole('definition')).toHaveText(['CSV, TSV, and Excel', 'Word and PDF', 'VTT, SRT, and TXT'])
+    const offered = (await fileInput(page).getAttribute('accept'))!.split(',')
+    for (const extension of SUPPORTED_EXTENSIONS) expect(offered).toContain(`.${extension}`)
   })
 
   test('shows that nothing has left the browser', async ({ page }) => {
@@ -225,7 +235,7 @@ test.describe('choosing a file', () => {
     await page.goto('/app/')
     await upload(page, 'support-tickets.csv', sampleCsv)
     await page.getByRole('button', { name: 'Choose another file' }).click()
-    await expect(page.getByRole('button', { name: 'Choose a CSV or Excel file' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Choose a file', exact: true })).toBeVisible()
   })
 })
 
@@ -269,6 +279,6 @@ test.describe('finding personal data', () => {
   test('the review step without a checked file goes back to the start', async ({ page }) => {
     await page.goto('/review/')
     await expect(page).toHaveURL(/\/$/)
-    await expect(page.getByRole('button', { name: 'Choose a CSV or Excel file' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Choose a file', exact: true })).toBeVisible()
   })
 })

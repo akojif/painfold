@@ -9,6 +9,10 @@
 definePageMeta({ public: true })
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
+// The name model's download size comes from the served files (nuxt.config.ts), so a new runtime cannot make it wrong.
+const { number } = useFormat()
+const { downloadBytes } = useRuntimeConfig().public
+const modelSize = computed(() => number(Math.round(downloadBytes / 1_000_000)))
 useHead({ title: () => `${t('imprint.title')}, ${t('app.name')}` })
 // The controller's name and contact are the same in every language, so they are not in the locale files.
 const controller = { name: 'Francis Akoji', email: 'hello@painfold.com' }
@@ -179,7 +183,7 @@ const CARDS = [
                   :key="row"
                 >
                   <td class="border-t border-line px-[18px] py-3 align-top">
-                    {{ $t(`imprint.storage.rows.${row}.what`) }}
+                    {{ $t(`imprint.storage.rows.${row}.what`, { size: modelSize }) }}
                   </td>
                   <td class="border-t border-line px-[18px] py-3 align-top font-mono text-xs">
                     {{ $t(`imprint.storage.rows.${row}.where`) }}

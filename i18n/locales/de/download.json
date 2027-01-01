@@ -15,6 +15,9 @@
       "link": "Weiter zur Analyse"
     },
     "markdown": "Als Markdown herunterladen",
+    "text": "Als Text herunterladen",
+    "pdf": "Als PDF herunterladen",
+    "pdfNote": "Das PDF ist eine neue Datei aus dem bereinigten Text. Absätze und Seiten bleiben erhalten, das ursprüngliche Layout nicht.",
     "speakers": "{n} Sprecherbezeichnung durch einen Platzhalter ersetzt. | {n} Sprecherbezeichnungen durch Platzhalter ersetzt.",
     "pageMark": "[Seite {n}]",
     "metadata": {

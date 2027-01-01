@@ -93,6 +93,68 @@ test('a later visit finds the stored model without downloading it, and Remove de
   expect(await cachedFiles(page)).toEqual([])
 })
 
+test('requests every large file once, so the download costs what the page says', async ({ page }) => {
+  const requests = modelRequests(page)
+  await gotoSample(page)
+  await downloadButton(page).click()
+  await expect(storedLine(page)).toBeVisible({ timeout: 30_000 })
+  // The files under a kilobyte and the loader script (asked for by every thread, answered by the HTTP cache) do not count.
+  for (const file of ['model_int8.onnx', '/tokenizer.json', '.wasm']) expect(requests.filter(url => url.endsWith(file)), file).toHaveLength(1)
+})
+
+test('without room in the browser, the model still works for this visit', async ({ page }) => {
+  // Workers cannot be reached by an init script, so the worker's own script gets the full cache.
+  await page.route(/\/_nuxt\/.*worker.*\.js$/, async (route) => {
+    const response = await route.fetch()
+    const full = 'Cache.prototype.put = async () => { throw new DOMException("Full", "QuotaExceededError") };'
+    await route.fulfill({ response, body: full + await response.text() })
+  })
+  await gotoSample(page)
+  await downloadButton(page).click()
+  await expect(page.getByText('This browser had no room to keep the name model. It works for this visit and downloads again next time.')).toBeVisible({ timeout: 40_000 })
+  expect(await cachedFiles(page)).toEqual([])
+})
+
+test('after an update, a returning visitor downloads only what changed, and the old runtime goes', async ({ page }) => {
+  await gotoSample(page)
+  await downloadButton(page).click()
+  await expect(storedLine(page)).toBeVisible({ timeout: 30_000 })
+
+  // Turn the cache into the one an earlier Painfold left: another runtime
+  // version, and the tokenizer's settings under their plain address.
+  await page.evaluate(async (name) => {
+    const cache = await caches.open(name)
+    for (const request of await cache.keys()) {
+      const url = new URL(request.url)
+      const old = url.pathname.startsWith('/ort/') ? url.href.replace(/\/ort\/[^/]+\//, '/ort/0.9.0/') : url.search ? url.href.replace(url.search, '') : undefined
+      if (!old) continue
+      await cache.put(old, (await cache.match(request))!)
+      await cache.delete(request)
+    }
+  }, MODEL_CACHE)
+  expect((await cachedFiles(page)).filter(path => path.startsWith('/ort/'))).toEqual(['/ort/0.9.0/ort-wasm-simd-threaded.wasm'])
+
+  await page.reload()
+  const requests = modelRequests(page)
+  await openSample(page)
+  await downloadButton(page).click()
+  await expect(storedLine(page)).toBeVisible({ timeout: 30_000 })
+  expect(requests.some(url => url.endsWith('.wasm'))).toBe(true)
+  expect(requests.filter(url => url.endsWith('.onnx'))).toEqual([])
+  const runtimes = (await cachedFiles(page)).filter(path => path.startsWith('/ort/'))
+  expect(runtimes).toHaveLength(1)
+  expect(runtimes[0]).not.toContain('0.9.0')
+})
+
+test('the Self-host and Privacy pages state the size of the download', async ({ page }) => {
+  await page.goto('/self-host/')
+  await expect(page.getByText(`name model bundled · ${SIZE}`)).toBeVisible()
+  await page.goto('/imprint/')
+  await expect(page.getByText(`Name model (${SIZE})`)).toBeVisible()
+  await page.goto('/de/imprint/')
+  await expect(page.getByText(`Namensmodell (${SIZE})`)).toBeVisible()
+})
+
 test('Cancel stops the download and deletes what had arrived; the keyboard focus follows', async ({ page }) => {
   // The model file never arrives, so the download is still running when it is cancelled.
   await page.route(MODEL_FILE, () => {})

@@ -45,7 +45,7 @@
           "l1": "$ docker build -t painfold .",
           "l2": "$ docker run -d --name painfold -p 8080:8080 painfold",
           "l3": "✓ static build served",
-          "l4": "✓ name model bundled · 152 MB",
+          "l4": "✓ name model bundled · {size} MB",
           "l5": "✓ listening on http://localhost:8080"
         },
         "open": {
