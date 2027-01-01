@@ -80,7 +80,7 @@ describe('what a PDF carries besides its text', () => {
 
   it('is counted by kind, never by value, and opens through the registry', async () => {
     const opened = await openFile({ name: 'notes.pdf', bytes }, { openPdf })
-    expect(opened).toMatchObject({ kind: 'document', format: { id: 'pdf' }, document: { format: 'pdf', paragraphs: [{ text: 'Some feedback.' }] } })
+    expect(opened).toMatchObject({ kind: 'document', format: { id: 'pdf' }, document: { format: 'pdf', pages: 2, paragraphs: [{ text: 'Some feedback.' }] } })
     if (opened.kind !== 'document') throw new Error('not a document')
     expect(opened.document.metadata).toEqual({
       properties: ['creator', 'title', 'software', 'dates', 'custom'],

@@ -70,7 +70,7 @@
       "formFields": "{n} filled-in form field, not read. | {n} filled-in form fields, not read.",
       "attachments": "{n} attached file. | {n} attached files.",
       "emptyPages": "{n} page without readable text, probably a scan. | {n} pages without readable text, probably scans.",
-      "pdf": "Images and drawings, if there are any, are not read. Headers and footers are part of a PDF’s text, so they are checked with it."
+      "pdf": "Images and drawings, if there are any."
     },
     "properties": {
       "creator": "author",
@@ -86,6 +86,7 @@
       "dates": "dates",
       "custom": "its own properties"
     },
-    "summary": "{paragraphs} to check."
+    "summary": "{paragraphs} to check.",
+    "pdfHeaders": "Headers and footers are part of a PDF’s text: they are checked with it and stay in the cleaned file."
   }
 }

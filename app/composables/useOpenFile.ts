@@ -1,4 +1,4 @@
-import { identify, ImportError, MAX_FILE_BYTES, openFile, type ImportErrorCode } from '~~/core/import'
+import { identify, ImportError, MAX_FILE_BYTES, openFile, type ImportErrorCode, type PdfOpener } from '~~/core/import'
 import type { Toast } from '~/composables/useToast'
 
 // Opening a file, the same way whether it was chosen, dropped anywhere on the
@@ -16,6 +16,10 @@ export type DropFeedback = { phase: 'checking' } | { phase: 'outcome', toast: Om
 const dropFeedback = shallowRef<DropFeedback>()
 // The open file's bytes stay in memory, so another sheet of a workbook can be read.
 let lastFile: { name: string, bytes: Uint8Array } | undefined
+
+// Loaded with the first PDF only: dropping a file works on every page, and a
+// page must not preload pdf.js and its worker (half a megabyte) for that.
+const openPdfLazily: PdfOpener = async bytes => (await import('~/utils/open-pdf')).openPdf(bytes)
 
 export function useOpenFile() {
   const session = useSession()
@@ -49,7 +53,7 @@ export function useOpenFile() {
 
     reading.value = file.name
     try {
-      const opened = await openFile(file, { sheetName: options.sheetName, openPdf })
+      const opened = await openFile(file, { sheetName: options.sheetName, openPdf: openPdfLazily })
       if (opened.kind === 'planned') {
         planned()
         return false

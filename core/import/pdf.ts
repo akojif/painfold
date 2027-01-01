@@ -92,7 +92,7 @@ export async function readPdf(bytes: Uint8Array, open: PdfOpener): Promise<ReadD
       attachments: attached instanceof Map ? attached.size : Object.keys(attached ?? {}).length,
       emptyPages,
     }
-    return { format: 'pdf', paragraphs, metadata }
+    return { format: 'pdf', paragraphs, metadata, pages: document.numPages }
   }
   catch (error) {
     throw error instanceof ImportError ? error : new ImportError('unreadable')

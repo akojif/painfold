@@ -11,7 +11,7 @@ const { t } = useI18n()
 const { number, list } = useFormat()
 const session = useSession()
 const { document, unitCount } = session
-const pages = computed(() => Math.max(1, ...(document.value?.document.paragraphs.map(paragraph => paragraph.page) ?? [1])))
+const pages = computed(() => document.value?.document.pages ?? Math.max(1, ...(document.value?.document.paragraphs.map(paragraph => paragraph.page) ?? [1])))
 const paragraphsText = computed(() => t('file.paragraphs', { n: number(unitCount.value) }, unitCount.value))
 /** The metadata kinds with something in them, as sentences: never the values. */
 const carried = computed(() => metadataLines(document.value?.document, t, number, list))
@@ -123,6 +123,12 @@ function metadataLines(read: ReadDocument | undefined, translate: typeof t, form
             {{ $t('document.carried.note') }}
           </p>
         </template>
+        <p
+          v-if="document?.document.format === 'pdf'"
+          class="mt-3 text-sm text-fg-muted"
+        >
+          {{ $t('document.pdfHeaders') }}
+        </p>
       </section>
 
       <PatternsPanel class="mt-10" />

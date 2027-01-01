@@ -70,7 +70,7 @@
       "formFields": "{n} ausgefülltes Formularfeld, nicht gelesen. | {n} ausgefüllte Formularfelder, nicht gelesen.",
       "attachments": "{n} angehängte Datei. | {n} angehängte Dateien.",
       "emptyPages": "{n} Seite ohne lesbaren Text, wahrscheinlich ein Scan. | {n} Seiten ohne lesbaren Text, wahrscheinlich Scans.",
-      "pdf": "Bilder und Zeichnungen, falls vorhanden, werden nicht gelesen. Kopf- und Fußzeilen gehören bei einer PDF zum Text und werden mit ihm geprüft."
+      "pdf": "Bilder und Zeichnungen, falls vorhanden."
     },
     "properties": {
       "creator": "Autor",
@@ -82,10 +82,11 @@
       "category": "Kategorie",
       "company": "Firma",
       "manager": "Manager",
-      "software": "das Programm, mit dem es erstellt wurde",
+      "software": "Erstellungsprogramm",
       "dates": "Datumsangaben",
       "custom": "eigene Eigenschaften"
     },
-    "summary": "{paragraphs} zu prüfen."
+    "summary": "{paragraphs} zu prüfen.",
+    "pdfHeaders": "Kopf- und Fußzeilen gehören bei einer PDF zum Text: Sie werden mit ihm geprüft und bleiben in der bereinigten Datei."
   }
 }
