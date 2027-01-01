@@ -52,7 +52,7 @@
         "points": [
           "Zuerst Transkripte (TXT, VTT, SRT), dann DOCX und PDF",
           "Sprecher einheitlich ersetzt, Dokument-Metadaten entfernt",
-          "Bereinigter Text als TXT oder Markdown"
+          "Bereinigter Text als Text oder Markdown, Dokumente auch als Word oder PDF"
         ]
       },
       "launch": {

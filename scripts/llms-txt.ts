@@ -114,15 +114,15 @@ export function llmsTxt(sources: LlmsSources): string {
 
   return `# Painfold
 
-> Painfold removes personal data from customer feedback (CSV or Excel files, in German and English) in the person's own browser, then, if they choose, finds what their customers are trying to get done, what frustrates them and what they wish for: jobs, pains and gains, as in the Value Proposition Canvas. The analysis uses an AI the person chooses: their own API key for Anthropic, OpenAI, xAI or Mistral, sent straight from the browser, or a local model with Ollama. Painfold has no server that receives files. It is open source under the MIT licence.
+> Painfold removes personal data from customer feedback (tables, interview transcripts, Word documents and PDFs, in German and English) in the person's own browser, then, if they choose, finds what their customers are trying to get done, what frustrates them and what they wish for: jobs, pains and gains, as in the Value Proposition Canvas. The analysis uses an AI the person chooses: their own API key for Anthropic, OpenAI, xAI or Mistral, sent straight from the browser, or a local model with Ollama. Painfold has no server that receives files. It is open source under the MIT licence.
 
 Current version: ${version}. English and German interface. Website: ${SITE}/
 
 ## What it does
 
-- Opens a CSV or Excel file in the browser and lets the person choose which columns are checked, kept as they are or left out.
+- Opens CSV, TSV and Excel files, Word documents, PDFs and transcripts (TXT, VTT, SRT) in the browser. For a table, the person chooses which columns are checked, kept as they are or left out.
 - Finds personal data with rules (email addresses, phone numbers, IBANs, card numbers, social security numbers, VAT IDs, links, IP addresses, dates of birth, street addresses, postcodes) and, with an optional name model downloaded to the browser, names and places. It warns about text that could identify someone together with other details.
-- The person reviews every finding, by value or by row, and downloads the cleaned file with a cleaning report.
+- The person reviews every finding, by value or by row, and downloads the cleaned file, in the format they opened, with a cleaning report.
 - Optionally, it sends only the cleaned text to the chosen AI (Anthropic, OpenAI, xAI, Mistral, or Ollama locally) and shows a report of jobs, pains and gains, with segments and trends. Every count is computed in code, and every quote is checked word for word against the cleaned text.
 
 ## Privacy

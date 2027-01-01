@@ -149,10 +149,6 @@ Identifiers only your company knows (customer numbers, contract IDs, ticket numb
 - **Company identifiers** ([#287](https://github.com/akojif/painfold/issues/287)): a section on the import step where you write patterns for your own identifiers, as a plain example (`KD-#####`: `#` a digit, `?` a letter, `*` anything up to a space) or as a regular expression. Each pattern shows how often it matches the first texts of the file, and what is wrong with it before it runs. Matches are reviewed and replaced like every other finding, under the pattern's own name, with a placeholder made from it (`[CUSTOMER_NUMBER_1]`); the cleaning report and the privacy report count them per pattern. Patterns stay in memory for the visit; "Remember on this device" keeps them in this browser's storage only.
 - The Accuracy page says that patterns you write are not measured: a pattern finds exactly what you wrote.
 
-### Changed
-
-- The launch drafts in docs/launch/ say that the Docker image exists.
-
 ### Known limits
 
 - A pattern matches a shape only; check digits are not verified.
@@ -235,7 +231,6 @@ Painfold's own visual language and the workspace as a dashboard; the report open
 - **The workspace as a dashboard:** one sidebar for Import, Review, Analyze, Download and Report, with the open file, the steps as rows with done ticks and counts, the page's own groups and the bytes that left the browser. Review shows its findings, reviewed and left as figure tiles; the report opens with the analyzed count and the model, one tile per kind in its colour, and sections as cards with a table or cards view. Below 1,024 px the steps are a row above the page.
 - **Start page below the hero** (from 2026-11-30, unreleased until now): the dashed boundary around the live example, the proof lines each linked to the test that checks them, Before Painfold, the principles, the questions, and "How it works" as three steps that stick and stack while scrolling (with reduced motion they scroll normally).
 - **Accuracy page:** the figures first, the explanations one click away; the roadmap with a one-line intro; shorter leads on Analyze, Download and the report.
-- **Launch kit** in [docs/launch/](docs/launch/): drafts for Show HN, Product Hunt, LinkedIn, Reddit, short posts and the answers to expected questions. Published by nobody but Francis.
 
 ### Changed
 
