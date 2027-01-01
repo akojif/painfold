@@ -24,7 +24,7 @@ export const FORMATS: readonly FileFormatInfo[] = [
   { id: 'doc', kind: 'document', status: 'planned', extensions: ['doc'] },
   { id: 'odt', kind: 'document', status: 'planned', extensions: ['odt'] },
   { id: 'rtf', kind: 'document', status: 'planned', extensions: ['rtf'] },
-  { id: 'pdf', kind: 'document', status: 'planned', extensions: ['pdf'] },
+  { id: 'pdf', kind: 'document', status: 'supported', extensions: ['pdf'] },
   { id: 'markdown', kind: 'document', status: 'planned', extensions: ['md', 'markdown'] },
   { id: 'transcript', kind: 'transcript', status: 'supported', extensions: ['vtt', 'srt'] },
   // Plain text is a document, unless it reads as a table (see identify).

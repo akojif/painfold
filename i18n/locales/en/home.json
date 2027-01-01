@@ -103,7 +103,7 @@
       "rows": {
         "import": {
           "step": "Import",
-          "what": "CSV, Excel, TXT/VTT/SRT, Word",
+          "what": "CSV, Excel, TXT/VTT/SRT, Word, PDF",
           "runs": "your tab",
           "bytes": "0"
         },

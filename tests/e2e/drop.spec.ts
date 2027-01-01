@@ -28,7 +28,7 @@ async function drop(page: Page, name: string, content: Buffer, on = 'main') {
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 })
 const toast = (page: Page) => page.getByTestId('toast')
-const DOCUMENT_NOTE = 'PDF and other documents are on the roadmap. For now, Painfold reads CSV, Excel and Word files and transcripts.'
+const DOCUMENT_NOTE = 'This kind of document is on the roadmap. For now, Painfold reads CSV, Excel, Word and PDF files and transcripts.'
 
 test.describe('on the start screen', () => {
   test('CSV and Excel files open', async ({ page }) => {
@@ -78,7 +78,7 @@ test.describe('on the start screen', () => {
   test('anything else says it is not supported, and which files are', async ({ page }) => {
     await page.goto('/app/')
     await drop(page, 'photo.png', Buffer.from([0x89, 0x50, 0x4E, 0x47]))
-    await expect(toast(page)).toContainText('That file type isn\'t supported. Painfold reads CSV, TSV and Excel (.xlsx) files, Word documents (.docx), and transcripts as TXT, VTT or SRT.')
+    await expect(toast(page)).toContainText('That file type isn\'t supported. Painfold reads CSV, TSV and Excel (.xlsx) files, Word documents (.docx), PDFs, and transcripts as TXT, VTT or SRT.')
   })
 
   test('choosing a document in the file picker gives the same note', async ({ page }) => {
@@ -227,7 +227,7 @@ test.describe('the drop state', () => {
 test('the German note reads in German', async ({ page }) => {
   await page.goto('/de/app/')
   await drop(page, 'report.rtf', rtf())
-  await expect(toast(page)).toContainText('PDF und andere Dokumente stehen auf der Roadmap. Derzeit liest Painfold CSV-, Excel- und Word-Dateien sowie Transkripte.')
+  await expect(toast(page)).toContainText('Diese Art Dokument steht auf der Roadmap. Derzeit liest Painfold CSV-, Excel-, Word- und PDF-Dateien sowie Transkripte.')
   await expect(toast(page).getByRole('link', { name: 'Zur Roadmap' })).toHaveAttribute('href', '/de/roadmap/')
   await expect(toast(page).getByRole('button', { name: 'Schließen' })).toBeVisible()
 })

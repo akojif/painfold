@@ -22,7 +22,11 @@
       "comments": "{n} Kommentar weggelassen. | {n} Kommentare weggelassen.",
       "changes": "{n} nachverfolgte Änderung: {insertions} Einfügung als Text behalten, {deletions} Löschung verworfen. | {n} nachverfolgte Änderungen: {insertions} Einfügungen als Text behalten, {deletions} Löschungen verworfen.",
       "headersFooters": "{n} Kopf- oder Fußzeile weggelassen. | {n} Kopf- und Fußzeilen weggelassen.",
-      "images": "{n} Bild weggelassen, samt seiner Metadaten. | {n} Bilder weggelassen, samt ihrer Metadaten."
+      "images": "{n} Bild weggelassen, samt seiner Metadaten. | {n} Bilder weggelassen, samt ihrer Metadaten.",
+      "formFields": "{n} ausgefülltes Formularfeld weggelassen. | {n} ausgefüllte Formularfelder weggelassen.",
+      "attachments": "{n} angehängte Datei weggelassen. | {n} angehängte Dateien weggelassen.",
+      "emptyPages": "{n} Seite hatte keinen lesbaren Text und fehlt in der bereinigten Datei. | {n} Seiten hatten keinen lesbaren Text und fehlen in der bereinigten Datei.",
+      "pdf": "Bilder und Zeichnungen, falls vorhanden, weggelassen."
     }
   }
 }
