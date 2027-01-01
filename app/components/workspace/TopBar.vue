@@ -32,7 +32,8 @@ function onLogo(event: MouseEvent) {
       </a>
       <div class="ml-auto flex items-center gap-1.5 lg:gap-2">
         <LanguageToggle />
-        <ThemeToggle />
+        <!-- On a phone the flow is paused and the bar only needs to fit, German labels included. -->
+        <ThemeToggle class="max-sm:hidden" />
         <OutboundIndicator compact />
         <button
           type="button"
