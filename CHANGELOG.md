@@ -2,6 +2,21 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 1.8.0: Excel and Word export (2027-01-01)
+
+Every cleaned file comes back in the format you opened.
+
+### Added
+
+- **Excel export**: a cleaned Excel file downloads as Excel, one sheet with the cleaned table. Cells that look like formulas are stored as text. CSV stays available.
+- **Word export**: a cleaned Word document downloads as Word, with its headings, paragraphs and pages. A PDF can be saved as Word too.
+
+Both files are written new in the browser from the cleaned text, so the original's properties, comments, formulas, formatting and other sheets are not in them.
+
+### Changed
+
+- The download page has one main button for the cleaned file and a short row, "Also as", for the other formats.
+
 ## 1.7.0: PDF in, PDF out (2027-01-01)
 
 A cleaned PDF can be saved as a PDF, and the first screen shows every kind of file Painfold opens.

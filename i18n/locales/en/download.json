@@ -14,10 +14,19 @@
       "body": "Next: find what your customers want to get done, what hurts, and what they wish for. Nothing is sent before you have seen it.",
       "link": "Continue to analyze"
     },
-    "markdown": "Download as Markdown",
-    "text": "Download as text",
-    "pdf": "Download as PDF",
-    "pdfNote": "The PDF is a new file made from the cleaned text. It keeps the paragraphs and pages, not the original layout.",
+    "also": "Also as",
+    "as": "Download as {format}",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel",
+      "pdf": "PDF",
+      "docx": "Word",
+      "txt": "Text",
+      "md": "Markdown"
+    },
+    "sheet": "Cleaned",
+    "documentNote": "The PDF and Word files are made new from the cleaned text. They keep the paragraphs and pages, not the original layout.",
+    "tableNote": "The Excel file is made new: one sheet with the cleaned table, without the original’s other sheets, formulas and formatting.",
     "speakers": "{n} speaker label replaced with a placeholder. | {n} speaker labels replaced with placeholders.",
     "pageMark": "[Page {n}]",
     "metadata": {

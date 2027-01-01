@@ -1,5 +1,6 @@
 import type { Download, Page, Request } from '@playwright/test'
-import { utils, write } from 'xlsx'
+import { readFileSync } from 'node:fs'
+import { read, utils, write } from 'xlsx'
 import { expect, openSample, test } from './fixtures'
 
 // One file, every kind of decision: a dropped personal column, a checked
@@ -60,7 +61,9 @@ async function cleanFile(page: Page, file: { name: string, mimeType: string, buf
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your cleaned file is ready.')
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /^Download tickets_cleaned/ }).click()])
   const [reportDownload] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download cleaning report (.txt)' }).click()])
-  return { requests, download, csv: await text(download), reportDownload, report: await text(reportDownload) }
+  // An Excel file comes back as Excel; its CSV holds the same cells and is checked the same way.
+  const csvDownload = file.name.endsWith('.xlsx') ? (await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download as CSV' }).click()]))[0] : download
+  return { requests, download, csvDownload, csv: await text(csvDownload), reportDownload, report: await text(reportDownload) }
 }
 
 for (const [format, file] of [
@@ -82,8 +85,8 @@ for (const [format, file] of [
     })
 
     test('the downloaded file is cleaned as decided', async ({ page }) => {
-      const { download, csv } = await cleanFile(page, file())
-      expect(download.suggestedFilename()).toBe('tickets_cleaned.csv')
+      const { csvDownload, csv } = await cleanFile(page, file())
+      expect(csvDownload.suggestedFilename()).toBe('tickets_cleaned.csv')
       expect(csv.startsWith('﻿')).toBe(true)
       const lines = csv.slice(1).split('\r\n')
       expect(lines[0]).toBe('id,message,note')
@@ -96,6 +99,23 @@ for (const [format, file] of [
     })
   })
 }
+
+test('an Excel file downloads as an Excel file: one sheet of cleaned cells, formulas as text', async ({ page }) => {
+  const { download } = await cleanFile(page, { name: 'tickets.xlsx', mimeType: 'application/octet-stream', buffer: xlsxBytes() })
+  expect(download.suggestedFilename()).toBe('tickets_cleaned.xlsx')
+  await expect(page.getByText('The Excel file is made new: one sheet with the cleaned table')).toBeVisible()
+  const book = read(readFileSync((await download.path())!), { cellFormula: true })
+  expect(book.SheetNames).toEqual(['Cleaned'])
+  const sheet = book.Sheets.Cleaned!
+  expect(utils.sheet_to_json(sheet, { header: 1 })).toEqual([
+    ['id', 'message', 'note'],
+    [1, 'Bitte an [EMAIL_1] schreiben. [NAME_1]', '=1+1'],
+    [2, 'Login von 192.0.2.7, [NAME_1] ist informiert', '-2+3'],
+    [3, 'Siehe [LINK_1] bitte', '@SUM(A1)'],
+  ])
+  expect(sheet.C2).toMatchObject({ t: 's', v: '=1+1' })
+  expect(sheet.C2.f).toBeUndefined()
+})
 
 test('the cleaning report lists the files, date, version, removals and limits', async ({ page }) => {
   const { reportDownload, report } = await cleanFile(page, { name: 'tickets.csv', mimeType: 'text/csv', buffer: Buffer.from(csvText) })
