@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { FORMATS, SUPPORTED_EXTENSIONS, type FormatKind } from '~~/core/import/formats'
 import { countsByColumn, itemsForColumns, textItems, type ColumnCounts } from '~~/core/items/table'
 import { detectableItems, speakerDetections } from '~~/core/items/transcript'
 
@@ -7,7 +8,7 @@ definePageMeta({ step: 1, workspace: true })
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const { number } = useFormat()
+const { number, list } = useFormat()
 const session = useSession()
 const { table, transcript, document, open, unitCount, unitKind, isSample, roles, review, columnsChanged } = session
 const mayDiscard = useDiscardGuard()
@@ -22,6 +23,24 @@ const detectionFailed = ref(false)
 const detecting = ref(false)
 const input = useTemplateRef<HTMLInputElement>('input')
 const summary = useTemplateRef<HTMLElement>('summary')
+
+// What the file picker offers and the start screen lists: the formats Painfold reads, from the one list of them.
+const MIME_TYPES = [
+  'text/csv',
+  'text/tab-separated-values',
+  'text/plain',
+  'text/vtt',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/pdf',
+]
+const ACCEPT = [...SUPPORTED_EXTENSIONS.map(extension => `.${extension}`), ...MIME_TYPES].join(',')
+const PROGRAM: Partial<Record<string, string>> = { xlsx: 'Excel', docx: 'Word' }
+const KINDS: FormatKind[] = ['table', 'document', 'transcript']
+const formatGroups = KINDS.map(kind => ({
+  kind,
+  names: FORMATS.filter(format => format.kind === kind && format.status === 'supported').flatMap(format => format.extensions).map(extension => PROGRAM[extension] ?? extension.toUpperCase()),
+}))
 
 const columnCounts = shallowRef<readonly ColumnCounts[]>()
 const cleanedSummary = computed(() => {
@@ -140,7 +159,7 @@ async function findPersonalData() {
     <input
       ref="input"
       type="file"
-      accept=".csv,.tsv,.txt,.xlsx,.vtt,.srt,.docx,.pdf,text/csv,text/tab-separated-values,text/plain,text/vtt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf"
+      :accept="ACCEPT"
       class="hidden"
       data-testid="file-input"
       @change="onInputChange"
@@ -159,22 +178,54 @@ async function findPersonalData() {
             {{ $t('start.subline') }}
           </p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              class="press focus-ring h-10 rounded-md bg-fg px-4 font-medium text-canvas hover:opacity-90"
-              @click="onChoose"
+          <section
+            class="mt-8 rounded-lg border border-line-strong bg-surface p-5"
+            aria-labelledby="open-heading"
+          >
+            <h2
+              id="open-heading"
+              class="text-md font-semibold"
             >
-              {{ $t('start.choose') }}
-            </button>
-            <button
-              type="button"
-              class="press focus-ring h-10 rounded-md border border-line-strong px-4 font-medium hover:border-fg"
-              @click="onExample"
+              {{ $t('start.open.heading') }}
+            </h2>
+            <p class="mt-1 text-sm text-fg-muted max-md:hidden">
+              {{ $t('start.open.drop') }}
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                class="press focus-ring h-10 rounded-md bg-fg px-4 font-medium text-canvas hover:opacity-90"
+                aria-describedby="open-formats"
+                @click="onChoose"
+              >
+                {{ $t('start.choose') }}
+              </button>
+              <button
+                type="button"
+                class="press focus-ring h-10 rounded-md border border-line-strong px-4 font-medium hover:border-fg"
+                @click="onExample"
+              >
+                {{ $t('start.example.button') }}
+              </button>
+            </div>
+            <dl
+              id="open-formats"
+              class="mt-5 divide-y divide-line border-t border-line text-sm"
             >
-              {{ $t('start.example.button') }}
-            </button>
-          </div>
+              <div
+                v-for="group in formatGroups"
+                :key="group.kind"
+                class="grid gap-x-4 gap-y-0.5 py-2.5 last:pb-0 sm:grid-cols-[1fr_auto]"
+              >
+                <dt class="text-fg-muted">
+                  {{ $t(`start.open.kinds.${group.kind}`) }}
+                </dt>
+                <dd class="font-medium">
+                  {{ list(group.names) }}
+                </dd>
+              </div>
+            </dl>
+          </section>
 
           <p
             v-if="reading"

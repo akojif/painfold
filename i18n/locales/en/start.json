@@ -2,7 +2,16 @@
   "start": {
     "headline": "Find what hurts your customers. Without exposing who they are.",
     "subline": "Start by cleaning your feedback file: names, emails, phone numbers, IBANs and more are removed before anyone reads them.",
-    "choose": "Choose a CSV or Excel file",
+    "choose": "Choose a file",
+    "open": {
+      "heading": "Open your file",
+      "drop": "Drop it anywhere on this page, or choose it.",
+      "kinds": {
+        "table": "Tickets, surveys, reviews",
+        "document": "Documents",
+        "transcript": "Interview transcripts"
+      }
+    },
     "reading": "Reading {name}…",
     "journeyLabel": "What Painfold does",
     "journey": {

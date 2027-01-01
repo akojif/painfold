@@ -29,7 +29,7 @@
       "steps": {
         "clean": {
           "title": "Clean",
-          "body": "Open a CSV or Excel export. Painfold finds names, emails, phone numbers, IBANs and more in this browser and replaces each value with a placeholder. You review every finding before anything else happens."
+          "body": "Open a table, a document or a transcript. Painfold finds names, emails, phone numbers, IBANs and more in this browser and replaces each value with a placeholder. You review every finding before anything else happens."
         },
         "find": {
           "title": "Find",
@@ -132,7 +132,7 @@
       }
     },
     "closing": {
-      "body": "Start with a CSV or Excel export, or try the example.",
+      "body": "Start with your own file, or try the example.",
       "choose": "Open your file",
       "example": "Start with the example"
     }

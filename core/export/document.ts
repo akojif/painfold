@@ -1,4 +1,4 @@
-// The cleaned document as a file (#88): plain text or Markdown, the paragraphs
+// The cleaned document as a file (#88): plain text or Markdown (a PDF is in pdf.ts), the paragraphs
 // in order, the headings as headings in Markdown. The metadata the document
 // carried is not here, by design; the cleaning report lists what it was.
 import type { Paragraph } from '../import/docx.ts'
@@ -25,6 +25,6 @@ export function toDocumentMarkdown(paragraphs: readonly Paragraph[]): string {
 }
 
 /** The cleaned document's file name: the original name with "_cleaned" and the chosen extension. */
-export function cleanedDocumentName(fileName: string, extension: 'txt' | 'md'): string {
+export function cleanedDocumentName(fileName: string, extension: 'txt' | 'md' | 'pdf'): string {
   return `${fileName.replace(/\.[a-z0-9]+$/i, '')}_cleaned.${extension}`
 }
