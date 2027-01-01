@@ -321,12 +321,12 @@ const openGaps = reactive({ pii: false, analysis: false })
                 <div
                   v-for="entry in formats"
                   :key="entry.key"
-                  class="glass-line rounded-[12px] border p-3.5"
+                  class="glass-line min-w-0 rounded-[12px] border p-3.5 last:odd:col-span-2"
                 >
                   <dd class="text-[28px] font-semibold tracking-[-0.03em] tabular-nums">
                     {{ percent(entry.share) }}
                   </dd>
-                  <dt class="mt-0.5 text-[13px] text-fg-muted">
+                  <dt class="mt-0.5 text-[13px] break-words hyphens-auto text-fg-muted">
                     {{ $t(`accuracy.formats.${entry.key}`, entry.params) }}
                   </dt>
                 </div>
