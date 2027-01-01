@@ -9,6 +9,8 @@ import { expect, openSample, test } from './fixtures'
 
 const TOTAL = MODEL_BYTES + ortBytes()
 const SIZE = `${Math.round(TOTAL / 1_000_000)} MB`
+// The size as the progress lines write it, with the space or no-break space the page uses.
+const SIZE_PATTERN = SIZE.replace(' ', '\\s')
 const MODEL_FILE = '**/onnx/model_int8.onnx'
 
 test.describe.configure({ timeout: 60_000 })
@@ -91,6 +93,46 @@ test('a later visit finds the stored model without downloading it, and Remove de
   expect(await cachedFiles(page)).toEqual([])
 })
 
+test('after an update, a returning visitor downloads only what changed, and the old runtime goes', async ({ page }) => {
+  await gotoSample(page)
+  await downloadButton(page).click()
+  await expect(storedLine(page)).toBeVisible({ timeout: 30_000 })
+
+  // Turn the cache into the one an earlier Painfold left: another runtime
+  // version, and the tokenizer's settings under their plain address.
+  await page.evaluate(async (name) => {
+    const cache = await caches.open(name)
+    for (const request of await cache.keys()) {
+      const url = new URL(request.url)
+      const old = url.pathname.startsWith('/ort/') ? url.href.replace(/\/ort\/[^/]+\//, '/ort/0.9.0/') : url.search ? url.href.replace(url.search, '') : undefined
+      if (!old) continue
+      await cache.put(old, (await cache.match(request))!)
+      await cache.delete(request)
+    }
+  }, MODEL_CACHE)
+  expect((await cachedFiles(page)).filter(path => path.startsWith('/ort/'))).toEqual(['/ort/0.9.0/ort-wasm-simd-threaded.wasm'])
+
+  await page.reload()
+  const requests = modelRequests(page)
+  await openSample(page)
+  await downloadButton(page).click()
+  await expect(storedLine(page)).toBeVisible({ timeout: 30_000 })
+  expect(requests.some(url => url.endsWith('.wasm'))).toBe(true)
+  expect(requests.filter(url => url.endsWith('.onnx'))).toEqual([])
+  const runtimes = (await cachedFiles(page)).filter(path => path.startsWith('/ort/'))
+  expect(runtimes).toHaveLength(1)
+  expect(runtimes[0]).not.toContain('0.9.0')
+})
+
+test('the Self-host and Privacy pages state the size of the download', async ({ page }) => {
+  await page.goto('/self-host/')
+  await expect(page.getByText(`name model bundled · ${SIZE}`)).toBeVisible()
+  await page.goto('/imprint/')
+  await expect(page.getByText(`Name model (${SIZE})`)).toBeVisible()
+  await page.goto('/de/imprint/')
+  await expect(page.getByText(`Namensmodell (${SIZE})`)).toBeVisible()
+})
+
 test('Cancel stops the download and deletes what had arrived; the keyboard focus follows', async ({ page }) => {
   // The model file never arrives, so the download is still running when it is cancelled.
   await page.route(MODEL_FILE, () => {})
@@ -115,7 +157,7 @@ test('a failed download says where it stopped, the rules still work, and Try aga
   await page.route(MODEL_FILE, route => route.abort('connectionreset'))
   await gotoSample(page)
   await downloadButton(page).click()
-  await expect(page.getByText(/^The download stopped at \d+ of 152\sMB\. Check the connection and try again\./)).toBeVisible()
+  await expect(page.getByText(new RegExp(`^The download stopped at \\d+ of ${SIZE_PATTERN}\\. Check the connection and try again\\.`))).toBeVisible()
   await expect(page.getByText('Everything else is checked without it.')).toBeVisible()
 
   await page.unroute(MODEL_FILE)
@@ -139,7 +181,7 @@ test('the review offers the download to people who skipped it, and the line goes
   await gotoSample(page)
   await page.getByRole('button', { name: 'Find personal data in 200 rows' }).click()
   await page.getByRole('button', { name: `Download the name model (${SIZE})` }).click()
-  const progress = page.getByText(/^Downloading the name model: \d+ of 152\sMB$/)
+  const progress = page.getByText(new RegExp(`^Downloading the name model: \\d+ of ${SIZE_PATTERN}$`))
   await expect(progress).toBeVisible()
   await expect(page.getByText('Names aren\'t checked.')).toBeHidden()
   await expect(progress).toBeHidden({ timeout: 30_000 })

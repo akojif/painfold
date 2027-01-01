@@ -8,7 +8,7 @@ import { expect, openSample, test } from './fixtures'
 // turns the flow on without a reload; narrowing it mid-flow keeps the file.
 
 const sheet = (page: Page) => page.getByRole('dialog', { name: 'Painfold likes a bigger screen' })
-const choose = (page: Page) => page.getByRole('button', { name: 'Choose a CSV or Excel file' })
+const choose = (page: Page) => page.getByRole('button', { name: 'Choose a file', exact: true })
 const sample = (page: Page) => page.getByRole('button', { name: 'Try an example' })
 const heading = (page: Page) => page.getByRole('heading', { level: 1 })
 const sideways = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
