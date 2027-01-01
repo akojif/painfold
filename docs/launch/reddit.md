@@ -10,7 +10,7 @@ Text:
 
 The exports we get from the help desk and the survey tool are full of names and emails, so they never reach an AI, and reading them by hand finds the loudest complaints rather than the frequent ones. I built Painfold to fix the first half of that problem and then do the second.
 
-It opens a CSV or Excel file in your browser, finds the personal data (names, emails, phone numbers, IBANs, addresses, in German and English), replaces each value with a placeholder, and lets you review every finding. Nothing is uploaded; there is no server. Then, with your own AI key or a local model, it tags each text with the customer's jobs, pains and gains, counts them in code, and shows where each theme comes from (channel, plan, country) and how it changes over time. Quotes are verified word for word before they appear. Export as CSV for Jira or Notion, or as Markdown.
+It opens a CSV or Excel file, an interview transcript, a Word document or a PDF in your browser, finds the personal data (names, emails, phone numbers, IBANs, addresses, in German and English), replaces each value with a placeholder, and lets you review every finding. The cleaned file comes back in the format you opened. Nothing is uploaded; there is no server. Then, with your own AI key or a local model, it tags each text with the customer's jobs, pains and gains, counts them in code, and shows where each theme comes from (channel, plan, country) and how it changes over time. Quotes are verified word for word before they appear. The report exports as CSV for Jira or Notion, or as Markdown.
 
 It fills the customer side of the value proposition canvas; the value map stays with the team. Accuracy is measured and published with the known gaps (painfold.com/accuracy). Open source, MIT, free; the analysis costs what your provider charges.
 
@@ -38,12 +38,13 @@ Title: Painfold: remove personal data from customer feedback files in the browse
 
 Text:
 
-I built a static web app that finds and removes personal data in CSV and Excel exports of customer feedback: names and places through a multilingual NER model running in the browser (transformers.js, served from the site, pinned by hash), and emails, phone numbers, IBANs (mod-97), card numbers (Luhn), Austrian social security numbers (checksum), VAT IDs, URLs, IPs, addresses and dates of birth through validated rules. German and English.
+I built a static web app that finds and removes personal data in customer feedback (CSV, Excel, Word, PDF and transcripts): names and places through a multilingual NER model running in the browser (transformers.js, served from the site, pinned by hash), and emails, phone numbers, IBANs (mod-97), card numbers (Luhn), Austrian social security numbers (checksum), VAT IDs, URLs, IPs, addresses and dates of birth through validated rules. German and English.
 
 The privacy design, with the test behind each claim:
 
 - There is no server that receives the file. The content security policy's connect-src names only the site and the preset AI endpoints.
 - An end-to-end test cleans a file from import to download and fails on any request that is not a GET for the site's own files. Every end-to-end test fails if the page contacts any other origin.
+- Excel, Word and PDF files are written new from the cleaned text, never edited, so properties, comments, tracked changes and hidden sheets of the original are not in them. The cleaning report lists what a document carried, by kind.
 - The analysis is optional. Only the cleaned text you reviewed is sent, straight from the browser to the provider you chose with your own key, after a consent step that shows the exact payload. Ollama keeps it on your machine.
 - No analytics, no cookies, no third-party scripts, self-hosted fonts, no NEL or Report-To headers.
 

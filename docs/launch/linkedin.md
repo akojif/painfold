@@ -4,9 +4,9 @@ Written for product managers, support leads and customer success people, not dev
 
 ## English
 
-I built a small tool for a problem I kept meeting: the feedback that would tell a team what to build next sits in exports full of names, emails and phone numbers, and pasting that into an AI is not allowed.
+I built a small tool for a problem I kept meeting: the feedback that would tell a team what to build next sits in exports, interview notes and documents full of names, emails and phone numbers, and pasting that into an AI is not allowed.
 
-Painfold cleans the file first, in your browser. It finds the personal data (names, emails, phone numbers, IBANs, addresses, and more, in German and English), replaces each value with a placeholder, and lets you review every finding before you download the cleaned file. Nothing is uploaded: there is no server, and a test proves it on every change to the code.
+Painfold cleans the file first, in your browser. It finds the personal data (names, emails, phone numbers, IBANs, addresses, and more, in German and English), replaces each value with a placeholder, and lets you review every finding before you download the cleaned file. Excel, Word and PDF files come back in the same format. Nothing is uploaded: there is no server, and a test proves it on every change to the code.
 
 Then, if you want, it reads the cleaned feedback with your own AI key or a local model and sorts it into what your customers are trying to get done, what frustrates them, and what they wish for: the customer side of the value proposition canvas. Every number is counted in code, every quote is verified word for word, and the report shows which channel, plan or country a theme comes from and how it changes over time.
 
@@ -18,9 +18,9 @@ I would like to hear what your feedback files contain that it does not catch yet
 
 ## Deutsch
 
-Ich habe ein kleines Werkzeug für ein Problem gebaut, das mir immer wieder begegnet ist: Das Feedback, das einem Team sagen würde, was es als Nächstes bauen soll, liegt in Exporten voller Namen, E-Mail-Adressen und Telefonnummern, und das darf man nicht in eine KI einfügen.
+Ich habe ein kleines Werkzeug für ein Problem gebaut, das mir immer wieder begegnet ist: Das Feedback, das einem Team sagen würde, was es als Nächstes bauen soll, liegt in Exporten, Interviewnotizen und Dokumenten voller Namen, E-Mail-Adressen und Telefonnummern, und das darf man nicht in eine KI einfügen.
 
-Painfold bereinigt die Datei zuerst, im Browser. Es findet die personenbezogenen Daten (Namen, E-Mail-Adressen, Telefonnummern, IBANs, Adressen, österreichische Sozialversicherungsnummern und mehr, auf Deutsch und Englisch), ersetzt jeden Wert durch einen Platzhalter und lässt Sie jeden Fund prüfen, bevor Sie die bereinigte Datei herunterladen. Nichts wird hochgeladen: Es gibt keinen Server, und ein Test belegt das bei jeder Änderung am Code.
+Painfold bereinigt die Datei zuerst, im Browser. Es findet die personenbezogenen Daten (Namen, E-Mail-Adressen, Telefonnummern, IBANs, Adressen, österreichische Sozialversicherungsnummern und mehr, auf Deutsch und Englisch), ersetzt jeden Wert durch einen Platzhalter und lässt Sie jeden Fund prüfen, bevor Sie die bereinigte Datei herunterladen. Excel-, Word- und PDF-Dateien kommen im selben Format zurück. Nichts wird hochgeladen: Es gibt keinen Server, und ein Test belegt das bei jeder Änderung am Code.
 
 Danach kann es, wenn Sie wollen, das bereinigte Feedback mit Ihrem eigenen KI-Schlüssel oder einem lokalen Modell lesen und sortieren: Was will die Kundschaft erledigen, was stört sie, was wünscht sie sich. Jede Zahl wird im Code gezählt, jedes Zitat wörtlich geprüft, und der Bericht zeigt, aus welchem Kanal, Tarif oder Land ein Thema kommt und wie es sich über die Zeit verändert.
 

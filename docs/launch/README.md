@@ -15,8 +15,8 @@ Drafts for announcing Painfold. They are written by the build pipeline and publi
 
 ## Before each post
 
-1. Open painfold.com in a private window, in English and German. Walk through the sample once (Try an example, Open the sample, Find personal data, a removal, Download) and open the demo analysis. If anything is off, fix it first and post later.
-2. Copy the numbers from the Accuracy page on the day of posting: the drafts carry the numbers of 2026-11-30 and say so. Never quote a number from memory.
+1. Open painfold.com/app in a private window, in English and German. Walk through the sample once (Try an example, Open the sample, Find personal data, a removal, Download) and open the demo analysis. Then clean one Excel, one Word and one PDF file with invented data and open the results in Office. If anything is off, fix it first and post later.
+2. Copy the numbers from the Accuracy page on the day of posting: the drafts carry the numbers of 2026-11-30 and say so. Never quote a number from memory. Show HN and the FAQ also say when the next test set is labelled: update that sentence once it is done.
 3. Read the community's rules again (Show HN rules, the subreddit's rules, Product Hunt's maker guidelines). Some forbid asking for votes; none of these drafts does.
 4. Post in the order below, a few days apart, so each gets a reply budget: Show HN first (the technical readers find the real problems), then LinkedIn and Reddit, then Product Hunt; the short posts go out with each of them.
 5. Answer every substantive comment within the day. Answers that correct a claim on the site go into the site the same day.
