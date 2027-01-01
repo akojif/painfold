@@ -45,7 +45,7 @@
         "language": { "what": "Sprache", "where": "localStorage · painfold-language", "when": "Wenn Sie die Sprache wechseln" },
         "key": { "what": "API-Schlüssel (Anthropic, OpenAI, xAI oder Mistral)", "where": "localStorage · painfold.anthropic-key, painfold.openai-key, painfold.xai-key, painfold.mistral-key", "when": "Nur wenn Sie „Auf diesem Gerät merken“ anhaken" },
         "patterns": { "what": "Eigene Muster", "where": "localStorage · painfold.patterns", "when": "Nur wenn Sie „Auf diesem Gerät merken“ anhaken" },
-        "model": { "what": "Namensmodell (152 MB)", "where": "Cache Storage · painfold-name-model", "when": "Nur wenn Sie es herunterladen; in Painfold entfernbar" },
+        "model": { "what": "Namensmodell ({size} MB)", "where": "Cache Storage · painfold-name-model", "when": "Nur wenn Sie es herunterladen; in Painfold entfernbar" },
         "scroll": { "what": "Scrollposition", "where": "sessionStorage · vue-router:scroll", "when": "Weg, sobald Sie den Tab schließen" }
       },
       "never": "Nie gespeichert: Ihre Datei, deren Werte oder Ihre Ergebnisse."
