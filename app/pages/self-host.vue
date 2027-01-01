@@ -6,6 +6,10 @@
 definePageMeta({ public: true })
 const { t } = useI18n()
 const localePath = useLocalePath()
+// The name model's download size comes from the served files (nuxt.config.ts), so a new runtime cannot make it wrong.
+const { number } = useFormat()
+const { downloadBytes } = useRuntimeConfig().public
+const modelSize = computed(() => number(Math.round(downloadBytes / 1_000_000)))
 useHead({ title: () => `${t('selfhost.title')}, ${t('app.name')}` })
 const prompt = '$'
 
@@ -212,7 +216,7 @@ const CARDS = ['local', 'hosted', 'none'] as const
                 class="wrap-anywhere"
                 :class="[TONE[entry.tone], entry.indent ? 'pl-4' : '']"
               >
-                {{ $t(`selfhost.quick.steps.${current.key}.${entry.key}`) }}
+                {{ $t(`selfhost.quick.steps.${current.key}.${entry.key}`, { size: modelSize }) }}
               </div>
             </div>
           </div>
