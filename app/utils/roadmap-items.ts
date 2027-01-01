@@ -46,6 +46,7 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   { id: 'website', status: 'released', horizon: 'released', version: 'v1.5.0', released: '2026-12-19', link: release('v1.5.0') },
   { id: 'pdf', status: 'released', horizon: 'released', version: 'v1.6.0', released: '2027-01-01', link: release('v1.6.0') },
   { id: 'pdfExport', status: 'released', horizon: 'released', version: 'v1.7.0', released: '2027-01-01', link: release('v1.7.0') },
+  { id: 'officeExport', status: 'released', horizon: 'released', version: 'v1.8.0', released: '2027-01-01', link: release('v1.8.0') },
   { id: 'namesMore', status: 'planned', horizon: 'later', link: issue(82) },
   { id: 'engine', status: 'idea', horizon: 'idea', link: issue(69) },
   { id: 'mcp', status: 'idea', horizon: 'idea', link: issue(157) },
