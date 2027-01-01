@@ -84,7 +84,7 @@ Scope:
 
 Scope:
 - Interview transcripts as TXT, VTT and SRT. Speaker labels and timestamps are kept apart from the text, speakers are replaced consistently (`[NAME_1]`), and the cleaned transcript downloads as TXT or Markdown (#87).
-- Then DOCX and PDF documents. Their metadata (author, comments, tracked changes, headers and footers, image metadata) is removed, and the cleaned text downloads as TXT or Markdown (#88).
+- Then DOCX and PDF documents. Their metadata (author, comments, tracked changes, headers and footers, image metadata) is removed, and the cleaned text downloads as PDF, TXT or Markdown (#88).
 - The review shows where each piece of text comes from: speaker and time, or page and paragraph.
 
 Done when:
