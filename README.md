@@ -9,7 +9,7 @@ Painfold turns support tickets, surveys, reviews and interviews into a customer 
 ## Try it
 
 - **See the demo report:** [painfold.com/demo](https://painfold.com/demo/) opens a finished analysis of 1,000 tickets (invented, German and English). No key, nothing sent.
-- **Clean your own file:** [painfold.com/app](https://painfold.com/app/). Open a CSV, Excel, transcript (TXT, VTT, SRT), Word or PDF file, review every finding, and download the cleaned file with its cleaning report. No key needed.
+- **Clean your own file:** [painfold.com/app](https://painfold.com/app/). Open a CSV, Excel, transcript (TXT, VTT, SRT), Word or PDF file, review every finding, and download the cleaned file, in the same format, with its cleaning report. No key needed.
 - **Analyze:** on the Analyze step, use your own API key (Anthropic, OpenAI, xAI or Mistral) or a local model with Ollama; the step shows how to set each one up.
 
 What happens in each step: [docs/how-it-works.md](docs/how-it-works.md).

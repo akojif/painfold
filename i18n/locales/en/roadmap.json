@@ -52,7 +52,7 @@
         "points": [
           "Transcripts (TXT, VTT, SRT) first, then DOCX and PDF",
           "Speakers replaced consistently, document metadata removed",
-          "Cleaned text as TXT or Markdown"
+          "Cleaned text as text or Markdown, documents also as Word or PDF"
         ]
       },
       "launch": {
