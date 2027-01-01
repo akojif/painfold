@@ -5,15 +5,15 @@
 // remote models are off.
 //
 // Everything downloaded is kept in one Cache Storage cache (MODEL_CACHE): the
-// model files, stored there by transformers.js, and the runtime's WebAssembly
-// file, stored here and handed to ONNX Runtime as bytes, so it is downloaded
-// once and works offline. A later visit opens both without downloading, and
+// large model files, stored here; the small ones, stored by transformers.js; and the
+// runtime's WebAssembly file, stored here and handed to ONNX Runtime as bytes,
+// so each is downloaded once and works offline. A later visit opens both without downloading, and
 // removing the model deletes exactly that cache. Only the runtime's 24 kB
 // loader script is imported by its address and kept in the HTTP cache.
 import { removeOldRuntimes } from '../../core/detect/model-storage'
 import type { ModelToken } from '../../core/detect/names'
 import type { NameModel } from '../../core/detect/worker-protocol'
-import { MODEL_CACHE, NAME_MODEL, ORT_WASM } from '../../deploy/model'
+import { MODEL_CACHE, MODEL_PATH, NAME_MODEL, ORT_WASM } from '../../deploy/model'
 
 type TokenClassifier = ((text: string, options: { ignore_labels: string[] }) => Promise<unknown>) & { tokenizer: { encode: (text: string) => number[], model_max_length: number } }
 type ProgressInfo = { status: string, file?: string, loaded?: number }
@@ -23,6 +23,9 @@ const SURE_TO_FIT = 250
 
 // Threads need cross-origin isolation (deploy/headers.ts); without it, one thread.
 const THREADS = 4
+
+// The model and its vocabulary; the other files are under a kilobyte.
+const LARGE_FILES = Object.entries(NAME_MODEL.files).filter(([, { bytes }]) => bytes > 1_000_000).map(([file]) => file)
 
 let classifier: Promise<TokenClassifier> | undefined
 // The loaded classifier, for the synchronous length check.
@@ -61,6 +64,33 @@ async function runtimeBinary(url: string, onProgress: (loaded: number) => void):
   return bytes.buffer
 }
 
+/**
+ * Downloads a large model file into the model's cache, where transformers.js
+ * then finds it. Left to the library, it is requested twice: once only to read
+ * its size, which for the model costs up to another half of it. Where the cache has no
+ * room or cannot be opened, the library downloads the file for this visit.
+ */
+async function storeModelFile(url: string, onProgress: (loaded: number) => void): Promise<void> {
+  const cache = await caches.open(MODEL_CACHE).catch(() => undefined)
+  if (!cache || await cache.match(url)) return
+  const response = await fetch(url)
+  if (!response.ok || !response.body) throw new Error(`Loading ${url} failed: ${response.status}`)
+  let loaded = 0
+  const counted = response.body.pipeThrough(new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
+    transform(chunk, controller) {
+      loaded += chunk.byteLength
+      onProgress(loaded)
+      controller.enqueue(chunk)
+    },
+  }))
+  try {
+    await cache.put(url, new Response(counted, { headers: response.headers }))
+  }
+  catch (error) {
+    if ((error as Error).name !== 'QuotaExceededError') throw error
+  }
+}
+
 export function nameModel(ortPath: string): NameModel {
   return {
     async load(onProgress) {
@@ -68,11 +98,14 @@ export function nameModel(ortPath: string): NameModel {
         // One count for everything downloaded: the runtime first, then the model files.
         const loaded = new Map<string, number>()
         const update = (file: string, bytes: number) => {
-          loaded.set(file, bytes)
+          // The library reports a stored file again while it reads it; the count never goes back.
+          loaded.set(file, Math.max(bytes, loaded.get(file) ?? 0))
           onProgress([...loaded.values()].reduce((sum, value) => sum + value, 0))
         }
 
         const wasmBinary = await runtimeBinary(new URL(`${ortPath}${ORT_WASM}`, location.href).href, bytes => update(ORT_WASM, bytes))
+
+        for (const file of LARGE_FILES) await storeModelFile(new URL(`${MODEL_PATH}${file}`, location.href).href, bytes => update(file, bytes))
 
         const { env, pipeline } = await import('@huggingface/transformers')
         env.allowRemoteModels = false

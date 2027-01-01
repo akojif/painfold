@@ -93,6 +93,28 @@ test('a later visit finds the stored model without downloading it, and Remove de
   expect(await cachedFiles(page)).toEqual([])
 })
 
+test('requests every large file once, so the download costs what the page says', async ({ page }) => {
+  const requests = modelRequests(page)
+  await gotoSample(page)
+  await downloadButton(page).click()
+  await expect(storedLine(page)).toBeVisible({ timeout: 30_000 })
+  // The files under a kilobyte and the loader script (asked for by every thread, answered by the HTTP cache) do not count.
+  for (const file of ['model_int8.onnx', '/tokenizer.json', '.wasm']) expect(requests.filter(url => url.endsWith(file)), file).toHaveLength(1)
+})
+
+test('without room in the browser, the model still works for this visit', async ({ page }) => {
+  // Workers cannot be reached by an init script, so the worker's own script gets the full cache.
+  await page.route(/\/_nuxt\/.*worker.*\.js$/, async (route) => {
+    const response = await route.fetch()
+    const full = 'Cache.prototype.put = async () => { throw new DOMException("Full", "QuotaExceededError") };'
+    await route.fulfill({ response, body: full + await response.text() })
+  })
+  await gotoSample(page)
+  await downloadButton(page).click()
+  await expect(page.getByText('This browser had no room to keep the name model. It works for this visit and downloads again next time.')).toBeVisible({ timeout: 40_000 })
+  expect(await cachedFiles(page)).toEqual([])
+})
+
 test('after an update, a returning visitor downloads only what changed, and the old runtime goes', async ({ page }) => {
   await gotoSample(page)
   await downloadButton(page).click()
