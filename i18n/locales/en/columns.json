@@ -66,7 +66,11 @@
       "comments": "{n} comment. | {n} comments.",
       "changes": "{n} tracked change ({insertions} insertion, {deletions} deletion). | {n} tracked changes ({insertions} insertions, {deletions} deletions).",
       "headersFooters": "{n} header or footer with text. | {n} headers and footers with text.",
-      "images": "{n} image. | {n} images."
+      "images": "{n} image. | {n} images.",
+      "formFields": "{n} filled-in form field, not read. | {n} filled-in form fields, not read.",
+      "attachments": "{n} attached file. | {n} attached files.",
+      "emptyPages": "{n} page without readable text, probably a scan. | {n} pages without readable text, probably scans.",
+      "pdf": "Images and drawings, if there are any, are not read. Headers and footers are part of a PDF’s text, so they are checked with it."
     },
     "properties": {
       "creator": "author",
@@ -77,7 +81,10 @@
       "keywords": "keywords",
       "category": "category",
       "company": "company",
-      "manager": "manager"
+      "manager": "manager",
+      "software": "the program that made it",
+      "dates": "dates",
+      "custom": "its own properties"
     },
     "summary": "{paragraphs} to check."
   }

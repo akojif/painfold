@@ -34,6 +34,10 @@ const metadataLines = computed(() => {
   if (changes > 0) lines.push(t('download.metadata.changes', { n: number(changes), insertions: number(metadata.trackedChanges.insertions), deletions: number(metadata.trackedChanges.deletions) }, changes))
   if (metadata.headersFooters > 0) lines.push(t('download.metadata.headersFooters', { n: number(metadata.headersFooters) }, metadata.headersFooters))
   if (metadata.images > 0) lines.push(t('download.metadata.images', { n: number(metadata.images) }, metadata.images))
+  if (metadata.formFields) lines.push(t('download.metadata.formFields', { n: number(metadata.formFields) }, metadata.formFields))
+  if (metadata.attachments) lines.push(t('download.metadata.attachments', { n: number(metadata.attachments) }, metadata.attachments))
+  if (metadata.emptyPages) lines.push(t('download.metadata.emptyPages', { n: number(metadata.emptyPages) }, metadata.emptyPages))
+  if (document.value?.document.format === 'pdf') lines.push(t('download.metadata.pdf'))
   return lines
 })
 

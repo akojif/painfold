@@ -66,7 +66,11 @@
       "comments": "{n} Kommentar. | {n} Kommentare.",
       "changes": "{n} nachverfolgte Änderung ({insertions} Einfügung, {deletions} Löschung). | {n} nachverfolgte Änderungen ({insertions} Einfügungen, {deletions} Löschungen).",
       "headersFooters": "{n} Kopf- oder Fußzeile mit Text. | {n} Kopf- und Fußzeilen mit Text.",
-      "images": "{n} Bild. | {n} Bilder."
+      "images": "{n} Bild. | {n} Bilder.",
+      "formFields": "{n} ausgefülltes Formularfeld, nicht gelesen. | {n} ausgefüllte Formularfelder, nicht gelesen.",
+      "attachments": "{n} angehängte Datei. | {n} angehängte Dateien.",
+      "emptyPages": "{n} Seite ohne lesbaren Text, wahrscheinlich ein Scan. | {n} Seiten ohne lesbaren Text, wahrscheinlich Scans.",
+      "pdf": "Bilder und Zeichnungen, falls vorhanden, werden nicht gelesen. Kopf- und Fußzeilen gehören bei einer PDF zum Text und werden mit ihm geprüft."
     },
     "properties": {
       "creator": "Autor",
@@ -77,7 +81,10 @@
       "keywords": "Schlagwörter",
       "category": "Kategorie",
       "company": "Firma",
-      "manager": "Manager"
+      "manager": "Manager",
+      "software": "das Programm, mit dem es erstellt wurde",
+      "dates": "Datumsangaben",
+      "custom": "eigene Eigenschaften"
     },
     "summary": "{paragraphs} zu prüfen."
   }

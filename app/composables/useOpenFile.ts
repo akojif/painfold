@@ -43,13 +43,13 @@ export function useOpenFile() {
       planned()
       return false
     }
-    // A table, a transcript or a Word document: the drop sheet goes, so the question (if any) and the column step are in view.
+    // A table, a transcript, a Word document or a PDF: the drop sheet goes, so the question (if any) and the column step are in view.
     if (dropFeedback.value?.phase === 'checking') dropFeedback.value = undefined
     if (format?.status === 'supported' && !(await mayDiscard())) return false
 
     reading.value = file.name
     try {
-      const opened = await openFile(file, { sheetName: options.sheetName })
+      const opened = await openFile(file, { sheetName: options.sheetName, openPdf })
       if (opened.kind === 'planned') {
         planned()
         return false

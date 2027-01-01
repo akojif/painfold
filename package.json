@@ -40,6 +40,7 @@
     "@nuxtjs/i18n": "10.8.0",
     "nuxt": "4.7.1",
     "papaparse": "5.7.2",
+    "pdfjs-dist": "6.5.438",
     "vue": "3.5.47",
     "vue-router": "5.7.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"

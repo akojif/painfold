@@ -3,7 +3,7 @@
 // and what it carries besides its text, which is left out of the cleaned file
 // and listed in the cleaning report. Nothing to choose: every paragraph is
 // checked. The same card and sticky bar as the other import steps.
-import type { DocumentMetadata } from '~~/core/import'
+import type { ReadDocument } from '~~/core/import'
 
 defineProps<{ detecting: boolean, failed: boolean, backToReview: boolean, progress?: { done: number, total: number } }>()
 const emit = defineEmits<{ find: [], chooseAnother: [] }>()
@@ -14,13 +14,14 @@ const { document, unitCount } = session
 const pages = computed(() => Math.max(1, ...(document.value?.document.paragraphs.map(paragraph => paragraph.page) ?? [1])))
 const paragraphsText = computed(() => t('file.paragraphs', { n: number(unitCount.value) }, unitCount.value))
 /** The metadata kinds with something in them, as sentences: never the values. */
-const carried = computed(() => metadataLines(document.value?.document.metadata, t, number, list))
+const carried = computed(() => metadataLines(document.value?.document, t, number, list))
 const heading = useTemplateRef<HTMLElement>('heading')
 onMounted(() => heading.value?.focus())
 
 export type MetadataLine = string
-function metadataLines(metadata: DocumentMetadata | undefined, translate: typeof t, format: typeof number, join: typeof list): MetadataLine[] {
-  if (!metadata) return []
+function metadataLines(read: ReadDocument | undefined, translate: typeof t, format: typeof number, join: typeof list): MetadataLine[] {
+  if (!read) return []
+  const { metadata } = read
   const lines: string[] = []
   if (metadata.properties.length > 0) lines.push(translate('document.carried.properties', { names: join(metadata.properties.map(name => translate(`document.properties.${name}`))) }))
   if (metadata.comments > 0) lines.push(translate('document.carried.comments', { n: format(metadata.comments) }, metadata.comments))
@@ -28,6 +29,10 @@ function metadataLines(metadata: DocumentMetadata | undefined, translate: typeof
   if (changes > 0) lines.push(translate('document.carried.changes', { n: format(changes), insertions: format(metadata.trackedChanges.insertions), deletions: format(metadata.trackedChanges.deletions) }, changes))
   if (metadata.headersFooters > 0) lines.push(translate('document.carried.headersFooters', { n: format(metadata.headersFooters) }, metadata.headersFooters))
   if (metadata.images > 0) lines.push(translate('document.carried.images', { n: format(metadata.images) }, metadata.images))
+  if (metadata.formFields) lines.push(translate('document.carried.formFields', { n: format(metadata.formFields) }, metadata.formFields))
+  if (metadata.attachments) lines.push(translate('document.carried.attachments', { n: format(metadata.attachments) }, metadata.attachments))
+  if (metadata.emptyPages) lines.push(translate('document.carried.emptyPages', { n: format(metadata.emptyPages) }, metadata.emptyPages))
+  if (read.format === 'pdf') lines.push(translate('document.carried.pdf'))
   return lines
 }
 </script>

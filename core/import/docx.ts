@@ -14,8 +14,12 @@ export type DocumentMetadata = {
   trackedChanges: { insertions: number, deletions: number }
   headersFooters: number
   images: number
+  /** PDF only: filled-in form fields, attached files, and pages without any text (scans). */
+  formFields?: number
+  attachments?: number
+  emptyPages?: number
 }
-export type ReadDocument = { format: 'docx', paragraphs: Paragraph[], metadata: DocumentMetadata }
+export type ReadDocument = { format: 'docx' | 'pdf', paragraphs: Paragraph[], metadata: DocumentMetadata }
 
 const unescape = (text: string) => text.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, '\'').replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code))).replace(/&#x([0-9a-f]+);/gi, (_, code: string) => String.fromCodePoint(parseInt(code, 16))).replace(/&amp;/g, '&')
 

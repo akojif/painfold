@@ -5,7 +5,9 @@
     "no-rows": "This file only has a header row. Add rows of feedback, or choose another file.",
     "too-many-rows": "This file has more than 50,000 rows. Split it into smaller files and clean them one at a time.",
     "legacy-excel": "This is an old Excel file (.xls). Open it in Excel, save it as .xlsx or .csv, then choose it again.",
-    "unreadable": "This file could not be read. It may be damaged or password-protected. Try exporting it again."
+    "unreadable": "This file could not be read. It may be damaged or password-protected. Try exporting it again.",
+    "password": "This PDF is protected with a password. Save a copy without the password, then choose it again.",
+    "no-text": "This PDF has no readable text. It is probably a scan: run text recognition (OCR) on it first, then choose it again."
   },
   "error": {
     "notFound": {
