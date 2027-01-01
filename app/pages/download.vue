@@ -41,7 +41,7 @@ const metadataLines = computed(() => {
   return lines
 })
 
-const { fileName, documentFormat, download } = useCleanedFile()
+const { fileName, formats, download } = useCleanedFile()
 // A transcript's replaced speaker labels, by distinct label, for the summary and the report (#87).
 const speakersReplaced = computed(() => (revision.value, transcript.value && speakers.value === 'replace' && review.value ? new Set(review.value.findings.filter(finding => finding.item.startsWith('speaker:') && review.value!.decisionFor(finding.key) !== 'keep').map(finding => finding.value)).size : 0))
 // Largest first, in the summary and in the cleaning report.
@@ -185,25 +185,6 @@ function downloadReport() {
             </template>
           </i18n-t>
         </button>
-        <!-- A document also downloads as the other one of PDF and plain text. -->
-        <button
-          v-if="document"
-          type="button"
-          class="focus-ring press h-10 rounded-md border border-line px-4 hover:border-line-strong disabled:pointer-events-none disabled:opacity-50"
-          :disabled="checkingNames"
-          @click="download(documentFormat === 'pdf' ? 'txt' : 'pdf')"
-        >
-          {{ documentFormat === 'pdf' ? $t('download.text') : $t('download.pdf') }}
-        </button>
-        <button
-          v-if="transcript || document"
-          type="button"
-          class="focus-ring press h-10 rounded-md border border-line px-4 hover:border-line-strong disabled:pointer-events-none disabled:opacity-50"
-          :disabled="checkingNames"
-          @click="download('md')"
-        >
-          {{ $t('download.markdown') }}
-        </button>
         <button
           type="button"
           class="focus-ring press h-10 rounded-md border border-line px-4 hover:border-line-strong disabled:pointer-events-none disabled:opacity-50"
@@ -213,11 +194,28 @@ function downloadReport() {
           {{ $t('download.reportButton') }}
         </button>
       </div>
+      <div
+        v-if="formats.length > 1"
+        class="mt-4 flex flex-wrap items-center gap-2 text-sm"
+      >
+        <span class="mr-1 text-fg-muted">{{ $t('download.also') }}</span>
+        <button
+          v-for="format in formats.slice(1)"
+          :key="format"
+          type="button"
+          class="focus-ring press h-8 rounded-md border border-line px-3 hover:border-line-strong disabled:pointer-events-none disabled:opacity-50"
+          :aria-label="$t('download.as', { format: $t(`download.formats.${format}`) })"
+          :disabled="checkingNames"
+          @click="download(format)"
+        >
+          {{ $t(`download.formats.${format}`) }}
+        </button>
+      </div>
       <p
-        v-if="document"
+        v-if="document || table?.format === 'xlsx'"
         class="mt-3 text-sm text-fg-muted"
       >
-        {{ $t('download.pdfNote') }}
+        {{ document ? $t('download.documentNote') : $t('download.tableNote') }}
       </p>
 
       <section
