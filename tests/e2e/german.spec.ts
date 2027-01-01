@@ -98,7 +98,7 @@ test.describe('choosing the language at the root', () => {
     await page.evaluate(() => localStorage.setItem('painfold-language', 'en'))
     await page.goto('/de/roadmap/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Was fertig ist\./)
-    await expect(page.locator('#roadmap-stats')).toContainText('v1.5.1')
+    await expect(page.locator('#roadmap-stats')).toContainText('v1.6.0')
   })
 
   test('a saved German choice opens German at the root', async ({ page }) => {

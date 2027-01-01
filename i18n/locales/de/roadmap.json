@@ -158,7 +158,7 @@
       },
       "pdf": {
         "name": "PDF-Dokumente",
-        "summary": "PDF-Dokumente mit entfernten Metadaten bereinigen; braucht eine Bibliothek zum Auslesen des Texts."
+        "summary": "PDFs im Browser bereinigen: der Text nach Absatz und Seite, mit Eigenschaften, Kommentaren, Formularfeldern, angehängten Dateien und Bildern weggelassen und im Bereinigungsbericht aufgeführt."
       },
       "website": {
         "name": "Neue Website",

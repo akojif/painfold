@@ -9,7 +9,7 @@ Painfold turns support tickets, surveys, reviews and interviews into a customer 
 ## Try it
 
 - **See the demo report:** [painfold.com/demo](https://painfold.com/demo/) opens a finished analysis of 1,000 tickets (invented, German and English). No key, nothing sent.
-- **Clean your own file:** [painfold.com/app](https://painfold.com/app/). Open a CSV, Excel, transcript (TXT, VTT, SRT) or Word file, review every finding, and download the cleaned file with its cleaning report. No key needed.
+- **Clean your own file:** [painfold.com/app](https://painfold.com/app/). Open a CSV, Excel, transcript (TXT, VTT, SRT), Word or PDF file, review every finding, and download the cleaned file with its cleaning report. No key needed.
 - **Analyze:** on the Analyze step, use your own API key (Anthropic, OpenAI, xAI or Mistral) or a local model with Ollama; the step shows how to set each one up.
 
 What happens in each step: [docs/how-it-works.md](docs/how-it-works.md).
@@ -36,7 +36,7 @@ Step by step, with a local model: [painfold.com/self-host](https://painfold.com/
 
 ## Status
 
-Version 1.5 (released 2026-12-19, [changelog](CHANGELOG.md)): cleaning, names, analysis, the report with segments, trends, comparisons and exports, transcripts and Word documents, your own identifiers, a Docker image, and the website. Planned next: better name detection ([#82](https://github.com/akojif/painfold/issues/82)) and PDF documents ([#88](https://github.com/akojif/painfold/issues/88)). [Roadmap](https://painfold.com/roadmap/).
+Version 1.6 (released 2027-01-01, [changelog](CHANGELOG.md)): cleaning, names, analysis, the report with segments, trends, comparisons and exports, transcripts, Word and PDF documents, your own identifiers, a Docker image, and the website. Planned next: better name detection ([#82](https://github.com/akojif/painfold/issues/82)). [Roadmap](https://painfold.com/roadmap/).
 
 ## Links
 
