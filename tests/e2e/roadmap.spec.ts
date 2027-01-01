@@ -53,7 +53,7 @@ test('the German roadmap reads in German', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Jetzt', 'Als Nächstes', 'Später', 'Ideen', 'Veröffentlicht', 'Fehlt etwas, das Ihr Team braucht?'])
   await expect(page.getByRole('region', { name: /^Als Nächstes/ }).getByText('Noch nichts hier')).toBeVisible()
   await expect(page.getByRole('region', { name: /^Ideen/ }).getByRole('heading', { level: 3 })).toHaveText(['Painfold Engine', 'MCP-Server'])
-  await expect(page.getByRole('button', { name: 'Alle 15 Releases anzeigen' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Alle 16 Releases anzeigen' })).toBeVisible()
 })
 
 test('the download page leads on to Analyze, and going back keeps the cleaned file', async ({ page }) => {
