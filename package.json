@@ -1,6 +1,6 @@
 {
   "name": "painfold",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Find what hurts your customers, without exposing who they are.",
   "license": "MIT",
@@ -67,6 +67,7 @@
     "workerd": false
   },
   "overrides": {
-    "tar": "^8.1.9"
+    "tar": "^8.1.9",
+    "ws": "8.23.4"
   }
 }
