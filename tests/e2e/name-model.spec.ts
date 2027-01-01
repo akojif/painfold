@@ -9,6 +9,8 @@ import { expect, openSample, test } from './fixtures'
 
 const TOTAL = MODEL_BYTES + ortBytes()
 const SIZE = `${Math.round(TOTAL / 1_000_000)} MB`
+// The size as the progress lines write it, with the space or no-break space the page uses.
+const SIZE_PATTERN = SIZE.replace(' ', '\\s')
 const MODEL_FILE = '**/onnx/model_int8.onnx'
 
 test.describe.configure({ timeout: 60_000 })
@@ -115,7 +117,7 @@ test('a failed download says where it stopped, the rules still work, and Try aga
   await page.route(MODEL_FILE, route => route.abort('connectionreset'))
   await gotoSample(page)
   await downloadButton(page).click()
-  await expect(page.getByText(/^The download stopped at \d+ of 152\sMB\. Check the connection and try again\./)).toBeVisible()
+  await expect(page.getByText(new RegExp(`^The download stopped at \\d+ of ${SIZE_PATTERN}\\. Check the connection and try again\\.`))).toBeVisible()
   await expect(page.getByText('Everything else is checked without it.')).toBeVisible()
 
   await page.unroute(MODEL_FILE)
@@ -139,7 +141,7 @@ test('the review offers the download to people who skipped it, and the line goes
   await gotoSample(page)
   await page.getByRole('button', { name: 'Find personal data in 200 rows' }).click()
   await page.getByRole('button', { name: `Download the name model (${SIZE})` }).click()
-  const progress = page.getByText(/^Downloading the name model: \d+ of 152\sMB$/)
+  const progress = page.getByText(new RegExp(`^Downloading the name model: \\d+ of ${SIZE_PATTERN}$`))
   await expect(progress).toBeVisible()
   await expect(page.getByText('Names aren\'t checked.')).toBeHidden()
   await expect(progress).toBeHidden({ timeout: 30_000 })
