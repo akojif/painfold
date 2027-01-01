@@ -36,7 +36,7 @@ Step by step, with a local model: [painfold.com/self-host](https://painfold.com/
 
 ## Status
 
-Version 1.7 (released 2027-01-01, [changelog](CHANGELOG.md)): cleaning, names, analysis, the report with segments, trends, comparisons and exports, transcripts, Word and PDF documents, your own identifiers, a Docker image, and the website. Planned next: better name detection ([#82](https://github.com/akojif/painfold/issues/82)). [Roadmap](https://painfold.com/roadmap/).
+Version 1.8 (released 2027-01-01, [changelog](CHANGELOG.md)): cleaning, names, analysis, the report with segments, trends, comparisons and exports, transcripts, Word and PDF documents, your own identifiers, a Docker image, and the website. Planned next: better name detection ([#82](https://github.com/akojif/painfold/issues/82)). [Roadmap](https://painfold.com/roadmap/).
 
 ## Links
 

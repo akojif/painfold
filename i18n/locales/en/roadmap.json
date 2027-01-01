@@ -164,6 +164,10 @@
         "name": "PDF export",
         "summary": "Save the cleaned document as a new PDF, with nothing of the original file in it, and open any supported file from one place."
       },
+      "officeExport": {
+        "name": "Excel and Word export",
+        "summary": "A cleaned file comes back in the format you opened: Excel as Excel, Word as Word, PDF as PDF."
+      },
       "website": {
         "name": "New website",
         "summary": "A home page that shows the whole flow on one invented ticket, pages for self-hosting and for privacy and the imprint, and a new roadmap and accuracy page; the app moves to painfold.com/app."
