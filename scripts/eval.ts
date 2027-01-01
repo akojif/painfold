@@ -24,7 +24,7 @@ import { asDetections, readStoredDetections, STORED_SETS, type StoredDetections,
 import { NAME_MODEL } from '../deploy/model.ts'
 import { readMessages, type Messages } from '../i18n/messages.ts'
 import { composeTranscripts, evaluateTranscripts, transcriptLines, type TranscriptScores } from './eval-transcripts.ts'
-import { composeDocuments, documentLines, evaluateDocuments, type DocumentScores } from './eval-documents.ts'
+import { composeDocuments, documentLines, evaluateDocuments, readAsPdfs, type DocumentScores } from './eval-documents.ts'
 import type { IndirectReason } from '../core/detect/indirect/index.ts'
 
 export type Lang = 'de' | 'en'
@@ -258,7 +258,7 @@ export function withAccuracy(readme: string, tables: string): string {
   return `${readme.slice(0, start + START.length)}\n${tables}\n${readme.slice(end)}`
 }
 
-export function currentTables(stored: StoredDetections | undefined = readStoredDetections()): string {
+export async function currentTables(stored: StoredDetections | undefined = readStoredDetections()): Promise<string> {
   const typeNames = readMessages('en').typeMany as Record<PiiType, string>
   const sets = toMarkdown(SETS.map((set) => {
     const items = itemsOf(set.stored)
@@ -269,8 +269,8 @@ export function currentTables(stored: StoredDetections | undefined = readStoredD
   const kindNames = (readMessages('en').warning as Messages).kind as Record<IndirectReason, string>
   const transcripts = transcriptResults(stored)
   const transcriptTable = `${toMarkdown([{ name: 'Transcripts', scores: transcripts.vtt.scores }], typeNames)}\n\n${transcriptLines(transcripts.vtt, transcripts.text, transcripts.count, transcripts.turns)}`
-  const documents = documentResults(stored)
-  const documentTable = `${toMarkdown([{ name: 'Word documents', scores: documents.results.scores }], typeNames)}\n\n${documentLines(documents.results, documents.count, documents.paragraphs)}`
+  const documents = await documentResults(stored)
+  const documentTable = `${toMarkdown([{ name: 'Word documents', scores: documents.results.scores }], typeNames)}\n\n${documentLines(documents.results, documents.count, documents.paragraphs)}\n\n${toMarkdown([{ name: 'PDF documents', scores: documents.pdf.scores }], typeNames)}\n\n${documentLines(documents.pdf, documents.count, documents.paragraphs, 'pdf')}`
   return `${sets}\n\n${nameTables(test, finderFor('names-test', test, stored), finderFor('names-test-without-list', test, stored))}\n\n${positionTable(long, finderFor('long-texts', long, stored))}\n\n${transcriptTable}\n\n${documentTable}\n\n${indirectTable(evaluateIndirect(readIndirect('test')), kindNames)}`
 }
 
@@ -280,8 +280,8 @@ export function currentTables(stored: StoredDetections | undefined = readStoredD
  * ratios, so the page can show both languages together and format numbers
  * for its language.
  */
-/** Word documents composed from the hard cases and the names test split (scripts/eval-documents.ts), read through the real reader. */
-export function documentResults(stored: StoredDetections | undefined = readStoredDetections()): { results: DocumentScores, count: number, paragraphs: number } {
+/** Word documents, and the same as PDFs, composed from the hard cases and the names test split (scripts/eval-documents.ts), read through the real reader. */
+export async function documentResults(stored: StoredDetections | undefined = readStoredDetections()): Promise<{ results: DocumentScores, pdf: DocumentScores, count: number, paragraphs: number }> {
   const hard = itemsOf('hard-cases')
   const names = itemsOf('names-test')
   const findHard = finderFor('hard-cases', hard, stored)
@@ -294,7 +294,7 @@ export function documentResults(stored: StoredDetections | undefined = readStore
     return found.length > 0 ? found : findNames(source)
   }
   const cases = composeDocuments([...hard, ...names])
-  return { results: evaluateDocuments(cases, find), count: cases.length, paragraphs: cases.reduce((sum, item) => sum + item.paragraphs.length, 0) }
+  return { results: evaluateDocuments(cases, find), pdf: evaluateDocuments(cases, find, await readAsPdfs(cases)), count: cases.length, paragraphs: cases.reduce((sum, item) => sum + item.paragraphs.length, 0) }
 }
 
 /** Interviews composed from the hard cases and the names test split (scripts/eval-transcripts.ts), read as VTT and as plain text. */
@@ -317,9 +317,11 @@ export function transcriptResults(stored: StoredDetections | undefined = readSto
 
 export type AccuracyData = {
   target: number
-  sets: Record<'generated' | 'hard-cases' | 'names-test' | 'long-texts' | 'transcripts' | 'documents', { types: Partial<Record<PiiType, Record<Lang, Score>>>, any: Record<Lang, Score> }>
+  sets: Record<'generated' | 'hard-cases' | 'names-test' | 'long-texts' | 'transcripts' | 'documents' | 'pdfs', { types: Partial<Record<PiiType, Record<Lang, Score>>>, any: Record<Lang, Score> }>
   /** Word documents (#88): paragraphs read intact and metadata values kept out of the export, beside sets.documents. */
   documents: { count: number, paragraphs: number, intact: Record<Lang, Score>, metadataKept: Record<Lang, Score> }
+  /** The same documents as PDFs, beside sets.pdfs. */
+  pdfs: { count: number, paragraphs: number, intact: Record<Lang, Score>, metadataKept: Record<Lang, Score> }
   /** Transcripts (#87): speaker labels and turn integrity per format, beside sets.transcripts. */
   transcripts: { count: number, turns: number, speakers: Record<Lang, Score>, intact: Record<'vtt' | 'text', Record<Lang, Score>> }
   names: { groups: string[], removal: Record<string, Record<Lang, Counts>>, typeCorrect: Record<string, Record<Lang, Counts>>, withoutList: Record<string, Record<Lang, Counts>>, onList: number, total: number }
@@ -331,7 +333,7 @@ export type AccuracyData = {
 
 export const ACCURACY_DATA_PATH = 'data/eval/accuracy.json'
 
-export function accuracyData(stored: StoredDetections | undefined = readStoredDetections()): AccuracyData {
+export async function accuracyData(stored: StoredDetections | undefined = readStoredDetections()): Promise<AccuracyData> {
   const setCounts = (set: 'generated' | 'hard-cases' | 'names-test' | 'long-texts') => {
     const items = itemsOf(set)
     const scores = evaluate(items, finderFor(set, items, stored))
@@ -346,12 +348,13 @@ export function accuracyData(stored: StoredDetections | undefined = readStoredDe
   const long = itemsOf('long-texts')
   const transcripts = transcriptResults(stored)
   const transcriptTypes = Object.fromEntries([...transcripts.vtt.scores.byType].filter(([, score]) => LANGS.some(lang => score[lang].labelled + score[lang].detected > 0)))
-  const documents = documentResults(stored)
-  const documentTypes = Object.fromEntries([...documents.results.scores.byType].filter(([, score]) => LANGS.some(lang => score[lang].labelled + score[lang].detected > 0)))
+  const documents = await documentResults(stored)
+  const typesOf = (scores: SetScores) => Object.fromEntries([...scores.byType].filter(([, score]) => LANGS.some(lang => score[lang].labelled + score[lang].detected > 0)))
   return {
     target: NAME_RECALL_TARGET,
-    sets: { 'generated': setCounts('generated'), 'hard-cases': setCounts('hard-cases'), 'names-test': setCounts('names-test'), 'long-texts': setCounts('long-texts'), 'transcripts': { types: transcriptTypes, any: transcripts.vtt.scores.anyType }, 'documents': { types: documentTypes, any: documents.results.scores.anyType } },
+    sets: { 'generated': setCounts('generated'), 'hard-cases': setCounts('hard-cases'), 'names-test': setCounts('names-test'), 'long-texts': setCounts('long-texts'), 'transcripts': { types: transcriptTypes, any: transcripts.vtt.scores.anyType }, 'documents': { types: typesOf(documents.results.scores), any: documents.results.scores.anyType }, 'pdfs': { types: typesOf(documents.pdf.scores), any: documents.pdf.scores.anyType } },
     documents: { count: documents.count, paragraphs: documents.paragraphs, intact: documents.results.intact, metadataKept: documents.results.metadataKept },
+    pdfs: { count: documents.count, paragraphs: documents.paragraphs, intact: documents.pdf.intact, metadataKept: documents.pdf.metadataKept },
     transcripts: { count: transcripts.count, turns: transcripts.turns, speakers: transcripts.vtt.speakers, intact: { vtt: transcripts.vtt.intact, text: transcripts.text.intact } },
     names: {
       groups: Object.keys(removal),
@@ -368,7 +371,7 @@ export function accuracyData(stored: StoredDetections | undefined = readStoredDe
 }
 
 if (import.meta.main) {
-  const tables = currentTables()
+  const tables = await currentTables()
   console.log(tables)
   if (process.argv.includes('--misses')) {
     for (const set of SETS) {
@@ -381,6 +384,6 @@ if (import.meta.main) {
   }
   if (process.argv.includes('--write')) {
     writeFileSync(ACCURACY_PATH, withAccuracy(readFileSync(ACCURACY_PATH, 'utf8'), tables))
-    writeFileSync(ACCURACY_DATA_PATH, `${JSON.stringify(accuracyData(), null, 2)}\n`)
+    writeFileSync(ACCURACY_DATA_PATH, `${JSON.stringify(await accuracyData(), null, 2)}\n`)
   }
 }

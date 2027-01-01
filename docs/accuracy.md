@@ -37,6 +37,8 @@ The hard cases have only a few values per type and language, so one miss moves a
 
 **Word documents (v0.5.1):** the same labeled texts are composed into invented `.docx` files (`scripts/eval-documents.ts`, seeded): each text is one paragraph, with a heading, page breaks, and invented properties, a comment and a header. The files are built by a small ZIP writer and read back through the same reader and adapter as in the app; values are matched by text, "paragraphs read intact" counts the paragraphs that came back as composed, and "metadata values kept out" checks that none of the invented property, comment or header values reaches the exported text.
 
+**PDF documents (v1.6.0):** the same documents are also set as PDFs (`scripts/pdf-write.ts`), with the lines wrapped as on a printed page, and read back with pdf.js through the same reader as in the app. A paragraph that does not come back as composed counts as not intact, and every value in it as missed. These PDFs are cleanly laid out: a real one with tables, several columns or unusual fonts can come back less tidy, so check the paragraphs in the review. A value that starts on one page and ends on the next is not joined, and a scan has no text to read.
+
 ## Results
 
 <!-- accuracy:start -->
@@ -173,6 +175,29 @@ Turns read intact: VTT DE 183/183, EN 168/168; plain text DE 183/183, EN 168/168
 | **Removed by any type** | 0.99 | 1.00 | 219 | 0.98 | 1.00 | 202 |
 
 36 Word documents with 351 paragraphs, composed from the labelled texts above, each with invented properties, a comment and a header.
+Paragraphs read intact: DE 183/183, EN 168/168.
+Metadata values kept out of the exported text: DE 76/76, EN 68/68.
+
+**PDF documents**
+
+| Data type | DE recall | DE precision | DE values | EN recall | EN precision | EN values |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Email addresses | 1.00 | 1.00 | 5 | 0.80 | 1.00 | 5 |
+| Phone numbers | 1.00 | 1.00 | 7 | 1.00 | 1.00 | 4 |
+| IBANs | 1.00 | 1.00 | 5 | 1.00 | 1.00 | 2 |
+| Card numbers | 1.00 | 1.00 | 3 | 1.00 | 1.00 | 3 |
+| Social security numbers | 1.00 | 0.86 | 6 | – | – | 0 |
+| VAT IDs | 1.00 | 1.00 | 5 | 1.00 | 1.00 | 2 |
+| Links | 1.00 | 1.00 | 2 | 1.00 | 1.00 | 3 |
+| IP addresses | – | – | 0 | 1.00 | 1.00 | 3 |
+| Dates of birth | 1.00 | 1.00 | 4 | 1.00 | 1.00 | 2 |
+| Street addresses | 1.00 | 1.00 | 5 | 1.00 | 1.00 | 2 |
+| Postcodes | 1.00 | 1.00 | 4 | 1.00 | 1.00 | 2 |
+| Names | 0.98 | 1.00 | 158 | 0.97 | 1.00 | 170 |
+| Places | 1.00 | 1.00 | 15 | 1.00 | 0.80 | 4 |
+| **Removed by any type** | 0.99 | 1.00 | 219 | 0.98 | 1.00 | 202 |
+
+The same 36 documents with 351 paragraphs as PDFs, each with invented properties, a comment and an attached file.
 Paragraphs read intact: DE 183/183, EN 168/168.
 Metadata values kept out of the exported text: DE 76/76, EN 68/68.
 

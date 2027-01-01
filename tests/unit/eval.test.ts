@@ -83,13 +83,13 @@ describe('nameRecallByGroup', () => {
 })
 
 describe('published numbers', () => {
-  it('docs/accuracy.md shows the numbers the detectors reach today (run `npm run eval -- --write` after changing a detector)', () => {
+  it('docs/accuracy.md shows the numbers the detectors reach today (run `npm run eval -- --write` after changing a detector)', async () => {
     const page = readFileSync(new URL('../../docs/accuracy.md', import.meta.url), 'utf8')
-    expect(withAccuracy(page, currentTables())).toBe(page)
+    expect(withAccuracy(page, await currentTables())).toBe(page)
   })
 
-  it('the Accuracy page\'s data is the same eval output (run `npm run eval -- --write`)', () => {
+  it('the Accuracy page\'s data is the same eval output (run `npm run eval -- --write`)', async () => {
     const data = JSON.parse(readFileSync(new URL('../../data/eval/accuracy.json', import.meta.url), 'utf8'))
-    expect(data).toEqual(JSON.parse(JSON.stringify(accuracyData())))
+    expect(data).toEqual(JSON.parse(JSON.stringify(await accuracyData())))
   })
 })
