@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { composeDocuments, evaluateDocuments, PEOPLE } from '../../scripts/eval-documents'
+import { composeDocuments, evaluateDocuments, PDF_LINE_CHARS, PEOPLE, readAsPdfs } from '../../scripts/eval-documents'
 import type { EvalItem } from '../../scripts/eval'
 
 // The document evaluation (#88) on invented items; the real run uses data/eval/.
@@ -34,5 +34,25 @@ describe('evaluating documents', () => {
     expect(results.intact.de).toMatchObject({ labelled: 1, found: 1 })
     expect(results.metadataKept.en).toMatchObject({ labelled: 4, found: 4 })
     expect(results.metadataKept.de).toMatchObject({ labelled: 4, found: 4 })
+  })
+
+  it('does the same for the documents as PDFs, with wrapped lines', async () => {
+    const long = `${'The export is slow and nobody answers. '.repeat(5)}Write to anna@example.com please.`
+    const at = long.indexOf('anna@')
+    const withLong = [...items, item('e', 'en', long, [{ start: at, end: at + 16, type: 'EMAIL', text: 'anna@example.com' }])]
+    expect(long.length).toBeGreaterThan(2 * PDF_LINE_CHARS)
+    const cases = composeDocuments(withLong, 3, 3)
+    const results = evaluateDocuments(cases, undefined, await readAsPdfs(cases))
+    expect(results.scores.byType.get('EMAIL')!.en).toMatchObject({ labelled: 2, found: 2 })
+    expect(results.intact.en).toMatchObject({ labelled: 4, found: 4 })
+    expect(results.metadataKept.en).toMatchObject({ labelled: 8, found: 8 })
+  })
+
+  it('counts a paragraph that came back changed as not intact, and its values as missed', async () => {
+    const cases = composeDocuments(items, 3, 3)
+    const read = (await readAsPdfs(cases)).map(document => ({ ...document, paragraphs: document.paragraphs.map(paragraph => ({ ...paragraph, text: paragraph.text.replace('anna@', 'anna @') })) }))
+    const results = evaluateDocuments(cases, undefined, read)
+    expect(results.intact.en).toMatchObject({ labelled: 3, found: 2 })
+    expect(results.scores.byType.get('EMAIL')!.en).toMatchObject({ labelled: 1, found: 0 })
   })
 })

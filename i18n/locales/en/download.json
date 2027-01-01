@@ -22,7 +22,11 @@
       "comments": "{n} comment left out. | {n} comments left out.",
       "changes": "{n} tracked change: {insertions} insertion kept as text, {deletions} deletion dropped. | {n} tracked changes: {insertions} insertions kept as text, {deletions} deletions dropped.",
       "headersFooters": "{n} header or footer left out. | {n} headers and footers left out.",
-      "images": "{n} image left out, with any metadata it carried. | {n} images left out, with any metadata they carried."
+      "images": "{n} image left out, with any metadata it carried. | {n} images left out, with any metadata they carried.",
+      "formFields": "{n} filled-in form field left out. | {n} filled-in form fields left out.",
+      "attachments": "{n} attached file left out. | {n} attached files left out.",
+      "emptyPages": "{n} page had no readable text and is missing from the cleaned file. | {n} pages had no readable text and are missing from the cleaned file.",
+      "pdf": "Images and drawings, if there were any, left out."
     }
   }
 }

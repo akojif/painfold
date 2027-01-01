@@ -134,6 +134,7 @@
       "transcripts": "der Namen in {n} Interview-Transkripten",
       "speakers": "der Sprecherbezeichnungen ersetzt",
       "documents": "der Namen in {n} Word-Dokumenten",
+      "pdfs": "der Namen in denselben {n} Dokumenten als PDF",
       "metadata": "der Metadaten aus dem Export herausgehalten"
     }
   }

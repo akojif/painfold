@@ -140,7 +140,7 @@ async function findPersonalData() {
     <input
       ref="input"
       type="file"
-      accept=".csv,.tsv,.txt,.xlsx,.vtt,.srt,.docx,text/csv,text/tab-separated-values,text/plain,text/vtt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      accept=".csv,.tsv,.txt,.xlsx,.vtt,.srt,.docx,.pdf,text/csv,text/tab-separated-values,text/plain,text/vtt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf"
       class="hidden"
       data-testid="file-input"
       @change="onInputChange"
