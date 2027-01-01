@@ -42,7 +42,7 @@ Everything inside the box runs in your browser tab. The original file never leav
 
 ```mermaid
 flowchart LR
-  file[Your CSV or Excel file] --> open
+  file[Your file] --> open
   subgraph browser [Your browser: nothing here is uploaded]
     open[Open the file] --> detect[Find personal data<br/>rules and the name model]
     detect --> review[You review every finding]
