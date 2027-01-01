@@ -2,7 +2,16 @@
   "start": {
     "headline": "Finden Sie, was Ihren Kunden wehtut. Ohne preiszugeben, wer sie sind.",
     "subline": "Bereinigen Sie zuerst Ihre Feedback-Datei: Namen, E-Mail-Adressen, Telefonnummern, IBANs und mehr werden entfernt, bevor jemand sie liest.",
-    "choose": "CSV- oder Excel-Datei auswählen",
+    "choose": "Datei auswählen",
+    "open": {
+      "heading": "Öffnen Sie Ihre Datei",
+      "drop": "Legen Sie sie irgendwo auf dieser Seite ab, oder wählen Sie sie aus.",
+      "kinds": {
+        "table": "Tickets, Umfragen, Bewertungen",
+        "document": "Dokumente",
+        "transcript": "Interview-Transkripte"
+      }
+    },
     "reading": "{name} wird gelesen…",
     "journeyLabel": "Was Painfold macht",
     "journey": {
