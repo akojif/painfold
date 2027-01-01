@@ -41,7 +41,7 @@ const metadataLines = computed(() => {
   return lines
 })
 
-const { fileName, download } = useCleanedFile()
+const { fileName, documentFormat, download } = useCleanedFile()
 // A transcript's replaced speaker labels, by distinct label, for the summary and the report (#87).
 const speakersReplaced = computed(() => (revision.value, transcript.value && speakers.value === 'replace' && review.value ? new Set(review.value.findings.filter(finding => finding.item.startsWith('speaker:') && review.value!.decisionFor(finding.key) !== 'keep').map(finding => finding.value)).size : 0))
 // Largest first, in the summary and in the cleaning report.
@@ -185,6 +185,16 @@ function downloadReport() {
             </template>
           </i18n-t>
         </button>
+        <!-- A document also downloads as the other one of PDF and plain text. -->
+        <button
+          v-if="document"
+          type="button"
+          class="focus-ring press h-10 rounded-md border border-line px-4 hover:border-line-strong disabled:pointer-events-none disabled:opacity-50"
+          :disabled="checkingNames"
+          @click="download(documentFormat === 'pdf' ? 'txt' : 'pdf')"
+        >
+          {{ documentFormat === 'pdf' ? $t('download.text') : $t('download.pdf') }}
+        </button>
         <button
           v-if="transcript || document"
           type="button"
@@ -203,6 +213,12 @@ function downloadReport() {
           {{ $t('download.reportButton') }}
         </button>
       </div>
+      <p
+        v-if="document"
+        class="mt-3 text-sm text-fg-muted"
+      >
+        {{ $t('download.pdfNote') }}
+      </p>
 
       <section
         class="mt-10"

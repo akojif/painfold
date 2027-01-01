@@ -1,6 +1,6 @@
 {
   "name": "painfold",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "description": "Find what hurts your customers, without exposing who they are.",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "verify": "node scripts/verify.ts"
   },
   "dependencies": {
-    "@huggingface/transformers": "^4.3.2",
+    "@huggingface/transformers": "^4.4.0",
     "@nuxtjs/i18n": "10.8.0",
     "nuxt": "4.7.1",
     "papaparse": "5.7.2",

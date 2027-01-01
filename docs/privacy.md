@@ -23,7 +23,7 @@ Painfold's published accuracy belongs to Claude Haiku 5.5 with prompt version 1;
 - **Your theme choice** (Light or Dark), in `localStorage` under `painfold-theme`. Choosing System removes it.
 - **Your language choice**, in `localStorage` under `painfold-language`.
 - **Your Anthropic API key**, only if you tick "Remember on this device", in `localStorage` under `painfold.anthropic-key`. Unticking it removes it. It is kept nowhere else: Painfold has no server. Otherwise the key is held in memory and forgotten when you close the tab or start over.
-- **The name model**, only if you download it (152 MB), in Cache Storage under `painfold-name-model`. You can remove it in Painfold.
+- **The name model**, only if you download it (153 MB), in Cache Storage under `painfold-name-model`. You can remove it in Painfold.
 - **Each page's scroll position for the current tab**, kept by the browser routing library (vue-router) in `sessionStorage` under `vue-router:scroll`: only the app's page paths and numbers. It is gone when you close the tab. An end-to-end test fails if anything else is stored there.
 
 Never your file, its values or your findings.
@@ -42,7 +42,7 @@ Everything inside the box runs in your browser tab. The original file never leav
 
 ```mermaid
 flowchart LR
-  file[Your CSV or Excel file] --> open
+  file[Your file] --> open
   subgraph browser [Your browser: nothing here is uploaded]
     open[Open the file] --> detect[Find personal data<br/>rules and the name model]
     detect --> review[You review every finding]
