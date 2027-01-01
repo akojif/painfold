@@ -160,6 +160,10 @@
         "name": "PDF-Dokumente",
         "summary": "PDFs im Browser bereinigen: der Text nach Absatz und Seite, mit Eigenschaften, Kommentaren, Formularfeldern, angehängten Dateien und Bildern weggelassen und im Bereinigungsbericht aufgeführt."
       },
+      "pdfExport": {
+        "name": "PDF-Export",
+        "summary": "Das bereinigte Dokument als neues PDF speichern, ohne Reste der Originaldatei, und jede unterstützte Datei an einer Stelle öffnen."
+      },
       "website": {
         "name": "Neue Website",
         "summary": "Eine Startseite, die den ganzen Ablauf an einem erfundenen Ticket zeigt, Seiten zum Selbst-Hosten und zu Datenschutz und Impressum sowie eine neue Roadmap- und Genauigkeitsseite; die App liegt jetzt unter painfold.com/app."
