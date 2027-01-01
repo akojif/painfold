@@ -10,6 +10,7 @@
 // once and works offline. A later visit opens both without downloading, and
 // removing the model deletes exactly that cache. Only the runtime's 24 kB
 // loader script is imported by its address and kept in the HTTP cache.
+import { removeOldRuntimes } from '../../core/detect/model-storage'
 import type { ModelToken } from '../../core/detect/names'
 import type { NameModel } from '../../core/detect/worker-protocol'
 import { MODEL_CACHE, NAME_MODEL, ORT_WASM } from '../../deploy/model'
@@ -55,7 +56,8 @@ async function runtimeBinary(url: string, onProgress: (loaded: number) => void):
   if (!response.ok || !response.body) throw new Error(`Loading ${url} failed: ${response.status}`)
   const bytes = await readAll(response, onProgress)
   // A full cache is not an error: the runtime still works for this visit.
-  await cache?.put(url, new Response(bytes, { headers: { 'Content-Type': 'application/wasm' } })).catch(() => undefined)
+  await cache?.put(url, new Response(bytes, { headers: { 'Content-Type': 'application/wasm' } }))
+    .then(() => removeOldRuntimes(cache, url)).catch(() => undefined)
   return bytes.buffer
 }
 
