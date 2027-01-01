@@ -53,7 +53,8 @@ const formats = [
   { key: 'transcripts', share: share(both(data.sets.transcripts.types.NAME as Record<Lang, Score>)), params: { n: number(data.transcripts.count) } },
   { key: 'speakers', share: share(both(data.transcripts.speakers)), params: {} },
   { key: 'documents', share: share(both(data.sets.documents.types.NAME as Record<Lang, Score>)), params: { n: number(data.documents.count) } },
-  { key: 'metadata', share: share(both(data.documents.metadataKept)), params: {} },
+  { key: 'pdfs', share: share(both(data.sets.pdfs.types.NAME as Record<Lang, Score>)), params: { n: number(data.pdfs.count) } },
+  { key: 'metadata', share: share(sum([both(data.documents.metadataKept), both(data.pdfs.metadataKept)])), params: {} },
 ]
 const warningCount = Object.values(data.indirect).reduce((total, byLang) => total + both(byLang).labelled, 0)
 const warningsFlagged = share(sum(Object.values(data.indirect).map(byLang => both(byLang))))

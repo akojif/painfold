@@ -134,6 +134,7 @@
       "transcripts": "names in {n} interview transcripts",
       "speakers": "speaker labels replaced",
       "documents": "names in {n} Word documents",
+      "pdfs": "names in the same {n} documents as PDFs",
       "metadata": "metadata kept out of the export"
     }
   }

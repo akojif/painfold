@@ -69,6 +69,7 @@ test('the hard cases table shows found and correct per kind, and the other forma
   await expect(formats.getByRole('definition').filter({ hasText: percent(transcriptNames.found / transcriptNames.labelled) }).first()).toBeVisible()
   await expect(formats).toContainText(`names in ${data.transcripts.count} interview transcripts`)
   await expect(formats).toContainText(`names in ${data.documents.count} Word documents`)
+  await expect(formats).toContainText(`names in the same ${data.pdfs.count} documents as PDFs`)
   await expect(formats).toContainText(percent(both(data.transcripts.speakers)))
   await expect(formats).toContainText(percent(both(data.documents.metadataKept)))
   const warnings = Object.values(data.indirect)
