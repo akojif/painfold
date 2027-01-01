@@ -49,7 +49,7 @@ test('a PDF downloads as a PDF again: the cleaned text on its pages, and nothing
   await page.getByRole('button', { name: 'Find personal data in 2 paragraphs' }).click()
   await page.getByRole('button', { name: /^Remove all \d+ left$/ }).click()
   await page.getByRole('link', { name: 'Download the cleaned file' }).last().click()
-  await expect(page.getByText('The PDF is a new file made from the cleaned text.')).toBeVisible()
+  await expect(page.getByText('The PDF and Word files are made new from the cleaned text.')).toBeVisible()
   const saved = page.waitForEvent('download')
   await page.getByRole('button', { name: /^Download notes_cleaned\.pdf/ }).click()
   const download = await saved

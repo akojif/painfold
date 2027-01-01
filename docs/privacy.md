@@ -30,8 +30,8 @@ Never your file, its values or your findings.
 
 ## What you download
 
-- **The cleaned file** (`<name>_cleaned.csv`): only your data, with dropped columns left out and every removed or unreviewed finding replaced by its placeholder. UTF-8 with a byte order mark, same delimiter as the original.
-- **Formula protection:** cells that start with `=`, `+`, `-`, `@`, a tab or a carriage return get an apostrophe in front (`'=1+1`), so spreadsheets show them as text instead of running them ("CSV injection"). Plain numbers such as `-12,50` are left alone. Remove the apostrophe if another tool needs the original value.
+- **The cleaned file** (`<name>_cleaned`, in the format you opened): only your data, with dropped columns left out and every removed or unreviewed finding replaced by its placeholder. Excel, Word and PDF files are written new, so nothing else from the original is in them: no properties, comments, formulas, formatting or other sheets. An Excel file can be saved as CSV instead; CSV is UTF-8 with a byte order mark and keeps the original's delimiter.
+- **Formula protection:** in a CSV file, cells that start with `=`, `+`, `-`, `@`, a tab or a carriage return get an apostrophe in front (`'=1+1`), so spreadsheets show them as text instead of running them ("CSV injection"). Plain numbers such as `-12,50` are left alone. Remove the apostrophe if another tool needs the original value. In an Excel file these cells are stored as text, which Excel does not run.
 - **The cleaning report** (`<name>_cleaning-report.txt`): what was replaced by type and count, what was kept, not reviewed or left out, the date, the Painfold version and the limits of automatic detection.
 
 The list of original values behind each placeholder is never exported; it is gone when you close the tab.

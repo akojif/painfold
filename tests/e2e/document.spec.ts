@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from './fixtures'
+import { readDocx } from '../../core/import'
 import { docx, p } from '../unit/zip-helpers'
 
 // Word documents (#88), invented: the names, the mail, the properties. Every test runs under the fixtures' network guard.
@@ -38,7 +39,7 @@ test('a Word document opens as paragraphs with its metadata listed, is reviewed 
   await expect(page.getByText('Document properties left out of the cleaned file: author and last modified by.')).toBeVisible()
   await expect(page.getByText('1 comment left out.')).toBeVisible()
   const text = page.waitForEvent('download')
-  await page.getByRole('button', { name: /^Download notes_cleaned\.txt/ }).click()
+  await page.getByRole('button', { name: 'Download as text' }).click()
   const textFile = readFileSync((await (await text).path())!, 'utf8')
   expect(textFile).toBe('Feedback review\n\nAnna Berger wrote to [EMAIL_1] about the export.\n\n[Page 2]\n\nSecond page, nothing personal.\n')
   const markdown = page.waitForEvent('download')
@@ -49,6 +50,28 @@ test('a Word document opens as paragraphs with its metadata listed, is reviewed 
     expect(textFile).not.toContain(left)
     expect(markdownFile).not.toContain(left)
   }
+})
+
+test('a Word document downloads as a Word document again, with its heading and pages and nothing of the original file', async ({ page }) => {
+  await page.goto('/app/')
+  await page.getByTestId('file-input').setInputFiles({ name: 'notes.docx', mimeType: 'application/octet-stream', buffer: file() })
+  await page.getByRole('button', { name: 'Find personal data in 3 paragraphs' }).click()
+  await page.getByRole('button', { name: 'Remove all 1 left' }).click()
+  await page.getByRole('link', { name: 'Download the cleaned file' }).last().click()
+  await expect(page.getByText('The PDF and Word files are made new from the cleaned text.')).toBeVisible()
+  const saved = page.waitForEvent('download')
+  await page.getByRole('button', { name: /^Download notes_cleaned\.docx/ }).click()
+  const download = await saved
+  expect(download.suggestedFilename()).toBe('notes_cleaned.docx')
+  const bytes = new Uint8Array(readFileSync((await download.path())!))
+  const { paragraphs, metadata } = await readDocx(bytes)
+  expect(paragraphs).toEqual([
+    { index: 0, page: 1, text: 'Feedback review', style: 'heading1' },
+    { index: 1, page: 1, text: 'Anna Berger wrote to [EMAIL_1] about the export.' },
+    { index: 2, page: 2, text: 'Second page, nothing personal.' },
+  ])
+  expect(metadata).toMatchObject({ properties: [], comments: 0, headersFooters: 0, images: 0 })
+  for (const left of ['Tom Reilly', 'Check with Tom', 'Confidential', 'support@example.com']) expect(Buffer.from(bytes).toString('utf8')).not.toContain(left)
 })
 
 test('a Word document in German opens in German', async ({ page }) => {
