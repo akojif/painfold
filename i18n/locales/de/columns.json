@@ -66,7 +66,11 @@
       "comments": "{n} Kommentar. | {n} Kommentare.",
       "changes": "{n} nachverfolgte Änderung ({insertions} Einfügung, {deletions} Löschung). | {n} nachverfolgte Änderungen ({insertions} Einfügungen, {deletions} Löschungen).",
       "headersFooters": "{n} Kopf- oder Fußzeile mit Text. | {n} Kopf- und Fußzeilen mit Text.",
-      "images": "{n} Bild. | {n} Bilder."
+      "images": "{n} Bild. | {n} Bilder.",
+      "formFields": "{n} ausgefülltes Formularfeld, nicht gelesen. | {n} ausgefüllte Formularfelder, nicht gelesen.",
+      "attachments": "{n} angehängte Datei. | {n} angehängte Dateien.",
+      "emptyPages": "{n} Seite ohne lesbaren Text, wahrscheinlich ein Scan. | {n} Seiten ohne lesbaren Text, wahrscheinlich Scans.",
+      "pdf": "Bilder und Zeichnungen, falls vorhanden."
     },
     "properties": {
       "creator": "Autor",
@@ -77,8 +81,12 @@
       "keywords": "Schlagwörter",
       "category": "Kategorie",
       "company": "Firma",
-      "manager": "Manager"
+      "manager": "Manager",
+      "software": "Erstellungsprogramm",
+      "dates": "Datumsangaben",
+      "custom": "eigene Eigenschaften"
     },
-    "summary": "{paragraphs} zu prüfen."
+    "summary": "{paragraphs} zu prüfen.",
+    "pdfHeaders": "Kopf- und Fußzeilen gehören bei einer PDF zum Text: Sie werden mit ihm geprüft und bleiben in der bereinigten Datei."
   }
 }

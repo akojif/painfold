@@ -158,7 +158,7 @@
       },
       "pdf": {
         "name": "PDF documents",
-        "summary": "Clean PDF documents with their metadata removed; needs a text-extraction library."
+        "summary": "Clean PDFs in the browser: the text by paragraph and page, with the properties, comments, form fields, attached files and images left out and listed in the cleaning report."
       },
       "website": {
         "name": "New website",

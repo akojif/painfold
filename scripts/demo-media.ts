@@ -1,6 +1,7 @@
 // Demo assets (#223): records the sample flow once per language and takes the
 // README screenshots, against a local static build served by serve-static.ts,
-// with the sample file and the stored demo run only. No key, and no request
+// with the sample file and the stored demo run only. The flow starts at /app/;
+// / is the website's home. No key, and no request
 // may leave the page: every request to another origin fails the run.
 //
 //   npm run generate && node scripts/demo-media.ts [--no-video]
@@ -50,7 +51,7 @@ const scrollTo = (page: Page, name: string) => page.getByRole('heading', { level
 /** The sample flow, as a visitor would click it, with pauses to read. */
 async function flow(page: Page, lang: Lang) {
   const t = T[lang]
-  await page.goto(`${BASE}${t.path}/`)
+  await page.goto(`${BASE}${t.path}/app/`)
   await hydrated(page)
   await pause(page, 2500)
   await page.getByRole('button', { name: t.tryIt }).click()
@@ -139,13 +140,13 @@ try {
       sizes[file] = statSync(file).size
     }
     const t = T.en
-    await page.goto(`${BASE}/`)
+    await page.goto(`${BASE}/app/`)
     await hydrated(page)
     await shot('start')
     await page.goto(`${BASE}/accuracy/`)
     await hydrated(page)
     await shot('accuracy')
-    await page.goto(`${BASE}/`)
+    await page.goto(`${BASE}/app/`)
     await hydrated(page)
     await page.getByRole('button', { name: t.tryIt }).click()
     await page.getByRole('button', { name: t.open }).click()

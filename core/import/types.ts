@@ -26,6 +26,8 @@ export type ImportErrorCode
     | 'unsupported-format'
     | 'legacy-excel'
     | 'unreadable'
+    | 'password'
+    | 'no-text'
 
 /** Import failures carry a code so the interface can explain them in the user's language. */
 export class ImportError extends Error {

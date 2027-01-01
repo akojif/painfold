@@ -98,7 +98,7 @@
     }
   },
   "importNotes": {
-    "document": "PDF and other documents are on the roadmap. For now, Painfold reads CSV, Excel and Word files and transcripts.",
+    "document": "This kind of document is on the roadmap. For now, Painfold reads CSV, Excel, Word and PDF files and transcripts.",
     "roadmap": "See the roadmap"
   },
   "smallScreen": {
@@ -188,7 +188,7 @@
     "notReviewed": "Includes 1 finding that was not reviewed. | Includes {n} findings that were not reviewed."
   },
   "importErrors": {
-    "unsupported-format": "That file type isn't supported. Painfold reads CSV, TSV and Excel (.xlsx) files, Word documents (.docx), and transcripts as TXT, VTT or SRT."
+    "unsupported-format": "That file type isn't supported. Painfold reads CSV, TSV and Excel (.xlsx) files, Word documents (.docx), PDFs, and transcripts as TXT, VTT or SRT."
   },
   "aiPrivacy": {
     "keyNote": "Your key is sent only to {provider}, straight from this browser. Painfold has no server and never sees it.",

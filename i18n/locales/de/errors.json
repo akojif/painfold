@@ -5,7 +5,9 @@
     "no-rows": "Diese Datei enthält nur eine Kopfzeile. Fügen Sie Feedback-Zeilen hinzu oder wählen Sie eine andere Datei.",
     "too-many-rows": "Diese Datei hat mehr als 50.000 Zeilen. Teilen Sie sie in kleinere Dateien auf und bereinigen Sie sie einzeln.",
     "legacy-excel": "Das ist eine alte Excel-Datei (.xls). Öffnen Sie sie in Excel, speichern Sie sie als .xlsx oder .csv und wählen Sie sie dann erneut aus.",
-    "unreadable": "Diese Datei konnte nicht gelesen werden. Sie ist vielleicht beschädigt oder mit einem Passwort geschützt. Exportieren Sie sie bitte noch einmal."
+    "unreadable": "Diese Datei konnte nicht gelesen werden. Sie ist vielleicht beschädigt oder mit einem Passwort geschützt. Exportieren Sie sie bitte noch einmal.",
+    "password": "Diese PDF ist mit einem Passwort geschützt. Speichern Sie eine Kopie ohne Passwort und wählen Sie sie dann erneut aus.",
+    "no-text": "Diese PDF enthält keinen lesbaren Text. Wahrscheinlich ist sie ein Scan: Führen Sie zuerst eine Texterkennung (OCR) durch und wählen Sie sie dann erneut aus."
   },
   "error": {
     "notFound": {

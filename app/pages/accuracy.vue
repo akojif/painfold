@@ -53,7 +53,8 @@ const formats = [
   { key: 'transcripts', share: share(both(data.sets.transcripts.types.NAME as Record<Lang, Score>)), params: { n: number(data.transcripts.count) } },
   { key: 'speakers', share: share(both(data.transcripts.speakers)), params: {} },
   { key: 'documents', share: share(both(data.sets.documents.types.NAME as Record<Lang, Score>)), params: { n: number(data.documents.count) } },
-  { key: 'metadata', share: share(both(data.documents.metadataKept)), params: {} },
+  { key: 'pdfs', share: share(both(data.sets.pdfs.types.NAME as Record<Lang, Score>)), params: { n: number(data.pdfs.count) } },
+  { key: 'metadata', share: share(sum([both(data.documents.metadataKept), both(data.pdfs.metadataKept)])), params: {} },
 ]
 const warningCount = Object.values(data.indirect).reduce((total, byLang) => total + both(byLang).labelled, 0)
 const warningsFlagged = share(sum(Object.values(data.indirect).map(byLang => both(byLang))))
@@ -320,12 +321,12 @@ const openGaps = reactive({ pii: false, analysis: false })
                 <div
                   v-for="entry in formats"
                   :key="entry.key"
-                  class="glass-line rounded-[12px] border p-3.5"
+                  class="glass-line min-w-0 rounded-[12px] border p-3.5 last:odd:col-span-2"
                 >
                   <dd class="text-[28px] font-semibold tracking-[-0.03em] tabular-nums">
                     {{ percent(entry.share) }}
                   </dd>
-                  <dt class="mt-0.5 text-[13px] text-fg-muted">
+                  <dt class="mt-0.5 text-[13px] break-words hyphens-auto text-fg-muted">
                     {{ $t(`accuracy.formats.${entry.key}`, entry.params) }}
                   </dt>
                 </div>

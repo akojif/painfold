@@ -2,6 +2,32 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 1.6.0: PDF documents (2027-01-01)
+
+Painfold opens PDFs. They are read in the browser like every other file and never uploaded. This completes Stage 5, transcripts and documents ([#88](https://github.com/akojif/painfold/issues/88)).
+
+### Added
+
+- **PDF documents**: the text by paragraph and page, reviewed like a Word document and downloaded as TXT or Markdown. An email address, link or number broken at the end of a line is put back together, so it can be found. Properties, comments, filled-in form fields, attached files, images and pages without text are left out and listed by kind in the cleaning report. A scan, a PDF with a password and a damaged file each say what to do.
+- **PDF accuracy**: the document evaluation also runs on PDFs. All 351 paragraphs come back as composed, and names are found as often as in Word documents (0.98 in German, 0.97 in English). On the [Accuracy page](https://painfold.com/accuracy/) and in [docs/accuracy.md](docs/accuracy.md).
+
+### Changed
+
+- New dependency: **pdf.js** (`pdfjs-dist` 6.5.438, Mozilla, Apache-2.0), served from Painfold's own site and loaded only when a PDF is opened. The content security policy is unchanged.
+- The README's recording and the screenshots show the current design, and the script that makes them starts at /app.
+- Updated: vue 3.5.48, vue-router 5.7.7, vue-tsc 3.4.5, wrangler 4.177.0, Playwright 1.66.1.
+
+### Fixed
+
+- On a phone, the workspace's top bar no longer runs off the screen in German, and a long German word stays in its box on the Accuracy page.
+
+### Known limits
+
+- A scan has no text to read: run text recognition (OCR) on it first.
+- Headers and footers are part of a PDF's text, so they are checked and stay in the cleaned file.
+- A value that starts on one page and ends on the next is not joined. PDFs with tables or unusual fonts can come back less tidy than the evaluation's.
+- The German interface text has not been reviewed by a native speaker yet ([#110](https://github.com/akojif/painfold/issues/110)).
+
 ## 1.5.1: Dependency security updates (2026-12-31)
 
 Development dependencies updated after new high-severity advisories made the daily dependency audit fail. Nothing in the website or the app changes; none of these packages is part of the static site.
