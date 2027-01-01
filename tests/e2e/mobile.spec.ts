@@ -170,14 +170,12 @@ for (const width of [1280, 768]) {
   })
 }
 
-for (const [lang, path, tryIt, openIt] of [['English', '/app/', 'Try an example', 'Open the sample'], ['German', '/de/app/', 'Beispiel ausprobieren', 'Beispieldatei öffnen']] as const) {
+for (const [lang, path] of [['English', '/app/'], ['German', '/de/app/']] as const) {
   test(`the top bar fits a phone while a file is open, in ${lang}`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(path)
-    await page.getByRole('button', { name: tryIt }).click()
-    await page.getByRole('button', { name: openIt }).click()
-    await expect(page.getByTestId('file-input')).toBeAttached()
-    await expect(page.getByRole('button', { name: tryIt })).toHaveCount(0)
+    await openSample(page)
+    await expect(page.getByRole('complementary')).toBeVisible()
     for (const width of [390, 360]) {
       await page.setViewportSize({ width, height: 900 })
       await expect(page.getByRole('banner').getByRole('button').last()).toBeInViewport({ ratio: 1 })
