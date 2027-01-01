@@ -44,9 +44,8 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
   { id: 'explorer', status: 'released', horizon: 'released', version: 'v1.4.0', released: '2026-12-19', link: release('v1.4.0') },
   // Francis's website design of 2026-12-19; it also settles the start page parked on 2026-12-01 (#97).
   { id: 'website', status: 'released', horizon: 'released', version: 'v1.5.0', released: '2026-12-19', link: release('v1.5.0') },
-  // PDF stays planned (#88): it needs a text-extraction library, asked for in the Factory log.
+  { id: 'pdf', status: 'released', horizon: 'released', version: 'v1.6.0', released: '2027-01-01', link: release('v1.6.0') },
   { id: 'namesMore', status: 'planned', horizon: 'later', link: issue(82) },
-  { id: 'pdf', status: 'planned', horizon: 'later', version: 'v0.5', link: issue(88) },
   { id: 'engine', status: 'idea', horizon: 'idea', link: issue(69) },
   { id: 'mcp', status: 'idea', horizon: 'idea', link: issue(157) },
 ]
