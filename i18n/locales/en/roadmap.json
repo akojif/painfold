@@ -160,6 +160,10 @@
         "name": "PDF documents",
         "summary": "Clean PDFs in the browser: the text by paragraph and page, with the properties, comments, form fields, attached files and images left out and listed in the cleaning report."
       },
+      "pdfExport": {
+        "name": "PDF export",
+        "summary": "Save the cleaned document as a new PDF, with nothing of the original file in it, and open any supported file from one place."
+      },
       "website": {
         "name": "New website",
         "summary": "A home page that shows the whole flow on one invented ticket, pages for self-hosting and for privacy and the imprint, and a new roadmap and accuracy page; the app moves to painfold.com/app."

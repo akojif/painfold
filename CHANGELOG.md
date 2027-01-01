@@ -2,6 +2,23 @@
 
 All notable changes to Painfold. Versions follow the stages in [ROADMAP.md](ROADMAP.md).
 
+## 1.7.0: PDF in, PDF out (2027-01-01)
+
+A cleaned PDF can be saved as a PDF, and the first screen shows every kind of file Painfold opens.
+
+### Added
+
+- **PDF export**: a file opened as a PDF downloads as a PDF, with text and Markdown next to it; a Word document can be saved as a PDF too. The PDF is written new from the cleaned text, in the browser, so nothing of the original file is in it. Paragraphs and pages stay, the original layout does not.
+
+### Changed
+
+- **Opening a file**: one card, "Open your file", to drop a file or choose it, with the formats listed: CSV, TSV and Excel; Word and PDF; VTT, SRT and TXT. Before, the button named only CSV and Excel.
+- Updated: transformers.js 4.4.0 with ONNX Runtime 1.31.1. The name model is now a 153 MB download. Browsers that already have the model download only the new runtime (15 MB), and the old one is deleted.
+
+### Fixed
+
+- The name model's large files are downloaded once. Before, the library requested the model twice and could use up to 61 MB more than the size shown ([#341](https://github.com/akojif/painfold/issues/341)).
+
 ## 1.6.0: PDF documents (2027-01-01)
 
 Painfold opens PDFs. They are read in the browser like every other file and never uploaded. This completes Stage 5, transcripts and documents ([#88](https://github.com/akojif/painfold/issues/88)).
